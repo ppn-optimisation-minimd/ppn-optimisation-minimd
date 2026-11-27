@@ -27,7 +27,9 @@ This folder contains my manual optimization experiments for the PPN project.
 - In 10 paired tests, PAD4 reduced average execution time by about 2.66% compared with Round 3 PAD3.
 - Force calculation time decreased by about 3.93%.
 - MAQAO estimated cycles remained unchanged.
-
+- Re-measured in the final test (baseline vs Rounds 1-3 + PAD4, same batch): only -0.58% on the
+  median total time (7/10 pairs). The -2.66% above was increased by a few slow PAD3 runs.
+  
 ### Round 5 - Software prefetch
 - Added `__builtin_prefetch` on the coordinates of neighbor k+8 in `compute_halfneigh`.
 - Tested on top of Round 3 + PAD4. Distance 8 and locality 3 were not tuned.
@@ -71,7 +73,10 @@ PDF version: `figures/PPN_Rounds1-7_line.pdf`.
 
 Benchmark CSV files are available in `results/`.
 
-The final PAD4 version was approximately 0.16% faster than the original MiniMD when comparing historical averages from different test batches. This is only a preliminary estimate, not a validated direct speedup.
+Final test (same batch, 10 paired runs, see `final/notes.md`): compared with the original MiniMD,
+the best version (Rounds 1-3 + PAD4 + Round 7) is faster in all 10 pairs, with a median
+reduction of 3.31% of the total time (speedup about 1.03) and 4.85% of the force time (about 1.05).
+Most of the gain comes from Round 7; Rounds 1-3 + PAD4 together give about -0.6% on the total time.
 
 The simulations produced matching physical outputs at the printed precision.
 
