@@ -1,0 +1,13 @@
+--- round5/backup/force_lj.cpp.before	2026-11-26 23:56:52
++++ round5/force_lj.cpp	2026-11-27 00:14:25
+@@ -224,6 +224,10 @@
+     for(int k = 0; k < numneighs; k++) {
+       const int j = neighs[k];
+       const int jp = j * PAD;
++
++      //Round 5:prefetch des coordonnees du voisin k+8 (distance 8 a tester)
++      if(k + 8 < numneighs)
++        __builtin_prefetch(&x[neighs[k + 8] * PAD], 0, 3);
+       const MMD_float delx = xtmp - x[jp + 0];
+       const MMD_float dely = ytmp - x[jp + 1];
+       const MMD_float delz = ztmp - x[jp + 2];

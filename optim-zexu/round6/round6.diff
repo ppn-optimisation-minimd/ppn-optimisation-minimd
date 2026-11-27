@@ -1,0 +1,14 @@
+--- round6/backup/force_lj.cpp.before	2026-11-27 11:50:04
++++ round6/force_lj.cpp	2026-11-27 11:53:58
+@@ -187,8 +187,9 @@
+ {
+   const int nlocal = atom.nlocal;
+   const int nall = atom.nlocal + atom.nghost;
+-  const MMD_float* const x = atom.x;
+-  MMD_float* const f = atom.f;
++  //Round 6 : x et f ne se chevauchent pas -> __restrict__
++  const MMD_float* __restrict__ const x = atom.x;
++  MMD_float* __restrict__ const f = atom.f;
+   const int* const type = atom.type;
+ 
+   // clear force on own and ghost atoms

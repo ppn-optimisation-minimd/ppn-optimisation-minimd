@@ -229,6 +229,7 @@ void ForceLJ::compute_halfneigh(Atom &atom, Neighbor &neighbor, int me)
       const MMD_float delz = ztmp - x[jp + 2];
       const MMD_float rsq = delx * delx + dely * dely + delz * delz;
 
+      //Nouveau Changement
       if(rsq < cutforcesq0) {
         const int type_j = type[j];
         const int type_ij = type_i*ntypes+type_j;

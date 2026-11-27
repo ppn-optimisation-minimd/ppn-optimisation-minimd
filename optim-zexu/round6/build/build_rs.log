@@ -1,0 +1,136 @@
+make[1]: Entering directory '/root/minimd-pad4-rs/Obj_openmpi'
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E ljs.cpp > ljs.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c ljs.2.cpp -o ljs.o
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E input.cpp > input.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c input.2.cpp -o input.o
+input.cpp: In function 'int input(In&, const char*)':
+input.cpp:124:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  124 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:125:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  125 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:126:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  126 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:136:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  136 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:148:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  148 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:158:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  158 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:160:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  160 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:162:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  162 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:164:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  164 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:166:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  166 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:168:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  168 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:170:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  170 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:172:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  172 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+input.cpp:174:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  174 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E integrate.cpp > integrate.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c integrate.2.cpp -o integrate.o
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E atom.cpp > atom.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c atom.2.cpp -o atom.o
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E force_lj.cpp > force_lj.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c force_lj.2.cpp -o force_lj.o
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E force_eam.cpp > force_eam.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c force_eam.2.cpp -o force_eam.o
+force_eam.cpp: In member function 'virtual void ForceEAM::read_file(const char*)':
+force_eam.cpp:534:10: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  534 |     fgets(line, MAXLINE, fptr);
+      |     ~~~~~^~~~~~~~~~~~~~~~~~
+force_eam.cpp:535:10: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  535 |     fgets(line, MAXLINE, fptr);
+      |     ~~~~~^~~~~~~~~~~~~~~~~~
+force_eam.cpp:537:10: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  537 |     fgets(line, MAXLINE, fptr);
+      |     ~~~~~^~~~~~~~~~~~~~~~~~
+force_eam.cpp: In member function 'void ForceEAM::grab(FILE*, MMD_int, MMD_float*)':
+force_eam.cpp:809:10: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  809 |     fgets(line, MAXLINE, fptr);
+      |     ~~~~~^~~~~~~~~~~~~~~~~~
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E neighbor.cpp > neighbor.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c neighbor.2.cpp -o neighbor.o
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E thermo.cpp > thermo.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c thermo.2.cpp -o thermo.o
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E comm.cpp > comm.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c comm.2.cpp -o comm.o
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E timer.cpp > timer.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c timer.2.cpp -o timer.o
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E output.cpp > output.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c output.2.cpp -o output.o
+output.cpp: In function 'void output(In&, Atom&, Force*, Neighbor&, Comm&, Thermo&, Integrate&, Timer&, int)':
+output.cpp:126:22: warning: format '%lf' expects argument of type 'double', but argument 3 has type 'MMD_float*' {aka 'double*'} [-Wformat=]
+  126 |       fprintf(stdout, "  force_params: %2.2lf %2.2lf\n",force->epsilon,force->sigma);
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~
+      |                                                               |
+      |                                                               MMD_float* {aka double*}
+output.cpp:126:22: warning: format '%lf' expects argument of type 'double', but argument 4 has type 'MMD_float*' {aka 'double*'} [-Wformat=]
+  126 |       fprintf(stdout, "  force_params: %2.2lf %2.2lf\n",force->epsilon,force->sigma);
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                ~~~~~~~~~~~~
+      |                                                                              |
+      |                                                                              MMD_float* {aka double*}
+output.cpp:154:17: warning: format '%lf' expects argument of type 'double', but argument 3 has type 'MMD_float*' {aka 'double*'} [-Wformat=]
+  154 |     fprintf(fp, "  force_params: %2.2lf %2.2lf\n",force->epsilon,force->sigma);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~
+      |                                                          |
+      |                                                          MMD_float* {aka double*}
+output.cpp:154:17: warning: format '%lf' expects argument of type 'double', but argument 4 has type 'MMD_float*' {aka 'double*'} [-Wformat=]
+  154 |     fprintf(fp, "  force_params: %2.2lf %2.2lf\n",force->epsilon,force->sigma);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                ~~~~~~~~~~~~
+      |                                                                         |
+      |                                                                         MMD_float* {aka double*}
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -E setup.cpp > setup.2.cpp
+mpicxx -mcpu=native -fno-inline-functions -fno-omit-frame-pointer -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPAD4  -DPRECISION=2 -g   -c setup.2.cpp -o setup.o
+setup.cpp: In function 'void read_lammps_atoms(Atom&, MMD_float*)':
+setup.cpp:181:10: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  181 |     fgets(line, MAXLINE, fp);
+      |     ~~~~~^~~~~~~~~~~~~~~
+setup.cpp: In function 'void read_lammps_velocities(Atom&, MMD_float*)':
+setup.cpp:202:10: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  202 |     fgets(line, MAXLINE, fp);
+      |     ~~~~~^~~~~~~~~~~~~~~
+setup.cpp: In function 'int read_lammps_data(Atom&, Comm&, Neighbor&, Integrate&, Thermo&, char*, int)':
+setup.cpp:266:12: warning: ignoring return value of 'char* fgets(char*, int, FILE*)' declared with attribute 'warn_unused_result' [-Wunused-result]
+  266 |       fgets(line, MAXLINE, fp);
+      |       ~~~~~^~~~~~~~~~~~~~~
+setup.cpp: In function 'void read_lammps_header(Atom&)':
+setup.cpp:163:18: warning: '%s' directive writing up to 254 bytes into a region of size 95 [-Wformat-overflow=]
+  163 |     sprintf(str, "Unknown identifier in data file: %s", keyword);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /usr/include/c++/13/cstdio:42,
+                 from setup.cpp:32:
+In function 'int sprintf(char*, const char*, ...)',
+    inlined from 'void read_lammps_header(Atom&)' at setup.cpp:163:12:
+/usr/include/aarch64-linux-gnu/bits/stdio2.h:30:34: note: '__builtin___sprintf_chk' output between 34 and 288 bytes into a destination of size 128
+   30 |   return __builtin___sprintf_chk (__s, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   31 |                                   __glibc_objsize (__s), __fmt,
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   32 |                                   __va_arg_pack ());
+      |                                   ~~~~~~~~~~~~~~~~~~       
+mpicxx  -O3 -fopenmp -DPAD4  -DPRECISION=2 -g  ljs.o input.o integrate.o atom.o force_lj.o force_eam.o neighbor.o thermo.o comm.o timer.o output.o setup.o   -o ../miniMD_openmpi
+size ../miniMD_openmpi
+   text	   data	    bss	    dec	    hex	filename
+ 136005	   6992	    544	 143541	  230b5	../miniMD_openmpi
+make[1]: Leaving directory '/root/minimd-pad4-rs/Obj_openmpi'
