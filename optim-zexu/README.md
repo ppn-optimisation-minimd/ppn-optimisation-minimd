@@ -64,8 +64,6 @@ This folder contains my manual optimization experiments for the PPN project.
 
 ## 3. Results
 
-## 3. Results
-
 ![Rounds 1-7](figures/PPN_Rounds1-7_line.png)
 
 Median change of each round compared with its own reference (values must not be added).
