@@ -64,6 +64,13 @@ This folder contains my manual optimization experiments for the PPN project.
 
 ## 3. Results
 
+## 3. Results
+
+![Rounds 1-7](figures/PPN_Rounds1-7_line.png)
+
+Median change of each round compared with its own reference (values must not be added).
+PDF version: `figures/PPN_Rounds1-7_line.pdf`.
+
 Benchmark CSV files are available in `results/`.
 
 The final PAD4 version was approximately 0.16% faster than the original MiniMD when comparing historical averages from different test batches. This is only a preliminary estimate, not a validated direct speedup.
