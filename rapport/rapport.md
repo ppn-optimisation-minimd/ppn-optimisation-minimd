@@ -1,0 +1,68 @@
+## Projet de programmation numérique: Optimisation avec MAQAO d'un code MiniMD
+
+<u>Github:</u> https://github.com/ppn-optimisation-minimd/ppn-optimisation-minimd
+
+### Membres du groupe
+
+- DALY Joseph
+- FANG Zexu
+- PIRES-GUERREIRO Alexandre
+- ROY Sacha
+
+### Sommaire
+
+- Performances de MiniMD et optimisations sans LLM
+- SosieMD et différences avec MiniMD
+- Optimisations de MiniMD avec LLM
+- Optimisations de SosieMD avec LLM
+- Conclusions
+
+### Performances de MiniMD et optimisations sans LLM
+
+Les résultats cités dans ce rapport sont obtenus sur un processeur `11th Gen Intel® Core™ i5-1135G7` pour des runs mono-thread.
+Les flags de compilation sont les suivants:
+`-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK`
+Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~40s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
+
+#### Performance de la baseline
+
+Points chaud:
+
+- `Force::compute` dans le fichier `force_lj.cpp`.
+- `Neighbor::build` dans le fichier `neighbor.cpp`.
+
+#### Améliorations apportées
+
+Supression d'un branchement dans `Force::compute` qui servait à verifier le nombre de threads sur lequel MiniMD était éxecuté. Comme nous ne faisons que du mono-thread pour le moment, nous l'avons retiré.
+
+### Optimisations de MiniMD avec LLM
+
+Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les rapports de MAQAO car notre harnais ne prend pas en charge les archives sans pour autant déclencher une erreur. Le LLM a alors créer par lui-même des rapports MAQAO fictifs pour ensuite réaliser les optimisations sur les points chauds que MAQAO aurait pu lui remonter.
+
+### SosieMD et différences avec MiniMD
+
+#### Génération d'un programme équivalent
+
+Nous avons généré un programme équivalant à MiniMD, nommé SosieMD, avec le modèle . Pour cela, nous avons donné accès aux fichiers de MiniMD au LLM et lui avons demandé de créer SosieMD de zéro sans recopier le code de MiniMD.
+Bien que le premier semestre ne se concentre que sur une analyse du programme en mono-thread, SosieMD peut être lancé sur plusieurs threads.
+
+#### Comparaison avec MiniMD
+
+Le code de SosieMD est plus léger: moins de fichiers et 3 fois moins de lignes de code. De plus, le code est bien mieux commenté.
+Les fichiers de SosieMD sont aussi plus explicites, exemple:
+SosieMD: La fonction `main` se situe dans le fichier `main.cpp`.
+MiniMD: La fonction `main` se situe dans le fichier `ljs.cpp`.
+
+### Optimisations de SosieMD avec LLM
+
+#### Prompt
+
+Le LLM a le droit d'enlever des parties du code permettant l'utilisation de plusieurs threads.
+
+#### Résultats
+
+TO DO
+
+### Conclusions
+
+TO DO
