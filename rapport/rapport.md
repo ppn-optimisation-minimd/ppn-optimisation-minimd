@@ -28,8 +28,8 @@ Toutes les mesures de performance par MAQAO sont réalisées sur un même fichie
 
 Points chaud:
 
-- `Force::compute` dans le fichier `force_lj.cpp`.
-- `Neighbor::build` dans le fichier `neighbor.cpp`.
+- `Force::compute` dans le fichier `force_lj.cpp`. `Exclusive Coverage`: 37.81%. Cette fonction contient exclusivement des branchements afin d'appeler une version de compute en accord avec les attributs de l'objet sur lequel la méthode est appelée.
+- `Neighbor::build` dans le fichier `neighbor.cpp`. `Exclusive Coverage`: 14.82%
 
 #### Améliorations apportées
 
@@ -48,7 +48,7 @@ Bien que le premier semestre ne se concentre que sur une analyse du programme en
 
 #### Comparaison avec MiniMD
 
-Le code de SosieMD est plus léger: moins de fichiers et 3 fois moins de lignes de code. De plus, le code est bien mieux commenté.
+Le code de SosieMD est plus léger: moins de fichiers et 3 fois moins de lignes de code. MiniMD pèse 282,4 Ko pour 26 fichiers alors que SosieMD pèse 152,1 Ko pour 24 fichiers. De plus, le code est bien mieux commenté.
 Les fichiers de SosieMD sont aussi plus explicites, exemple:
 SosieMD: La fonction `main` se situe dans le fichier `main.cpp`.
 MiniMD: La fonction `main` se situe dans le fichier `ljs.cpp`.
