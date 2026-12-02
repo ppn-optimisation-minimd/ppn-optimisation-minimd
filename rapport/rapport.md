@@ -22,7 +22,7 @@
 Les résultats cités dans ce rapport sont obtenus sur un processeur `11th Gen Intel® Core™ i5-1135G7` pour des runs mono-thread.
 Les flags de compilation sont les suivants:
 `-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK`
-Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~40s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
+Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~35s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
 
 #### Performance de la baseline
 
