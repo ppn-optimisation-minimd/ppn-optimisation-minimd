@@ -43,8 +43,46 @@ Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les ra
 
 #### Génération d'un programme équivalent
 
+##### Prompt
+
 Nous avons généré un programme équivalant à MiniMD, nommé SosieMD, avec le modèle . Pour cela, nous avons donné accès aux fichiers de MiniMD au LLM et lui avons demandé de créer SosieMD de zéro sans recopier le code de MiniMD.
 Bien que le premier semestre ne se concentre que sur une analyse du programme en mono-thread, SosieMD peut être lancé sur plusieurs threads.
+
+Nous avons généré plusieurs version de SosieMD avec 3 prompts différents et avec 3 modèles différents.
+
+Liste de modèles:
+
+- Deepseek
+- Qwenn code
+- Claude code
+
+<u>Prompt "faible"</u>
+
+| | MiniMD | Deepseek | Qwenn Code | Claude Code |
+| :--- | :---: | :---: | :---: | ---: |
+| <b>Temps d'éxecution</b> | 47.53 s |  | | |
+| <b>Taille</b> | 238.2 Ko |  |  |  |
+| <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
+| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
+
+<u>Prompt "medium"</u>
+
+| | MiniMD | Deepseek | Qwenn Code | Claude Code |
+| :--- | :---: | :---: | :---: | ---: |
+| <b>Temps d'éxecution</b> | 47.53 s |  | | |
+| <b>Taille</b> | 238.2 Ko |  |  |  |
+| <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
+| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
+
+<u>Prompt "fort"</u>
+
+| | MiniMD | Deepseek | Qwenn Code | Claude Code |
+| :--- | :---: | :---: | :---: | ---: |
+| <b>Temps d'éxecution</b> | 47.53 s |  | | |
+| <b>Taille</b> | 238.2 Ko |  |  |  |
+| <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
+| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
+
 
 #### Comparaison avec MiniMD
 
