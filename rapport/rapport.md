@@ -22,14 +22,14 @@
 Les résultats cités dans ce rapport sont obtenus sur un processeur `11th Gen Intel® Core™ i5-1135G7` pour des runs mono-thread.
 Les flags de compilation sont les suivants:
 `-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK`
-Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~40s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
+Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~35s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
 
 #### Performance de la baseline
 
 Points chaud:
 
-- `Force::compute` dans le fichier `force_lj.cpp`.
-- `Neighbor::build` dans le fichier `neighbor.cpp`.
+- `Force::compute` dans le fichier `force_lj.cpp`. `Exclusive Coverage`: 37.81%. Cette fonction contient exclusivement des branchements afin d'appeler une version de compute en accord avec les attributs de l'objet sur lequel la méthode est appelée.
+- `Neighbor::build` dans le fichier `neighbor.cpp`. `Exclusive Coverage`: 14.82%
 
 #### Améliorations apportées
 
@@ -43,12 +43,50 @@ Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les ra
 
 #### Génération d'un programme équivalent
 
+##### Prompt
+
 Nous avons généré un programme équivalant à MiniMD, nommé SosieMD, avec le modèle . Pour cela, nous avons donné accès aux fichiers de MiniMD au LLM et lui avons demandé de créer SosieMD de zéro sans recopier le code de MiniMD.
 Bien que le premier semestre ne se concentre que sur une analyse du programme en mono-thread, SosieMD peut être lancé sur plusieurs threads.
 
+Nous avons généré plusieurs version de SosieMD avec 3 prompts différents et avec 3 modèles différents.
+
+Liste de modèles:
+
+- Deepseek
+- Qwenn code
+- Claude code
+
+<u>Prompt "faible"</u>
+
+| | MiniMD | Deepseek | Qwenn Code | Claude Code |
+| :--- | :---: | :---: | :---: | ---: |
+| <b>Temps d'éxecution</b> | 47.53 s |  | | |
+| <b>Taille</b> | 238.2 Ko |  |  |  |
+| <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
+| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
+
+<u>Prompt "medium"</u>
+
+| | MiniMD | Deepseek | Qwenn Code | Claude Code |
+| :--- | :---: | :---: | :---: | ---: |
+| <b>Temps d'éxecution</b> | 47.53 s |  | | |
+| <b>Taille</b> | 238.2 Ko |  |  |  |
+| <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
+| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
+
+<u>Prompt "fort"</u>
+
+| | MiniMD | Deepseek | Qwenn Code | Claude Code |
+| :--- | :---: | :---: | :---: | ---: |
+| <b>Temps d'éxecution</b> | 47.53 s |  | | |
+| <b>Taille</b> | 238.2 Ko |  |  |  |
+| <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
+| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
+
+
 #### Comparaison avec MiniMD
 
-Le code de SosieMD est plus léger: moins de fichiers et 3 fois moins de lignes de code. De plus, le code est bien mieux commenté.
+Le code de SosieMD est plus léger: moins de fichiers et 3 fois moins de lignes de code. MiniMD pèse 282,4 Ko pour 26 fichiers alors que SosieMD pèse 152,1 Ko pour 24 fichiers. De plus, le code est bien mieux commenté.
 Les fichiers de SosieMD sont aussi plus explicites, exemple:
 SosieMD: La fonction `main` se situe dans le fichier `main.cpp`.
 MiniMD: La fonction `main` se situe dans le fichier `ljs.cpp`.
