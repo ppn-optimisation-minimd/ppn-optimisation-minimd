@@ -58,26 +58,31 @@ Liste de modèles:
 
 <u>Prompt "faible"</u>
 
-| | MiniMD | Deepseek | Qwenn Code | Claude Code |
-| :--- | :---: | :---: | :---: | ---: |
+| | MiniMD | Qwenn Code | Deepseek | Claude Code |
+| :--- | :---: | :---: | :---: | :---: |
+| <b>Temps de génération</b> |  |  |  |  |
 | <b>Temps d'éxecution</b> | 47.53 s |  | | |
 | <b>Taille</b> | 238.2 Ko |  |  |  |
 | <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
 | <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
 
-<u>Prompt "medium"</u>
+<u>Prompt "naif"</u>
 
-| | MiniMD | Deepseek | Qwenn Code | Claude Code |
-| :--- | :---: | :---: | :---: | ---: |
-| <b>Temps d'éxecution</b> | 47.53 s |  | | |
+Le LLM n'a accès qu'au squelette de miniMD (unités,formules physique,...).
+
+| | MiniMD | Qwenn Code | Deepseek | Claude Code |
+| :--- | :---: | :---: | :---: | :---: |
+| <b>Temps de génération</b> |  | 1h 7min | 12min 38s | 9min 16s |
+| <b>Temps d'éxecution</b> | 47.53 s | 52.93 s | 34.06 s | 16.82 s |
 | <b>Taille</b> | 238.2 Ko |  |  |  |
 | <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
 | <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
 
 <u>Prompt "fort"</u>
 
-| | MiniMD | Deepseek | Qwenn Code | Claude Code |
-| :--- | :---: | :---: | :---: | ---: |
+| | MiniMD | Qwenn Code | Deepseek | Claude Code |
+| :--- | :---: | :---: | :---: | :---: |
+| <b>Temps de génération</b> |  |  |  |  |
 | <b>Temps d'éxecution</b> | 47.53 s |  | | |
 | <b>Taille</b> | 238.2 Ko |  |  |  |
 | <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
