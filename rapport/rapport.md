@@ -52,13 +52,13 @@ Nous avons généré plusieurs version de SosieMD avec 3 prompts différents et 
 
 Liste de modèles:
 
-- Deepseek
-- Qwenn code
-- Claude code
+- Deepseek V4.1 Flash
+- Qwen 3.8 27b
+- Claude Opus 5.5
 
 <u>Prompt "faible"</u>
 
-| | MiniMD | Qwenn Code | Deepseek | Claude Code |
+| | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> |  |  |  |  |
 | <b>Temps d'éxecution</b> | 47.53 s |  | | |
@@ -70,7 +70,7 @@ Liste de modèles:
 
 Le LLM n'a accès qu'au squelette de miniMD (unités,formules physique,...).
 
-| | MiniMD | Qwenn Code | Deepseek | Claude Code |
+| | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> |  | 1h 7min | 12min 38s | 9min 16s |
 | <b>Temps d'éxecution</b> | 47.53 s | 52.93 s | 34.06 s | 16.82 s |
@@ -80,7 +80,7 @@ Le LLM n'a accès qu'au squelette de miniMD (unités,formules physique,...).
 
 <u>Prompt "fort"</u>
 
-| | MiniMD | Qwenn Code | Deepseek | Claude Code |
+| | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> |  |  |  |  |
 | <b>Temps d'éxecution</b> | 47.53 s |  | | |
