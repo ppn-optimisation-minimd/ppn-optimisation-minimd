@@ -11,18 +11,21 @@
 
 ### Sommaire
 
+- Introduction
 - Performances de MiniMD et optimisations sans LLM
 - SosieMD et différences avec MiniMD
 - Optimisations de MiniMD avec LLM
 - Optimisations de SosieMD avec LLM
 - Conclusions
 
-### Performances de MiniMD et optimisations sans LLM
+### Introduction
 
 Les résultats cités dans ce rapport sont obtenus sur un processeur `11th Gen Intel® Core™ i5-1135G7` pour des runs mono-thread.
 Les flags de compilation sont les suivants:
 `-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK`
 Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~35s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
+
+### Performances de MiniMD et optimisations sans LLM
 
 #### Performance de la baseline
 
@@ -35,9 +38,41 @@ Points chaud:
 
 Supression d'un branchement dans `Force::compute` qui servait à verifier le nombre de threads sur lequel MiniMD était éxecuté. Comme nous ne faisons que du mono-thread pour le moment, nous l'avons retiré.
 
+<u>Comparatif:</u>
+
+| | MiniMD | Version optimisée |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | | |
+
+<u>Points chauds:</u>
+
+| Exclusive coverage | MiniMD | Version optimisée |
+| :--- | :---: | :---: |
+| <b>`Force::compute`</b> | | |
+| <b>`Neighbor::build`</b> | | |
+
 ### Optimisations de MiniMD avec LLM
 
 Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les rapports de MAQAO car notre harnais ne prend pas en charge les archives sans pour autant déclencher une erreur. Le LLM a alors créer par lui-même des rapports MAQAO fictifs pour ensuite réaliser les optimisations sur les points chauds que MAQAO aurait pu lui remonter.
+
+#### Prompt
+
+TO DO
+
+#### Résultats
+
+<u>Comparatif:</u>
+
+| | MiniMD | Version optimisée LLM |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | | |
+
+<u>Points chauds:</u>
+
+| Exclusive coverage | MiniMD | Version optimisée LLM |
+| :--- | :---: | :---: |
+| <b>`Force::compute`</b> | | |
+| <b>`Neighbor::build`</b> | | |
 
 ### SosieMD et différences avec MiniMD
 
@@ -50,11 +85,13 @@ Bien que le premier semestre ne se concentre que sur une analyse du programme en
 
 Nous avons généré plusieurs version de SosieMD avec 3 prompts différents et avec 3 modèles différents.
 
-Liste de modèles:
+Liste des modèles:
 
 - Deepseek V4.1 Flash
 - Qwen 3.8 27b
 - Claude Opus 5.5
+
+#### Comparaison avec MiniMD
 
 <u>Prompt "faible"</u>
 
@@ -65,9 +102,9 @@ Aucune des 3 versions ne donnent la même sortie que MiniMD.
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> |  | 44min | 18min | 33min |
 | <b>Temps d'éxecution</b> | 47.53 s | 89.41 | 47.97 | 19.58 s |
-| <b>Taille</b> | 234.1 Ko | 24.1 Ko | 33.8 | 33.1 Ko |
+| <b>Taille</b> | 234.1 Ko | 24.1 Ko | 33.8 Ko | 33.1 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 4 fichiers | 4 fichiers | 11 fichiers |
-| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
+| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` | `Simulation::computeForces`<br>`Simulation::buildNeighborList` | `computeForces`<br>`buildNeighborList` | `compute_forces`<br>`NeighborList::build` |
 
 <u>Prompt physique</u>
 
@@ -80,7 +117,7 @@ Les programmes ont la même sémantique que MiniMD.
 | <b>Temps d'éxecution</b> | 47.53 s | 52.93 s | 34.06 s | 16.82 s |
 | <b>Taille</b> | 234.1 Ko | 24.21 Ko | 29.7 Ko | 27.3 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 3 fichiers | 5 fichiers | 10 fichiers |
-| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
+| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` | `Simulation::compute_forces`<br>`Simulation::build_neighbor_list` | `Simulation::computeForces`<br>`Simulation::buildNeighborList` | `computeForces`<br>`computeForcesAndSums` |
 
 <u>Prompt guidé</u>
 
@@ -93,22 +130,27 @@ Les programmes ont la même sémantique que MiniMD.
 | <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
 
 
-#### Comparaison avec MiniMD
-
-Le code de SosieMD est plus léger: moins de fichiers et 3 fois moins de lignes de code. MiniMD pèse 282,4 Ko pour 26 fichiers alors que SosieMD pèse 152,1 Ko pour 24 fichiers. De plus, le code est bien mieux commenté.
-Les fichiers de SosieMD sont aussi plus explicites, exemple:
-SosieMD: La fonction `main` se situe dans le fichier `main.cpp`.
-MiniMD: La fonction `main` se situe dans le fichier `ljs.cpp`.
-
 ### Optimisations de SosieMD avec LLM
 
 #### Prompt
 
+Nous avons décidé d'optimiser la version  générée par le modèle <> avec le prompt <>.
 Le LLM a le droit d'enlever des parties du code permettant l'utilisation de plusieurs threads.
 
 #### Résultats
 
-TO DO
+<u>Comparatif:</u>
+
+| | SosieMD | Version optimisée LLM |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | | |
+
+<u>Points chauds:</u>
+
+| Exclusive coverage | SosieMD | Version optimisée LLM |
+| :--- | :---: | :---: |
+| <b>`empty`</b> | | |
+| <b>`empty`</b> | | |
 
 ### Conclusions
 
