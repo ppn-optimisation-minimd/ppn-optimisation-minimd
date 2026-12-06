@@ -6,7 +6,7 @@ Trois versions de sosieMD écrites par trois LLM, pour l'étape 2 du projet, ave
 |---|---|
 | [sosiemd/](../sosiemd/) | le code de miniMD |
 | [sosiemd-naif/](../sosiemd-naif/) | une spécification complète : formules, générateur aléatoire, réseau de départ, schéma d'intégration, valeurs attendues |
-| `sosiemd_dummy/` | le concept seul, en langage courant, avec les mêmes entrées et sorties |
+| [sosiemd-dummy/](../sosie-dummy/) | le concept seul, en langage courant, avec les mêmes entrées et sorties |
 
 La question : à partir du seul concept, un LLM sait-il choisir lui-même la physique, les algorithmes et ses propres contrôles, ou faut-il le guider ? Le prompt est le même pour les trois : [PROMPT.txt](PROMPT.txt).
 
