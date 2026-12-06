@@ -58,34 +58,38 @@ Liste de modèles:
 
 <u>Prompt "faible"</u>
 
+Prompt avec le minimum d'indication possible.
+Aucune des 3 versions ne donnent la même sortie que MiniMD.
+
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
-| <b>Temps de génération</b> |  |  |  |  |
-| <b>Temps d'éxecution</b> | 47.53 s |  | | |
-| <b>Taille</b> | 238.2 Ko |  |  |  |
-| <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
+| <b>Temps de génération</b> |  | 44min | 18min | 33min |
+| <b>Temps d'éxecution</b> | 47.53 s | 89.41 | 47.97 | 19.58 s |
+| <b>Taille</b> | 234.1 Ko | 24.1 Ko | 33.8 | 33.1 Ko |
+| <b>Nombre de fichiers</b> | 27 fichiers | 4 fichiers | 4 fichiers | 11 fichiers |
 | <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
 
-<u>Prompt "naif"</u>
+<u>Prompt physique</u>
 
-Le LLM n'a accès qu'au squelette de miniMD (unités,formules physique,...).
+En plus des indications du prompt "faible", on indique au modèle les unités, les formules physique utilisées par MiniMD et comment calculer les slots voisins.
+Les programmes ont la même sémantique que MiniMD.
 
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
-| <b>Temps de génération</b> |  | 1h 7min | 12min 38s | 9min 16s |
+| <b>Temps de génération</b> |  | 1h 7min | 13min | 9min |
 | <b>Temps d'éxecution</b> | 47.53 s | 52.93 s | 34.06 s | 16.82 s |
-| <b>Taille</b> | 238.2 Ko |  |  |  |
-| <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
+| <b>Taille</b> | 234.1 Ko | 24.21 Ko | 29.7 Ko | 27.3 Ko |
+| <b>Nombre de fichiers</b> | 27 fichiers | 3 fichiers | 5 fichiers | 10 fichiers |
 | <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
 
-<u>Prompt "fort"</u>
+<u>Prompt guidé</u>
 
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> |  |  |  |  |
 | <b>Temps d'éxecution</b> | 47.53 s |  | | |
-| <b>Taille</b> | 238.2 Ko |  |  |  |
-| <b>Nombre de fichiers</b> | 29 fichiers |  |  |  |
+| <b>Taille</b> | 234.1 Ko |  |  |  |
+| <b>Nombre de fichiers</b> | 27 fichiers |  |  |  |
 | <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
 
 
