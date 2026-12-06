@@ -1,0 +1,104 @@
+Écris sosieMD, un programme C++ de simulation de dynamique moléculaire. Tu pars de zéro : on ne te donne ni code ni formules. Ce texte décrit ce que fait le programme, ses entrées et ses sorties ; les formules, les algorithmes et les structures de données sont à toi. Personne ne répondra à tes questions : quand un choix se présente, fais le plus raisonnable, note-le dans le README et continue.
+
+## Ce que fait le programme
+
+C'est une mini-application de dynamique moléculaire : le cœur d'un vrai code de simulation, sans ses autres fonctionnalités. Elle sert de banc d'essai pour mesurer et optimiser la vitesse d'un calcul représentatif, pas à faire de la science.
+
+Elle simule un fluide simple comme l'argon : des atomes identiques dans une boîte périodique selon les trois directions (un atome qui sort d'un côté revient de l'autre). Deux atomes s'attirent quand ils sont un peu éloignés et se repoussent fortement quand ils sont trop proches, selon le modèle de Lennard-Jones ; au-delà du rayon de coupure, on néglige leur interaction.
+
+Au départ, les atomes forment un cristal cubique à faces centrées, avec des vitesses aléatoires qui correspondent à la température demandée et sont les mêmes d'une exécution à l'autre. Le temps avance ensuite par petits pas : à chaque pas, on calcule les forces entre atomes proches, puis on met à jour vitesses et positions. Le cristal fond et le système évolue vers un liquide en équilibre.
+
+Le calcul des forces représente l'essentiel du travail. Pour ne pas chercher les atomes proches à chaque pas, on construit pour chaque atome la liste de ses voisins avec une marge (la peau), et on ne la refait que tous les K pas.
+
+Régulièrement, le programme affiche la température, l'énergie potentielle moyenne par atome et la pression ; à la fin, le temps passé dans chaque partie du calcul.
+
+## Cadre
+
+Projet universitaire de calcul haute performance. Ton programme sera comparé à un autre programme qui fait la même simulation : exactitude physique, taille et lisibilité du code, mémoire, performance. Il sera ensuite profilé.
+
+- Un seul thread, un seul processus : pas d'OpenMP, pas de MPI, pas de threads, pas de GPU, aucune parallélisation.
+- C++17, bibliothèque standard uniquement, double précision.
+- Priorité à l'exactitude et à un code clair. Pas d'intrinsèques ni d'optimisation fine : ce sera une étape ultérieure.
+- Le plus gros cas, -s 100, compte 4 000 000 d'atomes : il doit tenir dans 8 Go et se terminer en moins de 10 minutes. Quand tu le lances, laisse-lui ces 10 minutes.
+- N'utilise pas Internet et ne sors pas du répertoire courant. Aucun commit.
+
+## Ligne de commande
+
+    ./sosieMD [-i fichier] [-n pas] [-s taille] [-nx N] [-ny N] [-nz N] [-h]
+
+- -i : fichier d'entrée (défaut : in.param_analyse).
+- -n : nombre de pas, remplace celui du fichier.
+- -s : remplace nx, ny et nz par la même valeur.
+- -nx, -ny, -nz : remplacent chaque dimension séparément et l'emportent sur -s. Sans -s, si -nx est donné seul, ny et nz prennent sa valeur.
+- -h : aide.
+- Une option inconnue ou un fichier illisible arrête le programme avec un message d'erreur clair et un code de retour non nul.
+
+## Fichier d'entrée
+
+in.param_analyse, dans le répertoire courant, en est un exemple. Les deux premières lignes sont ignorées. Les suivantes, dans cet ordre, peuvent se terminer par un commentaire libre après les valeurs :
+
+1. unités : seul « lj » est à gérer, sinon erreur
+2. fichier de données : seul « none » est à gérer, sinon erreur
+3. type de force : seul « lj » est à gérer, sinon erreur
+4. epsilon sigma, paramètres du potentiel
+5. nx ny nz, nombre de mailles dans chaque direction
+6. nombre de pas
+7. pas de temps dt
+8. température initiale
+9. densité
+10. K, nombre de pas entre deux reconstructions des listes de voisins
+11. rayon de coupure, puis épaisseur de peau
+12. A, nombre de pas entre deux affichages (0 : seulement le pas 0 et le dernier)
+
+## Sortie standard
+
+Les lignes qui commencent par # sont libres, sauf les en-têtes ci-dessous, à reproduire exactement.
+
+    # Timestep T U P Time
+
+puis une ligne par affichage, au format C "%i %e %e %e %6.3lf\n" : numéro du pas, température, énergie potentielle par atome, pression, temps écoulé en secondes depuis le début de la boucle de simulation (0 au pas 0). Il y a une ligne pour le pas 0, une pour chaque pas multiple de A, et une pour le dernier pas s'il n'en est pas un.
+
+À la fin, le bilan :
+
+    # Performance Summary:
+    # MPI_proc OMP_threads nsteps natoms t_total t_force t_neigh t_comm t_other performance perf/thread grep_string t_extra
+
+suivi d'une ligne de valeurs séparées par des espaces, une par colonne, dans le même ordre :
+
+- MPI_proc et OMP_threads : 1 et 1 ;
+- nsteps et natoms : nombre de pas et nombre d'atomes ;
+- t_total : durée en secondes de la boucle de simulation seule, sans l'initialisation ;
+- t_force : calcul des forces ; t_neigh : construction des listes de voisins ; t_comm : 0 ;
+- t_other : le reste, de sorte que t_force + t_neigh + t_comm + t_other = t_total ;
+- performance et perf/thread : tous deux égaux à natoms × nsteps / t_total ;
+- grep_string : le mot PERF_SUMMARY ; t_extra : 0.
+
+## Compilation
+
+Un Makefile dont la cible par défaut produit l'exécutable sosieMD avec g++ et ces options, remplaçables depuis la ligne de commande par CXXFLAGS=... :
+-Ofast -g -march=native -funroll-loops -fno-inline-functions -fno-omit-frame-pointer
+Aucun avertissement avec -Wall -Wextra. Prévois une cible clean.
+
+## Valeurs de contrôle
+
+Avec in.param_analyse et l'option -s 100, l'autre programme affiche au pas 0 :
+
+    0 1.440000e+00 -6.773368e+00 -5.019670e+00  0.000
+
+Au pas 0, tes valeurs de T, U et P doivent être identiques à celles-ci. Ce sont les seules valeurs fournies. Après le pas 0, tes valeurs n'ont pas à coïncider avec celles de l'autre programme, mais ta simulation doit être physiquement correcte : à toi de le vérifier par les moyens que tu juges bons, et de dire lesquels.
+
+## Méthode
+
+1. Écris PLAN.md : fichiers à créer, étapes dans l'ordre. Mets-le à jour après chaque étape et relis-le si le début de la conversation a été résumé.
+2. Avance par petites étapes, en compilant à chaque fois.
+3. N'ajuste jamais une constante pour tomber sur une valeur attendue.
+4. N'annonce pas qu'un test passe sans l'avoir exécuté : montre sa sortie.
+
+## À rendre, dans le répertoire courant
+
+- le code source et le Makefile ;
+- valider.sh, qui rejoue tes propres contrôles et sort avec un code non nul en cas d'échec ;
+- README.md : compiler, lancer, organisation du code, modèle physique et formules retenus, choix de conception, limites ;
+- PLAN.md.
+
+Termine par un compte rendu : fichiers et nombre de lignes ; modèle physique et choix de conception ; contrôles faits et leurs résultats ; pour -s 100, valeurs du pas 0 comparées aux valeurs de contrôle, t_total, t_force, t_neigh et mémoire maximale ; difficultés rencontrées ; ce qui ne marche pas ou n'a pas été vérifié.
