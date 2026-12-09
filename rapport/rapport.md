@@ -31,8 +31,8 @@ Toutes les mesures de performance par MAQAO sont réalisées sur un même fichie
 
 Points chaud:
 
-- `Force::compute` dans le fichier `force_lj.cpp`. `Exclusive Coverage`: 37.81%. Cette fonction contient exclusivement des branchements afin d'appeler une version de compute en accord avec les attributs de l'objet sur lequel la méthode est appelée.
-- `Neighbor::build` dans le fichier `neighbor.cpp`. `Exclusive Coverage`: 14.82%
+- `Force::compute` dans le fichier `force_lj.cpp`. `Exclusive Coverage`: 43.40%. Cette fonction contient exclusivement des branchements afin d'appeler une version de compute en accord avec les attributs de l'objet sur lequel la méthode est appelée.
+- `Neighbor::build` dans le fichier `neighbor.cpp`. `Exclusive Coverage`: 16.75%
 
 #### Améliorations apportées
 
@@ -42,14 +42,14 @@ Supression d'un branchement dans `Force::compute` qui servait à verifier le nom
 
 | | MiniMD | Version optimisée |
 | :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | | |
+| <b>Temps d'éxecution</b> | 47.53 | |
 
 <u>Points chauds:</u>
 
 | Exclusive coverage | MiniMD | Version optimisée |
 | :--- | :---: | :---: |
-| <b>`Force::compute`</b> | | |
-| <b>`Neighbor::build`</b> | | |
+| <b>`Force::compute`</b> | 43.40% | |
+| <b>`Neighbor::build`</b> | 16.75% | |
 
 ### Optimisations de MiniMD avec LLM
 
@@ -65,14 +65,14 @@ TO DO
 
 | | MiniMD | Version optimisée LLM |
 | :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | | |
+| <b>Temps d'éxecution</b> | 47.53 | |
 
 <u>Points chauds:</u>
 
 | Exclusive coverage | MiniMD | Version optimisée LLM |
 | :--- | :---: | :---: |
-| <b>`Force::compute`</b> | | |
-| <b>`Neighbor::build`</b> | | |
+| <b>`Force::compute`</b> | 43.40% | |
+| <b>`Neighbor::build`</b> | 16.75% | |
 
 ### SosieMD et différences avec MiniMD
 
@@ -123,11 +123,11 @@ Les programmes ont la même sémantique que MiniMD.
 
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
-| <b>Temps de génération</b> |  |  |  |  |
-| <b>Temps d'éxecution</b> | 47.53 s |  | | |
+| <b>Temps de génération</b> |  | 1h 9min | 17min | 27 min |
+| <b>Temps d'éxecution</b> | 47.53 s | 33.92 s | 26.89 s | 21.30 s |
 | <b>Taille</b> | 234.1 Ko |  |  |  |
-| <b>Nombre de fichiers</b> | 27 fichiers |  |  |  |
-| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` |  |  |  |
+| <b>Nombre de fichiers</b> | 27 fichiers | 1 fichier | 3 fichiers | 9 fichiers |
+| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` | `Sim::compute_force`<br>`Sim::build_neigh` | `Simulation::compute_forces`<br>`Simulation::build_neighbors` | `LennardJones::compute`<br>`Neighbor::build` |
 
 
 ### Optimisations de SosieMD avec LLM
