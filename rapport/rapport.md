@@ -125,7 +125,7 @@ Les programmes ont la même sémantique que MiniMD.
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> |  | 1h 9min | 17min | 27 min |
 | <b>Temps d'éxecution</b> | 47.53 s | 33.92 s | 26.89 s | 21.30 s |
-| <b>Taille</b> | 234.1 Ko |  |  |  |
+| <b>Taille</b> | 234.1 Ko | 25 Ko | 27.9 Ko | 25.1 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 1 fichier | 3 fichiers | 9 fichiers |
 | <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` | `Sim::compute_force`<br>`Sim::build_neigh` | `Simulation::compute_forces`<br>`Simulation::build_neighbors` | `LennardJones::compute`<br>`Neighbor::build` |
 
