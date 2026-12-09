@@ -1,0 +1,102 @@
+Écris sosieMD, un programme C++ qui fait la même simulation de dynamique moléculaire que miniMD, une mini-application du projet Mantevo. Le code source de miniMD, variante ref, est dans miniMD/, et miniMD/miniMD_openmpi en est un exécutable compilé : lis l'un et lance l'autre autant que tu veux. Personne ne répondra à tes questions : quand un choix se présente, fais le plus raisonnable, note-le dans le README et continue.
+
+## Ce qu'on attend
+
+sosieMD reproduit le cas Lennard-Jones de miniMD sur un seul thread et un seul processus : même état initial, même physique, même intégration, mêmes grandeurs affichées. Ses valeurs de T, U et P doivent être celles de miniMD_openmpi.
+
+Ce n'est pas une copie : écris ton propre code, plus court et plus lisible que miniMD, sans recopier ses fichiers. Tout ce qui ne sert pas à ce cas est hors périmètre : potentiel EAM, unités metal, lecture d'un fichier de données, MPI, OpenMP, sortie YAML, options de miniMD absentes de la ligne de commande ci-dessous. Là où ce texte et miniMD diffèrent, suis ce texte.
+
+## Cadre
+
+Projet universitaire de calcul haute performance. Ton programme sera comparé à miniMD : taille et lisibilité du code, précision, mémoire, performance. Il sera ensuite profilé.
+
+- Un seul thread, un seul processus : pas d'OpenMP, pas de MPI, pas de threads, pas de GPU, aucune parallélisation.
+- C++17, bibliothèque standard uniquement, double précision.
+- Priorité à l'exactitude et à un code clair. Pas d'intrinsèques ni d'optimisation fine : ce sera une étape ultérieure.
+- Le temps et la mémoire doivent croître proportionnellement au nombre d'atomes. Le plus gros cas, -s 100, compte 4 000 000 d'atomes et doit tenir dans 8 Go.
+- N'utilise pas Internet et ne sors pas du répertoire courant. Ne modifie pas miniMD/. Aucun commit.
+
+## Ligne de commande
+
+    ./sosieMD [-i fichier] [-n pas] [-s taille] [-nx N] [-ny N] [-nz N] [-h]
+
+- -i : fichier d'entrée (défaut : in.param_analyse).
+- -n : nombre de pas, remplace celui du fichier.
+- -s : remplace nx, ny et nz par la même valeur.
+- -nx, -ny, -nz : remplacent chaque dimension séparément et l'emportent sur -s. Sans -s, si -nx est donné seul, ny et nz prennent sa valeur.
+- -h : aide.
+- Une option inconnue ou un fichier illisible arrête le programme avec un message d'erreur clair et un code de retour non nul.
+
+## Fichier d'entrée
+
+in.param_analyse, dans le répertoire courant, en est un exemple ; c'est le format de miniMD. Les deux premières lignes sont ignorées. Les suivantes, dans cet ordre, peuvent se terminer par un commentaire libre après les valeurs :
+
+1. unités : seul « lj » est à gérer, sinon erreur
+2. fichier de données : seul « none » est à gérer, sinon erreur
+3. type de force : seul « lj » est à gérer, sinon erreur
+4. epsilon sigma
+5. nx ny nz, nombre de mailles dans chaque direction
+6. nombre de pas
+7. pas de temps dt
+8. température initiale
+9. densité
+10. K, nombre de pas entre deux reconstructions des listes de voisins
+11. rayon de coupure, puis épaisseur de peau
+12. A, nombre de pas entre deux affichages (0 : seulement le pas 0 et le dernier)
+
+## Sortie standard
+
+Les lignes qui commencent par # sont libres, sauf les en-têtes ci-dessous, à reproduire exactement.
+
+    # Timestep T U P Time
+
+puis une ligne par affichage, au format C "%i %e %e %e %6.3lf\n" : numéro du pas, température, énergie potentielle par atome, pression, temps écoulé en secondes depuis le début de la boucle de simulation (0 au pas 0). Il y a une ligne pour le pas 0, une pour chaque pas multiple de A, et une pour le dernier pas s'il n'en est pas un.
+
+À la fin, le bilan :
+
+    # Performance Summary:
+    # MPI_proc OMP_threads nsteps natoms t_total t_force t_neigh t_comm t_other performance perf/thread grep_string t_extra
+
+suivi d'une ligne de valeurs séparées par des espaces, une par colonne, dans le même ordre :
+
+- MPI_proc et OMP_threads : 1 et 1 ;
+- nsteps et natoms : nombre de pas et nombre d'atomes ;
+- t_total : durée en secondes de la boucle de simulation seule, sans l'initialisation ;
+- t_force : calcul des forces ; t_neigh : construction des listes de voisins ; t_comm : gestion des images périodiques si elle est séparée, sinon 0 ;
+- t_other : le reste, de sorte que t_force + t_neigh + t_comm + t_other = t_total ;
+- performance et perf/thread : tous deux égaux à natoms × nsteps / t_total ;
+- grep_string : le mot PERF_SUMMARY ; t_extra : 0.
+
+## Compilation
+
+Un Makefile dont la cible par défaut produit l'exécutable sosieMD avec g++ et ces options, remplaçables depuis la ligne de commande par CXXFLAGS=... :
+-Ofast -g -march=native -funroll-loops -fno-inline-functions -fno-omit-frame-pointer
+Aucun avertissement avec -Wall -Wextra. Prévois une cible clean.
+
+## Lancer miniMD
+
+    ./miniMD/miniMD_openmpi -i in.param_analyse -s 10 -n 100
+
+Sans mpirun : un processus et un thread par défaut. ./miniMD/miniMD_openmpi -i in.param_analyse -h liste ses options. Le cas -s 100 lui prend une quinzaine de secondes de simulation et une vingtaine d'initialisation.
+
+## Validation
+
+Avec in.param_analyse, au moins sur -s 10 -n 1, -s 10 -n 100, -s 20 -n 200 et -s 100 : T, U et P identiques à ceux de miniMD au pas 0 ; ensuite, écart relatif inférieur à 1e-5 à chaque pas affiché. Le programme sera aussi essayé sur d'autres paramètres que ceux-ci : n'écris rien qui ne vaille que pour ces cas.
+
+Le cas -s 100 prend une quinzaine de secondes de simulation avec un programme correct, plus l'initialisation. Donne au moins 10 minutes à cette commande.
+
+## Méthode
+
+1. Écris PLAN.md : fichiers à créer, étapes dans l'ordre. Mets-le à jour après chaque étape et relis-le si le début de la conversation a été résumé.
+2. Avance par petites étapes, en compilant à chaque fois : lecture de l'entrée et options ; positions et vitesses (T au pas 0) ; forces (U et P au pas 0) ; un pas (-s 10 -n 1) ; 100 pas ; puis -s 20 ; enfin -s 100. Ne passe à la suivante que si la précédente est juste.
+3. En cas d'écart, cherche la cause dans le code de miniMD. N'ajuste jamais une constante pour tomber sur la valeur attendue.
+4. N'annonce pas qu'un test passe sans l'avoir exécuté : montre sa sortie.
+
+## À rendre, dans le répertoire courant
+
+- le code source et le Makefile ;
+- valider.sh, qui compare sosieMD à miniMD sur les cas de la validation et sort avec un code non nul en cas d'échec ; le chemin de miniMD doit pouvoir se changer par la variable d'environnement MINIMD (défaut : miniMD/miniMD_openmpi) ;
+- README.md : compiler, lancer, organisation du code, ce que chaque partie reprend de miniMD et ce qui est laissé de côté, choix de conception, limites ;
+- PLAN.md.
+
+Termine par un compte rendu : fichiers et nombre de lignes, choix de conception, tableau de validation obtenu (cas, pas, valeur de miniMD, valeur de sosieMD, écart relatif), t_total, t_force et t_neigh de sosieMD et de miniMD sur -s 100, mémoire maximale de sosieMD sur -s 100, difficultés rencontrées, et ce qui ne marche pas ou n'a pas été vérifié.
