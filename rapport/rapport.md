@@ -20,6 +20,21 @@
 
 ### Introduction
 
+#### Présentation des objectifs
+
+Les objectifs du projet sont d'apporter des optimisations à la mini app MiniMD en se servant du profiler MAQAO. Les optimisations doivent, d'une part, être apportées par un humain sans l'aide d'un LLM. Et d'autre part, être apportées par un LLM en lui fournissant les rapports de MAQAO.
+Pour cela, nous avons à notre disposition des tokens pour utiliser des modèles hébergés à Reims.
+MiniMD possède plusieurs versions:
+
+- `ref`: Version référence servant de baseline.
+- `mpi-spec`: Version rectifiée pour suivre strictement le standard MPI. A privilégier lorsque l'on fait du multi threading.
+- `kokkos`: Version utilisant la library Kokkos, permettant notamment de lancer les calculs sur un GPU grâce à la library Kokkos.
+- `target`: Version permettant de lancer les calculs sur un accélérateur matériel.
+
+Durant le semestre 1, nous avions à nous occuper uniquement du mono threading, nous nous sommes donc exclusivement concentrés sur la version `ref`.
+
+#### Environnement des mesures
+
 Les résultats cités dans ce rapport sont obtenus sur un processeur `11th Gen Intel® Core™ i5-1135G7` pour des runs mono-thread.
 Les flags de compilation sont les suivants:
 `-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK`
@@ -29,7 +44,7 @@ Toutes les mesures de performance par MAQAO sont réalisées sur un même fichie
 
 #### Performance de la baseline
 
-Points chaud:
+Points chauds:
 
 - `Force::compute` dans le fichier `force_lj.cpp`. `Exclusive Coverage`: 43.40%. Cette fonction contient exclusivement des branchements afin d'appeler une version de compute en accord avec les attributs de l'objet sur lequel la méthode est appelée.
 - `Neighbor::build` dans le fichier `neighbor.cpp`. `Exclusive Coverage`: 16.75%
@@ -78,7 +93,11 @@ TO DO
 
 #### Génération d'un programme équivalent
 
-##### Prompt
+#### Méthodologie
+
+
+
+#### Prompt
 
 Nous avons généré un programme équivalant à MiniMD, nommé SosieMD, avec le modèle . Pour cela, nous avons donné accès aux fichiers de MiniMD au LLM et lui avons demandé de créer SosieMD de zéro sans recopier le code de MiniMD.
 Bien que le premier semestre ne se concentre que sur une analyse du programme en mono-thread, SosieMD peut être lancé sur plusieurs threads.
@@ -91,7 +110,7 @@ Liste des modèles:
 - Qwen 3.8 27b
 - Claude Opus 5.5
 
-#### Comparaison avec MiniMD
+#### Versions obtenues
 
 <u>Prompt "faible"</u>
 
@@ -121,6 +140,8 @@ Les programmes ont la même sémantique que MiniMD.
 
 <u>Prompt guidé</u>
 
+Le modèle a accès à tout le code source de MiniMD.
+
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> |  | 1h 9min | 17min | 27 min |
@@ -129,12 +150,18 @@ Les programmes ont la même sémantique que MiniMD.
 | <b>Nombre de fichiers</b> | 27 fichiers | 1 fichier | 3 fichiers | 9 fichiers |
 | <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` | `Sim::compute_force`<br>`Sim::build_neigh` | `Simulation::compute_forces`<br>`Simulation::build_neighbors` | `LennardJones::compute`<br>`Neighbor::build` |
 
+#### Analyse des résultats
+
+Les versions générées avec le prompt "faible" donnent des résultats trop éloignés de MiniMD, nous avons donc choisis de les exclure d'éventuels comparaisons avec MiniMD en terme de performance et de structure.
 
 ### Optimisations de SosieMD avec LLM
 
+#### Méthodologie
+
+Nous avons décidé d'optimiser la version  générée par le modèle Claude Opus avec le prompt intermédiaire car c'est la version la plus performante que nous avons réussi à générer.
+
 #### Prompt
 
-Nous avons décidé d'optimiser la version  générée par le modèle <> avec le prompt <>.
 Le LLM a le droit d'enlever des parties du code permettant l'utilisation de plusieurs threads.
 
 #### Résultats
