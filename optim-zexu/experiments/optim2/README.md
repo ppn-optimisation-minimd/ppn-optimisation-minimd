@@ -35,14 +35,14 @@ Même configuration que la baseline :
 - Compilation avec `-O3 -g`
 - `AVX=no SIMD=no DEBUG=yes`
 
-| Version | Temps total (s) | Temps force (s) |
-|---|---:|---:|
-| Baseline 1 | 3.436281 | 2.762973 |
-| Baseline 2 | 3.389772 | 2.720611 |
-| Moyenne baseline | 3.413027 | 2.741792 |
-| Optim 2 - test 1 | 3.390796 | 2.727677 |
-| Optim 2 - test 2 | 3.396451 | 2.736215 |
-| Moyenne Optim 2 | 3.393624 | 2.731946 |
+| Version          | Temps total (s) | Temps force (s) |
+| ---------------- | --------------: | --------------: |
+| Baseline 1       |        3.436281 |        2.762973 |
+| Baseline 2       |        3.389772 |        2.720611 |
+| Moyenne baseline |        3.413027 |        2.741792 |
+| Optim 2 - test 1 |        3.390796 |        2.727677 |
+| Optim 2 - test 2 |        3.396451 |        2.736215 |
+| Moyenne Optim 2  |        3.393624 |        2.731946 |
 
 Le temps total moyen diminue de 0.57 % et le temps de calcul des forces de 0.36 %.
 
@@ -52,18 +52,18 @@ Les valeurs affichées de température, d'énergie potentielle et de pression so
 
 La boucle 65 reste la boucle la plus coûteuse.
 
-| Indicateur | Baseline | Optim 2 |
-|---|---:|---:|
-| Coverage LPROF | 74.45 % | 76.72 % |
-| Nombre de chemins | 2 | 2 |
-| Instructions chemin 1 | 21 | 21 |
-| Instructions chemin 2 | 44 | 44 |
-| Nombre moyen d'instructions | 32.5 | 32.5 |
-| Taux de vectorisation | 22 % | 22 % |
-| Efficacité de vectorisation | 61 % | 61 % |
-| Front-end (cycles) | 4.06 | 4.06 |
-| Dispatch (cycles) | 3.88 | 3.88 |
-| Overall L1 (cycles) | 4.31 | 4.31 |
+| Indicateur                  | Baseline | Optim 2 |
+| --------------------------- | -------: | ------: |
+| Coverage LPROF              |  74.45 % | 76.72 % |
+| Nombre de chemins           |        2 |       2 |
+| Instructions chemin 1       |       21 |      21 |
+| Instructions chemin 2       |       44 |      44 |
+| Nombre moyen d'instructions |     32.5 |    32.5 |
+| Taux de vectorisation       |     22 % |    22 % |
+| Efficacité de vectorisation |     61 % |    61 % |
+| Front-end (cycles)          |     4.06 |    4.06 |
+| Dispatch (cycles)           |     3.88 |    3.88 |
+| Overall L1 (cycles)         |     4.31 |    4.31 |
 
 Les principaux résultats CQA restent identiques.
 

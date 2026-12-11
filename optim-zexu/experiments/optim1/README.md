@@ -30,14 +30,14 @@ Même configuration que la baseline :
 - Compilation : `-O3 -g`
 - `AVX=no SIMD=no DEBUG=yes`
 
-| Version | Total (s) | Force (s) |
-|---|---:|---:|
-| Baseline 1 | 3.706311 | 2.845054 |
-| Baseline 2 | 3.380333 | 2.719344 |
-| Moyenne baseline | 3.543322 | 2.782199 |
-| Optim 1 - test 1 | 3.375252 | 2.709907 |
-| Optim 1 - test 2 | 3.793548 | 2.990490 |
-| Moyenne optim 1 | 3.584400 | 2.850199 |
+| Version          | Total (s) | Force (s) |
+| ---------------- | --------: | --------: |
+| Baseline 1       |  3.706311 |  2.845054 |
+| Baseline 2       |  3.380333 |  2.719344 |
+| Moyenne baseline |  3.543322 |  2.782199 |
+| Optim 1 - test 1 |  3.375252 |  2.709907 |
+| Optim 1 - test 2 |  3.793548 |  2.990490 |
+| Moyenne optim 1  |  3.584400 |  2.850199 |
 
 Les valeurs affichées de température, d'énergie potentielle et de pression sont identiques pour tous les pas affichés.
 
@@ -47,14 +47,14 @@ Le temps total moyen augmente de 1.16 % et le temps de calcul des forces de 2.44
 
 La boucle 65 reste la boucle la plus coûteuse.
 
-| | Baseline | Optim 1 |
-|---|---:|---:|
-| Coverage (%) | 74.45 | 73.78 |
-| Nombre de chemins | 2 | 2 |
-| Instructions (moyenne) | 32.5 | 32.5 |
-| Vectorisation (%) | 22 | 22 |
-| Efficacité vectorielle (%) | 61 | 61 |
-| Cycles estimés | 4.31 | 4.31 |
+|                            | Baseline | Optim 1 |
+| -------------------------- | -------: | ------: |
+| Coverage (%)               |    74.45 |   73.78 |
+| Nombre de chemins          |        2 |       2 |
+| Instructions (moyenne)     |     32.5 |    32.5 |
+| Vectorisation (%)          |       22 |      22 |
+| Efficacité vectorielle (%) |       61 |      61 |
+| Cycles estimés             |     4.31 |    4.31 |
 
 La comparaison de l'assembleur montre la différence suivante :
 

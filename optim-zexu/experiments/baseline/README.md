@@ -1,7 +1,5 @@
 # Baseline MiniMD
 
-Date : 11/12/2026
-
 ## Configuration
 
 - Code de référence : 2662065
@@ -27,13 +25,13 @@ mpirun --allow-run-as-root -np 1 ./miniMD_openmpi -i in.task1.miniMD -s 20 -n 40
 ```
 
 
-| Mesure (s) | Run 1 | Run 2 | Moyenne |
-|---|---:|---:|---:|
-| Total | 7.069483 | 6.890378 | 6.979931 |
-| Force | 5.648232 | 5.467478 | 5.557855 |
-| Neighbor | 1.186176 | 1.163833 | 1.175005 |
+| Mesure (s)    |    Run 1 |    Run 2 |  Moyenne |
+| ------------- | -------: | -------: | -------: |
+| Total         | 7.069483 | 6.890378 | 6.979931 |
+| Force         | 5.648232 | 5.467478 | 5.557855 |
+| Neighbor      | 1.186176 | 1.163833 | 1.175005 |
 | Communication | 0.157399 | 0.196148 | 0.176774 |
-| Other | 0.077676 | 0.062919 | 0.070298 |
+| Other         | 0.077676 | 0.062919 | 0.070298 |
 
 Deux exécutions avec la même configuration, sans modification du code.
 
@@ -42,30 +40,30 @@ Le fichier `run.txt` contient la sortie de la deuxième exécution.
 
 ## LPROF - Fonctions
 
-| Fonction | Coverage (%) |
-|---|---:|
-| ForceLJ::compute | 77.42 |
-| Neighbor::build | 17.29 |
-| Comm::borders | 0.39 |
-| Atom::sort | 0.39 |
+| Fonction         | Coverage (%) |
+| ---------------- | -----------: |
+| ForceLJ::compute |        77.42 |
+| Neighbor::build  |        17.29 |
+| Comm::borders    |         0.39 |
+| Atom::sort       |         0.39 |
 
 ## LPROF - Boucles
 
-| Loop ID | Fichier | Lignes | Coverage (%) |
-|---|---|---|---:|
-| 65 | force_lj.cpp | 221-242 | 74.45 |
-| 177 | neighbor.cpp | 168-179 | 14.32 |
-| 173 | neighbor.cpp | 144-150,168 | 2.71 |
+| Loop ID | Fichier      | Lignes      | Coverage (%) |
+| ------- | ------------ | ----------- | -----------: |
+| 65      | force_lj.cpp | 221-242     |        74.45 |
+| 177     | neighbor.cpp | 168-179     |        14.32 |
+| 173     | neighbor.cpp | 144-150,168 |         2.71 |
 
 ## CQA - Loop 65
 
-| Mesure | Path 1 | Path 2 | Average |
-|---|---:|---:|---:|
-| Instructions | 21 | 44 | 32.5 |
-| Vectorization ratio (%) | 20 | 25 | 22 |
-| Vector efficiency (%) | 60 | 62 | 61 |
-| Overall L1 (cycles) | 2.63 | 6.00 | 4.31 |
-| FMA | 2 | 8 | 5 |
+| Mesure                  | Path 1 | Path 2 | Average |
+| ----------------------- | -----: | -----: | ------: |
+| Instructions            |     21 |     44 |    32.5 |
+| Vectorization ratio (%) |     20 |     25 |      22 |
+| Vector efficiency (%)   |     60 |     62 |      61 |
+| Overall L1 (cycles)     |   2.63 |   6.00 |    4.31 |
+| FMA                     |      2 |      8 |       5 |
 
 ## Remarques
 
@@ -77,4 +75,3 @@ Le fichier `run.txt` contient la sortie de la deuxième exécution.
 - CQA utilise le modèle ARM Neoverse V2, différent du processeur réel.
 - Une erreur de support AArch64 apparaît dans CQA.
 - Les cycles de CQA sont des estimations théoriques.
-- ChatGPT a été utilisé pour la configuration des outils, le dépannage et la présentation des résultats.
