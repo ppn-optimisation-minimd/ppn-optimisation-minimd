@@ -1,0 +1,42 @@
+diff --git a/ref/force_lj.cpp b/ref/force_lj.cpp
+index 4140841..5611f8b 100644
+--- a/ref/force_lj.cpp
++++ b/ref/force_lj.cpp
+@@ -29,6 +29,7 @@
+    Please read the accompanying README and LICENSE files.
+ ---------------------------------------------------------------------- */
+ 
++#include <cstddef>
+ #include "stdio.h"
+ #include "math.h"
+ #include "force_lj.h"
+@@ -229,7 +230,8 @@ void ForceLJ::compute_halfneigh(Atom &atom, Neighbor &neighbor, int me)
+ 
+       //Premier voisin
+       const int j0 = neighs[k];
+-      const int jp0 = j0 * PAD;
++      // Optim 8 : calcul des indices avec ptrdiff_t
++      const std::ptrdiff_t jp0 = static_cast<std::ptrdiff_t>(j0) * PAD;
+       const MMD_float delx0 = xtmp - x[jp0 + 0];
+       const MMD_float dely0 = ytmp - x[jp0 + 1];
+       const MMD_float delz0 = ztmp - x[jp0 + 2];
+@@ -261,7 +263,8 @@ void ForceLJ::compute_halfneigh(Atom &atom, Neighbor &neighbor, int me)
+ 
+       // Deuxieme voisin
+       const int j1 = neighs[k + 1];
+-      const int jp1 = j1 * PAD;
++      // Optim 8 : calcul des indices avec ptrdiff_t
++      const std::ptrdiff_t jp1 = static_cast<std::ptrdiff_t>(j1) * PAD;
+       const MMD_float delx1 = xtmp - x[jp1 + 0];
+       const MMD_float dely1 = ytmp - x[jp1 + 1];
+       const MMD_float delz1 = ztmp - x[jp1 + 2];
+@@ -295,7 +298,8 @@ void ForceLJ::compute_halfneigh(Atom &atom, Neighbor &neighbor, int me)
+     // Dernier voisin si le nombre de voisins est impair
+     for(; k < numneighs; k++) {
+       const int j = neighs[k];
+-      const int jp = j * PAD;
++      // Optim 8 : calcul des indices avec ptrdiff_t
++      const std::ptrdiff_t jp = static_cast<std::ptrdiff_t>(j) * PAD;
+       const MMD_float delx = xtmp - x[jp + 0];
+       const MMD_float dely = ytmp - x[jp + 1];
+       const MMD_float delz = ztmp - x[jp + 2];

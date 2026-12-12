@@ -1,0 +1,34 @@
+
+** [MAQAO] Error: Cannot open /root/task1-optim8-incremental/lprof-optim8-incremental/cluster_elapsed_time.txt in r mode: No such file or directory
+
+* [MAQAO] Info: Unknown category for libc symbol (node 9b6dafa29e64): $x (libc.so.6) => set to SYSTEM
+
+* [MAQAO] Info: Unknown category for libc symbol (node 9b6dafa29e64): $x (libc.so.6) => set to SYSTEM
+                                               Categorization 
+##############################################################################################################
+#  Cluster  |  Walltime (s)  |  Exe (%)  |  MPI (%)  |  System (%)  |  IO (%)  |  Memory (%)  |  Others (%)  #
+##############################################################################################################
+#  Cluster  |  2.47          |  97.39    |  0.40     |  1.20        |  0.20    |  0.20        |  0.60        #
+##############################################################################################################
+
+                                                                                                                               Cluster * 2.47s
+#############################################################################################################################################################################################################################################################################
+#  Loop ID  |      Module      |                          Source Info                           |                         Function Name                          |    Level    |  Coverage (%)  |  Time w.r.t Walltime (s)  |    Time Min (node)    |    Time Max (node)    #
+#############################################################################################################################################################################################################################################################################
+#  56       |  miniMD_openmpi  |  force_lj.cpp:229-254,267-287                                  |  ForceLJ::compute(Atom&, Neighbor&, Comm&, int)                |  Innermost  |  78.96         |  1.95                     |  1.95 (9b6dafa29e64)  |  1.95 (9b6dafa29e64)  #
+#  124      |  miniMD_openmpi  |  neighbor.cpp:171-179                                          |  Neighbor::build(Atom&)                                        |  Innermost  |  7.41          |  0.18                     |  0.18 (9b6dafa29e64)  |  0.18 (9b6dafa29e64)  #
+#  54       |  miniMD_openmpi  |  force_lj.cpp:206-211,216,220-222,229,299,302-310,313-317,320  |  ForceLJ::compute(Atom&, Neighbor&, Comm&, int)                |  Outermost  |  4.01          |  0.10                     |  0.10 (9b6dafa29e64)  |  0.10 (9b6dafa29e64)  #
+#  120      |  miniMD_openmpi  |  neighbor.cpp:144-150,168,171-179                              |  Neighbor::build(Atom&)                                        |  InBetween  |  2.81          |  0.07                     |  0.07 (9b6dafa29e64)  |  0.07 (9b6dafa29e64)  #
+#  72       |  miniMD_openmpi  |  force_lj.cpp:229-260,267-293                                  |  ForceLJ::compute(Atom&, Neighbor&, Comm&, int)                |  Innermost  |  1.00          |  0.02                     |  0.02 (9b6dafa29e64)  |  0.02 (9b6dafa29e64)  #
+#  57       |  miniMD_openmpi  |  force_lj.cpp:183-186                                          |  ForceLJ::compute(Atom&, Neighbor&, Comm&, int)                |  Single     |  0.80          |  0.02                     |  0.02 (9b6dafa29e64)  |  0.02 (9b6dafa29e64)  #
+#  22       |  miniMD_openmpi  |  integrate.cpp:63-65                                           |  Integrate::finalIntegrate()                                   |  Single     |  0.40          |  0.01                     |  0.01 (9b6dafa29e64)  |  0.01 (9b6dafa29e64)  #
+#  33       |  miniMD_openmpi  |  atom.cpp:191-193                                              |  Atom::unpack_reverse(int, int*, double*)                      |  Single     |  0.40          |  0.01                     |  0.01 (9b6dafa29e64)  |  0.01 (9b6dafa29e64)  #
+#  28       |  miniMD_openmpi  |  atom.cpp:153-155                                              |  Atom::pack_comm(int, int*, double*, int*)                     |  Single     |  0.40          |  0.01                     |  0.01 (9b6dafa29e64)  |  0.01 (9b6dafa29e64)  #
+#  165      |  miniMD_openmpi  |  comm.cpp:805-807                                              |  Comm::borders(Atom&)                                          |  Innermost  |  0.20          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+#  119      |  miniMD_openmpi  |  neighbor.cpp:239-241,247-250,278-299                          |  Neighbor::binatoms(Atom&, int)                                |  Innermost  |  0.20          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+#  35       |  miniMD_openmpi  |  atom.cpp:394-403                                              |  Atom::sort(Neighbor&)                                         |  Innermost  |  0.20          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+#  20       |  miniMD_openmpi  |  integrate.cpp:50-55                                           |  Integrate::initialIntegrate()                                 |  Single     |  0.20          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+#  27       |  miniMD_openmpi  |  atom.cpp:110-120                                              |  Atom::pbc()                                                   |  Single     |  0.20          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+#  23       |  miniMD_openmpi  |  stdio2.h:86,integrate.cpp:88-92,96-107,112,115-138,141-144,1  |  Integrate::run(Atom&, Force*, Neighbor&, Comm&, Thermo&, Tim  |  Outermost  |  0.20          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+#############################################################################################################################################################################################################################################################################
+
