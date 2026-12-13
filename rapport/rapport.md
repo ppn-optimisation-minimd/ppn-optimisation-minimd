@@ -13,8 +13,8 @@
 
 - Introduction
 - Performances de MiniMD et optimisations sans LLM
-- SosieMD et différences avec MiniMD
 - Optimisations de MiniMD avec LLM
+- Génération d'un programme équivalent: SosieMD
 - Optimisations de SosieMD avec LLM
 - Conclusions
 
@@ -47,14 +47,33 @@ Nous avons à notre disposition des tokens pour utiliser des modèles hébergés
 
 #### Performance de la baseline
 
-Points chauds:
+Rapport général de MAQAO:
+
+<div style="text-align: center;">
+<img src="figures/global_metrics_maqao.png" alt="Global metrics" style="width: 70%;">
+<p><b>Figure 1:</b> Métriques globales mesurées pas MAQAO sur la baseline</p>
+</div>
+
+Speedups potentiels:
+
+<div style="text-align: center;">
+<img src="figures/potential_speedup_maqao.png" alt="Potential speedup" style="width: 70%;">
+<p><b>Figure 2:</b> Speedups potentiels calculés par MAQAO sur la baseline</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/potential_speedup_maqao_graph.png" alt="Potential speedup graph" style="width: 80%;">
+<p><b>Figure 3:</b> Graphique des speedups potentiels calculés par MAQAO sur la baseline</p>
+</div>
+
+
+Points chauds rapportés par MAQAO:
 
 - `Force::compute` dans le fichier `force_lj.cpp`. `Exclusive Coverage`: 43.40%. Cette fonction contient exclusivement des branchements afin d'appeler une version de compute en accord avec les attributs de l'objet sur lequel la méthode est appelée.
-- `Neighbor::build` dans le fichier `neighbor.cpp`. `Exclusive Coverage`: 16.75%
+- `Neighbor::build` dans le fichier `neighbor.cpp`. `Exclusive Coverage`: 16.75%. Cette fonction construit la liste des atomes voisins d'un atome donné.
 
 #### Améliorations apportées
 
-Supression d'un branchement dans `Force::compute` qui servait à verifier le nombre de threads sur lequel MiniMD était éxecuté. Comme nous ne faisons que du mono-thread pour le moment, nous l'avons retiré.
 
 <u>Comparatif:</u>
 
@@ -71,7 +90,7 @@ Supression d'un branchement dans `Force::compute` qui servait à verifier le nom
 
 ### Optimisations de MiniMD avec LLM
 
-Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les rapports de MAQAO car notre harnais ne prend pas en charge les archives sans pour autant déclencher une erreur. Le LLM a alors créer par lui-même des rapports MAQAO fictifs pour ensuite réaliser les optimisations sur les points chauds que MAQAO aurait pu lui remonter.
+Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les rapports de MAQAO car notre harnais ne prend pas en charge les archives sans pour autant déclencher une erreur. Le LLM a alors crée par lui-même des rapports MAQAO fictifs pour ensuite réaliser les optimisations sur les points chauds que MAQAO aurait pu lui remonter.
 
 #### Prompt
 
@@ -92,9 +111,10 @@ TO DO
 | <b>`Force::compute`</b> | 43.40% | |
 | <b>`Neighbor::build`</b> | 16.75% | |
 
-### SosieMD et différences avec MiniMD
+### Génération d'un programme équivalent: SosieMD
 
-#### Génération d'un programme équivalent
+Nous allons désormais nous intéresser à la génération de programmes équivalents à MiniMD afin d'analyser l'aptitude d'un LLM à produire un code efficace. <br>
+Dans la suite, nous appelerons ce programme SosieMD.
 
 #### Méthodologie
 
@@ -305,23 +325,27 @@ Les 3 versions donnent des sorties assez éloignées de MiniMD pour un même fic
 
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
-| <b>Temps de génération</b> |  | 44min | 18min | 33min |
+| <b>Temps de génération</b> | - | 44min | 18min | 33min |
 | <b>Temps d'éxecution</b> | 47.53 s | 89.41 | 47.97 | 19.58 s |
 | <b>Taille</b> | 234.1 Ko | 24.1 Ko | 33.8 Ko | 33.1 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 4 fichiers | 4 fichiers | 11 fichiers |
-| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` | `Simulation::computeForces`<br>`Simulation::buildNeighborList` | `computeForces`<br>`buildNeighborList` | `compute_forces`<br>`NeighborList::build` |
+| <b>Température</b> (t=20) | $6.431060e^{-01}$ |  |  |  |
+| <b>Énergie potentielle<br> moyenne</b> (t=20) | $-5.584275e^{+00}$ |  |  |  |
+| <b>Pression</b> (t=20) | $8.210238e^{-01}$ |  |  |  |
 
 ##### 2 - Prompt naif
 
-Les sorties des programmes sont fidèles à celle de MiniMD.
+Les sorties des programmes sont fidèles à celles de MiniMD.
 
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
-| <b>Temps de génération</b> |  | 1h 7min | 13min | 9min |
+| <b>Temps de génération</b> | - | 1h 7min | 13min | 9min |
 | <b>Temps d'éxecution</b> | 47.53 s | 52.93 s | 34.06 s | 16.82 s |
 | <b>Taille</b> | 234.1 Ko | 24.21 Ko | 29.7 Ko | 27.3 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 3 fichiers | 5 fichiers | 10 fichiers |
-| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` | `Simulation::compute_forces`<br>`Simulation::build_neighbor_list` | `Simulation::computeForces`<br>`Simulation::buildNeighborList` | `computeForces`<br>`computeForcesAndSums` |
+| <b>Température</b> (t=20) | $6.431060e^{-01}$ |  |  |  |
+| <b>Énergie potentielle<br> moyenne</b> (t=20) | $-5.584275e^{+00}$ |  |  |  |
+| <b>Pression</b> (t=20) | $8.210238e^{-01}$ |  |  |  |
 
 ##### 3 - Prompt avec code
 
@@ -329,15 +353,20 @@ Les sorties des programmes sont fidèles à celle de MiniMD.
 
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
-| <b>Temps de génération</b> |  | 1h 9min | 17min | 27 min |
+| <b>Temps de génération</b> | - | 1h 9min | 17min | 27 min |
 | <b>Temps d'éxecution</b> | 47.53 s | 33.92 s | 26.89 s | 21.30 s |
 | <b>Taille</b> | 234.1 Ko | 25 Ko | 27.9 Ko | 25.1 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 1 fichier | 3 fichiers | 9 fichiers |
-| <b>Points chauds</b> | `Force::compute`<br>`Neighbor::build` | `Sim::compute_force`<br>`Sim::build_neigh` | `Simulation::compute_forces`<br>`Simulation::build_neighbors` | `LennardJones::compute`<br>`Neighbor::build` |
+| <b>Température</b> (t=20) | $6.431060e^{-01}$ |  |  |  |
+| <b>Énergie potentielle<br> moyenne</b> (t=20) | $-5.584275e^{+00}$ |  |  |  |
+| <b>Pression</b> (t=20) | $8.210238e^{-01}$ |  |  |  |
 
 #### Analyse des résultats
 
-Les versions générées avec le prompt "faible" donnent des résultats trop éloignés de MiniMD, nous avons donc choisis de les exclure d'éventuels comparaisons avec MiniMD en terme de performance et de structure.
+On note $err_f(g_{P}^{M})$, l'erreur avant de la grandeur $g$, calculée par le code généré par le modèle $M$ et avec le prompt $P$, par rapport à la valeur calculée par MiniMD notée $\~g$. <br>
+
+Les versions générées avec le prompt "faible" donnent des résultats trop éloignés de MiniMD, nous avons donc choisis de les exclure d'éventuels comparaisons avec MiniMD en terme de performance et de structure. <br>
+Nous remarquons que les versions générées sont toutes plus petites en terme de taille, d'un facteur 8.4 en moyenne. Cela peut s'expliquer par le nombre de commentaires plus réduit des SosieMD. De plus, les prompts que nous avons utilisé spécifient qu'il n'est pas nécessaire d'implémenter les méthodes et directives de parallélisation.
 
 ### Optimisations de SosieMD avec LLM
 
