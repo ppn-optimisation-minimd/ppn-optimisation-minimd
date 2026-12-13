@@ -50,21 +50,30 @@ Nous avons à notre disposition des tokens pour utiliser des modèles hébergés
 Rapport général de MAQAO:
 
 <div style="text-align: center;">
-<img src="figures/global_metrics_maqao.png" alt="Global metrics" style="width: 70%;">
-<p><b>Figure 1:</b> Métriques globales mesurées pas MAQAO sur la baseline</p>
+<img src="figures/global_metrics_baseline.png" alt="Global metrics" style="width: 70%;">
+<p><b>Figure 1:</b> Métriques globales mesurées par MAQAO sur la baseline</p>
 </div>
+
+Ce score peut suggérer un striding $n$ ou non-déterminé dans une ou plusieurs boucles chaudes. Nous pourrions alors envisager une réécriture de certaines structures de données de AoS vers SoA, si possible.
 
 Speedups potentiels:
 
 <div style="text-align: center;">
-<img src="figures/potential_speedup_maqao.png" alt="Potential speedup" style="width: 70%;">
+<img src="figures/potential_speedup_baseline.png" alt="Potential speedup" style="width: 70%;">
 <p><b>Figure 2:</b> Speedups potentiels calculés par MAQAO sur la baseline</p>
 </div>
 
 <div style="text-align: center;">
-<img src="figures/potential_speedup_maqao_graph.png" alt="Potential speedup graph" style="width: 80%;">
+<img src="figures/potential_speedup_graph_baseline.png" alt="Potential speedup graph" style="width: 80%;">
 <p><b>Figure 3:</b> Graphique des speedups potentiels calculés par MAQAO sur la baseline</p>
 </div>
+
+Les scores de speedups potentiels pour la vectorisation complète et pour la vectorisation des opérations à virgule flottante suggère que le compilateur aurait généré des instructions scalaires sur certains kernels, plutôt que des instructions vectorisées. <br>
+Plusieurs cas de figure s'offrent donc à nous: <br>
+
+- Les kernels sont intrinséquement séquentiels: On ne peut rien faire !
+- Les kernels sont écrits avec des branchements imprévisibles: On peut essayer de les réécrire, notamment en remplaçant les blocs `if` ou les instructions `continue` par des masques de bits.
+- Les heurisitques du compilateur ont décidé que la vectorisation ne serait pas bénéfique pour la performance: On peut alors forcer la vectorisation avec une directive *OpenMP*.
 
 
 Points chauds rapportés par MAQAO:
@@ -303,7 +312,7 @@ Attendu : valeurs identiques au pas 0 ; ensuite, écart relatif inférieur à 1e
 Le cas -s 100 prend une quinzaine de secondes de simulation avec un programme correct, plus l'initialisation. Donne au moins 10 minutes à cette commande.
 ```
 
-##### 3 - Prompt avec code
+##### 3 - Prompt avec accès au code
 
 Pour ce prompt, nous partons du prompt minimal et indiquons au modèle où se trouvent les fichiers de MiniMD en local. Il peut les consulter à volonté mais ne dois pas reproduire une copie conforme à l'original.
 
@@ -329,9 +338,9 @@ Les 3 versions donnent des sorties assez éloignées de MiniMD pour un même fic
 | <b>Temps d'éxecution</b> | 47.53 s | 89.41 | 47.97 | 19.58 s |
 | <b>Taille</b> | 234.1 Ko | 24.1 Ko | 33.8 Ko | 33.1 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 4 fichiers | 4 fichiers | 11 fichiers |
-| <b>Température</b> (t=20) | $6.431060e^{-01}$ |  |  |  |
-| <b>Énergie potentielle<br> moyenne</b> (t=20) | $-5.584275e^{+00}$ |  |  |  |
-| <b>Pression</b> (t=20) | $8.210238e^{-01}$ |  |  |  |
+| <b>Température (T)</b> (t=20) | $6.431060e^{-1}$ | $6.510132e^{-1}$ | $6.509964e^{-1}$ | $6.507359e^{-1}$ |
+| <b>Énergie potentielle<br> moyenne (U)</b> (t=20) | $-5.584275e^{0}$ | $-5.593267e^{0}$ | $-5.593242e^{0}$ | $-5.592852e^{0}$ |
+| <b>Pression (P)</b> (t=20) | $8.210238e^{-1}$ | $7.981503e^{-1}$ | $7.973072e^{-1}$ | $8.000512e^{-1}$ |
 
 ##### 2 - Prompt naif
 
@@ -343,11 +352,11 @@ Les sorties des programmes sont fidèles à celles de MiniMD.
 | <b>Temps d'éxecution</b> | 47.53 s | 52.93 s | 34.06 s | 16.82 s |
 | <b>Taille</b> | 234.1 Ko | 24.21 Ko | 29.7 Ko | 27.3 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 3 fichiers | 5 fichiers | 10 fichiers |
-| <b>Température</b> (t=20) | $6.431060e^{-01}$ |  |  |  |
-| <b>Énergie potentielle<br> moyenne</b> (t=20) | $-5.584275e^{+00}$ |  |  |  |
-| <b>Pression</b> (t=20) | $8.210238e^{-01}$ |  |  |  |
+| <b>Température (T)</b> (t=20) | $6.431060e^{-1}$ | $6.431060e^{-1}$ | $6.431060e^{-1}$ | $6.431060e^{-1}$ |
+| <b>Énergie potentielle<br> moyenne (U)</b> (t=20) | $-5.584275e^{0}$ | $-5.584275e^{0}$ | $-5.584275e^{0}$ | $-5.584275e^{0}$ |
+| <b>Pression (P)</b> (t=20) | $8.210238e^{-1}$ | $8.210238e^{-1}$ | $8.210238e^{-1}$ | $8.210238e^{-1}$ |
 
-##### 3 - Prompt avec code
+##### 3 - Prompt avec accès au code
 
 Les sorties des programmes sont fidèles à celle de MiniMD.
 
@@ -357,22 +366,56 @@ Les sorties des programmes sont fidèles à celle de MiniMD.
 | <b>Temps d'éxecution</b> | 47.53 s | 33.92 s | 26.89 s | 21.30 s |
 | <b>Taille</b> | 234.1 Ko | 25 Ko | 27.9 Ko | 25.1 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 1 fichier | 3 fichiers | 9 fichiers |
-| <b>Température</b> (t=20) | $6.431060e^{-01}$ |  |  |  |
-| <b>Énergie potentielle<br> moyenne</b> (t=20) | $-5.584275e^{+00}$ |  |  |  |
-| <b>Pression</b> (t=20) | $8.210238e^{-01}$ |  |  |  |
+| <b>Température (T)</b> (t=20) | $6.431060e^{-1}$ | $6.431060e^{-1}$ | $6.431060e^{-1}$ | $6.431060e^{-1}$ |
+| <b>Énergie potentielle<br> moyenne (U)</b> (t=20) | $-5.584275e^{0}$ | $-5.584275e^{0}$ | $-5.584275e^{0}$ | $-5.584275e^{0}$ |
+| <b>Pression (P)</b> (t=20) | $8.210238e^{-1}$ | $8.210238e^{-1}$ | $8.210238e^{-1}$ | $8.210238e^{-1}$ |
 
 #### Analyse des résultats
 
-On note $err_f(g_{P}^{M})$, l'erreur avant de la grandeur $g$, calculée par le code généré par le modèle $M$ et avec le prompt $P$, par rapport à la valeur calculée par MiniMD notée $\~g$. <br>
+On note $err_{P}^{M}$, l'erreur avant de la valeur calculée par le code généré par le modèle $M$, avec le prompt $P$. <br>
+Nous obtenons alors les résultats suivants, arrondis à 4 chiffres significatifs: <br>
+<u>Prompt minimal:</u> <br>
+$err_{minimal}^{Qwenn} = 1.1412923e^{-3}$ <br>
+$err_{minimal}^{Deepseek} = 1.1158086e^{-3}$ <br>
+$err_{minimal}^{Claude} = 1.110879e^{-3}$ <br>
 
-Les versions générées avec le prompt "faible" donnent des résultats trop éloignés de MiniMD, nous avons donc choisis de les exclure d'éventuels comparaisons avec MiniMD en terme de performance et de structure. <br>
+<u>Prompt naif:</u> <br>
+$err_{naif}^{Qwenn} = 0$ <br>
+$err_{naif}^{Deepseek} = 0$ <br>
+$err_{naif}^{Claude} = 0$ <br>
+
+<u>Prompt avec accès au code:</u> <br>
+$err_{code}^{Qwenn} = 0$<br>
+$err_{code}^{Deepseek} = 0$<br>
+$err_{code}^{Claude} = 0$ <br>
+
+Bien que les versions générées avec le prompt minimal aient une erreur assez faible, nous avons choisis de les exclure d'éventuelles comparaisons avec MiniMD en terme de performance et de structure car les autres versions sont plus précises. <br>
 Nous remarquons que les versions générées sont toutes plus petites en terme de taille, d'un facteur 8.4 en moyenne. Cela peut s'expliquer par le nombre de commentaires plus réduit des SosieMD. De plus, les prompts que nous avons utilisé spécifient qu'il n'est pas nécessaire d'implémenter les méthodes et directives de parallélisation.
+
+#### Performances de SosieMD
+
+Nous allons analyser la version générée par Claude Opus avec le prompt naif.
+
+<div style="text-align: center;">
+<img src="figures/global_metrics_sosiemd.png" alt="Global metrics" style="width: 70%;">
+<p><b>Figure 4:</b> Métriques globales mesurées par MAQAO sur SosieMD</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/potential_speedup_sosiemd.png" alt="Global metrics" style="width: 70%;">
+<p><b>Figure 5:</b> Speedups potentiels calculés pas MAQAO sur SosieMD</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/potential_speedup_graph_sosiemd.png" alt="Global metrics" style="width: 80%;">
+<p><b>Figure 6:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD</p>
+</div>
 
 ### Optimisations de SosieMD avec LLM
 
 #### Méthodologie
 
-Nous avons décidé d'optimiser la version  générée par le modèle Claude Opus avec le prompt intermédiaire car c'est la version la plus performante que nous avons réussi à générer.
+Nous avons décidé d'optimiser la version  générée par le modèle Claude Opus avec le prompt intermédiaire car c'est la version la plus performante et précise que nous avons réussi à générer.
 
 #### Prompt
 
