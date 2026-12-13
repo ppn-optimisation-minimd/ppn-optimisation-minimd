@@ -1,0 +1,29 @@
+Serie 'R_recu_origine', cas 'long' (-i ~/sosieMD/outils/entrees/in.param_analyse -s 100 -n 60), 5 executions par version, CPU 6
+  chauffe origine : t_total=36.100669 s
+  run 1 origine : t_total=36.308810 s  wall=37.86 s  cpu=6  T=50C
+  run 1 recu : t_total=11.103301 s  wall=12.13 s  cpu=6  T=51C
+  run 2 origine : t_total=36.124953 s  wall=37.68 s  cpu=6  T=52C
+  run 2 recu : t_total=11.113343 s  wall=12.14 s  cpu=6  T=51C
+  run 3 origine : t_total=36.104501 s  wall=37.65 s  cpu=6  T=52C
+  run 3 recu : t_total=11.111248 s  wall=12.14 s  cpu=6  T=52C
+  run 4 origine : t_total=36.096126 s  wall=37.66 s  cpu=6  T=52C
+  run 4 recu : t_total=11.134890 s  wall=12.16 s  cpu=6  T=51C
+  run 5 origine : t_total=36.272180 s  wall=37.83 s  cpu=6  T=52C
+  run 5 recu : t_total=11.118090 s  wall=12.15 s  cpu=6  T=51C
+
+== série R_recu_origine | cas long | référence origine | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+origine       t_total     5     36.125     36.181      0.101   0.28                  
+recu          t_total     5     11.113     11.116      0.012   0.11   +69.2  x3.251  concluant
+origine       t_force     5     32.507     32.518      0.023   0.07                  
+recu          t_force     5      8.625      8.629      0.012   0.14   +73.5  x3.769  concluant
+origine       t_neigh     5      2.736      2.797      0.089   3.17                  
+recu          t_neigh     5      1.611      1.612      0.004   0.27   +41.1  x1.698  concluant
+origine       t_comm      5      0.000      0.000      0.000   0.00                  
+recu          t_comm      5      0.000      0.000      0.000   0.00                  
+origine       t_other     5      0.867      0.866      0.002   0.22                  
+recu          t_other     5      0.876      0.876      0.002   0.22    -1.0  x0.990  concluant
+origine       init_s      5      1.555      1.555      0.007   0.46                  
+recu          init_s      5      1.027      1.028      0.003   0.26   +34.0  x1.514  concluant
+origine       mem_Mo      5    970.848    970.849      0.002   0.00                  
+recu          mem_Mo      5   1080.406   1080.397      0.026   0.00   -11.3  x0.899  concluant

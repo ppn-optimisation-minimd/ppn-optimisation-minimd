@@ -1,0 +1,29 @@
+Serie 'sans', cas 'groupe' (-i ~/sosieMD-relais/outils/entrees/in.param_analyse -s 100), 5 executions par version, CPU 6
+  chauffe c03 : t_total=3.643191 s
+  run 1 c03 : t_total=3.642693 s  wall=4.67 s  cpu=6  T=67C
+  run 1 sans02 : t_total=3.638505 s  wall=4.67 s  cpu=6  T=67C
+  run 2 c03 : t_total=3.635187 s  wall=4.66 s  cpu=6  T=68C
+  run 2 sans02 : t_total=3.635993 s  wall=4.67 s  cpu=6  T=67C
+  run 3 c03 : t_total=3.635997 s  wall=4.67 s  cpu=6  T=66C
+  run 3 sans02 : t_total=3.642919 s  wall=4.67 s  cpu=6  T=67C
+  run 4 c03 : t_total=3.647548 s  wall=4.68 s  cpu=6  T=67C
+  run 4 sans02 : t_total=3.644501 s  wall=4.68 s  cpu=6  T=67C
+  run 5 c03 : t_total=3.641284 s  wall=4.67 s  cpu=6  T=67C
+  run 5 sans02 : t_total=3.642622 s  wall=4.68 s  cpu=6  T=66C
+
+== série sans | cas groupe | référence c03 | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+c03           t_total     5      3.641      3.641      0.005   0.14                  
+sans02        t_total     5      3.643      3.641      0.004   0.10    -0.0  x1.000  non concluant (seuil 0.3 %)
+c03           t_force     5      2.798      2.798      0.003   0.09                  
+sans02        t_force     5      2.801      2.799      0.003   0.12    -0.1  x0.999  non concluant (seuil 0.2 %)
+c03           t_neigh     5      0.540      0.540      0.002   0.34                  
+sans02        t_neigh     5      0.541      0.540      0.003   0.49    -0.2  x0.998  non concluant (seuil 1.0 %)
+c03           t_comm      5      0.000      0.000      0.000   0.00                  
+sans02        t_comm      5      0.000      0.000      0.000   0.00                  
+c03           t_other     5      0.301      0.303      0.004   1.28                  
+sans02        t_other     5      0.302      0.302      0.002   0.68    -0.2  x0.998  non concluant (seuil 2.6 %)
+c03           init_s      5      1.029      1.029      0.004   0.35                  
+sans02        init_s      5      1.034      1.033      0.004   0.38    -0.5  x0.995  non concluant (seuil 0.8 %)
+c03           mem_Mo      5   1080.414   1080.451      0.161   0.01                  
+sans02        mem_Mo      5   1080.414   1080.405      0.025   0.00    +0.0  x1.000  non concluant (seuil 0.0 %)

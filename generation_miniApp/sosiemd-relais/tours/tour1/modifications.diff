@@ -1,0 +1,714 @@
+diff --git a/README.md b/README.md
+index cb744f7..4efa0fe 100644
+--- a/README.md
++++ b/README.md
+@@ -39,12 +39,15 @@ demande environ 1 Go et une dizaine de secondes.
+ | `src/system.*` | état du système, positions et vitesses initiales |
+ | `src/neighbor.*` | repliement, cellules, tri des atomes, liste de voisins |
+ | `src/force.*` | force de Lennard-Jones, énergie, viriel |
+-| `src/vec3.hpp` | vecteur de trois `double` |
++| `src/vec3.hpp` | vecteur de trois `double`, complété à 32 octets |
+ | `valider.sh` | validation |
+ 
+ Déroulement d'un pas (`simulate` dans `main.cpp`) : `advancePositions`, puis
+ `NeighborList::build` si le pas est multiple de K, puis `computeForces`, puis
+-`advanceVelocities`.
++`advanceVelocities`. Entre deux calculs de forces, la fin d'un pas
++(`advanceVelocities`) et le début du suivant (`advancePositions`) sont faits en
++un seul parcours des tableaux (`advanceVelocitiesThenPositions`), sauf après un
++pas affiché, où les vitesses de fin de pas servent à l'affichage.
+ 
+ ## Choix de conception
+ 
+@@ -74,9 +77,38 @@ plusieurs images d'un autre, ou des siennes.
+ **Énergie et viriel.** Une version de la boucle de forces (paramètre de patron
+ `withSums`) ne les calcule qu'aux pas affichés.
+ 
++**Forces nulles à l'entrée.** `computeForces` ajoute les forces paire par paire
++dans `f`, qu'elle attend nul : la remise à zéro est faite au passage par la
++passe d'intégration qui lit `f` en dernier, et par `NeighborList::build`, qui se
++sert de `f` comme espace de travail.
++
++## Version vectorielle (AVX2)
++
++Compilé avec AVX2 et FMA (`-march=native` sur x86-64 récent), `force.cpp` et
++`neighbor.cpp` utilisent des fonctions intrinsèques (`<immintrin.h>`), sous
++`#if defined(__AVX2__) && defined(__FMA__)`. Sinon (par exemple
++`-march=x86-64`, ou un processeur ARM), un chemin scalaire portable fait le même
++calcul ; la non-régression teste les deux. Ce que cela impose aux données :
++
++- `Vec3` occupe 32 octets (`alignas(32)`, 4e composante toujours nulle) : une
++  position se lit en une instruction. Mémoire : environ 11 % de plus.
++- La liste de chaque atome est complétée à un multiple de 4, et à au moins 4,
++  par des places qui désignent l'atome lui-même ; `imagePairs` est complétée à
++  un multiple de 4 par des paires (0, 0, image nulle). Ces places sont à distance
++  nulle et ne contribuent à rien.
++- La boucle de forces parcourt toute la liste par groupes de quatre voisins, en
++  une seule boucle, sans saut dépendant des données : la coupure et les places de
++  complément sont des masques.
++- La construction prépare une fois par cellule la liste des candidats de son
++  demi-voisinage, que chaque atome parcourt quatre par quatre (`findAmong`).
++
++Les arrondis diffèrent de la version scalaire (ordre des opérations, forme du
++facteur de force) ; les résultats restent dans la tolérance de 10⁻⁶.
++
+ **Durées.** `t_force` couvre toutes les paires, y compris celles des bords.
+-`t_neigh` comprend le repliement des positions et le tri. `t_comm` vaut 0, la
+-gestion des images n'étant pas séparée.
++`t_neigh` comprend le repliement des positions, le tri et la remise à zéro de
++`f`. La remise à zéro de `f` après l'intégration est comptée dans `t_other`.
++`t_comm` vaut 0, la gestion des images n'étant pas séparée.
+ 
+ ## Choix faits là où la spécification laisse le champ libre
+ 
+@@ -97,3 +129,6 @@ gestion des images n'étant pas séparée.
+ - Une liste trop rarement reconstruite (K grand, rs petit) manque des paires :
+   c'est le comportement demandé, il n'y a pas de contrôle des déplacements.
+ - À la limite exacte r = rc+rs, l'arrondi décide si la paire est dans la liste.
++- Une paire à distance nulle (deux atomes confondus) est ignorée : force et
++  énergie nulles, comme les places de complément de la liste (la version
++  d'origine donnait une force infinie).
+diff --git a/src/force.cpp b/src/force.cpp
+index 132afef..cb536d8 100644
+--- a/src/force.cpp
++++ b/src/force.cpp
+@@ -1,37 +1,226 @@
+ #include "force.hpp"
+ 
+-#include <algorithm>
++#include <cstdint>
++#include <cstring>
++
++#if defined(__AVX2__) && defined(__FMA__)
++#include <immintrin.h>
++#endif
+ 
+ namespace {
+ 
++// Renvoie x si keep est vrai, +0 sinon, sans branchement : les bits de x sont
++// masqués par un entier, ce que le compilateur traduit par un déplacement
++// conditionnel (cmov) et non par un saut.
++inline double keepIf(bool keep, double x) {
++    std::uint64_t bits;
++    std::memcpy(&bits, &x, sizeof bits);
++    bits &= -static_cast<std::uint64_t>(keep);
++    std::memcpy(&x, &bits, sizeof bits);
++    return x;
++}
++
+ // Ajoute à fi et retranche de fj la force de la paire séparée de d = xi - xj.
++//
++// La force est calculée pour toutes les paires de la liste, puis annulée
++// au-delà de la coupure : environ 29 % des paires de la liste sont au-delà, au
++// hasard dans un liquide, et un test suivi d'un saut y serait mal prédit une
++// fois sur trois. Une paire hors coupure ajoute exactement 0. (Écrit avec ?: ou
++// en multipliant par (r2 < rc²), GCC remet un saut : il déplace le calcul de la
++// force dans la branche où elle sert.) Une paire à distance nulle est une place
++// de complément des listes (voir neighbor.hpp) : elle est ignorée de même.
+ template <bool withSums>
+ inline void addPair(const LennardJones& lj, const Vec3& d, Vec3& fi, Vec3& fj, PairSums& sums) {
+     const double r2 = dot(d, d);
+-    if (r2 >= lj.cutoffSquared) return;
++    const bool inside = r2 < lj.cutoffSquared && r2 > 0;
+     const double inverseR2 = 1.0 / r2;
+     const double q = lj.sigma6 * inverseR2 * inverseR2 * inverseR2;
+-    const double factor = 48.0 * lj.epsilon * q * (q - 0.5) * inverseR2;
++    const double factor = keepIf(inside, 48.0 * lj.epsilon * q * (q - 0.5) * inverseR2);
+     const Vec3 force = factor * d;
+     fi += force;
+     fj -= force;
+     if constexpr (withSums) {
+-        sums.energy += 4.0 * lj.epsilon * q * (q - 1.0);
++        sums.energy += keepIf(inside, 4.0 * lj.epsilon * q * (q - 1.0));
+         sums.virial += factor * r2;
+     }
+ }
+ 
++#if defined(__AVX2__) && defined(__FMA__)
++
++// Somme des quatre éléments d'un vecteur AVX.
++inline double sum4(__m256d v) {
++    const __m128d s = _mm_add_pd(_mm256_castpd256_pd128(v), _mm256_extractf128_pd(v, 1));
++    return _mm_cvtsd_f64(_mm_add_sd(s, _mm_unpackhi_pd(s, s)));
++}
++
++// Constantes du calcul vectoriel de la force (voir pairFactors).
++struct VectorConstants {
++    __m256d cutoffSquared, sigma2, tiny, c1, c2, energyScale, one;
++
++    explicit VectorConstants(const LennardJones& lj)
++        : cutoffSquared(_mm256_set1_pd(lj.cutoffSquared)),
++          sigma2(_mm256_set1_pd(lj.sigma2)),
++          tiny(_mm256_set1_pd(lj.sigma2 * 0x1p-64)),
++          c1(_mm256_set1_pd(48.0 * lj.epsilon / lj.sigma2)),
++          c2(_mm256_set1_pd(24.0 * lj.epsilon / lj.sigma2)),
++          energyScale(_mm256_set1_pd(4.0 * lj.epsilon)),
++          one(_mm256_set1_pd(1.0)) {}
++};
++
++// Facteurs de force des quatre paires de différences d0 … d3 (un Vec3 de 32
++// octets chacune, 4e élément nul) : la force de la paire k est factor_k × d_k.
++// Ajoute leurs énergies et viriels à energy et virial si withSums. Même calcul
++// que addPair, à l'ordre des opérations près :
++// - les différences sont transposées en (dx0 dx1 dx2 dx3), (dy …), (dz …) ;
++// - le facteur est écrit avec w = σ²/r² (même division que 1/r²) :
++//   q = (σ/r)⁶ = w³ et 48ε q (q − ½) / r² = q (c1 q − c2) w, avec c1 = 48ε/σ² et
++//   c2 = 24ε/σ² (deux multiplications et un fmsub de moins que la forme de
++//   addPair, même valeur aux arrondis près) ;
++// - r² reçoit en plus tiny = σ²·2⁻⁶⁴ (dans la première fma, sans opération de
++//   plus) : tiny est très inférieur à la précision de r² pour toute paire réelle
++//   (r² ≥ 10⁻³ σ² s'en trouve changé au plus d'un arrondi), et pour une place de
++//   complément (d = 0, r² = tiny) le facteur reste fini (≈ 48ε/σ² × 2⁴⁴⁸) : sa
++//   force factor × 0 vaut exactement 0 sans masque. Seule la coupure est donc un
++//   masque du facteur ; dans l'énergie et le viriel, les places r² ≤ tiny
++//   (complément, ou paire à distance nulle) sont aussi masquées.
+ template <bool withSums>
+-PairSums compute(System& system, const NeighborList& list, const LennardJones& potential) {
+-    const LennardJones lj = potential;
+-    const std::vector<Vec3>& x = system.x;
+-    std::vector<Vec3>& f = system.f;
+-    PairSums sums;
++inline __m256d pairFactors(const VectorConstants& c, __m256d d0, __m256d d1, __m256d d2, __m256d d3,
++                           __m256d& energy, __m256d& virial) {
++    const __m256d t0 = _mm256_unpacklo_pd(d0, d1);  // dx0 dx1 | dz0 dz1
++    const __m256d t1 = _mm256_unpackhi_pd(d0, d1);  // dy0 dy1 | 0   0
++    const __m256d t2 = _mm256_unpacklo_pd(d2, d3);  // dx2 dx3 | dz2 dz3
++    const __m256d t3 = _mm256_unpackhi_pd(d2, d3);  // dy2 dy3 | 0   0
++    const __m256d dx = _mm256_permute2f128_pd(t0, t2, 0x20);
++    const __m256d dy = _mm256_permute2f128_pd(t1, t3, 0x20);
++    const __m256d dz = _mm256_permute2f128_pd(t0, t2, 0x31);
++
++    const __m256d r2 = _mm256_fmadd_pd(dz, dz, _mm256_fmadd_pd(dy, dy, _mm256_fmadd_pd(dx, dx, c.tiny)));
++    const __m256d inside = _mm256_cmp_pd(r2, c.cutoffSquared, _CMP_LT_OQ);
++    const __m256d w = _mm256_div_pd(c.sigma2, r2);
++    const __m256d q = _mm256_mul_pd(_mm256_mul_pd(w, w), w);
++    const __m256d factor = _mm256_and_pd(inside, _mm256_mul_pd(_mm256_mul_pd(_mm256_fmsub_pd(c.c1, q, c.c2), q), w));
++    if constexpr (withSums) {
++        const __m256d counted = _mm256_and_pd(inside, _mm256_cmp_pd(r2, c.tiny, _CMP_GT_OQ));
++        energy = _mm256_add_pd(energy, _mm256_and_pd(counted, _mm256_mul_pd(_mm256_mul_pd(c.energyScale, q),
++                                                                           _mm256_sub_pd(q, c.one))));
++        virial = _mm256_add_pd(virial, _mm256_and_pd(counted, _mm256_mul_pd(factor, r2)));
++    }
++    return factor;
++}
++
++// Paires intérieures, version AVX2 : quatre voisins à la fois.
++// - la liste de chaque atome est complétée à un multiple de 4 (au moins 4) par
++//   des places qui désignent l'atome lui-même (voir neighbor.cpp). La liste
++//   entière se parcourt alors par groupes de quatre en une seule boucle, et
++//   l'atome courant i avance d'une unité quand un groupe commence la liste
++//   suivante : aucun saut ne dépend des données (une boucle par atome finissait
++//   par un saut mal prédit, qui vidait le pipeline à chaque atome) ;
++// - les quatre différences d_k = xi - x[j_k] sont calculées chacune d'un bloc
++//   (un Vec3 = 32 octets, 4e élément nul), puis passées à pairFactors ;
++// - la force du voisin k est factor_k × d_k : factor_k est recopié dans les quatre
++//   éléments d'un registre (une permutation par voisin, au lieu des deux d'une
++//   transposition inverse de (fx, fy, fz)), puis f[j_k] -= factor_k × d_k en une
++//   seule opération (fnmadd). Les voisins d'un groupe sont distincts ; une place
++//   de complément retranche 0 de f[i]. La somme des quatre forces est ajoutée à
++//   f[i]. (Recopier factor_k en écrivant factor en mémoire puis en relisant
++//   chaque élément, sans permutation, a été essayé : 1,8 fois plus lent, les
++//   relectures attendent l'écriture ; voir docs/JOURNAL.md, itération 10.)
++template <bool withSums>
++void interiorPairs(const LennardJones& lj, const NeighborList& list, const std::vector<Vec3>& positions,
++                   std::vector<Vec3>& forces, PairSums& sums) {
++    const Vec3* const x = positions.data();
++    Vec3* const f = forces.data();
++    const std::size_t* const first = list.first.data();
++    const int* const neighbors = list.neighbors.data();
++    const std::size_t total = list.neighbors.size();
++    const VectorConstants c(lj);
++    __m256d energy = _mm256_setzero_pd(), virial = _mm256_setzero_pd();
++
++    std::size_t i = 0;
++    for (std::size_t n = 0; n < total; n += 4) {
++        i += n == first[i + 1];  // chaque liste a au moins un groupe : i avance d'au plus 1
++        // Indices lus une fois (sinon GCC les relit après chaque écriture dans f).
++        const std::size_t j0 = neighbors[n], j1 = neighbors[n + 1], j2 = neighbors[n + 2], j3 = neighbors[n + 3];
++
++        const __m256d xi = _mm256_load_pd(&x[i].x);
++        const __m256d d0 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j0].x));
++        const __m256d d1 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j1].x));
++        const __m256d d2 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j2].x));
++        const __m256d d3 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j3].x));
++        const __m256d factor = pairFactors<withSums>(c, d0, d1, d2, d3, energy, virial);
++
++        const __m256d b0 = _mm256_permute4x64_pd(factor, 0x00), b1 = _mm256_permute4x64_pd(factor, 0x55);
++        const __m256d b2 = _mm256_permute4x64_pd(factor, 0xAA), b3 = _mm256_permute4x64_pd(factor, 0xFF);
++        double* const f0 = &f[j0].x;
++        _mm256_store_pd(f0, _mm256_fnmadd_pd(b0, d0, _mm256_load_pd(f0)));
++        double* const f1 = &f[j1].x;
++        _mm256_store_pd(f1, _mm256_fnmadd_pd(b1, d1, _mm256_load_pd(f1)));
++        double* const f2 = &f[j2].x;
++        _mm256_store_pd(f2, _mm256_fnmadd_pd(b2, d2, _mm256_load_pd(f2)));
++        double* const f3 = &f[j3].x;
++        _mm256_store_pd(f3, _mm256_fnmadd_pd(b3, d3, _mm256_load_pd(f3)));
++        const __m256d g01 = _mm256_fmadd_pd(b1, d1, _mm256_mul_pd(b0, d0));
++        const __m256d g23 = _mm256_fmadd_pd(b3, d3, _mm256_mul_pd(b2, d2));
++        double* const fi = &f[i].x;
++        _mm256_store_pd(fi, _mm256_add_pd(_mm256_load_pd(fi), _mm256_add_pd(g01, g23)));
++    }
++    if constexpr (withSums) {
++        sums.energy += sum4(energy);
++        sums.virial += sum4(virial);
++    }
++}
++
++// Ajoute à fi et retranche de fj la force b × d (b : facteur recopié dans les
++// quatre éléments), dans cet ordre : fi et fj peuvent être le même atome.
++inline void applyPair(double* fi, double* fj, __m256d b, __m256d d) {
++    _mm256_store_pd(fi, _mm256_fmadd_pd(b, d, _mm256_load_pd(fi)));
++    _mm256_store_pd(fj, _mm256_fnmadd_pd(b, d, _mm256_load_pd(fj)));
++}
++
++// Paires à travers les bords, version AVX2 : quatre paires à la fois, avec
++// pairFactors. La liste est complétée à un multiple de 4 par des paires de
++// distance nulle (voir neighbor.hpp), sans effet. Les paires d'un même atome se
++// suivent : un atome peut donc figurer plusieurs fois dans un groupe, et les
++// forces sont ajoutées paire par paire, chaque lecture de f suivant l'écriture
++// précédente.
++template <bool withSums>
++void boundaryPairs(const LennardJones& lj, const NeighborList& list, const std::vector<Vec3>& positions,
++                   std::vector<Vec3>& forces, PairSums& sums) {
++    const Vec3* const x = positions.data();
++    Vec3* const f = forces.data();
++    const Vec3* const shifts = list.imageShifts.data();
++    const ImagePair* const pairs = list.imagePairs.data();
++    const std::size_t total = list.imagePairs.size();
++    const VectorConstants c(lj);
++    __m256d energy = _mm256_setzero_pd(), virial = _mm256_setzero_pd();
+ 
+-    std::fill(f.begin(), f.end(), Vec3{});
++    // d = (x[i] - x[j]) - décalage, dans le même ordre que la version portable
++    auto difference = [&](const ImagePair& p) {
++        return _mm256_sub_pd(_mm256_sub_pd(_mm256_load_pd(&x[p.i].x), _mm256_load_pd(&x[p.j].x)),
++                             _mm256_load_pd(&shifts[p.image].x));
++    };
++    for (std::size_t n = 0; n < total; n += 4) {
++        const ImagePair* const p = pairs + n;
++        const __m256d d0 = difference(p[0]), d1 = difference(p[1]), d2 = difference(p[2]), d3 = difference(p[3]);
++        const __m256d factor = pairFactors<withSums>(c, d0, d1, d2, d3, energy, virial);
++        applyPair(&f[p[0].i].x, &f[p[0].j].x, _mm256_permute4x64_pd(factor, 0x00), d0);
++        applyPair(&f[p[1].i].x, &f[p[1].j].x, _mm256_permute4x64_pd(factor, 0x55), d1);
++        applyPair(&f[p[2].i].x, &f[p[2].j].x, _mm256_permute4x64_pd(factor, 0xAA), d2);
++        applyPair(&f[p[3].i].x, &f[p[3].j].x, _mm256_permute4x64_pd(factor, 0xFF), d3);
++    }
++    if constexpr (withSums) {
++        sums.energy += sum4(energy);
++        sums.virial += sum4(virial);
++    }
++}
++
++#else
+ 
+-    // Paires intérieures
+-    for (int i = 0; i < system.size(); ++i) {
++// Paires intérieures, version portable.
++template <bool withSums>
++void interiorPairs(const LennardJones& lj, const NeighborList& list, const std::vector<Vec3>& x,
++                   std::vector<Vec3>& f, PairSums& sums) {
++    for (int i = 0; i < static_cast<int>(x.size()); ++i) {
+         const Vec3 xi = x[i];
+         Vec3 fi;
+         for (std::size_t n = list.first[i]; n < list.first[i + 1]; ++n) {
+@@ -40,12 +229,30 @@ PairSums compute(System& system, const NeighborList& list, const LennardJones& p
+         }
+         f[i] += fi;
+     }
++}
+ 
+-    // Paires à travers les bords périodiques
++// Paires à travers les bords, version portable.
++template <bool withSums>
++void boundaryPairs(const LennardJones& lj, const NeighborList& list, const std::vector<Vec3>& x,
++                   std::vector<Vec3>& f, PairSums& sums) {
+     for (const ImagePair& pair : list.imagePairs) {
+         const Vec3 d = x[pair.i] - x[pair.j] - list.imageShifts[pair.image];
+         addPair<withSums>(lj, d, f[pair.i], f[pair.j], sums);
+     }
++}
++
++#endif
++
++template <bool withSums>
++PairSums compute(System& system, const NeighborList& list, const LennardJones& potential) {
++    const LennardJones lj = potential;
++    const std::vector<Vec3>& x = system.x;
++    std::vector<Vec3>& f = system.f;
++    PairSums sums;
++
++    // f est nul à l'entrée (voir force.hpp)
++    interiorPairs<withSums>(lj, list, x, f, sums);  // liste CSR
++    boundaryPairs<withSums>(lj, list, x, f, sums);  // paires à travers les bords périodiques
+     return sums;
+ }
+ 
+diff --git a/src/force.hpp b/src/force.hpp
+index de4a2aa..89d2fea 100644
+--- a/src/force.hpp
++++ b/src/force.hpp
+@@ -7,10 +7,10 @@
+ #include <cmath>
+ 
+ struct LennardJones {
+-    double epsilon, sigma6, cutoffSquared;
++    double epsilon, sigma2, sigma6, cutoffSquared;
+ 
+     LennardJones(double eps, double sigma, double cutoff)
+-        : epsilon(eps), sigma6(std::pow(sigma, 6)), cutoffSquared(cutoff * cutoff) {}
++        : epsilon(eps), sigma2(sigma * sigma), sigma6(std::pow(sigma, 6)), cutoffSquared(cutoff * cutoff) {}
+ };
+ 
+ // Sommes sur les paires, chacune comptée une fois.
+@@ -19,7 +19,10 @@ struct PairSums {
+     double virial = 0;
+ };
+ 
+-// Calcule system.f.
++// Calcule system.f, qui doit être nul à l'entrée : les forces y sont ajoutées
++// paire par paire. La remise à zéro est faite par celui qui lit f en dernier
++// (l'intégration dans main.cpp) ou qui l'écrase (NeighborList::build), pour
++// éviter un parcours de plus du tableau.
+ void computeForces(System& system, const NeighborList& list, const LennardJones& potential);
+ 
+ // Idem, et renvoie l'énergie potentielle et le viriel.
+diff --git a/src/main.cpp b/src/main.cpp
+index 081f58d..d7f47cf 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -22,10 +22,13 @@ struct Timings {
+ };
+ 
+ // Première moitié d'un pas : demi-mise à jour des vitesses, puis positions.
++// C'est la dernière lecture des forces avant leur nouveau calcul : elles sont
++// remises à zéro au passage (computeForces les attend nulles).
+ void advancePositions(System& system, double dt) {
+     for (int i = 0; i < system.size(); ++i) {
+         system.v[i] += (0.5 * dt) * system.f[i];
+         system.x[i] += dt * system.v[i];
++        system.f[i] = Vec3{};
+     }
+ }
+ 
+@@ -34,6 +37,18 @@ void advanceVelocities(System& system, double dt) {
+     for (int i = 0; i < system.size(); ++i) system.v[i] += (0.5 * dt) * system.f[i];
+ }
+ 
++// Seconde moitié d'un pas puis première moitié du suivant, en un seul parcours
++// des tableaux (au lieu de deux) : mêmes opérations, atome par atome. Les forces
++// sont remises à zéro comme dans advancePositions.
++void advanceVelocitiesThenPositions(System& system, double dt) {
++    for (int i = 0; i < system.size(); ++i) {
++        system.v[i] += (0.5 * dt) * system.f[i];
++        system.v[i] += (0.5 * dt) * system.f[i];
++        system.x[i] += dt * system.v[i];
++        system.f[i] = Vec3{};
++    }
++}
++
+ void printState(int step, const System& system, const PairSums& sums, double time) {
+     const double sumV2 = sumVelocitySquared(system);
+     const double temperature = sumV2 / system.degreesOfFreedom();
+@@ -61,7 +76,8 @@ Timings simulate(System& system, NeighborList& list, const LennardJones& potenti
+     Timings timings;
+     const double start = now();
+     for (int step = 1; step <= p.steps; ++step) {
+-        advancePositions(system, p.dt);
++        // Aux pas suivants, la première moitié est faite à la fin du pas précédent.
++        if (step == 1) advancePositions(system, p.dt);
+ 
+         if (step % p.rebuildInterval == 0) {
+             const double before = now();
+@@ -78,8 +94,13 @@ Timings simulate(System& system, NeighborList& list, const LennardJones& potenti
+             computeForces(system, list, potential);
+         timings.force += now() - before;
+ 
+-        advanceVelocities(system, p.dt);
+-        if (print) printState(step, system, sums, now() - start);
++        if (print) {  // l'affichage demande les vitesses à la fin du pas
++            advanceVelocities(system, p.dt);
++            printState(step, system, sums, now() - start);
++            if (step < p.steps) advancePositions(system, p.dt);
++        } else {
++            advanceVelocitiesThenPositions(system, p.dt);
++        }
+     }
+     timings.total = now() - start;
+     return timings;
+diff --git a/src/neighbor.cpp b/src/neighbor.cpp
+index 355ab2b..ba10e6b 100644
+--- a/src/neighbor.cpp
++++ b/src/neighbor.cpp
+@@ -7,6 +7,10 @@
+ #include <numeric>
+ #include <stdexcept>
+ 
++#if defined(__AVX2__) && defined(__FMA__)
++#include <immintrin.h>
++#endif
++
+ namespace {
+ 
+ // std::isfinite n'est pas fiable avec -ffast-math : on regarde l'exposant.
+@@ -141,34 +145,156 @@ int findWithin(const std::vector<Vec3>& x, const Vec3& position, int begin, int
+     return count;
+ }
+ 
++#if defined(__AVX2__) && defined(__FMA__)
++
++// Table de compaction pour _mm_shuffle_epi8 : pour chaque masque de 4 bits, les
++// octets à prendre pour ranger en tête, dans l'ordre, les entiers de 32 bits
++// dont le bit est à 1 (0x80 : octet mis à zéro), et le nombre de ces bits.
++struct CompressTable {
++    alignas(16) std::uint8_t bytes[16][16];
++    int ones[16];
++
++    CompressTable() {
++        for (int mask = 0; mask < 16; ++mask) {
++            int out = 0;
++            for (int lane = 0; lane < 4; ++lane)
++                if (mask & (1 << lane)) {
++                    for (int b = 0; b < 4; ++b) bytes[mask][4 * out + b] = static_cast<std::uint8_t>(4 * lane + b);
++                    ++out;
++                }
++            ones[mask] = out;
++            for (; out < 4; ++out)
++                for (int b = 0; b < 4; ++b) bytes[mask][4 * out + b] = 0x80;
++        }
++    }
++};
++const CompressTable compressTable;
++
++// Idem pour les atomes candidates[0, size), version AVX2 : quatre candidats à la
++// fois. Les positions sont lues d'un bloc et transposées (comme dans force.cpp),
++// le test donne un masque de 4 bits, et les indices retenus sont rangés en tête
++// d'un vecteur (pshufb, table ci-dessus) écrit en entier à found + count.
++// candidates doit être lisible jusqu'à candidates[size + 2] (valeurs quelconques
++// mais valides) et found doit avoir 3 places de plus que le résultat.
++int findAmong(const std::vector<Vec3>& positions, const Vec3& position, const int* candidates, int size,
++              double cutoffSquared, int* found) {
++    const Vec3* const x = positions.data();
++    const __m256d xi = _mm256_set1_pd(position.x), yi = _mm256_set1_pd(position.y), zi = _mm256_set1_pd(position.z);
++    const __m256d limit = _mm256_set1_pd(cutoffSquared);
++    int count = 0;
++    for (int k = 0; k < size; k += 4) {
++        const int* const j = candidates + k;
++        const __m256d a0 = _mm256_load_pd(&x[j[0]].x), a1 = _mm256_load_pd(&x[j[1]].x);
++        const __m256d a2 = _mm256_load_pd(&x[j[2]].x), a3 = _mm256_load_pd(&x[j[3]].x);
++        const __m256d t0 = _mm256_unpacklo_pd(a0, a1);  // x0 x1 | z0 z1
++        const __m256d t1 = _mm256_unpackhi_pd(a0, a1);  // y0 y1 | 0  0
++        const __m256d t2 = _mm256_unpacklo_pd(a2, a3);  // x2 x3 | z2 z3
++        const __m256d t3 = _mm256_unpackhi_pd(a2, a3);  // y2 y3 | 0  0
++        const __m256d dx = _mm256_sub_pd(xi, _mm256_permute2f128_pd(t0, t2, 0x20));
++        const __m256d dy = _mm256_sub_pd(yi, _mm256_permute2f128_pd(t1, t3, 0x20));
++        const __m256d dz = _mm256_sub_pd(zi, _mm256_permute2f128_pd(t0, t2, 0x31));
++        const __m256d r2 = _mm256_fmadd_pd(dz, dz, _mm256_fmadd_pd(dy, dy, _mm256_mul_pd(dx, dx)));
++
++        // bits des candidats retenus, limités aux places k .. size - 1
++        const int mask = _mm256_movemask_pd(_mm256_cmp_pd(r2, limit, _CMP_LE_OQ)) & (15 >> std::max(0, 4 - (size - k)));
++        const __m128i indices = _mm_loadu_si128(reinterpret_cast<const __m128i*>(j));
++        const __m128i order = _mm_load_si128(reinterpret_cast<const __m128i*>(compressTable.bytes[mask]));
++        _mm_storeu_si128(reinterpret_cast<__m128i*>(found + count), _mm_shuffle_epi8(indices, order));
++        count += compressTable.ones[mask];
++    }
++    return count;
++}
++
++#else
++
++// Idem pour les atomes candidates[0, size).
++int findAmong(const std::vector<Vec3>& x, const Vec3& position, const int* candidates, int size,
++              double cutoffSquared, int* found) {
++    int count = 0;
++    for (int k = 0; k < size; ++k) {
++        const int j = candidates[k];
++        const Vec3 d = position - x[j];
++        found[count] = j;
++        count += dot(d, d) <= cutoffSquared;
++    }
++    return count;
++}
++
++#endif
++
+ // Place réservée une fois pour toutes d'après la densité moyenne, pour éviter les
+ // copies de vector quand il grandit ; la part inutilisée n'occupe pas de mémoire.
++// Le complément de chaque liste à un multiple de 4 ajoute au plus 4 places par atome.
+ void reservePairs(NeighborList& list, const System& system) {
+     const double pi = 3.14159265358979323846;
+     const double density = system.size() / system.volume();
+     const double neighborsPerAtom = 0.5 * density * 4.0 / 3.0 * pi * std::pow(list.cutoff, 3);
+-    list.neighbors.reserve(static_cast<std::size_t>(1.1 * neighborsPerAtom * system.size()));
++    list.neighbors.reserve(static_cast<std::size_t>((1.1 * neighborsPerAtom + 4) * system.size()));
+ }
+ 
+-// Ajoute à la liste les paires de l'atome i. Le premier intervalle de ranges est
+-// celui qui contient i. found est un espace de travail.
+-void addPairsOfAtom(NeighborList& list, const System& system, int i, int noImage,
+-                    const std::vector<AtomRange>& ranges, std::vector<int>& found) {
++// Demi-voisinage d'une cellule, préparé une fois pour tous ses atomes :
++// - interior : les atomes des intervalles sans décalage périodique, bout à bout et
++//   dans l'ordre de halfStencil (size premiers éléments). Le premier intervalle
++//   commence au premier atome de la cellule elle-même. Les trois places suivantes
++//   valent 0 : elles permettent de lire les candidats par groupes de quatre ;
++// - images : les intervalles avec décalage périodique (cellules du bord) ;
++// - candidates : le nombre total d'atomes des intervalles (avec ou sans décalage).
++struct CellNeighborhood {
++    int cellBegin = 0;
++    int size = 0;
++    std::size_t candidates = 0;
++    std::vector<int> interior;
++    std::vector<AtomRange> images;
++
++    void prepare(const std::vector<AtomRange>& ranges, int noImage) {
++        cellBegin = ranges[0].begin;
++        candidates = 0;
++        for (const AtomRange& range : ranges) candidates += range.end - range.begin;
++        // Les indices sont écrits par blocs de 8 (boucle de longueur fixe), ce qui
++        // déborde d'au plus 7 places après le dernier intervalle.
++        if (interior.size() < candidates + 8) interior.resize(candidates + 8);
++
++        images.clear();
++        int* out = interior.data();
++        for (const AtomRange& range : ranges) {
++            if (range.image != noImage) {
++                images.push_back(range);
++                continue;
++            }
++            const int length = range.end - range.begin;
++            for (int k = 0; k < length; k += 8)
++                for (int l = 0; l < 8; ++l) out[k + l] = range.begin + k + l;
++            out += length;
++        }
++        size = static_cast<int>(out - interior.data());
++        out[0] = out[1] = out[2] = 0;  // remplace le débordement : indices lus, valides
++    }
++};
++
++// Ajoute à la liste les paires de l'atome i, qui appartient à la cellule dont le
++// demi-voisinage est hood. found est un espace de travail. Les candidats de la
++// cellule elle-même qui précèdent i ou sont i ne sont pas parcourus : l'atome i
++// commence à la place i + 1 - cellBegin de hood.interior.
++//
++// La liste de i est complétée à un multiple de 4, et à au moins 4, par des places
++// qui désignent i lui-même : la boucle de forces la parcourt par groupes de
++// quatre (force.cpp). Une telle place est à distance nulle et sa force est ignorée.
++void addPairsOfAtom(NeighborList& list, const System& system, int i, const CellNeighborhood& hood,
++                    std::vector<int>& found) {
+     const double cutoffSquared = list.cutoff * list.cutoff;
+     list.first[i] = list.neighbors.size();
+ 
+-    int count = findWithin(system.x, system.x[i], i + 1, ranges[0].end, cutoffSquared, found.data());
+-    for (std::size_t n = 1; n < ranges.size(); ++n) {
+-        const AtomRange& range = ranges[n];
++    const int skip = i + 1 - hood.cellBegin;
++    const int count = findAmong(system.x, system.x[i], hood.interior.data() + skip, hood.size - skip, cutoffSquared,
++                                found.data());
++    for (const AtomRange& range : hood.images) {
+         const Vec3 position = system.x[i] - list.imageShifts[range.image];
+         int* const end = found.data() + count;
+         const int added = findWithin(system.x, position, range.begin, range.end, cutoffSquared, end);
+-        if (range.image == noImage)
+-            count += added;
+-        else
+-            for (int k = 0; k < added; ++k) list.imagePairs.push_back({i, end[k], range.image});
++        for (int k = 0; k < added; ++k) list.imagePairs.push_back({i, end[k], range.image});
+     }
+     list.neighbors.insert(list.neighbors.end(), found.begin(), found.begin() + count);
++    list.neighbors.resize(list.first[i] + std::max(4, (count + 3) / 4 * 4), i);
+ }
+ 
+ }  // namespace
+@@ -185,18 +311,20 @@ void NeighborList::build(System& system) {
+     first.resize(system.size() + 1);
+ 
+     std::vector<AtomRange> ranges;
++    CellNeighborhood hood;
+     std::vector<int> found;
+     for (int cz = 0; cz < grid.az.cells; ++cz)
+         for (int cy = 0; cy < grid.ay.cells; ++cy)
+             for (int cx = 0; cx < grid.ax.cells; ++cx) {
+                 grid.halfStencil(cx, cy, cz, ranges);
+-                std::size_t candidates = 0;
+-                for (const AtomRange& range : ranges) candidates += range.end - range.begin;
+-                found.resize(std::max(found.size(), candidates));
++                hood.prepare(ranges, grid.noImage());
++                found.resize(std::max(found.size(), hood.candidates + 3));
+ 
+                 const int cell = grid.cellIndex(cx, cy, cz);
+                 for (int i = grid.cellStart[cell]; i < grid.cellStart[cell + 1]; ++i)
+-                    addPairsOfAtom(*this, system, i, grid.noImage(), ranges, found);
++                    addPairsOfAtom(*this, system, i, hood, found);
+             }
+     first[system.size()] = neighbors.size();
++    while (imagePairs.size() % 4 != 0) imagePairs.push_back({0, 0, grid.noImage()});  // voir neighbor.hpp
++    std::fill(system.f.begin(), system.f.end(), Vec3{});                              // voir neighbor.hpp
+ }
+diff --git a/src/neighbor.hpp b/src/neighbor.hpp
+index 011d47d..9ead55c 100644
+--- a/src/neighbor.hpp
++++ b/src/neighbor.hpp
+@@ -1,9 +1,12 @@
+ // Demi-liste de voisins : chaque paire y figure une seule fois.
+ //
+ // Les paires intérieures (image périodique nulle) sont rangées par atome, au
+-// format CSR. Les paires qui traversent un bord de la boîte sont bien moins
+-// nombreuses : elles vont dans une liste à part, avec le décalage périodique
+-// retenu à la construction.
++// format CSR ; la liste de chaque atome est complétée à un multiple de 4 (au
++// moins 4) par des places qui désignent l'atome lui-même. Les paires qui
++// traversent un bord de la boîte sont bien moins nombreuses : elles vont dans une
++// liste à part, avec le décalage périodique retenu à la construction ; cette liste
++// est complétée à un multiple de 4 par des paires (0, 0, image nulle), à distance
++// nulle, dont la force est ignorée (force.cpp la calcule par groupes de quatre).
+ #pragma once
+ 
+ #include "system.hpp"
+@@ -19,7 +22,7 @@ struct ImagePair {
+ 
+ struct NeighborList {
+     double cutoff;                   // rayon de coupure, peau comprise
+-    std::vector<std::size_t> first;  // voisins de i : neighbors[first[i]] à neighbors[first[i + 1] - 1]
++    std::vector<std::size_t> first;  // voisins de i : neighbors[first[i]] à neighbors[first[i + 1] - 1] (complément compris)
+     std::vector<int> neighbors;
+     std::vector<ImagePair> imagePairs;
+     std::vector<Vec3> imageShifts;
+@@ -27,6 +30,6 @@ struct NeighborList {
+     explicit NeighborList(double cutoffWithSkin) : cutoff(cutoffWithSkin) {}
+ 
+     // Ramène les positions dans la boîte, renumérote les atomes par cellule et
+-    // reconstruit la liste. Le contenu de system.f est perdu.
++    // reconstruit la liste. system.f sert d'espace de travail : il est nul au retour.
+     void build(System& system);
+ };
+diff --git a/src/vec3.hpp b/src/vec3.hpp
+index 1d8462d..782c568 100644
+--- a/src/vec3.hpp
++++ b/src/vec3.hpp
+@@ -1,13 +1,21 @@
+ // Vecteur de trois réels.
++//
++// Il est complété à quatre doubles (32 octets, alignés sur 32) pour qu'une
++// position ou une force se lise ou s'écrive en un seul accès AVX (voir
++// force.cpp). La quatrième composante vaut toujours 0. Les opérations
++// élément par élément la traitent comme les autres (0 + 0, 0 − 0, s × 0 restent
++// nuls) : le compilateur peut ainsi faire une seule opération vectorielle par
++// vecteur. Le produit scalaire, lui, ne porte que sur x, y, z.
+ #pragma once
+ 
+-struct Vec3 {
++struct alignas(32) Vec3 {
+     double x = 0, y = 0, z = 0;
++    double unused = 0;
+ 
+-    Vec3& operator+=(const Vec3& b) { x += b.x; y += b.y; z += b.z; return *this; }
+-    Vec3& operator-=(const Vec3& b) { x -= b.x; y -= b.y; z -= b.z; return *this; }
++    Vec3& operator+=(const Vec3& b) { x += b.x; y += b.y; z += b.z; unused += b.unused; return *this; }
++    Vec3& operator-=(const Vec3& b) { x -= b.x; y -= b.y; z -= b.z; unused -= b.unused; return *this; }
+ };
+ 
+-inline Vec3 operator-(const Vec3& a, const Vec3& b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
+-inline Vec3 operator*(double s, const Vec3& a) { return {s * a.x, s * a.y, s * a.z}; }
++inline Vec3 operator-(const Vec3& a, const Vec3& b) { return {a.x - b.x, a.y - b.y, a.z - b.z, a.unused - b.unused}; }
++inline Vec3 operator*(double s, const Vec3& a) { return {s * a.x, s * a.y, s * a.z, s * a.unused}; }
+ inline double dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }

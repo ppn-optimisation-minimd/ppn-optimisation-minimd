@@ -1,0 +1,41 @@
+Serie 'sans', cas 'groupe' (-i ~/sosieMD-relais/outils/entrees/in.param_analyse -s 100), 5 executions par version, CPU 6
+  chauffe c06 : t_total=3.242086 s
+  run 1 c06 : t_total=3.238272 s  wall=4.22 s  cpu=6  T=67C
+  run 1 sans04 : t_total=3.291341 s  wall=4.27 s  cpu=6  T=67C
+  run 1 sans05 : t_total=3.285313 s  wall=4.33 s  cpu=6  T=66C
+  run 2 c06 : t_total=3.236606 s  wall=4.22 s  cpu=6  T=67C
+  run 2 sans04 : t_total=3.284975 s  wall=4.27 s  cpu=6  T=66C
+  run 2 sans05 : t_total=3.288873 s  wall=4.33 s  cpu=6  T=66C
+  run 3 c06 : t_total=3.241526 s  wall=4.22 s  cpu=6  T=66C
+  run 3 sans04 : t_total=3.295280 s  wall=4.27 s  cpu=6  T=67C
+  run 3 sans05 : t_total=3.286687 s  wall=4.33 s  cpu=6  T=66C
+  run 4 c06 : t_total=3.232891 s  wall=4.21 s  cpu=6  T=67C
+  run 4 sans04 : t_total=3.280999 s  wall=4.27 s  cpu=6  T=66C
+  run 4 sans05 : t_total=3.282805 s  wall=4.33 s  cpu=6  T=67C
+  run 5 c06 : t_total=3.244411 s  wall=4.22 s  cpu=6  T=67C
+  run 5 sans04 : t_total=3.290438 s  wall=4.27 s  cpu=6  T=66C
+  run 5 sans05 : t_total=3.273376 s  wall=4.32 s  cpu=6  T=66C
+
+== série sans | cas groupe | référence c06 | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+c06           t_total     5      3.238      3.239      0.004   0.14                  
+sans04        t_total     5      3.290      3.289      0.006   0.17    -1.6  x0.984  concluant
+sans05        t_total     5      3.285      3.283      0.006   0.18    -1.5  x0.986  concluant
+c06           t_force     5      2.721      2.721      0.003   0.11                  
+sans04        t_force     5      2.771      2.772      0.006   0.20    -1.8  x0.982  concluant
+sans05        t_force     5      2.719      2.718      0.005   0.19    +0.1  x1.001  non concluant (seuil 0.4 %)
+c06           t_neigh     5      0.492      0.492      0.003   0.57                  
+sans04        t_neigh     5      0.492      0.492      0.002   0.36    -0.0  x1.000  non concluant (seuil 1.1 %)
+sans05        t_neigh     5      0.539      0.540      0.003   0.46    -9.7  x0.911  concluant
+c06           t_comm      5      0.000      0.000      0.000   0.00                  
+sans04        t_comm      5      0.000      0.000      0.000   0.00                  
+sans05        t_comm      5      0.000      0.000      0.000   0.00                  
+c06           t_other     5      0.026      0.026      0.000   0.79                  
+sans04        t_other     5      0.026      0.026      0.000   0.25    +0.0  x1.000  non concluant (seuil 1.6 %)
+sans05        t_other     5      0.026      0.026      0.000   0.22    +0.2  x1.002  non concluant (seuil 1.6 %)
+c06           init_s      5      0.978      0.979      0.003   0.32                  
+sans04        init_s      5      0.980      0.982      0.005   0.56    -0.2  x0.998  non concluant (seuil 1.1 %)
+sans05        init_s      5      1.045      1.045      0.003   0.25    -6.9  x0.936  concluant
+c06           mem_Mo      5   1080.363   1080.427      0.174   0.02                  
+sans04        mem_Mo      5   1080.422   1080.517      0.191   0.02    -0.0  x1.000  non concluant (seuil 0.0 %)
+sans05        mem_Mo      5   1080.414   1080.464      0.138   0.01    -0.0  x1.000  non concluant (seuil 0.0 %)

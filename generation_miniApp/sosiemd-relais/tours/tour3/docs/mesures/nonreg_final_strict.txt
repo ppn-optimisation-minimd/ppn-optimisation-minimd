@@ -1,0 +1,49 @@
+Non-régression, catégorie stricte (1e-6)
+  options communes : -Ofast -g -march=native -funroll-loops -fno-inline-functions -fno-omit-frame-pointer
+  candidat         : -Ofast -g -march=native -funroll-loops -fno-inline-functions -fno-omit-frame-pointer
+  portable         : -Ofast -g -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -march=x86-64
+  binaire portable du candidat : 0 instructions sur registres ymm (attendu : 0)
+
+cas                 résultat   écart max  t_total réf. t_total cand.  détail
+groupe              ok           0.0e+00      8.527135      3.976327  2 pas comparés
+long                ok           0.0e+00     36.633891     11.408883  2 pas comparés
+valider_s10_n1      ok           0.0e+00      0.000358      0.000648  2 pas comparés
+valider_s10_n100    ok           0.0e+00      0.070394      0.039077  2 pas comparés
+valider_s20_n200    ok           0.0e+00      1.113438      0.302547  3 pas comparés
+a10_s20_n200        ok           0.0e+00      1.125180      0.312633  21 pas comparés
+a10_s40_n60         ok           0.0e+00      2.541885      0.810532  7 pas comparés
+noncubique          ok           0.0e+00      0.113445      0.048386  2 pas comparés
+noncubique_a10      ok           0.0e+00      0.114588      0.049568  11 pas comparés
+petite_s4           ok           0.0e+00      0.000530      0.000687  2 pas comparés
+petite_s4_a10       ok           0.0e+00      0.003791      0.003586  11 pas comparés
+petite_s2_a10       ok           0.0e+00      0.000218      0.000235  6 pas comparés
+petite_s1_a10       ok           0.0e+00      0.000038      0.000043  6 pas comparés
+entree_a10          ok           0.0e+00      0.289942      0.130286  3 pas comparés
+entree_param        ok           0.0e+00      0.217262      0.098704  2 pas comparés
+entree_param_a10    ok           0.0e+00      0.032623      0.026689  2 pas comparés
+entree_f2           ok           0.0e+00      0.077725      0.041352  3 pas comparés
+entree_f2_nx7_ny5   ok           0.0e+00      0.036410      0.025043  7 pas comparés
+a10_s16_n300        ok           0.0e+00      0.851871      0.249048  31 pas comparés
+param_s12_n200      ok           0.0e+00      0.205230      0.072208  3 pas comparés
+f2_n200             ok           0.0e+00      0.988229      0.274761  21 pas comparés
+noncub_a10_14107    ok           0.0e+00      0.139091      0.058375  21 pas comparés
+petite_a10_s3_n200  ok           0.0e+00      0.002782      0.003002  21 pas comparés
+petite_a10_s4_n200  ok           0.0e+00      0.007877      0.006917  21 pas comparés
+n0                  ok           0.0e+00      0.000000      0.000000  1 pas comparés
+defaut_s8           ok           0.0e+00      0.005422      0.005154  2 pas comparés
+portable_a10_s10    ok           0.0e+00      0.070769      0.052272  11 pas comparés
+portable_s4         ok           0.0e+00      0.000575      0.001106  2 pas comparés
+portable_f2         ok           0.0e+00      0.079150      0.067156  3 pas comparés
+portable_noncub     ok           0.0e+00      0.043061      0.038905  5 pas comparés
+aide                ok                                                code 0
+aide_apres_n        ok                                                code 0
+option_inconnue     ok                                                code 1
+valeur_manquante    ok                                                code 1
+entier_invalide     ok                                                code 1
+entier_suffixe      ok                                                code 1
+fichier_absent      ok                                                code 1
+taille_nulle        ok                                                code 1
+pas_negatifs        ok                                                code 1
+trop_atomes         ok                                                code 1
+
+NON-REGRESSION REUSSIE (40 cas, catégorie stricte)

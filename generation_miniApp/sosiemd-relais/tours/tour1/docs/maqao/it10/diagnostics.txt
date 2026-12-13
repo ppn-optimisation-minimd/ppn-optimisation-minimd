@@ -1,0 +1,106 @@
+[good 4/4] Application profile is long enough (13.04 s)
+[good 3/3] Most of time spent in analyzed modules comes from functions with source/debug info
+[bad 0/3] Compilation of some functions is not optimized for the target processor
+[good 3/3] Most of time spent in analyzed modules comes from functions with compilation options informations and -fno-omit-frame-pointer is present
+[good 3/3] Optimization level option is correctly used
+[good 3/3] Host configuration allows retrieval of all necessary metrics.
+[good 2/2] Application is correctly profiled ("Others" category represents 0.00 % of the execution time)
+[good 1/1] Lstopo present. The Topology lstopo report will be generated.
+[good 4/4] Enough time of the experiment time spent in analyzed loops (97.28%)
+[good 4/4] Threads activity is good
+[good 4/4] CPU activity is good
+[good 4/4] Loop profile is not flat
+[good 4/4] Enough time of the experiment time spent in analyzed innermost loops (94.52%)
+[good 4/4] Affinity is good (99.95%)
+[good 3/3] Less than 10% (0.00%) is spend in BLAS1 operations
+[good 3/3] Functions mostly use all threads
+[good 3/3] Cumulative Outermost/In between loops coverage (2.76%) lower than cumulative innermost loop coverage (94.52%)
+[good 2/2] Less than 10% (0.00%) is spend in BLAS2 operations
+[good 2/2] Less than 10% (0.00%) is spend in Libm/SVML (special functions)
+
+== Loop 21 - it10_noyau_aos : Execution Time: 67 % - Vectorization Ratio: 96.08 % - Vector Length Use: 90.20 %
+   Loop Computation Issues | L2_LC_2 | [SA] Presence of expensive FP instructions - Perform hoisting, change algorithm, use SVML or proper numerical library or perform value profiling (count the number of distinct input values). There are 1 issues (= instructions) costing 4 points each.
+   Data Access Issues | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 4 issues ( = data accesses) costing 2 point each.
+   Data Access Issues | L2_DA_2 | [SA] Presence of indirect accesses - Use array restructuring or gather instructions to lower the cost. There are 1 issues ( = indirect data accesses) costing 4 point each.
+   Data Access Issues | L2_DA_5 | [SA] Presence of special instructions executing on a single port (INSERT/EXTRACT, BLEND/MERGE, SHUFFLE/PERM, BROADCAST) - Simplify data access and try to get stride 1 access. There are 11 issues (= instructions) costing 1 point each.
+   Vectorization Roadblocks | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 4 issues ( = data accesses) costing 2 point each.
+   Vectorization Roadblocks | L2_DA_2 | [SA] Presence of indirect accesses - Use array restructuring or gather instructions to lower the cost. There are 1 issues ( = indirect data accesses) costing 4 point each.
+   Inefficient Vectorization | L2_DA_5 | [SA] Presence of special instructions executing on a single port (INSERT/EXTRACT, BLEND/MERGE, SHUFFLE/PERM, BROADCAST) - Simplify data access and try to get stride 1 access. There are 11 issues (= instructions) costing 1 point each.
+
+== Loop 39 - it10_noyau_aos : Execution Time: 7 % - Vectorization Ratio: 91.67 % - Vector Length Use: 71.88 %
+   Loop Computation Issues | L2_LC_8 | [SA] Peel/tail loop, considered having a low iteration count - Perform full unroll. Force compiler to use masked instructions. This issue costs 5 points.
+   Control Flow Issues | L2_LC_8 | [SA] Peel/tail loop, considered having a low iteration count - Perform full unroll. Force compiler to use masked instructions. This issue costs 5 points.
+   Data Access Issues | L2_DA_2 | [SA] Presence of indirect accesses - Use array restructuring or gather instructions to lower the cost. There are 2 issues ( = indirect data accesses) costing 4 point each.
+   Data Access Issues | L2_DA_5 | [SA] Presence of special instructions executing on a single port (INSERT/EXTRACT, BLEND/MERGE, SHUFFLE/PERM) - Simplify data access and try to get stride 1 access. There are 8 issues (= instructions) costing 1 point each.
+   Vectorization Roadblocks | L2_DA_2 | [SA] Presence of indirect accesses - Use array restructuring or gather instructions to lower the cost. There are 2 issues ( = indirect data accesses) costing 4 point each.
+   Inefficient Vectorization | L2_DA_5 | [SA] Presence of special instructions executing on a single port (INSERT/EXTRACT, BLEND/MERGE, SHUFFLE/PERM) - Simplify data access and try to get stride 1 access. There are 8 issues (= instructions) costing 1 point each.
+
+== Loop 14 - it10_noyau_aos : Execution Time: 6 % - Vectorization Ratio: 100.00 % - Vector Length Use: 100.00 %
+
+== Loop 20 - it10_noyau_aos : Execution Time: 4 % - Vectorization Ratio: 42.11 % - Vector Length Use: 47.04 %
+   Loop Computation Issues | L2_LC_2 | [SA] Presence of expensive FP instructions - Perform hoisting, change algorithm, use SVML or proper numerical library or perform value profiling (count the number of distinct input values). There are 1 issues (= instructions) costing 4 points each.
+   Data Access Issues | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 3 issues ( = data accesses) costing 2 point each.
+   Data Access Issues | L2_DA_5 | [SA] Presence of special instructions executing on a single port (BLEND/MERGE, BROADCAST) - Simplify data access and try to get stride 1 access. There are 2 issues (= instructions) costing 1 point each.
+   Vectorization Roadblocks | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 3 issues ( = data accesses) costing 2 point each.
+   Inefficient Vectorization | L2_DA_5 | [SA] Presence of special instructions executing on a single port (BLEND/MERGE, BROADCAST) - Simplify data access and try to get stride 1 access. There are 2 issues (= instructions) costing 1 point each.
+
+== Loop 23 - it10_noyau_aos : Execution Time: 2 % - Vectorization Ratio: 96.49 % - Vector Length Use: 91.23 %
+   Loop Computation Issues | L2_LC_2 | [SA] Presence of expensive FP instructions - Perform hoisting, change algorithm, use SVML or proper numerical library or perform value profiling (count the number of distinct input values). There are 1 issues (= instructions) costing 4 points each.
+   Data Access Issues | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 4 issues ( = data accesses) costing 2 point each.
+   Data Access Issues | L2_DA_2 | [SA] Presence of indirect accesses - Use array restructuring or gather instructions to lower the cost. There are 1 issues ( = indirect data accesses) costing 4 point each.
+   Data Access Issues | L2_DA_5 | [SA] Presence of special instructions executing on a single port (INSERT/EXTRACT, BLEND/MERGE, SHUFFLE/PERM, BROADCAST) - Simplify data access and try to get stride 1 access. There are 11 issues (= instructions) costing 1 point each.
+   Vectorization Roadblocks | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 4 issues ( = data accesses) costing 2 point each.
+   Vectorization Roadblocks | L2_DA_2 | [SA] Presence of indirect accesses - Use array restructuring or gather instructions to lower the cost. There are 1 issues ( = indirect data accesses) costing 4 point each.
+   Inefficient Vectorization | L2_DA_5 | [SA] Presence of special instructions executing on a single port (INSERT/EXTRACT, BLEND/MERGE, SHUFFLE/PERM, BROADCAST) - Simplify data access and try to get stride 1 access. There are 11 issues (= instructions) costing 1 point each.
+
+== Loop 45 - it10_noyau_aos : Execution Time: 1 % - Vectorization Ratio: 1.67 % - Vector Length Use: 16.04 %
+   Loop Computation Issues | L2_LC_6 | [SA] Presence of a large number of scalar integer instructions - Simplify loop structure, perform loop splitting or perform unroll and jam. This issue costs 2 points.
+   Loop Computation Issues | L2_LC_8 | [SA] Peel/tail loop, considered having a low iteration count - Perform full unroll. Force compiler to use masked instructions. This issue costs 5 points.
+   Control Flow Issues | L2_CF_1 | [SA] Presence of calls - Inline either by compiler or by hand and use SVML for libm calls. There are 1 issues (= calls) costing 1 point each.
+   Control Flow Issues | L2_CF_2 | [SA] Several paths (2 paths) - Simplify control structure or force the compiler to use masked instructions. There are 2 issues ( = paths) costing 1 point each.
+   Control Flow Issues | L2_LC_8 | [SA] Peel/tail loop, considered having a low iteration count - Perform full unroll. Force compiler to use masked instructions. This issue costs 5 points.
+   Data Access Issues | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 1 issues ( = data accesses) costing 2 point each.
+   Data Access Issues | L2_DA_2 | [SA] Presence of indirect accesses - Use array restructuring or gather instructions to lower the cost. There are 1 issues ( = indirect data accesses) costing 4 point each.
+   Data Access Issues | L2_DA_5 | [SA] Presence of special instructions executing on a single port (INSERT/EXTRACT) - Simplify data access and try to get stride 1 access. There are 1 issues (= instructions) costing 1 point each.
+   Data Access Issues | L2_DA_6 | [SA] More than 20% of the loads are accessing the stack - Perform loop splitting to decrease pressure on registers. This issue costs 2 points.
+   Vectorization Roadblocks | L2_CF_1 | [SA] Presence of calls - Inline either by compiler or by hand and use SVML for libm calls. There are 1 issues (= calls) costing 1 point each.
+   Vectorization Roadblocks | L2_CF_2 | [SA] Several paths (2 paths) - Simplify control structure or force the compiler to use masked instructions. There are 2 issues ( = paths) costing 1 point each.
+   Vectorization Roadblocks | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 1 issues ( = data accesses) costing 2 point each.
+   Vectorization Roadblocks | L2_DA_2 | [SA] Presence of indirect accesses - Use array restructuring or gather instructions to lower the cost. There are 1 issues ( = indirect data accesses) costing 4 point each.
+   Inefficient Vectorization | L2_DA_5 | [SA] Presence of special instructions executing on a single port (INSERT/EXTRACT) - Simplify data access and try to get stride 1 access. There are 1 issues (= instructions) costing 1 point each.
+
+== Loop 41 - it10_noyau_aos : Execution Time: 1 % - Vectorization Ratio: 0.00 % - Vector Length Use: 12.50 %
+   Data Access Issues | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 2 issues ( = data accesses) costing 2 point each.
+   Vectorization Roadblocks | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 2 issues ( = data accesses) costing 2 point each.
+
+== Loop 62 - it10_noyau_aos : Execution Time: 0 % - Vectorization Ratio: 13.32 % - Vector Length Use: 27.94 %
+   Loop Computation Issues | L2_LC_4 | [SA] Less than 10% of the FP ADD/SUB/MUL arithmetic operations are performed using FMA - Reorganize arithmetic expressions to exhibit potential for FMA. This issue costs 4 points.
+   Loop Computation Issues | L2_LC_6 | [SA] Presence of a large number of scalar integer instructions - Simplify loop structure, perform loop splitting or perform unroll and jam. This issue costs 2 points.
+   Control Flow Issues | L2_CF_1 | [SA] Presence of calls - Inline either by compiler or by hand and use SVML for libm calls. There are 1 issues (= calls) costing 1 point each.
+   Control Flow Issues | L2_CF_2 | [SA] Several paths (4 paths) - Simplify control structure or force the compiler to use masked instructions. There are 4 issues ( = paths) costing 1 point each.
+   Data Access Issues | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 2 issues ( = data accesses) costing 2 point each.
+   Data Access Issues | L2_DA_5 | [SA] Presence of special instructions executing on a single port (BLEND/MERGE) - Simplify data access and try to get stride 1 access. There are 2 issues (= instructions) costing 1 point each.
+   Data Access Issues | L2_DA_6 | [SA] More than 20% of the loads are accessing the stack - Perform loop splitting to decrease pressure on registers. This issue costs 2 points.
+   Vectorization Roadblocks | L2_CF_1 | [SA] Presence of calls - Inline either by compiler or by hand and use SVML for libm calls. There are 1 issues (= calls) costing 1 point each.
+   Vectorization Roadblocks | L2_CF_2 | [SA] Several paths (4 paths) - Simplify control structure or force the compiler to use masked instructions. There are 4 issues ( = paths) costing 1 point each.
+   Vectorization Roadblocks | L2_DA_1 | [SA] Presence of constant non unit stride data access - Use array restructuring, perform loop interchange or use gather instructions to lower a bit the cost. There are 2 issues ( = data accesses) costing 2 point each.
+   Inefficient Vectorization | L2_DA_5 | [SA] Presence of special instructions executing on a single port (BLEND/MERGE) - Simplify data access and try to get stride 1 access. There are 2 issues (= instructions) costing 1 point each.
+
+== Loop 44 - it10_noyau_aos : Execution Time: 0 % - Vectorization Ratio: 0.00 % - Vector Length Use: 12.50 %
+   Control Flow Issues | L2_CF_2 | [SA] Several paths (3 paths) - Simplify control structure or force the compiler to use masked instructions. There are 3 issues ( = paths) costing 1 point each.
+   Control Flow Issues | L2_CF_4 | [SA] Non innermost loop (InBetween) - Collapse loop with innermost ones. This issue costs 2 points.
+   Data Access Issues | L2_DA_6 | [SA] More than 20% of the loads are accessing the stack - Perform loop splitting to decrease pressure on registers. This issue costs 2 points.
+   Vectorization Roadblocks | L2_CF_2 | [SA] Several paths (3 paths) - Simplify control structure or force the compiler to use masked instructions. There are 3 issues ( = paths) costing 1 point each.
+   Vectorization Roadblocks | L2_CF_4 | [SA] Non innermost loop (InBetween) - Collapse loop with innermost ones. This issue costs 2 points.
+
+== Loop 30 - it10_noyau_aos : Execution Time: 0 % - Vectorization Ratio: 27.19 % - Vector Length Use: 39.34 %
+   Loop Computation Issues | L2_LC_4 | [SA] Less than 10% of the FP ADD/SUB/MUL arithmetic operations are performed using FMA - Reorganize arithmetic expressions to exhibit potential for FMA. This issue costs 4 points.
+   Loop Computation Issues | L2_LC_6 | [SA] Presence of a large number of scalar integer instructions - Simplify loop structure, perform loop splitting or perform unroll and jam. This issue costs 2 points.
+   Control Flow Issues | L2_CF_1 | [SA] Presence of calls - Inline either by compiler or by hand and use SVML for libm calls. There are 3 issues (= calls) costing 1 point each.
+   Control Flow Issues | L2_CF_4 | [SA] Non innermost loop (InBetween) - Collapse loop with innermost ones. This issue costs 2 points.
+   Data Access Issues | L2_DA_5 | [SA] Presence of special instructions executing on a single port (BROADCAST) - Simplify data access and try to get stride 1 access. There are 5 issues (= instructions) costing 1 point each.
+   Data Access Issues | L2_DA_6 | [SA] More than 20% of the loads are accessing the stack - Perform loop splitting to decrease pressure on registers. This issue costs 2 points.
+   Vectorization Roadblocks | L2_CF_1 | [SA] Presence of calls - Inline either by compiler or by hand and use SVML for libm calls. There are 3 issues (= calls) costing 1 point each.
+   Vectorization Roadblocks | L2_CF_3 | [SA] Too many paths (at least 1000 paths) - Simplify control structure. There are at least 1000 issues ( = paths) costing 1 point.
+   Vectorization Roadblocks | L2_CF_4 | [SA] Non innermost loop (InBetween) - Collapse loop with innermost ones. This issue costs 2 points.
+   Inefficient Vectorization | L2_DA_5 | [SA] Presence of special instructions executing on a single port (BROADCAST) - Simplify data access and try to get stride 1 access. There are 5 issues (= instructions) costing 1 point each.

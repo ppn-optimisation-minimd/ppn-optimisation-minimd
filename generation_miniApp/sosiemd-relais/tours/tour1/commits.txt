@@ -1,0 +1,254 @@
+
+414d60d Sun Dec 13 02:12:58 2026 +0100
+[stricte] Relecture : README, commentaires, réserve de la liste avec le complément
+README : Vec3 de 32 octets, listes complétées à un multiple de 4,
+chemin AVX2 et chemin portable, forces nulles à l'entrée de
+computeForces, fusion des demi-pas, sens de t_neigh et t_other, paires
+à distance nulle ignorées. force.cpp : deux commentaires corrigés.
+neighbor.cpp : la réserve de la liste compte le complément (au plus 4
+places par atome), pour éviter des recopies à faible densité.
+
+Non-régression stricte : 34 cas, écart 0. Pas de gain attendu sur les
+cas mesurés (la réserve y suffisait déjà).
+
+
+ README.md        | 43 +++++++++++++++++++++++++++++++++++++++----
+ src/force.cpp    |  4 ++--
+ src/neighbor.cpp |  3 ++-
+ 3 files changed, 43 insertions(+), 7 deletions(-)
+
+9a503a9 Sun Dec 13 00:27:15 2026 +0100
+[stricte] Paires à travers les bords en AVX2
+Le calcul des facteurs de force de quatre paires (pairFactors) est
+commun à la boucle intérieure et à une nouvelle boucle AVX2 des paires
+à travers les bords (boundaryPairs), qui ajoute les forces paire par
+paire (un atome peut revenir dans un groupe). imagePairs est complétée
+à un multiple de 4 par des paires de distance nulle, sans effet.
+
+Non-régression stricte : 34 cas, écart 0.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 3,843 -> 3,806 s (-1,0 %), cas long 11,537 ->
+11,426 s (-1,0 %).
+Indice : ONE-View boucle 20 (paires des bords) 4,4 %, Vectorization
+Ratio 45 % ; après : 98 %, mais limitée par les accès mémoire.
+
+
+ src/force.cpp    | 165 ++++++++++++++++++++++++++++++++++++++-----------------
+ src/neighbor.cpp |   3 +-
+ src/neighbor.hpp |   4 +-
+ 3 files changed, 121 insertions(+), 51 deletions(-)
+
+f2d9598 Sun Dec 13 00:20:37 2026 +0100
+[stricte] Facteur de force avec w = sigma2/r2, places de complément sans masque
+Version AVX2 : la division donne w = sigma2/r2, d'où q = w^3 et
+facteur = q (c1 q - c2) w (deux multiplications et un fmsub de moins).
+r2 reçoit tiny = sigma2 * 2^-64 dans la première fma : une place de
+complément (d = 0) a alors un facteur fini et une force nulle sans
+masque ; le test r2 > 0 ne reste que pour l'énergie et le viriel.
+36 µops vectorielles par groupe au lieu de 40.
+
+Non-régression stricte : 34 cas, écart 0 (dont sigma = 0,9 et 1,1).
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 3,998 -> 3,853 s (-3,6 %), cas long 12,023 ->
+11,525 s (-4,1 %) ; t_force -5 %.
+Indice : CQA boucle de forces 14,33 cycles, limitée par les unités de
+multiplication/FMA ; après : 12,83 cycles.
+
+
+ src/force.cpp | 39 +++++++++++++++++++++++++--------------
+ src/force.hpp |  4 ++--
+ 2 files changed, 27 insertions(+), 16 deletions(-)
+
+747dd76 Sun Dec 13 00:13:50 2026 +0100
+[stricte] Noyau AVX2 : différences par voisin et fnmadd, sans transposition inverse
+Les différences xi - xj sont calculées voisin par voisin (un Vec3 par
+registre) puis transposées pour r2 ; la force du voisin k est
+factor_k x d_k, factor_k étant recopié dans un registre par une
+permutation, et f[j] -= factor_k x d_k tient en un fnmadd. 36 µops
+vectorielles par groupe de 4 paires au lieu de 44. Indices des voisins
+lus une seule fois.
+
+Non-régression stricte : 34 cas, écart 0.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 4,413 -> 4,001 s (-9,3 %), cas long 13,237 ->
+12,018 s (-9,2 %) ; t_force -11,5 %.
+Indice : CQA boucle de forces 17 cycles, ports P1/P5 saturés ; CQA
+après : 14,33 cycles. Variante relisant factor depuis la mémoire :
+1,8 fois plus lente, abandonnée.
+
+
+ src/force.cpp | 91 ++++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 47 insertions(+), 44 deletions(-)
+
+bfdc6c3 Sun Dec 13 00:00:43 2026 +0100
+[stricte] Préparation des candidats sans resize par intervalle
+CellNeighborhood::prepare dimensionne son tampon une fois par cellule
+(seulement s'il est trop petit) et y écrit les indices directement,
+par blocs de 8, au lieu d'un resize suivi d'un iota pour chacun des
+≈ 13 intervalles de la cellule.
+
+Non-régression stricte : 34 cas, écart 0.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 4,591 -> 4,399 s (-4,2 %), cas long 13,839 ->
+13,234 s (-4,4 %) ; t_neigh -26 %.
+Indice : ONE-View boucle 37 (prepare) 4,4 %, 258 chemins, CQA « slowdown
+caused by scalar integer instructions ».
+
+
+ src/neighbor.cpp | 31 +++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
+
+31f576e Sat Dec 12 23:53:55 2026 +0100
+[stricte] Remise à zéro des forces faite par la passe d'intégration
+computeForces n'efface plus f et l'attend nul ; la passe d'intégration
+(dernière lecture de f avant le calcul suivant) le remet à zéro au
+passage, et NeighborList::build, qui s'en sert d'espace de travail, le
+rend nul. Un parcours complet de f (std::fill) de moins par pas.
+
+Non-régression stricte : 34 cas, écart 0.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 4,700 -> 4,603 s (-2,1 %), cas long 14,083 ->
+13,838 s (-1,7 %).
+Indice : ONE-View boucle std::fill 2,9 % du temps ; raisonnement sur
+le trafic mémoire (CQA n'y voit rien à gagner).
+
+
+ src/force.cpp    | 5 +----
+ src/force.hpp    | 5 ++++-
+ src/main.cpp     | 7 ++++++-
+ src/neighbor.cpp | 1 +
+ src/neighbor.hpp | 2 +-
+ 5 files changed, 13 insertions(+), 7 deletions(-)
+
+8657493 Sat Dec 12 23:48:18 2026 +0100
+[stricte] Fusion des deux demi-pas de vitesse consécutifs
+La fin d'un pas (v += dt/2 f) et le début du suivant (v += dt/2 f ;
+x += dt v) sont faits en un seul parcours des tableaux, sauf après un
+pas affiché. 5 tableaux lus ou écrits par pas au lieu de 8.
+
+Non-régression stricte : 34 cas, écart 0.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 4,807 -> 4,681 s (-2,6 %), cas long 14,466 ->
+14,087 s (-2,6 %) ; t_other -33 %.
+Indice : calcul du trafic mémoire de l'intégration (MAQAO : boucles
+déjà vectorisées à 100 %, aucune métrique de trafic en -R1).
+
+
+ src/main.cpp | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+ec341af Sat Dec 12 23:42:47 2026 +0100
+[stricte] Construction de liste : balayage des candidats en AVX2
+findAmong teste quatre candidats à la fois (positions lues d'un bloc
+et transposées, masque de 4 bits) et range les indices retenus sans
+saut (pshufb, table de 16 permutations). Chemin scalaire conservé sans
+AVX2. La liste produite est identique, dans le même ordre.
+
+Non-régression stricte : 34 cas, écart 0.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 4,936 -> 4,812 s (-2,5 %), cas long 14,836 ->
+14,483 s (-2,4 %) ; t_neigh -15 %.
+Indice : CQA boucle 35 (findAmong) 5,67 cycles, Vectorization Ratio
+25 %, « fully vectorized » 2,00 cycles.
+
+
+ src/neighbor.cpp | 88 ++++++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 80 insertions(+), 8 deletions(-)
+
+f3b7a53 Sat Dec 12 23:35:28 2026 +0100
+[stricte] Construction de liste : candidats préparés une fois par cellule
+Les indices des candidats sans décalage périodique du demi-voisinage
+d'une cellule sont mis bout à bout une fois (CellNeighborhood) ; chaque
+atome les parcourt en un seul appel (findAmong) au lieu d'environ 15
+appels de findWithin sur des intervalles de 2 à 12 atomes. La liste
+produite est identique, dans le même ordre.
+
+Non-régression stricte : 34 cas, écart 0.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 5,038 -> 4,921 s (-2,3 %), cas long 15,123 ->
+14,815 s (-2,0 %) ; t_neigh -11 %.
+Indice : ONE-View, findWithin 2,73 s dont 1,42 s hors de sa boucle.
+
+
+ src/neighbor.cpp | 65 +++++++++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 53 insertions(+), 12 deletions(-)
+
+60a1882 Sat Dec 12 23:28:59 2026 +0100
+[stricte] Listes de voisins complétées à un multiple de 4, boucle de forces unique
+La liste de chaque atome est complétée à un multiple de 4 (au moins 4)
+par des places qui désignent l'atome lui-même (distance nulle, force
+masquée). La version AVX2 parcourt alors toute la liste en une seule
+boucle par groupes de quatre, l'atome courant avançant sans saut : plus
+d'erreur de prédiction en fin de liste (186 M au lieu de 345 M sur le
+cas long) ni de dernier groupe à part.
+
+Non-régression stricte : 34 cas, écart 0.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 5,168 -> 5,033 s (-2,6 %), cas long 15,866 ->
+15,112 s (-4,8 %) ; t_neigh +3 %, mémoire +18 Mo.
+Indice : ONE-View boucle 17 (boucle externe) 18,5 % du temps, CQA 17,5
+cycles contre 71 mesurés par atome ; perf : 0,7 erreur de prédiction
+par atome dans computeForces.
+
+
+ src/force.cpp    | 134 ++++++++++++++++++++++++++-----------------------------
+ src/neighbor.cpp |   5 +++
+ src/neighbor.hpp |   9 ++--
+ 3 files changed, 74 insertions(+), 74 deletions(-)
+
+c29534e Sat Dec 12 23:15:42 2026 +0100
+[stricte] Opérations de Vec3 sur les quatre composantes
+La quatrième composante (toujours nulle) est traitée comme les autres
+par +=, -=, - et * : chaque opération devient une instruction ymm et
+l'intégration est de nouveau vectorisée à 100 % (CQA).
+
+Non-régression stricte : 34 cas, écart 0.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 5,219 -> 5,162 s (-1,1 %), cas long 15,960 ->
+15,799 s (-1,0 %) ; t_other -7 %.
+Indice : CQA boucles 17/15 (intégration), Vectorization Ratio 87-89 %
+après le passage aux Vec3 de 32 octets.
+
+
+ src/vec3.hpp | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+90056f0 Sat Dec 12 23:03:56 2026 +0100
+[stricte] Boucle de forces vectorisée en AVX2 (4 voisins par registre)
+Vec3 est complété à 4 doubles et aligné sur 32 octets pour qu'une
+position se lise en un seul chargement AVX. interiorPairs traite quatre
+voisins de i à la fois : transposition des positions, coupure par
+masque, division vdivpd, transposition inverse et retrait des forces
+voisin par voisin. Dernier groupe incomplet traité par maskload, sans
+saut. Code AVX2 derrière #if __AVX2__ && __FMA__ ; sinon, boucle
+scalaire d'origine (chemin portable, testé en -march=x86-64).
+
+Non-régression stricte : 34 cas, écart 0 à l'affichage.
+Gain mesuré (CPU 6, médianes de 5) par rapport au commit précédent :
+t_total cas du groupe 7,672 -> 5,199 s (-32,2 %), cas long 22,59 ->
+15,97 s (-29,3 %). Effet de bord : t_other +48 %, mémoire +92 Mo.
+Indice : CQA boucle 20, Vectorization Ratio 32 %, « fully vectorized »
+9,00 -> 2,88 cycles (x3,13).
+
+
+ src/force.cpp | 131 ++++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ src/vec3.hpp  |   8 +++-
+ 2 files changed, 130 insertions(+), 9 deletions(-)
+
+9d3ac3c Sat Dec 12 22:43:01 2026 +0100
+[stricte] Force de Lennard-Jones sans branchement
+Le test « r2 >= rc² → return » de addPair est remplacé par un masque :
+la force est calculée pour toutes les paires de la liste puis annulée
+au-delà de la coupure (keepIf, ET sur les bits du double, traduit en
+cmov). Dans le liquide, 29 % des paires de la liste sont au-delà de rc,
+au hasard : le saut était mal prédit 51 M fois par pas (perf stat).
+
+Résultats identiques à l'origine (écart 0 sur les 34 cas de nonreg.py).
+Gain mesuré (CPU 6, médianes de 5) : t_total cas du groupe 8,052 ->
+7,711 s (-4,2 %), cas long 35,90 -> 22,66 s (-36,9 %).
+Indice : CQA boucle 20 « 4 execution paths … main/first bottleneck »,
+flow_complexity 1,99 ; erreurs de prédiction mesurées par perf stat.
+
+
+ src/force.cpp | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)

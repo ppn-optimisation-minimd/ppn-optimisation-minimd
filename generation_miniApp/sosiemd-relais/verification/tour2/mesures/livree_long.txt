@@ -1,0 +1,41 @@
+Serie 'livree', cas 'long' (-i ~/sosieMD-relais/outils/entrees/in.param_analyse -s 100 -n 60), 5 executions par version, CPU 6
+  chauffe origine : t_total=35.943666 s
+  run 1 origine : t_total=35.990332 s  wall=37.53 s  cpu=6  T=66C
+  run 1 depart : t_total=11.331662 s  wall=12.36 s  cpu=6  T=66C
+  run 1 c03 : t_total=11.114274 s  wall=12.14 s  cpu=6  T=68C
+  run 2 origine : t_total=35.996573 s  wall=37.55 s  cpu=6  T=67C
+  run 2 depart : t_total=11.335234 s  wall=12.37 s  cpu=6  T=66C
+  run 2 c03 : t_total=11.115326 s  wall=12.14 s  cpu=6  T=67C
+  run 3 origine : t_total=35.981078 s  wall=37.54 s  cpu=6  T=67C
+  run 3 depart : t_total=11.316749 s  wall=12.35 s  cpu=6  T=64C
+  run 3 c03 : t_total=11.108875 s  wall=12.14 s  cpu=6  T=67C
+  run 4 origine : t_total=35.957388 s  wall=37.50 s  cpu=6  T=68C
+  run 4 depart : t_total=11.319424 s  wall=12.35 s  cpu=6  T=66C
+  run 4 c03 : t_total=11.113604 s  wall=12.14 s  cpu=6  T=67C
+  run 5 origine : t_total=35.961599 s  wall=37.51 s  cpu=6  T=67C
+  run 5 depart : t_total=11.293795 s  wall=12.33 s  cpu=6  T=67C
+  run 5 c03 : t_total=11.103428 s  wall=12.13 s  cpu=6  T=67C
+
+== série livree | cas long | référence origine | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+origine       t_total     5     35.981     35.977      0.017   0.05                  
+depart        t_total     5     11.319     11.319      0.016   0.14   +68.5  x3.179  concluant
+c03           t_total     5     11.114     11.111      0.005   0.04   +69.1  x3.238  concluant
+origine       t_force     5     32.377     32.373      0.011   0.03                  
+depart        t_force     5      8.828      8.829      0.015   0.17   +72.7  x3.667  concluant
+c03           t_force     5      8.618      8.616      0.007   0.08   +73.4  x3.757  concluant
+origine       t_neigh     5      2.738      2.734      0.008   0.28                  
+depart        t_neigh     5      1.607      1.608      0.007   0.44   +41.3  x1.704  concluant
+c03           t_neigh     5      1.614      1.613      0.005   0.28   +41.1  x1.696  concluant
+origine       t_comm      5      0.000      0.000      0.000   0.00                  
+depart        t_comm      5      0.000      0.000      0.000   0.00                  
+c03           t_comm      5      0.000      0.000      0.000   0.00                  
+origine       t_other     5      0.869      0.870      0.003   0.35                  
+depart        t_other     5      0.882      0.883      0.004   0.49    -1.5  x0.985  concluant
+c03           t_other     5      0.883      0.882      0.002   0.20    -1.6  x0.984  concluant
+origine       init_s      5      1.548      1.549      0.008   0.49                  
+depart        init_s      5      1.033      1.033      0.003   0.31   +33.3  x1.499  concluant
+c03           init_s      5      1.026      1.027      0.002   0.23   +33.7  x1.509  concluant
+origine       mem_Mo      5    970.852    970.854      0.119   0.01                  
+depart        mem_Mo      5   1080.348   1080.362      0.052   0.00   -11.3  x0.899  concluant
+c03           mem_Mo      5   1080.418   1080.479      0.136   0.01   -11.3  x0.899  concluant

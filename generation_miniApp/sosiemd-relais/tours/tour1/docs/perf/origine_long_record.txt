@@ -1,0 +1,48 @@
+# perf record -F 999, cas long, origine, CPU 6 (37577 échantillons)
+    84.29%  [.] computeForces(System&, NeighborList const&, LennardJones const&)
+     6.78%  [.] (anonymous namespace)::findWithin(std::vector<Vec3, std::allocator<Vec3> > const&, Vec3 const&, int, int, double, int*) [clone .isra.0]
+     2.60%  [.] computeForcesAndSums(System&, NeighborList const&, LennardJones const&)
+     2.54%  [.] NeighborList::build(System&)
+     2.34%  [.] main
+     0.33%  [.] createSystem(Parameters const&)
+     0.18%  [.] __memmove_avx_unaligned_erms
+     0.14%  [k] _raw_spin_lock
+     0.08%  [.] (anonymous namespace)::wrapCoordinate(double, double)
+     0.06%  [k] __list_del_entry_valid_or_report
+     0.05%  [k] native_irq_return_iret
+     0.05%  [.] std::vector<Vec3, std::allocator<Vec3> >::_M_default_append(unsigned long)
+     0.04%  [k] do_anonymous_page
+     0.03%  [.] __memset_avx2_unaligned_erms
+     0.02%  [k] memcg1_commit_charge
+
+# par ligne source
+    14.18%  force.cpp:14
+    12.82%  vec3.hpp:11
+    11.58%  vec3.hpp:13
+     8.75%  vec3.hpp:7
+     8.65%  force.cpp:12
+     7.50%  force.cpp:37
+     6.33%  force.cpp:11
+     5.95%  force.cpp:13
+     5.91%  vec3.hpp:8
+     3.90%  stl_vector.h:1273
+     2.43%  neighbor.cpp:139
+     2.27%  stl_vector.h:1254
+     1.89%  force.cpp:39
+     1.18%  neighbor.cpp:138
+     0.81%  stl_algobase.h:923
+     0.52%  neighbor.cpp:136
+     0.40%  force.cpp:34
+     0.28%  vec3.hpp:12
+     0.22%  system.cpp:14
+     0.19%  force.cpp:45
+     0.18%  neighbor.cpp:165
+     0.18%  neighbor.cpp:135
+     0.18%  neighbor.cpp:49
+     0.17%  force.cpp:19
+     0.14%  _raw_spin_lock+24
+     0.14%  neighbor.cpp:161
+     0.13%  force.cpp:36
+     0.13%  force.cpp:35
+     0.12%  neighbor.cpp:73
+     0.10%  vector.tcc:118

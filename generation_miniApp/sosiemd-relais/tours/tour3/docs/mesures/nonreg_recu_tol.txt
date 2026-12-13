@@ -1,0 +1,49 @@
+Non-régression, catégorie tolérante (1e-2)
+  options communes : -Ofast -g -march=native -funroll-loops -fno-inline-functions -fno-omit-frame-pointer
+  candidat         : -Ofast -g -march=native -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DSOSIE_ELAGUE
+  portable         : -Ofast -g -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -march=x86-64 -DSOSIE_ELAGUE
+  binaire portable du candidat : 0 instructions sur registres ymm (attendu : 0)
+
+cas                 résultat   écart max  t_total réf. t_total cand.  détail
+groupe              ok           0.0e+00      8.527135      4.069454  2 pas comparés
+long                ok           8.3e-04     36.633891     11.327586  2 pas comparés
+valider_s10_n1      ok           0.0e+00      0.000358      0.000185  2 pas comparés
+valider_s10_n100    ok           2.5e-04      0.070394      0.018579  2 pas comparés
+valider_s20_n200    ok           2.4e-03      1.113438      0.277792  3 pas comparés
+a10_s20_n200        ok           5.0e-03      1.125180      0.285231  21 pas comparés
+a10_s40_n60         ok           1.1e-04      2.541885      0.793669  7 pas comparés
+noncubique          ok           2.1e-04      0.113445      0.030450  2 pas comparés
+noncubique_a10      ok           2.1e-04      0.114588      0.031259  11 pas comparés
+petite_s4           ok           0.0e+00      0.000530      0.000330  2 pas comparés
+petite_s4_a10       ok           2.3e-03      0.003791      0.001553  11 pas comparés
+petite_s2_a10       ok           0.0e+00      0.000218      0.000130  6 pas comparés
+petite_s1_a10       ok           0.0e+00      0.000038      0.000035  6 pas comparés
+entree_a10          ok           0.0e+00      0.289942      0.133760  3 pas comparés
+entree_param        ok           0.0e+00      0.217262      0.098309  2 pas comparés
+entree_param_a10    ok           0.0e+00      0.032623      0.010617  2 pas comparés
+entree_f2           ok           0.0e+00      0.077725      0.021883  3 pas comparés
+entree_f2_nx7_ny5   ok           0.0e+00      0.036410      0.010154  7 pas comparés
+a10_s16_n300        ECHEC        2.4e-02      0.851871      0.219509  pas 110 P : 9.049067e-03 au lieu de 9.272958e-03 (écart 2.4e-02); pas 200 P : 6.000396e-02 au lieu de 6.063940e-02 (écart 1.0e-02); pas 210 P : 4.086870e-02 au lieu de 4.139292e-02 (écart 1.3e-02); pas 220 P : 4.748969e-02 au lieu de 4.806460e-02 (écart 1.2e-02)
+param_s12_n200      ok           4.7e-05      0.205230      0.053424  3 pas comparés
+f2_n200             ok           0.0e+00      0.988229      0.235348  21 pas comparés
+noncub_a10_14107    ECHEC        3.2e-01      0.139091      0.037046  pas 170 P : -2.484943e-02 au lieu de -2.427576e-02 (écart 2.4e-02); pas 180 P : -2.560757e-03 au lieu de -1.945979e-03 (écart 3.2e-01); pas 190 P : -3.584431e-02 au lieu de -3.518227e-02 (écart 1.9e-02); pas 200 P : 4.620754e-03 au lieu de 5.300542e-03 (écart 1.3e-01)
+petite_a10_s3_n200  ECHEC        4.0e-02      0.002782      0.001781  pas 160 P : -1.305803e-02 au lieu de -1.254996e-02 (écart 4.0e-02)
+petite_a10_s4_n200  ECHEC        8.1e-02      0.007877      0.003087  pas 160 P : -1.320634e-02 au lieu de -1.221565e-02 (écart 8.1e-02); pas 170 P : -1.207152e-02 au lieu de -1.149711e-02 (écart 5.0e-02); pas 180 P : -3.194589e-02 au lieu de -3.162832e-02 (écart 1.0e-02)
+n0                  ok           0.0e+00      0.000000      0.000000  1 pas comparés
+defaut_s8           ok           0.0e+00      0.005422      0.002078  2 pas comparés
+portable_a10_s10    ok           2.7e-04      0.070769      0.041303  11 pas comparés
+portable_s4         ok           0.0e+00      0.000575      0.000597  2 pas comparés
+portable_f2         ok           0.0e+00      0.079150      0.045790  3 pas comparés
+portable_noncub     ok           4.2e-06      0.043061      0.028164  5 pas comparés
+aide                ok                                                code 0
+aide_apres_n        ok                                                code 0
+option_inconnue     ok                                                code 1
+valeur_manquante    ok                                                code 1
+entier_invalide     ok                                                code 1
+entier_suffixe      ok                                                code 1
+fichier_absent      ok                                                code 1
+taille_nulle        ok                                                code 1
+pas_negatifs        ok                                                code 1
+trop_atomes         ok                                                code 1
+
+NON-REGRESSION EN ECHEC (4 cas)

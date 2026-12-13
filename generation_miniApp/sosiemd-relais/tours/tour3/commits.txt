@@ -1,0 +1,14 @@
+
+f646c8c Sun Dec 13 12:58:14 2026 +0100
+[correction] Retrait de -DSOSIE_ELAGUE : variante tolérante hors-spec
+La variante « peau réduite à 80 % » du tour 2 échouait la non-régression
+tolérante sur 4 des cas longs ajoutés au tour 3 (écart max 3,2e-01 sur
+noncub_a10_14107), au-dessus du seuil de 1e-02 ; aucune peau (0,8 à 0,95)
+ne passe tous les cas tout en conservant un gain mesurable. Le chemin par
+défaut (peau à 100 %) n'est pas modifié : la construction de liste reste
+celle de la version d'origine. Non-régression stricte : 40 cas REUSSIE.
+Voir docs/CRITIQUE.md (phase K) et docs/JOURNAL.md (phase R).
+
+
+ src/main.cpp | 9 ---------
+ 1 file changed, 9 deletions(-)

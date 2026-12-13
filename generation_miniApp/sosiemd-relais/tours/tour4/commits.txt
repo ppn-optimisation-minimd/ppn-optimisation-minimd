@@ -1,0 +1,112 @@
+
+c96b7de Sun Dec 13 15:59:39 2026 +0100
+[correction] README et commentaires : boucle de forces et construction à jour
+README : la force sur i est accumulée en colonnes (it3 de ce tour), et les
+cellules intérieures n'ont pas de calcul d'image (it5). force.cpp : deux
+commentaires renvoyaient à docs/JOURNAL.md, qui n'est pas dans ce dépôt ; ils
+citent maintenant le tour et l'itération du relais. Aucun changement de code.
+
+
+ README.md     | 7 ++++++-
+ src/force.cpp | 8 ++++----
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+cde8cd7 Sun Dec 13 15:56:39 2026 +0100
+[stricte] Liste de voisins : demi-voisinage direct des cellules intérieures
+Pour une cellule dont le demi-voisinage est entièrement dans la boîte (92 %
+des cellules du cas du groupe), les rangées de cellules du demi-voisinage sont
+à une distance fixe de la cellule dans la numérotation : elles sont calculées
+une fois par construction (innerRows), et prepareInner en tire directement les
+intervalles d'atomes, sans halfStencil (deux divisions entières par rangée et
+un vector d'intervalles) ni tri des images. Les indices des candidats sont
+écrits par blocs de 8 en un seul store AVX2 (boucle portable inchangée sans
+AVX2). Mêmes candidats dans le même ordre : liste identique, résultats
+identiques bit à bit (non-régression 44 cas, écart 0).
+
+Mesure (série it5_cellules, CPU 6, 5 exécutions alternées, médianes, contre
+la version précédente) :
+  long   : t_total 10,512 -> 10,301 s (-2,0 %, seuil 1,1 %) ;
+           t_neigh 1,636 -> 1,490 s (-8,9 %) ; init 1,069 -> 0,989 s
+  groupe : t_total 3,288 -> 3,249 s (-1,2 %, seuil 4,9 %, non concluant) ;
+           t_neigh 0,544 -> 0,500 s (-8,1 %, concluant)
+
+
+ src/neighbor.cpp | 74 ++++++++++++++++++++++++++++++++++++++++++++++++++------
+ src/neighbor.hpp |  2 +-
+ 2 files changed, 68 insertions(+), 8 deletions(-)
+
+7430048 Sun Dec 13 15:44:47 2026 +0100
+[stricte] Facteur de force : w⁴ = w² × w² pour raccourcir la chaîne
+Le facteur 48ε q (q − ½) / r² était calculé ((c1 q − c2) q) w, soit cinq
+opérations successives après la division (w², q, fmsub, × q, × w). Il est
+maintenant calculé (c1 q − c2) × w⁴, avec w⁴ = w² × w² calculé en même temps
+que q = w² × w : quatre opérations successives, même nombre d'opérations.
+Seul l'arrondi change ; non-régression 44 cas, écart maximal 0 à l'affichage.
+
+Mesure (série it4_bis, CPU 6, 8 exécutions alternées, médianes, contre la
+version précédente) :
+  long   : t_total 10,614 -> 10,492 s (-1,1 %, seuil 3,0 %, non concluant)
+  groupe : t_total 3,330 -> 3,282 s (-1,4 %, seuil 3,4 %, non concluant)
+Plus rapide que la version précédente dans 8 tours sur 8 (long) et 7 sur 8
+(groupe) de la même série ; banc de la boucle de forces : -2,5 % (7 mesures
+sur 7 plus rapides). Retenu malgré le verdict non concluant : aucune
+opération de plus, et le sens du gain est constant.
+
+
+ src/force.cpp | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+6e519ae Sun Dec 13 15:29:56 2026 +0100
+[stricte] Boucle de forces : force sur i accumulée en colonnes
+La force sur i était la somme, à chaque groupe de quatre voisins, des quatre
+forces en lignes (deux mul, deux fma, deux add). Elle est maintenant accumulée
+sur les différences déjà transposées : fix += factor × dx, de même pour y et
+z (trois fma par groupe), et les trois colonnes sont sommées une fois par
+atome, en fin de liste. Seul l'ordre des additions change ; non-régression
+44 cas, écart maximal 0 à l'affichage.
+
+Mesure (série it3_it4, CPU 6, 5 exécutions alternées, médianes, contre la
+version précédente) :
+  long   : t_total 10,604 -> 10,242 s (-3,4 %, seuil 1,9 %)
+  groupe : t_total 3,540 -> 3,459 s (-2,3 %, non concluant, seuil 3,9 %)
+Banc de la boucle de forces (4 000 000 atomes) : 3,70 -> 3,56 ns par groupe.
+
+
+ src/force.cpp | 83 +++++++++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 52 insertions(+), 31 deletions(-)
+
+80bd5a6 Sun Dec 13 15:09:30 2026 +0100
+[stricte] Intégration faite dans la boucle de forces (pas non affichés)
+Dans la liste intérieure, tout voisin j de i vérifie j > i : une fois l'atome
+i traité (paires de bord calculées d'abord), f[i] est complète et x[i] n'est
+plus lue. computeForcesAndAdvance finit donc le pas en cours et commence le
+suivant pour cet atome (v += dt/2 f deux fois, x += dt v, f = 0) pendant que
+x, v, f sont en cache, au lieu d'une passe séparée sur les trois tableaux.
+Mêmes opérations dans le même ordre : résultats identiques bit à bit
+(non-régression 44 cas, écart 0). Les pas affichés gardent les passes
+séparées. computeForces, sans appelant, est retiré.
+
+Mesure (série it2_integration, CPU 6, 5 exécutions alternées, médianes) :
+  groupe : t_total 3,629 -> 3,441 s (-5,2 %, seuil 2,4 %)
+  long   : t_total 11,074 -> 10,463 s (-5,5 %, seuil 1,5 %)
+t_force contient désormais l'intégration des pas non affichés (+3 %),
+t_other la perd (0,30 -> 0,03 s).
+
+
+ README.md        | 37 +++++++++++++++++++----------
+ src/force.cpp    | 71 ++++++++++++++++++++++++++++++++++++++------------------
+ src/force.hpp    | 19 ++++++++++-----
+ src/main.cpp     | 23 +++++-------------
+ src/neighbor.hpp |  7 ++++++
+ 5 files changed, 99 insertions(+), 58 deletions(-)
+
+6abd3cc Sun Dec 13 14:58:56 2026 +0100
+[correction] README : retrait de la description de -DSOSIE_ELAGUE
+La variante a été retirée du code par f646c8c (tour 3), mais le README la
+décrivait encore, avec un écart « < 1 % en non-régression » démenti par la
+vérification (4 cas hors tolérance, jusqu'à 3,2e-1). Documentation seule,
+aucun effet sur le calcul ni sur le temps. Voir docs/CRITIQUE.md §3.
+
+
+ README.md | 7 -------
+ 1 file changed, 7 deletions(-)

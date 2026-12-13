@@ -1,0 +1,53 @@
+Serie 'seul', cas 'groupe' (-i ~/sosieMD-relais/outils/entrees/in.param_analyse -s 100), 5 executions par version, CPU 6
+  chauffe origine : t_total=8.060045 s
+  run 1 origine : t_total=8.070261 s  wall=9.62 s  cpu=6  T=64C
+  run 1 c01 : t_total=7.750173 s  wall=9.43 s  cpu=6  T=67C
+  run 1 seul02 : t_total=5.190345 s  wall=6.69 s  cpu=6  T=66C
+  run 1 seul07 : t_total=8.023576 s  wall=9.56 s  cpu=6  T=66C
+  run 2 origine : t_total=8.117684 s  wall=9.65 s  cpu=6  T=66C
+  run 2 c01 : t_total=7.727138 s  wall=9.41 s  cpu=6  T=66C
+  run 2 seul02 : t_total=5.148995 s  wall=6.65 s  cpu=6  T=64C
+  run 2 seul07 : t_total=8.020429 s  wall=9.57 s  cpu=6  T=66C
+  run 3 origine : t_total=8.102030 s  wall=9.65 s  cpu=6  T=66C
+  run 3 c01 : t_total=7.674142 s  wall=9.36 s  cpu=6  T=66C
+  run 3 seul02 : t_total=5.158093 s  wall=6.66 s  cpu=6  T=64C
+  run 3 seul07 : t_total=8.004562 s  wall=9.55 s  cpu=6  T=66C
+  run 4 origine : t_total=8.120021 s  wall=9.66 s  cpu=6  T=66C
+  run 4 c01 : t_total=7.728776 s  wall=9.42 s  cpu=6  T=64C
+  run 4 seul02 : t_total=5.159911 s  wall=6.66 s  cpu=6  T=64C
+  run 4 seul07 : t_total=8.025189 s  wall=9.56 s  cpu=6  T=64C
+  run 5 origine : t_total=8.109429 s  wall=9.66 s  cpu=6  T=64C
+  run 5 c01 : t_total=7.677346 s  wall=9.37 s  cpu=6  T=66C
+  run 5 seul02 : t_total=5.159604 s  wall=6.66 s  cpu=6  T=64C
+  run 5 seul07 : t_total=8.041510 s  wall=9.59 s  cpu=6  T=63C
+
+== série seul | cas groupe | référence origine | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+origine       t_total     5      8.109      8.104      0.020   0.25                  
+c01           t_total     5      7.727      7.712      0.034   0.44    +4.7  x1.049  concluant
+seul02        t_total     5      5.160      5.163      0.016   0.30   +36.4  x1.572  concluant
+seul07        t_total     5      8.024      8.023      0.013   0.16    +1.1  x1.011  concluant
+origine       t_force     5      6.919      6.913      0.019   0.28                  
+c01           t_force     5      6.535      6.520      0.035   0.54    +5.6  x1.059  concluant
+seul02        t_force     5      3.823      3.826      0.015   0.39   +44.7  x1.810  concluant
+seul07        t_force     5      6.935      6.936      0.016   0.23    -0.2  x0.998  non concluant (seuil 0.6 %)
+origine       t_neigh     5      0.902      0.902      0.002   0.25                  
+c01           t_neigh     5      0.902      0.903      0.003   0.31    +0.0  x1.000  non concluant (seuil 0.6 %)
+seul02        t_neigh     5      0.917      0.916      0.003   0.30    -1.7  x0.983  concluant
+seul07        t_neigh     5      0.900      0.902      0.003   0.32    +0.2  x1.002  non concluant (seuil 0.6 %)
+origine       t_comm      5      0.000      0.000      0.000   0.00                  
+c01           t_comm      5      0.000      0.000      0.000   0.00                  
+seul02        t_comm      5      0.000      0.000      0.000   0.00                  
+seul07        t_comm      5      0.000      0.000      0.000   0.00                  
+origine       t_other     5      0.288      0.288      0.000   0.08                  
+c01           t_other     5      0.289      0.289      0.000   0.16    -0.0  x1.000  non concluant (seuil 0.3 %)
+seul02        t_other     5      0.421      0.422      0.001   0.22   -46.1  x0.685  concluant
+seul07        t_other     5      0.185      0.186      0.001   0.45   +35.7  x1.555  concluant
+origine       init_s      5      1.548      1.544      0.008   0.52                  
+c01           init_s      5      1.686      1.687      0.005   0.32    -8.9  x0.918  concluant
+seul02        init_s      5      1.500      1.501      0.001   0.06    +3.1  x1.032  concluant
+seul07        init_s      5      1.545      1.543      0.007   0.45    +0.2  x1.002  non concluant (seuil 1.0 %)
+origine       mem_Mo      5    970.855    970.882      0.098   0.01                  
+c01           mem_Mo      5    970.855    970.832      0.055   0.01    +0.0  x1.000  non concluant (seuil 0.0 %)
+seul02        mem_Mo      5   1062.414   1062.403      0.029   0.00    -9.4  x0.914  concluant
+seul07        mem_Mo      5    970.859    970.880      0.102   0.01    -0.0  x1.000  non concluant (seuil 0.0 %)

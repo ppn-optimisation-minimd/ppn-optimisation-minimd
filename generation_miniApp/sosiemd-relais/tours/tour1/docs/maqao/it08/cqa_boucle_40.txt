@@ -1,0 +1,456 @@
+==================== CQA 40 (it08_zero_forces_40_text.json) ====================
+[en-tête] The loop is defined in:
+ - ~/sosieMD/code/src/neighbor.cpp:53,77-81,100-110
+ - /usr/include/c++/16/bits/new_allocator.h:203
+ - /usr/include/c++/16/bits/stl_algobase.h:237,261
+ - /usr/include/c++/16/bits/vector.tcc:118-127
+
+
+[en-tête] Analyzed code is defined in ~/sosieMD/code/src/neighbor.cpp:53,77,81,100-107.
+
+[en-tête] Warnings:
+Non-innermost loop: analyzing only self part (ignoring child loops).
+[en-tête] This loop has 3 execution paths.
+
+[en-tête] The presence of multiple execution paths is typically the main/first bottleneck.
+Try to simplify control inside loop: ideally, try to remove all conditional expressions, for example by (if applicable):
+ - hoisting them (moving them outside the loop)
+ - turning them into conditional moves, MIN or MAX
+
+
+[en-tête] Ex: if (x<0) x=0 => x = (x<0 ? 0 : x) (or MAX(0,x) after defining the corresponding macro)
+
+[nombre de chemins] 3
+[moyenne des chemins/header] 0% of peak computational performance is used (0.00 out of 48.00 FLOP per cycle (GFLOPS @ 1GHz))
+[moyenne des chemins/gain] Vectorization
+  <txt>
+    Your loop is not vectorized.
+    8 data elements could be processed at once in vector registers.
+    By vectorizing your loop, you can lower the cost of an iteration from 10.27 to 2.50 cycles (4.11x speedup).
+  <details>
+    All SSE/AVX instructions are used in scalar version (process only one data element in vector registers).
+    Since your execution units are vector units, only a vectorized loop can use their full power.
+  <workaround>
+     - Try another compiler or update/tune your current one
+     - Remove inter-iterations dependences from your loop and make it unit-stride:
+      * If your arrays have 2 or more dimensions, check whether elements are accessed contiguously and, otherwise, try to permute loops accordingly:
+    C storage order is row-major: for(i) for(j) a[j][i] = b[j][i]; (slow, non stride 1) => for(i) for(j) a[i][j] = b[i][j]; (fast, stride 1)<<image_row_maj>>
+      * If your loop streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+    for(i) a[i].x = b[i].x; (slow, non stride 1) => for(i) a.x[i] = b.x[i]; (fast, stride 1)
+[moyenne des chemins/potential] Expensive FP math instructions/calls
+  <txt>
+    Detected performance impact from expensive FP math instructions/calls.
+    By removing/reexpressing them, you can lower the cost of an iteration from 10.27 to 5.21 cycles (1.97x speedup).
+[moyenne des chemins/hint] Complex instructions
+  <txt>
+    Detected COMPLEX INSTRUCTIONS.
+  <details>
+    These instructions generate more than one micro-operation and only one of them can be decoded during a cycle and the extra micro-operations increase pressure on execution units.
+     - IDIV: 0 occurrences
+[moyenne des chemins/hint] Conversion instructions
+  <txt>
+    Detected expensive conversion instructions.
+  <details>
+     - CLTD: 0 occurrences
+  <workaround>
+    Avoid mixing data with different types. In particular, check if the type of constants is the same as array elements.
+[moyenne des chemins/hint] Type of elements and instruction set
+  <txt>
+    No instructions are processing arithmetic or math operations on FP elements. This loop is probably writing/copying data or processing integer elements.
+[moyenne des chemins/hint] Matching between your loop (in the source code) and the binary loop
+  <txt>
+    The binary loop does not contain any FP arithmetical operations.
+    The binary loop is loading 49 bytes.
+[moyenne des chemins/expert] General properties
+  <txt>
+    nb instructions    : 32
+    nb uops            : 34
+    loop length        : 143.67
+    used x86 registers : 11.33
+    used mmx registers : 0
+    used xmm registers : 0
+    used ymm registers : 0
+    used zmm registers : 0
+    nb stack references: 11.67
+[moyenne des chemins/expert] Front-end
+  <txt>
+    MACRO FUSION NOT POSSIBLE
+    micro-operation queue: 5.67 cycles
+    front end            : 5.67 cycles
+[moyenne des chemins/expert] Back-end
+  <txt>
+           | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11
+    ------------------------------------------------------------------------------------------
+    uops   | 3.60 | 8.00 | 4.11 | 4.11 | 0.00 | 3.60 | 3.60 | 0.00 | 0.00 | 0.00 | 3.53 | 4.11
+    cycles | 3.60 | 9.93 | 4.11 | 4.11 | 0.00 | 3.60 | 3.60 | 0.00 | 0.00 | 0.00 | 3.53 | 4.11
+    
+    Execution ports to units layout:
+     - P0 (256 bits): VPU, BRU, ALU, DIV/SQRT
+     - P1 (256 bits): ALU, VPU
+     - P2 (512 bits): load
+     - P3 (512 bits): load
+     - P4 (512 bits): store data
+     - P5 (512 bits): ALU, VPU
+     - P6: ALU, BRU
+     - P7: store address
+     - P8: store address
+     - P9 (512 bits): store data
+     - P10: ALU
+     - P11 (512 bits): load
+    
+    Cycles executing div or sqrt instructions: 10.00
+    Longest recurrence chain latency (RecMII): 1.00
+[moyenne des chemins/expert] Cycles summary
+  <txt>
+    Front-end : 5.67
+    Dispatch  : 9.93
+    DIV/SQRT  : 10.00
+    Data deps.: 1.00
+    Overall L1: 10.27
+[moyenne des chemins/expert] Vectorization ratios
+  <txt>
+    all     : 0%
+    load    : 0%
+    store   : NA (no store vectorizable/vectorized instructions)
+    mul     : 0%
+    add-sub : 0%
+    fma     : NA (no fma vectorizable/vectorized instructions)
+    div/sqrt: 0%
+    other   : 0%
+[moyenne des chemins/expert] Vector efficiency ratios
+  <txt>
+    all     : 12%
+    load    : 12%
+    store   : NA (no store vectorizable/vectorized instructions)
+    mul     : 12%
+    add-sub : 12%
+    fma     : NA (no fma vectorizable/vectorized instructions)
+    div/sqrt: 12%
+    other   : 12%
+[moyenne des chemins/expert] Cycles and memory resources usage
+  <txt>
+    Assuming all data fit into the L1 cache, each iteration of the binary loop takes 10.27 cycles. At this rate:
+     - 2% of peak load performance is reached (4.78 out of 192.00 bytes loaded per cycle (GB/s @ 1GHz))
+[chemin 1/header] 0% of peak computational performance is used (0.00 out of 48.00 FLOP per cycle (GFLOPS @ 1GHz))
+[chemin 1/gain] Vectorization
+  <txt>
+    Your loop is not vectorized.
+    8 data elements could be processed at once in vector registers.
+    By vectorizing your loop, you can lower the cost of an iteration from 6.00 to 1.50 cycles (4.00x speedup).
+  <details>
+    All SSE/AVX instructions are used in scalar version (process only one data element in vector registers).
+    Since your execution units are vector units, only a vectorized loop can use their full power.
+  <workaround>
+     - Try another compiler or update/tune your current one
+     - Remove inter-iterations dependences from your loop and make it unit-stride:
+      * If your arrays have 2 or more dimensions, check whether elements are accessed contiguously and, otherwise, try to permute loops accordingly:
+    C storage order is row-major: for(i) for(j) a[j][i] = b[j][i]; (slow, non stride 1) => for(i) for(j) a[i][j] = b[i][j]; (fast, stride 1)<<image_row_maj>>
+      * If your loop streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+    for(i) a[i].x = b[i].x; (slow, non stride 1) => for(i) a.x[i] = b.x[i]; (fast, stride 1)
+[chemin 1/gain] Execution units bottlenecks
+  <txt>
+    Performance is limited by execution of divide and square root operations (the divide/square root unit is a bottleneck).
+    
+    By removing all these bottlenecks, you can lower the cost of an iteration from 6.00 to 5.00 cycles (1.20x speedup).
+  <workaround>
+    Reduce the number of division or square root instructions:
+     - If denominator is constant over iterations, use reciprocal (replace x/y with x*(1/y)). Check precision impact. This will be done by your compiler with ffast-math or Ofast
+[chemin 1/potential] Expensive FP math instructions/calls
+  <txt>
+    Detected performance impact from expensive FP math instructions/calls.
+    By removing/reexpressing them, you can lower the cost of an iteration from 6.00 to 2.83 cycles (2.12x speedup).
+[chemin 1/hint] Complex instructions
+  <txt>
+    Detected COMPLEX INSTRUCTIONS.
+  <details>
+    These instructions generate more than one micro-operation and only one of them can be decoded during a cycle and the extra micro-operations increase pressure on execution units.
+     - IDIV: 1 occurrences<<list_path_1_complex_1>>
+[chemin 1/hint] Conversion instructions
+  <txt>
+    Detected expensive conversion instructions.
+  <details>
+     - CLTD: 1 occurrences<<list_path_1_cvt_1>>
+  <workaround>
+    Avoid mixing data with different types. In particular, check if the type of constants is the same as array elements.
+[chemin 1/hint] Type of elements and instruction set
+  <txt>
+    No instructions are processing arithmetic or math operations on FP elements. This loop is probably writing/copying data or processing integer elements.
+[chemin 1/hint] Matching between your loop (in the source code) and the binary loop
+  <txt>
+    The binary loop does not contain any FP arithmetical operations.
+    The binary loop is loading 28 bytes.
+[chemin 1/expert] General properties
+  <txt>
+    nb instructions    : 18
+    nb uops            : 20
+    loop length        : 81
+    used x86 registers : 8
+    used mmx registers : 0
+    used xmm registers : 0
+    used ymm registers : 0
+    used zmm registers : 0
+    nb stack references: 7
+[chemin 1/expert] Front-end
+  <txt>
+    ASSUMED MACRO FUSION
+    FIT IN UOP CACHE
+    micro-operation queue: 3.33 cycles
+    front end            : 3.33 cycles
+[chemin 1/expert] Back-end
+  <txt>
+           | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11
+    ------------------------------------------------------------------------------------------
+    uops   | 2.20 | 4.00 | 2.33 | 2.33 | 0.00 | 2.40 | 2.20 | 0.00 | 0.00 | 0.00 | 2.20 | 2.33
+    cycles | 2.20 | 5.00 | 2.33 | 2.33 | 0.00 | 2.40 | 2.20 | 0.00 | 0.00 | 0.00 | 2.20 | 2.33
+    
+    Execution ports to units layout:
+     - P0 (256 bits): VPU, BRU, ALU, DIV/SQRT
+     - P1 (256 bits): ALU, VPU
+     - P2 (512 bits): load
+     - P3 (512 bits): load
+     - P4 (512 bits): store data
+     - P5 (512 bits): ALU, VPU
+     - P6: ALU, BRU
+     - P7: store address
+     - P8: store address
+     - P9 (512 bits): store data
+     - P10: ALU
+     - P11 (512 bits): load
+    
+    Cycles executing div or sqrt instructions: 6.00
+    Longest recurrence chain latency (RecMII): 1.00
+[chemin 1/expert] Cycles summary
+  <txt>
+    Front-end : 3.33
+    Dispatch  : 5.00
+    DIV/SQRT  : 6.00
+    Data deps.: 1.00
+    Overall L1: 6.00
+[chemin 1/expert] Vectorization ratios
+  <txt>
+    all     : 0%
+    load    : 0%
+    store   : NA (no store vectorizable/vectorized instructions)
+    mul     : 0%
+    add-sub : 0%
+    fma     : NA (no fma vectorizable/vectorized instructions)
+    div/sqrt: 0%
+    other   : 0%
+[chemin 1/expert] Vector efficiency ratios
+  <txt>
+    all     : 12%
+    load    : 12%
+    store   : NA (no store vectorizable/vectorized instructions)
+    mul     : 12%
+    add-sub : 12%
+    fma     : NA (no fma vectorizable/vectorized instructions)
+    div/sqrt: 12%
+    other   : 12%
+[chemin 1/expert] Cycles and memory resources usage
+  <txt>
+    Assuming all data fit into the L1 cache, each iteration of the binary loop takes 6.00 cycles. At this rate:
+     - 2% of peak load performance is reached (4.67 out of 192.00 bytes loaded per cycle (GB/s @ 1GHz))
+[chemin 1/expert] Front-end bottlenecks
+  <txt>
+    Found no such bottlenecks.
+[chemin 1/expert] ASM code
+  <txt>
+    In the binary file, the address of the loop is: 4054a0
+    
+    Instruction                                          | Nb FU | P0   | P1   | P2   | P3   | P4 | P5   | P6   | P7 | P8 | P9 | P10  | P11  | Latency | Recip. throughput | Vectorization
+    --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    MOV -0x120(%RBP),%EDI                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV -0x130(%RBP),%R8D                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV %R11D,%ESI                                       | 1     | 0    | 0    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 1       | 0.17              | scal (12.5%)
+    MOV -0x188(%RBP),%EAX                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV -0x184(%RBP),%R9D                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    OR %EBX,%EDI                                         | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1-2     | 0.20              | scal (12.5%)
+    CMOVE -0x138(%RBP),%R8D                              | 1     | 0.50 | 0    | 0.33 | 0.33 | 0  | 0    | 0.50 | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.50              | scal (12.5%)
+    ADD %R8D,%EAX                                        | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | scal (12.5%)
+    CLTD                                                 | 1     | 0.50 | 0    | 0    | 0    | 0  | 0    | 0.50 | 0  | 0  | 0  | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    IDIV %R11D                                           | 4     | 0    | 3    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 11-16   | 6                 | scal (12.5%)
+    SUB %R9D,%EAX                                        | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | scal (12.5%)
+    IMUL %EAX,%ESI                                       | 1     | 0    | 1    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 3       | 1                 | scal (12.5%)
+    MOV %EAX,%EDI                                        | 1     | 0    | 0    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 1       | 0.17              | scal (12.5%)
+    CMP %ESI,-0xe0(%RBP)                                 | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0.33 | 1       | 0.33              | scal (12.5%)
+    JLE 405638 <_ZN12NeighborList5buildER6System+0x15d8> | 1     | 0.50 | 0    | 0    | 0    | 0  | 0    | 0.50 | 0  | 0  | 0  | 0    | 0    | 0       | 0.50              | N/A
+    ADD $0x1,%EBX                                        | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | N/A
+    CMP %EBX,-0x164(%RBP)                                | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0.33 | 1       | 0.33              | N/A
+    JGE 4054a0 <_ZN12NeighborList5buildER6System+0x1440> | 1     | 0.50 | 0    | 0    | 0    | 0  | 0    | 0.50 | 0  | 0  | 0  | 0    | 0    | 0       | 0.50              | N/A
+[chemin 2/header] Warnings:
+ - This path is accessible from 2 CFG paths (including child blocks)
+ - The number of fused uops of the instruction [LEA	(%R14,%RBX,1),%R12D] is unknown
+ - The number of fused uops of the instruction [LEA	(%RSI,%R11,1),%R15D] is unknown
+ - The number of fused uops of the instruction [LEA	(%RAX,%RCX,1),%R14D] is unknown
+
+[chemin 2/header] 0% of peak computational performance is used (0.00 out of 48.00 FLOP per cycle (GFLOPS @ 1GHz))
+[chemin 2/gain] Vectorization
+  <txt>
+    Your loop is not vectorized.
+    8 data elements could be processed at once in vector registers.
+    By vectorizing your loop, you can lower the cost of an iteration from 12.40 to 3.00 cycles (4.13x speedup).
+  <details>
+    All SSE/AVX instructions are used in scalar version (process only one data element in vector registers).
+    Since your execution units are vector units, only a vectorized loop can use their full power.
+  <workaround>
+     - Try another compiler or update/tune your current one
+     - Remove inter-iterations dependences from your loop and make it unit-stride:
+      * If your arrays have 2 or more dimensions, check whether elements are accessed contiguously and, otherwise, try to permute loops accordingly:
+    C storage order is row-major: for(i) for(j) a[j][i] = b[j][i]; (slow, non stride 1) => for(i) for(j) a[i][j] = b[i][j]; (fast, stride 1)<<image_row_maj>>
+      * If your loop streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+    for(i) a[i].x = b[i].x; (slow, non stride 1) => for(i) a.x[i] = b.x[i]; (fast, stride 1)
+[chemin 2/gain] Execution units bottlenecks
+  <txt>
+    Found no such bottlenecks but see expert reports for more complex bottlenecks.
+[chemin 2/potential] Expensive FP math instructions/calls
+  <txt>
+    Detected performance impact from expensive FP math instructions/calls.
+    By removing/reexpressing them, you can lower the cost of an iteration from 12.40 to 6.40 cycles (1.94x speedup).
+[chemin 2/hint] Complex instructions
+  <txt>
+    Detected COMPLEX INSTRUCTIONS.
+  <details>
+    These instructions generate more than one micro-operation and only one of them can be decoded during a cycle and the extra micro-operations increase pressure on execution units.
+     - IDIV: 2 occurrences<<list_path_2_complex_1>>
+[chemin 2/hint] Slow data structures access
+  <txt>
+    Detected data structures (typically arrays) that cannot be efficiently read/written
+  <details>
+     - Irregular (variable stride) or indirect: 1 occurrence(s)
+    Non-unit stride (uncontiguous) accesses are not efficiently using data caches
+  <workaround>
+    Try to remove indirect accesses. If applicable, precompute elements out of the innermost loop.
+[chemin 2/hint] Conversion instructions
+  <txt>
+    Detected expensive conversion instructions.
+  <details>
+     - CLTD: 2 occurrences<<list_path_2_cvt_1>>
+  <workaround>
+    Avoid mixing data with different types. In particular, check if the type of constants is the same as array elements.
+[chemin 2/hint] Type of elements and instruction set
+  <txt>
+    No instructions are processing arithmetic or math operations on FP elements. This loop is probably writing/copying data or processing integer elements.
+[chemin 2/hint] Matching between your loop (in the source code) and the binary loop
+  <txt>
+    The binary loop does not contain any FP arithmetical operations.
+    The binary loop is loading 60 bytes.
+[chemin 2/expert] General properties
+  <txt>
+    nb instructions    : 39
+    nb uops            : 41
+    loop length        : 175
+    used x86 registers : 13
+    used mmx registers : 0
+    used xmm registers : 0
+    used ymm registers : 0
+    used zmm registers : 0
+    nb stack references: 14
+[chemin 2/expert] Front-end
+  <txt>
+    ASSUMED MACRO FUSION
+    FIT IN UOP CACHE
+    micro-operation queue: 6.83 cycles
+    front end            : 6.83 cycles
+[chemin 2/expert] Back-end
+  <txt>
+           | P0   | P1    | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11
+    -------------------------------------------------------------------------------------------
+    uops   | 4.30 | 10.00 | 5.00 | 5.00 | 0.00 | 4.20 | 4.30 | 0.00 | 0.00 | 0.00 | 4.20 | 5.00
+    cycles | 4.30 | 12.40 | 5.00 | 5.00 | 0.00 | 4.20 | 4.30 | 0.00 | 0.00 | 0.00 | 4.20 | 5.00
+    
+    Execution ports to units layout:
+     - P0 (256 bits): VPU, BRU, ALU, DIV/SQRT
+     - P1 (256 bits): ALU, VPU
+     - P2 (512 bits): load
+     - P3 (512 bits): load
+     - P4 (512 bits): store data
+     - P5 (512 bits): ALU, VPU
+     - P6: ALU, BRU
+     - P7: store address
+     - P8: store address
+     - P9 (512 bits): store data
+     - P10: ALU
+     - P11 (512 bits): load
+    
+    Cycles executing div or sqrt instructions: 12.00
+    Longest recurrence chain latency (RecMII): 1.00
+[chemin 2/expert] Cycles summary
+  <txt>
+    Front-end : 6.83
+    Dispatch  : 12.40
+    DIV/SQRT  : 12.00
+    Data deps.: 1.00
+    Overall L1: 12.40
+[chemin 2/expert] Vectorization ratios
+  <txt>
+    all     : 0%
+    load    : 0%
+    store   : NA (no store vectorizable/vectorized instructions)
+    mul     : 0%
+    add-sub : 0%
+    fma     : NA (no fma vectorizable/vectorized instructions)
+    div/sqrt: 0%
+    other   : 0%
+[chemin 2/expert] Vector efficiency ratios
+  <txt>
+    all     : 12%
+    load    : 12%
+    store   : NA (no store vectorizable/vectorized instructions)
+    mul     : 12%
+    add-sub : 12%
+    fma     : NA (no fma vectorizable/vectorized instructions)
+    div/sqrt: 12%
+    other   : 12%
+[chemin 2/expert] Cycles and memory resources usage
+  <txt>
+    Assuming all data fit into the L1 cache, each iteration of the binary loop takes 12.40 cycles. At this rate:
+     - 2% of peak load performance is reached (4.84 out of 192.00 bytes loaded per cycle (GB/s @ 1GHz))
+[chemin 2/expert] Front-end bottlenecks
+  <txt>
+    Found no such bottlenecks.
+[chemin 2/expert] ASM code
+  <txt>
+    In the binary file, the address of the loop is: 4054a0
+    
+    Instruction                                          | Nb FU | P0   | P1   | P2   | P3   | P4 | P5   | P6   | P7 | P8 | P9 | P10  | P11  | Latency | Recip. throughput | Vectorization
+    --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    MOV -0x120(%RBP),%EDI                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV -0x130(%RBP),%R8D                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV %R11D,%ESI                                       | 1     | 0    | 0    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 1       | 0.17              | N/A
+    MOV -0x188(%RBP),%EAX                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x184(%RBP),%R9D                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    OR %EBX,%EDI                                         | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1-2     | 0.20              | scal (12.5%)
+    CMOVE -0x138(%RBP),%R8D                              | 1     | 0.50 | 0    | 0.33 | 0.33 | 0  | 0    | 0.50 | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.50              | scal (12.5%)
+    ADD %R8D,%EAX                                        | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | N/A
+    CLTD                                                 | 1     | 0.50 | 0    | 0    | 0    | 0  | 0    | 0.50 | 0  | 0  | 0  | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    IDIV %R11D                                           | 4     | 0    | 3    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 11-16   | 6                 | scal (12.5%)
+    SUB %R9D,%EAX                                        | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | N/A
+    IMUL %EAX,%ESI                                       | 1     | 0    | 1    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 3       | 1                 | N/A
+    MOV %EAX,%EDI                                        | 1     | 0    | 0    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 1       | 0.17              | scal (12.5%)
+    CMP %ESI,-0xe0(%RBP)                                 | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0.33 | 1       | 0.33              | scal (12.5%)
+    JLE 405638 <_ZN12NeighborList5buildER6System+0x15d8> | 1     | 0.50 | 0    | 0    | 0    | 0  | 0    | 0.50 | 0  | 0  | 0  | 0    | 0    | 0       | 0.50              | N/A
+    MOV -0x198(%RBP),%EAX                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x168(%RBP),%R15D                               | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV -0x194(%RBP),%R14D                               | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x148(%RBP),%ECX                                | 1     | 0    | 0    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 1       | 0.33              | N/A
+    ADD %EBX,%EAX                                        | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | N/A
+    MOV %R15D,%R10D                                      | 1     | 0    | 0    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 1       | 0.17              | scal (12.5%)
+    CLTD                                                 | 1     | 0.50 | 0    | 0    | 0    | 0  | 0    | 0.50 | 0  | 0  | 0  | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    LEA (%R14,%RBX,1),%R12D                              |       |      |      |      |      |    |      |      |    |    |    |      |      |         |                   | N/A
+    IDIV %R15D                                           | 4     | 0    | 3    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 11-16   | 6                 | scal (12.5%)
+    LEA (%RSI,%R11,1),%R15D                              |       |      |      |      |      |    |      |      |    |    |    |      |      |         |                   | N/A
+    SUB -0x128(%RBP),%EAX                                | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0.33 | 1       | 0.33              | N/A
+    IMUL %EAX,%R10D                                      | 1     | 0    | 1    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 3       | 1                 | scal (12.5%)
+    LEA (%RAX,%RCX,1),%R14D                              |       |      |      |      |      |    |      |      |    |    |    |      |      |         |                   | N/A
+    ADD -0x128(%RBP),%R14D                               | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0.33 | 1       | 0.33              | N/A
+    IMUL -0x19c(%RBP),%R14D                              | 1     | 0    | 1    | 0.33 | 0.33 | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0.33 | 3       | 1                 | N/A
+    SUB %R10D,%R12D                                      | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | scal (12.5%)
+    ADD -0x140(%RBP),%R12D                               | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0.33 | 1       | 0.33              | scal (12.5%)
+    ADD %R9D,%R14D                                       | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | N/A
+    IMUL %R11D,%R12D                                     | 1     | 0    | 1    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 3       | 1                 | scal (12.5%)
+    ADD %EDI,%R14D                                       | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | N/A
+    JMP 405564 <_ZN12NeighborList5buildER6System+0x1504> | 1     | 0    | 0    | 0    | 0    | 0  | 0    | 0    | 0  | 0  | 0  | 0    | 0    | 0       | 5.84              | N/A
+    ADD $0x1,%EBX                                        | 1     | 0.20 | 0.20 | 0    | 0    | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0    | 1       | 0.20              | N/A
+    CMP %EBX,-0x164(%RBP)                                | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0  | 0.20 | 0.20 | 0  | 0  | 0  | 0.20 | 0.33 | 1       | 0.33              | N/A
+    JGE 4054a0 <_ZN12NeighborList5buildER6System+0x1440> | 1     | 0.50 | 0    | 0    | 0    | 0  | 0    | 0.50 | 0  | 0  | 0  | 0    | 0    | 0       | 0.50              | N/A
+

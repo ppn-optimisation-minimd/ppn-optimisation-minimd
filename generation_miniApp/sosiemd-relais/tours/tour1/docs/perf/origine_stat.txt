@@ -1,0 +1,21 @@
+# perf stat, origine, CPU 6 (indice hors MAQAO, itération 1)
+== origine -s 100 -n 20
+1 1 20 4000000 8.084321 6.866586 0.920937 0.000000 0.296798 9895697.494206 9895697.494206 PERF_SUMMARY 0.000000
+    50 668 556 509      cpu_core/cycles/                                                      
+   125 911 008 065      cpu_core/instructions/                                                
+     7 364 736 741      cpu_core/branches/                                                    
+       330 934 986      cpu_core/branch-misses/                                               
+       249 359 140      cpu_core/L1-dcache-load-misses/                                       
+        31 874 446      cpu_core/LLC-load-misses/                                             
+       9,619984439 seconds time elapsed
+       9,347067000 seconds user
+== origine -s 100 -n 60
+1 1 60 4000000 36.072683 32.458282 2.734212 0.000000 0.880189 6653233.996988 6653233.996988 PERF_SUMMARY 0.000000
+   198 365 436 961      cpu_core/cycles/                                                      
+   334 212 522 920      cpu_core/instructions/                                                
+    18 954 980 150      cpu_core/branches/                                                    
+     2 377 041 292      cpu_core/branch-misses/                                               
+       744 493 512      cpu_core/L1-dcache-load-misses/                                       
+        90 881 708      cpu_core/LLC-load-misses/                                             
+      37,609311289 seconds time elapsed
+      37,319233000 seconds user

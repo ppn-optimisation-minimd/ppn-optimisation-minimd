@@ -1,0 +1,13 @@
+# it15 (coordonnées par cellule) contre version livrée 414d60d — perf stat, CPU 4, cas du groupe (-s 100), 2 constructions (initiale + 1 pendant les itérations)
+## finale
+    25 614 007 660      cpu_core/cycles/                                                      
+    83 888 511 551      cpu_core/instructions/                                                
+        25 602 941      cpu_core/branch-misses/                                               
+       563 657 938      cpu_core/L1-dcache-load-misses/                                       
+       4,851815189 seconds time elapsed
+## it15_coordonnees
+    25 576 940 143      cpu_core/cycles/                                                      
+    81 738 143 313      cpu_core/instructions/                                                
+        29 421 609      cpu_core/branch-misses/                                               
+       580 596 962      cpu_core/L1-dcache-load-misses/                                       
+       4,844374755 seconds time elapsed

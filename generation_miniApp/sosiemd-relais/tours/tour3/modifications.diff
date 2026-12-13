@@ -1,0 +1,21 @@
+diff --git a/src/main.cpp b/src/main.cpp
+index 62dbaf4..d7f47cf 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -108,16 +108,7 @@ Timings simulate(System& system, NeighborList& list, const LennardJones& potenti
+ 
+ void run(const Parameters& p) {
+     System system = createSystem(p);
+-#ifdef SOSIE_ELAGUE
+-    // Variante tolérante : la liste de voisins n'est construite qu'avec 80 % de
+-    // la peau demandée. Environ 6 % des paires de la liste disparaissent, et
+-    // celles qui entrent dans le rayon de coupure entre deux constructions sont
+-    // manquées jusqu'à la suivante. À 100 % (chemin par défaut), la liste est
+-    // celle de la version d'origine.
+-    NeighborList list(p.cutoff + 0.8 * p.skin);
+-#else
+     NeighborList list(p.cutoff + p.skin);
+-#endif
+     const LennardJones potential(p.epsilon, p.sigma, p.cutoff);
+ 
+     std::printf("# sosieMD : %i atomes, boite %g x %g x %g, %i pas\n", system.size(), system.box.x, system.box.y,
