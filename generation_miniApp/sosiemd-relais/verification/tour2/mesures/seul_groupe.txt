@@ -1,0 +1,41 @@
+Serie 'seul', cas 'groupe' (-i ~/sosieMD-relais/outils/entrees/in.param_analyse -s 100), 5 executions par version, CPU 6
+  chauffe depart : t_total=3.768653 s
+  run 1 depart : t_total=3.779563 s  wall=4.81 s  cpu=6  T=67C
+  run 1 c01 : t_total=3.635714 s  wall=4.67 s  cpu=6  T=68C
+  run 1 seul02 : t_total=3.762164 s  wall=4.80 s  cpu=6  T=67C
+  run 2 depart : t_total=3.768751 s  wall=4.80 s  cpu=6  T=67C
+  run 2 c01 : t_total=3.635617 s  wall=4.66 s  cpu=6  T=67C
+  run 2 seul02 : t_total=3.773864 s  wall=4.81 s  cpu=6  T=64C
+  run 3 depart : t_total=3.781388 s  wall=4.81 s  cpu=6  T=66C
+  run 3 c01 : t_total=3.640835 s  wall=4.67 s  cpu=6  T=66C
+  run 3 seul02 : t_total=3.779742 s  wall=4.82 s  cpu=6  T=67C
+  run 4 depart : t_total=3.762615 s  wall=4.79 s  cpu=6  T=67C
+  run 4 c01 : t_total=3.639890 s  wall=4.67 s  cpu=6  T=67C
+  run 4 seul02 : t_total=3.795837 s  wall=4.83 s  cpu=6  T=67C
+  run 5 depart : t_total=3.775197 s  wall=4.82 s  cpu=6  T=68C
+  run 5 c01 : t_total=3.637122 s  wall=4.67 s  cpu=6  T=67C
+  run 5 seul02 : t_total=3.787749 s  wall=4.83 s  cpu=6  T=67C
+
+== série seul | cas groupe | référence depart | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+depart        t_total     5      3.775      3.774      0.008   0.21                  
+c01           t_total     5      3.637      3.638      0.002   0.07    +3.7  x1.038  concluant
+seul02        t_total     5      3.780      3.780      0.013   0.34    -0.1  x0.999  non concluant (seuil 0.7 %)
+depart        t_force     5      2.933      2.932      0.007   0.23                  
+c01           t_force     5      2.798      2.797      0.003   0.10    +4.6  x1.048  concluant
+seul02        t_force     5      2.944      2.941      0.011   0.37    -0.4  x0.996  non concluant (seuil 0.7 %)
+depart        t_neigh     5      0.541      0.540      0.001   0.26                  
+c01           t_neigh     5      0.539      0.540      0.001   0.19    +0.3  x1.003  non concluant (seuil 0.5 %)
+seul02        t_neigh     5      0.537      0.538      0.003   0.48    +0.7  x1.007  non concluant (seuil 1.0 %)
+depart        t_comm      5      0.000      0.000      0.000   0.00                  
+c01           t_comm      5      0.000      0.000      0.000   0.00                  
+seul02        t_comm      5      0.000      0.000      0.000   0.00                  
+depart        t_other     5      0.302      0.302      0.000   0.12                  
+c01           t_other     5      0.301      0.301      0.002   0.70    +0.1  x1.001  non concluant (seuil 1.4 %)
+seul02        t_other     5      0.300      0.301      0.001   0.46    +0.6  x1.006  non concluant (seuil 0.9 %)
+depart        init_s      5      1.030      1.032      0.007   0.70                  
+c01           init_s      5      1.030      1.030      0.004   0.38    +0.0  x1.000  non concluant (seuil 1.4 %)
+seul02        init_s      5      1.038      1.038      0.003   0.30    -0.8  x0.992  non concluant (seuil 1.4 %)
+depart        mem_Mo      5   1080.414   1080.416      0.050   0.00                  
+c01           mem_Mo      5   1080.414   1080.416      0.048   0.00    +0.0  x1.000  non concluant (seuil 0.0 %)
+seul02        mem_Mo      5   1080.418   1080.394      0.038   0.00    -0.0  x1.000  non concluant (seuil 0.0 %)

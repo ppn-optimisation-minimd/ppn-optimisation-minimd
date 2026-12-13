@@ -1,0 +1,379 @@
+==================== CQA 37 (it05_candidats_37_text.json) ====================
+[en-tête] The loop is defined in:
+ - /usr/include/c++/16/bits/stl_numeric.h:96-99
+ - ~/sosieMD/code/src/neighbor.cpp:180-187
+ - /usr/include/c++/16/bits/new_allocator.h:203
+ - /usr/include/c++/16/bits/stl_iterator.h:1103,1148
+ - /usr/include/c++/16/bits/stl_vector.h:1109,1135-1138,1408-1417
+
+
+[en-tête] Warnings:
+ - Non-innermost loop: analyzing only self part (ignoring child loops).
+ - Ignoring paths for analysis
+ - Too many paths. If you really need to analyze all of the 258 paths individually, rerun with max-paths=258
+ - RecMII not computed since number of paths is unknown or > max_paths
+ - Streams not analyzed since number of paths is unknown or > max_paths
+
+[en-tête] Try to simplify control and/or increase the maximum number of paths per function/loop through the 'max-paths-nb' option.
+
+[en-tête] This loop has 258 execution paths.
+
+[en-tête] The presence of multiple execution paths is typically the main/first bottleneck.
+Try to simplify control inside loop: ideally, try to remove all conditional expressions, for example by (if applicable):
+ - hoisting them (moving them outside the loop)
+ - turning them into conditional moves, MIN or MAX
+
+
+[en-tête] Ex: if (x<0) x=0 => x = (x<0 ? 0 : x) (or MAX(0,x) after defining the corresponding macro)
+
+[nombre de chemins] 258
+[moyenne des chemins/header] Warnings:
+ - The number of fused uops of the instruction [LEA	(%R9,%RDX,4),%R8] is unknown
+ - The number of fused uops of the instruction [LEA	-0x4(%R13),%RSI] is unknown
+ - The number of fused uops of the instruction [LEA	0x1(%R9),%R8] is unknown
+ - The number of fused uops of the instruction [LEA	(%RAX,%RCX,1),%RSI] is unknown
+ - The number of fused uops of the instruction [LEA	(%R8,%RCX,4),%RCX] is unknown
+ - The number of fused uops of the instruction [LEA	0x4(%RAX),%RSI] is unknown
+ - The number of fused uops of the instruction [LEA	0x8(%RAX),%RDX] is unknown
+ - The number of fused uops of the instruction [LEA	0x1(%RDI),%R9D] is unknown
+ - The number of fused uops of the instruction [LEA	0x2(%RDI),%EDI] is unknown
+ - The number of fused uops of the instruction [LEA	-0x50(%RBP),%RDI] is unknown
+ - The number of fused uops of the instruction [LEA	-0x68(%RBP),%RDI] is unknown
+ - Detected a function call instruction: ignoring called function instructions.
+Rerun with --follow-calls=append to include them to analysis  or with --follow-calls=inline to simulate inlining.
+
+[moyenne des chemins/header] 0% of peak computational performance is used (0.00 out of 48.00 FLOP per cycle (GFLOPS @ 1GHz))
+[moyenne des chemins/gain] Code clean check
+  <txt>
+    Detected a slowdown caused by scalar integer instructions (typically used for address computation).
+    By removing them, you can lower the cost of an iteration from 33.00 to 10.00 cycles (3.30x speedup).
+  <workaround>
+     - Try to reorganize arrays of structures to structures of arrays
+     - Consider to permute loops (see vectorization gain report)
+[moyenne des chemins/gain] Vectorization
+  <txt>
+    Your loop is poorly vectorized.
+    Only 36% of vector register length is used (average across all SSE/AVX instructions).
+    By fully vectorizing your loop, you can lower the cost of an iteration from 33.00 to 24.29 cycles (1.36x speedup).
+  <details>
+    23% of SSE/AVX instructions are used in vector version (process two or more data elements in vector registers):
+     - 30% of SSE/AVX loads are used in vector version.
+     - 18% of SSE/AVX stores are used in vector version.
+     - 81% of SSE/AVX addition or subtraction instructions are used in vector version.
+     - 7% of SSE/AVX instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+    Since your execution units are vector units, only a fully vectorized loop can use their full power.
+  <workaround>
+     - Try another compiler or update/tune your current one
+     - Remove inter-iterations dependences from your loop and make it unit-stride:
+      * If your arrays have 2 or more dimensions, check whether elements are accessed contiguously and, otherwise, try to permute loops accordingly:
+    C storage order is row-major: for(i) for(j) a[j][i] = b[j][i]; (slow, non stride 1) => for(i) for(j) a[i][j] = b[i][j]; (fast, stride 1)<<image_row_maj>>
+      * If your loop streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+    for(i) a[i].x = b[i].x; (slow, non stride 1) => for(i) a.x[i] = b.x[i]; (fast, stride 1)
+[moyenne des chemins/gain] Execution units bottlenecks
+  <txt>
+    Found no such bottlenecks but see expert reports for more complex bottlenecks.
+[moyenne des chemins/hint] CALL instructions
+  <txt>
+    Detected function call instructions.
+  <details>
+    Calling (and then returning from) a function prevents many compiler optimizations (like vectorization), breaks control flow (which reduces pipeline performance) and executes extra instructions to save/restore the registers used inside it, which is very expensive (dozens of cycles). Consider to inline small functions.
+     - std::vector<int, std::allocator<int> >::_M_default_append(unsigned long): 1 occurrences<<list_path_1_call_1>>
+     - void std::vector<(anonymous namespace)::AtomRange, std::allocator<(anonymous namespace)::AtomRange> >::_M_realloc_append<(anonymous namespace)::AtomRange const&>((anonymous namespace)::AtomRange const&): 1 occurrences<<list_path_1_call_2>>
+[moyenne des chemins/hint] Complex instructions
+  <txt>
+    Detected COMPLEX INSTRUCTIONS.
+  <details>
+    These instructions generate more than one micro-operation and only one of them can be decoded during a cycle and the extra micro-operations increase pressure on execution units.
+     - VZEROUPPER: 2 occurrences<<list_path_1_complex_1>>
+[moyenne des chemins/hint] Type of elements and instruction set
+[moyenne des chemins/hint] Matching between your loop (in the source code) and the binary loop
+  <txt>
+    The binary loop does not contain any FP arithmetical operations.
+    The binary loop is loading 400 bytes.
+    The binary loop is storing 488 bytes.
+[moyenne des chemins/expert] General properties
+  <txt>
+    nb instructions    : 205
+    nb uops            : 198
+    loop length        : 905
+    used x86 registers : 13
+    used mmx registers : 0
+    used xmm registers : 4
+    used ymm registers : 3
+    used zmm registers : 0
+    nb stack references: 16
+[moyenne des chemins/expert] Front-end
+  <txt>
+    MACRO FUSION NOT POSSIBLE
+    FIT IN UOP CACHE
+    micro-operation queue: 33.00 cycles
+    front end            : 33.00 cycles
+[moyenne des chemins/expert] Back-end
+  <txt>
+           | P0    | P1    | P2    | P3    | P4    | P5    | P6    | P7    | P8    | P9    | P10   | P11
+    ------------------------------------------------------------------------------------------------------
+    uops   | 15.00 | 15.00 | 15.33 | 15.33 | 23.00 | 15.07 | 15.00 | 23.00 | 23.00 | 23.00 | 14.93 | 15.33
+    cycles | 15.00 | 15.00 | 15.33 | 15.33 | 23.00 | 15.07 | 15.00 | 23.00 | 23.00 | 23.00 | 14.93 | 15.33
+    
+    Execution ports to units layout:
+     - P0 (256 bits): VPU, BRU, ALU, DIV/SQRT
+     - P1 (256 bits): ALU, VPU
+     - P2 (512 bits): load
+     - P3 (512 bits): load
+     - P4 (512 bits): store data
+     - P5 (512 bits): ALU, VPU
+     - P6: ALU, BRU
+     - P7: store address
+     - P8: store address
+     - P9 (512 bits): store data
+     - P10: ALU
+     - P11 (512 bits): load
+    
+    Cycles executing div or sqrt instructions: NA
+[moyenne des chemins/expert] Cycles summary
+  <txt>
+    Front-end : 33.00
+    Dispatch  : 23.00
+    Overall L1: 33.00
+[moyenne des chemins/expert] Vectorization ratios
+  <txt>
+    all     : 23%
+    load    : 30%
+    store   : 18%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : 81%
+    fma     : NA (no fma vectorizable/vectorized instructions)
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 7%
+[moyenne des chemins/expert] Vector efficiency ratios
+  <txt>
+    all     : 36%
+    load    : 36%
+    store   : 34%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : 80%
+    fma     : NA (no fma vectorizable/vectorized instructions)
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 24%
+[moyenne des chemins/expert] Cycles and memory resources usage
+  <txt>
+    Assuming all data fit into the L1 cache, each iteration of the binary loop takes 33.00 cycles. At this rate:
+     - 6% of peak load performance is reached (12.12 out of 192.00 bytes loaded per cycle (GB/s @ 1GHz))
+     - 11% of peak store performance is reached (14.79 out of 128.00 bytes stored per cycle (GB/s @ 1GHz))
+[moyenne des chemins/expert] Front-end bottlenecks
+  <txt>
+    Performance is limited by instruction throughput (loading/decoding program instructions to execution core) (front-end is a bottleneck).
+    
+    By removing all these bottlenecks, you can lower the cost of an iteration from 33.00 to 23.00 cycles (1.43x speedup).
+[moyenne des chemins/expert] ASM code
+  <txt>
+    In the binary file, the address of the loop is: 40555d
+    
+    Instruction                                                                                      | Nb FU | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | Latency | Recip. throughput | Vectorization
+    ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    MOV -0x118(%RBP),%R8                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x1b0(%RBP),%RAX                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    CMP %RAX,%R8                                                                                     | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 4062a3 <_ZN12NeighborList5buildER6System+0x24a3>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    MOV (%RBX),%R10                                                                                  | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    ADD $0xc,%R8                                                                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    MOV %R10,-0xc(%R8)                                                                               | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV 0x8(%RBX),%ESI                                                                               | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV %ESI,-0x4(%R8)                                                                               | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    MOV %R8,-0x118(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    ADD $0xc,%RBX                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    CMP %RBX,%R15                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 40578e <_ZN12NeighborList5buildER6System+0x198e>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    MOV -0x1e4(%RBP),%R9D                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    CMP 0x8(%RBX),%R9D                                                                               | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.33 | 1       | 0.33              | scal (12.5%)
+    JNE 405520 <_ZN12NeighborList5buildER6System+0x1720>                                             | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    MOV -0x1a0(%RBP),%R8                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %R13,%R10                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    MOV (%RBX),%EDI                                                                                  | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    XOR %ECX,%ECX                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 0.17              | N/A
+    MOV 0x4(%RBX),%ESI                                                                               | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    SUB %R8,%R10                                                                                     | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    MOV %R10,%RAX                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    SUB %EDI,%ESI                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (12.5%)
+    SAR $0x2,%RAX                                                                                    | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    MOVSXD %ESI,%RSI                                                                                 | 1     | 0    | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0.33 | 0    | 1       | 0.33              | scal (12.5%)
+    MOV %RAX,%RDX                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    ADD %RSI,%RDX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    SETB %CL                                                                                         | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 1       | 0.50              | N/A
+    CMP %RDX,%RAX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JB 4073ec <_ZN12NeighborList5buildER6System+0x35ec>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    MOV -0x1a0(%RBP),%R9                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    TEST %RCX,%RCX                                                                                   | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 2       | 0.20              | scal (25.0%)
+    LEA (%R9,%RDX,4),%R8                                                                             |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    CMOVNE %R8,%R13                                                                                  | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 1       | 0.50              | N/A
+    MOV -0x1a0(%RBP),%RAX                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    ADD %R10,%RAX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    CMP %R13,%RAX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 405550 <_ZN12NeighborList5buildER6System+0x1750>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    LEA -0x4(%R13),%RSI                                                                              |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    MOV %RAX,%RDX                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    SUB %RAX,%RSI                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    MOV %RSI,%R9                                                                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    SHR $0x2,%R9                                                                                     | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    CMP $0x18,%RSI                                                                                   | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JBE 40769f <_ZN12NeighborList5buildER6System+0x389f>                                             | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    LEA 0x1(%R9),%R8                                                                                 |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    VMOVD %EDI,%XMM15                                                                                | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | scal (12.5%)
+    MOV %R8,%RCX                                                                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VPBROADCASTD %XMM15,%YMM0                                                                        | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | scal (12.5%)
+    SHR $0x3,%RCX                                                                                    | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    VPADDD 0x96cc(%RIP),%YMM0,%YMM7                                                                  | 1     | 0.33 | 0.33 | 0.33 | 0.33 | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.40              | vect (100.0%)
+    MOV %RCX,-0xf0(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    SAL $0x5,%RCX                                                                                    | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    LEA (%RAX,%RCX,1),%RSI                                                                           |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    SUB $0x20,%RCX                                                                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    SHR $0x5,%RCX                                                                                    | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    ADD $0x1,%RCX                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    AND $0x7,%ECX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1-2     | 0.20              | N/A
+    JE 405691 <_ZN12NeighborList5buildER6System+0x1891>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    CMP $0x1,%RCX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 405680 <_ZN12NeighborList5buildER6System+0x1880>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    CMP $0x2,%RCX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 405674 <_ZN12NeighborList5buildER6System+0x1874>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    CMP $0x3,%RCX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 405668 <_ZN12NeighborList5buildER6System+0x1868>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    CMP $0x4,%RCX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 40565c <_ZN12NeighborList5buildER6System+0x185c>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    CMP $0x5,%RCX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 405650 <_ZN12NeighborList5buildER6System+0x1850>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    CMP $0x6,%RCX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 405644 <_ZN12NeighborList5buildER6System+0x1844>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    VMOVDQU %YMM7,(%RAX)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    ADD $0x20,%RDX                                                                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VPADDD %YMM1,%YMM7,%YMM7                                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    VMOVDQU %YMM7,(%RDX)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VPADDD %YMM1,%YMM7,%YMM7                                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    ADD $0x20,%RDX                                                                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VMOVDQU %YMM7,(%RDX)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VPADDD %YMM1,%YMM7,%YMM7                                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    ADD $0x20,%RDX                                                                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VMOVDQU %YMM7,(%RDX)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VPADDD %YMM1,%YMM7,%YMM7                                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    ADD $0x20,%RDX                                                                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VMOVDQU %YMM7,(%RDX)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VPADDD %YMM1,%YMM7,%YMM7                                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    ADD $0x20,%RDX                                                                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VMOVDQU %YMM7,(%RDX)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VPADDD %YMM1,%YMM7,%YMM7                                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    ADD $0x20,%RDX                                                                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VMOVDQU %YMM7,(%RDX)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    ADD $0x20,%RDX                                                                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VPADDD %YMM1,%YMM7,%YMM7                                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    CMP %RDX,%RSI                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 4056ed <_ZN12NeighborList5buildER6System+0x18ed>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    MOV -0xf0(%RBP),%RCX                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %RSI,%RAX                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    SAL $0x3,%RCX                                                                                    | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    ADD %ECX,%EDI                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    CMP %R8,%RCX                                                                                     | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 405550 <_ZN12NeighborList5buildER6System+0x1750>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    SUB %RCX,%R9                                                                                     | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    CMP $0x2,%R9                                                                                     | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JBE 405757 <_ZN12NeighborList5buildER6System+0x1957>                                             | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    VMOVD %EDI,%XMM8                                                                                 | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | scal (12.5%)
+    MOV -0x1a0(%RBP),%R8                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    ADD $0x1,%R9                                                                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VPBROADCASTD %XMM8,%XMM9                                                                         | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 1                 | scal (12.5%)
+    MOV %R9,%RDX                                                                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VPADDD 0x9592(%RIP),%XMM9,%XMM5                                                                  | 1     | 0.33 | 0.33 | 0.33 | 0.33 | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | vect (50.0%)
+    LEA (%R8,%RCX,4),%RCX                                                                            |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    SHR $0x2,%RDX                                                                                    | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    VMOVDQU %XMM5,(%RCX,%R10,1)                                                                      | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (50.0%)
+    MOV %R9,%R10                                                                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    AND $-0x4,%R10                                                                                   | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1-2     | 0.20              | N/A
+    AND $0x3,%R9D                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1-2     | 0.20              | N/A
+    JE 405550 <_ZN12NeighborList5buildER6System+0x1750>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    SAL $0x4,%RDX                                                                                    | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    ADD %R10D,%EDI                                                                                   | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    ADD %RDX,%RAX                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    LEA 0x4(%RAX),%RSI                                                                               |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    MOV %EDI,(%RAX)                                                                                  | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    CMP %RSI,%R13                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    JE 405550 <_ZN12NeighborList5buildER6System+0x1750>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    LEA 0x8(%RAX),%RDX                                                                               |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    LEA 0x1(%RDI),%R9D                                                                               |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    CMP %RDX,%R13                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | scal (25.0%)
+    MOV %R9D,0x4(%RAX)                                                                               | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    JE 405550 <_ZN12NeighborList5buildER6System+0x1750>                                              | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    ADD $0xc,%RBX                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    LEA 0x2(%RDI),%EDI                                                                               |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    CMP %RBX,%R15                                                                                    | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    MOV %EDI,0x8(%RAX)                                                                               | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    JNE 40555d <_ZN12NeighborList5buildER6System+0x175d>                                             | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    MOV -0x118(%RBP),%RSI                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (25.0%)
+    MOV -0x1a0(%RBP),%RCX                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %R11D,-0xf0(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    LEA -0x50(%RBP),%RDI                                                                             |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    MOV -0xe8(%RBP),%R11D                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV -0x198(%RBP),%R10                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %R13,-0x60(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV -0x200(%RBP),%R13                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %RSI,-0x48(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %RSI,-0x40(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %RBX,%RSI                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | scal (25.0%)
+    MOV %R11D,-0x70(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    MOV %RCX,-0x68(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %R13,-0x58(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %R10,-0x50(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    VZEROUPPER                                                                                       | 2     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 1                 | vect (50.0%)
+    CALL 403d20 <_ZNSt6vectorIN12_GLOBAL__N_19AtomRangeESaIS1_EE17_M_realloc_appendIJRKS1_EEEvDpOT_> | 2     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0       | 1                 | N/A
+    MOV -0x70(%RBP),%R9D                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x68(%RBP),%RDX                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x58(%RBP),%RDI                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x50(%RBP),%R8                                                                              | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x48(%RBP),%RAX                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x40(%RBP),%RCX                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %R9D,-0xe8(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    VMOVDQA 0x89c1(%RIP),%YMM1                                                                       | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0-1     | 0.33              | vect (100.0%)
+    MOV -0xf0(%RBP),%R11D                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV %RDX,-0x1a0(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %RDI,-0x200(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV -0x60(%RBP),%R13                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %R8,-0x198(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %RAX,-0x118(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %RCX,-0x1b0(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    JMP 405550 <_ZN12NeighborList5buildER6System+0x1750>                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 2.08              | N/A
+    MOV -0x118(%RBP),%RDI                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x198(%RBP),%RAX                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %R11D,-0x108(%RBP)                                                                           | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    MOV -0x1b0(%RBP),%RDX                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0xe8(%RBP),%R11D                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV %R10,-0xf0(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %R13,-0x60(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV -0x1a0(%RBP),%R10                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x200(%RBP),%R13                                                                            | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %RDI,-0x48(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    LEA -0x68(%RBP),%RDI                                                                             |       |      |      |      |      |      |      |      |      |      |      |      |      |         |                   | N/A
+    MOV %R11D,-0x70(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    MOV %R10,-0x68(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %R13,-0x58(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %RAX,-0x50(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %RDX,-0x40(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    VZEROUPPER                                                                                       | 2     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 1                 | vect (50.0%)
+    CALL 4078a0 <_ZNSt6vectorIiSaIiEE17_M_default_appendEm>                                          | 2     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0       | 1                 | N/A
+    MOV -0x40(%RBP),%RDI                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x70(%RBP),%ESI                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV -0x68(%RBP),%RCX                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x58(%RBP),%R9                                                                              | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x50(%RBP),%R8                                                                              | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV -0x48(%RBP),%RAX                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %RDI,-0x1b0(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV -0xf0(%RBP),%R10                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    VMOVDQA 0x7867(%RIP),%YMM1                                                                       | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0-1     | 0.33              | vect (100.0%)
+    MOV %ESI,-0xe8(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (12.5%)
+    MOV -0x108(%RBP),%R11D                                                                           | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (12.5%)
+    MOV -0x60(%RBP),%R13                                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %RCX,-0x1a0(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %R9,-0x200(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV (%RBX),%EDI                                                                                  | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOV %R8,-0x198(%RBP)                                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    MOV %RAX,-0x118(%RBP)                                                                            | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 1       | 0.50              | scal (25.0%)
+    JMP 4055ae <_ZN12NeighborList5buildER6System+0x17ae>                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 2.08              | N/A
+    XOR %ECX,%ECX                                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 0.17              | N/A
+    JMP 405706 <_ZN12NeighborList5buildER6System+0x1906>                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 2.08              | N/A
+

@@ -1,0 +1,569 @@
+diff --git a/README.md b/README.md
+index 2b063eb..d1e1efa 100644
+--- a/README.md
++++ b/README.md
+@@ -43,11 +43,13 @@ demande environ 1 Go et une dizaine de secondes.
+ | `valider.sh` | validation |
+ 
+ Déroulement d'un pas (`simulate` dans `main.cpp`) : `advancePositions`, puis
+-`NeighborList::build` si le pas est multiple de K, puis `computeForces`, puis
+-`advanceVelocities`. Entre deux calculs de forces, la fin d'un pas
+-(`advanceVelocities`) et le début du suivant (`advancePositions`) sont faits en
+-un seul parcours des tableaux (`advanceVelocitiesThenPositions`), sauf après un
+-pas affiché, où les vitesses de fin de pas servent à l'affichage.
++`NeighborList::build` si le pas est multiple de K, puis le calcul des forces,
++puis `advanceVelocities`. Entre deux calculs de forces, la fin d'un pas
++(`advanceVelocities`) et le début du suivant (`advancePositions`) ne font pas de
++parcours à part : `computeForcesAndAdvance` les fait atome par atome, dès que la
++force de l'atome est complète, pendant le calcul des forces. Seuls les pas
++affichés (`computeForcesAndSums`) gardent les deux passes séparées, parce que
++l'affichage demande les vitesses de fin de pas.
+ 
+ ## Choix de conception
+ 
+@@ -77,10 +79,19 @@ plusieurs images d'un autre, ou des siennes.
+ **Énergie et viriel.** Une version de la boucle de forces (paramètre de patron
+ `withSums`) ne les calcule qu'aux pas affichés.
+ 
+-**Forces nulles à l'entrée.** `computeForces` ajoute les forces paire par paire
+-dans `f`, qu'elle attend nul : la remise à zéro est faite au passage par la
+-passe d'intégration qui lit `f` en dernier, et par `NeighborList::build`, qui se
+-sert de `f` comme espace de travail.
++**Forces nulles à l'entrée.** Le calcul des forces les ajoute paire par paire
++dans `f`, qu'il attend nul : la remise à zéro est faite au passage par celui qui
++lit `f` en dernier (`computeForcesAndAdvance`, ou `advancePositions` après un pas
++affiché), et par `NeighborList::build`, qui se sert de `f` comme espace de
++travail.
++
++**Intégration dans la boucle de forces.** Dans la liste intérieure, tout voisin
++j de l'atome i vérifie j > i (atomes triés par cellule, demi-voisinage tourné
++vers les cellules suivantes, paires à travers les bords à part). Les paires de
++bord étant calculées en premier, la force de i est complète à la fin de sa
++liste, et ni `f[i]` ni `x[i]` ne sont plus lus ensuite : `computeForcesAndAdvance`
++met alors à jour `v[i]` et `x[i]` et remet `f[i]` à zéro, avec les mêmes
++opérations que la passe d'intégration.
+ 
+ ## Version vectorielle (AVX2)
+ 
+@@ -98,23 +109,23 @@ calcul ; la non-régression teste les deux. Ce que cela impose aux données :
+   nulle et ne contribuent à rien.
+ - La boucle de forces parcourt un atome à la fois, sa liste par groupes de quatre
+   voisins, sans saut dépendant des données : la coupure et les places de
+-  complément sont des masques. `f[i]` reste dans un registre pendant la liste.
++  complément sont des masques. Les différences de positions sont transposées
++  en colonnes (x, y, z de quatre paires) ; la force sur i y est accumulée dans
++  trois registres pendant la liste, et sommée une fois par atome.
+ - La construction prépare une fois par cellule la liste des candidats de son
+   demi-voisinage, que chaque atome parcourt quatre par quatre (`findAmong`).
++  Pour une cellule dont le demi-voisinage est dans la boîte, les rangées de
++  cellules à explorer sont à une distance fixe dans la numérotation, calculée
++  une fois par construction : aucun calcul d'image.
+ 
+ Les arrondis diffèrent de la version scalaire (ordre des opérations, forme du
+ facteur de force) ; les résultats restent dans la tolérance de 10⁻⁶.
+ 
+-**Variante tolérante (`-DSOSIE_ELAGUE`).** Compilée avec `-DSOSIE_ELAGUE`, la
+-liste de voisins n'est construite qu'avec 80 % de la peau demandée : environ 6 %
+-des paires disparaissent, et celles qui entrent dans le rayon de coupure entre
+-deux constructions sont manquées. Le calcul n'est plus identique à l'origine
+-(écart < 1 % en non-régression, contrôlé physiquement), d'où l'option séparée,
+-désactivée par défaut.
+-
+-**Durées.** `t_force` couvre toutes les paires, y compris celles des bords.
+-`t_neigh` comprend le repliement des positions, le tri et la remise à zéro de
+-`f`. La remise à zéro de `f` après l'intégration est comptée dans `t_other`.
++**Durées.** `t_force` couvre toutes les paires, y compris celles des bords, et,
++aux pas non affichés, l'intégration faite dans la boucle de forces. `t_neigh`
++comprend le repliement des positions, le tri et la remise à zéro de `f`.
++`t_other` ne compte plus que l'intégration des pas affichés (et du premier
++demi-pas) et l'affichage.
+ `t_comm` vaut 0, la gestion des images n'étant pas séparée.
+ 
+ ## Choix faits là où la spécification laisse le champ libre
+diff --git a/src/force.cpp b/src/force.cpp
+index 49f9661..6058198 100644
+--- a/src/force.cpp
++++ b/src/force.cpp
+@@ -67,15 +67,39 @@ struct VectorConstants {
+           one(_mm256_set1_pd(1.0)) {}
+ };
+ 
+-// Facteurs de force des quatre paires de différences d0 … d3 (un Vec3 de 32
+-// octets chacune, 4e élément nul) : la force de la paire k est factor_k × d_k.
+-// Ajoute leurs énergies et viriels à energy et virial si withSums. Même calcul
+-// que addPair, à l'ordre des opérations près :
+-// - les différences sont transposées en (dx0 dx1 dx2 dx3), (dy …), (dz …) ;
++// Différences de quatre paires, en colonnes : x = (dx0 dx1 dx2 dx3), y, z.
++struct Columns {
++    __m256d x, y, z;
++};
++
++// Transpose quatre différences d0 … d3 (un Vec3 de 32 octets chacune, 4e
++// élément nul) en colonnes.
++inline Columns transpose(__m256d d0, __m256d d1, __m256d d2, __m256d d3) {
++    const __m256d t0 = _mm256_unpacklo_pd(d0, d1);  // dx0 dx1 | dz0 dz1
++    const __m256d t1 = _mm256_unpackhi_pd(d0, d1);  // dy0 dy1 | 0   0
++    const __m256d t2 = _mm256_unpacklo_pd(d2, d3);  // dx2 dx3 | dz2 dz3
++    const __m256d t3 = _mm256_unpackhi_pd(d2, d3);  // dy2 dy3 | 0   0
++    return {_mm256_permute2f128_pd(t0, t2, 0x20), _mm256_permute2f128_pd(t1, t3, 0x20),
++            _mm256_permute2f128_pd(t0, t2, 0x31)};
++}
++
++// Vec3 (sx, sy, sz, 0) des sommes des éléments de trois colonnes, sommés
++// (s0 + s1) + (s2 + s3).
++inline __m256d sumColumns(__m256d sx, __m256d sy, __m256d sz) {
++    const __m256d a = _mm256_hadd_pd(sx, sy);                     // x0+x1 y0+y1 | x2+x3 y2+y3
++    const __m256d b = _mm256_hadd_pd(sz, _mm256_setzero_pd());  // z0+z1 0     | z2+z3 0
++    return _mm256_add_pd(_mm256_permute2f128_pd(a, b, 0x20), _mm256_permute2f128_pd(a, b, 0x31));
++}
++
++// Facteurs de force de quatre paires de différences d (en colonnes) : la force
++// de la paire k est factor_k × d_k. Ajoute leurs énergies et viriels à energy et
++// virial si withSums. Même calcul que addPair, à l'ordre des opérations près :
+ // - le facteur est écrit avec w = σ²/r² (même division que 1/r²) :
+-//   q = (σ/r)⁶ = w³ et 48ε q (q − ½) / r² = q (c1 q − c2) w, avec c1 = 48ε/σ² et
++//   q = (σ/r)⁶ = w³ et 48ε q (q − ½) / r² = (c1 q − c2) w⁴, avec c1 = 48ε/σ² et
+ //   c2 = 24ε/σ² (deux multiplications et un fmsub de moins que la forme de
+-//   addPair, même valeur aux arrondis près) ;
++//   addPair, même valeur aux arrondis près) ; w⁴ = w² × w² est calculé en même
++//   temps que q = w² × w, ce qui raccourcit la chaîne de dépendances après la
++//   division (quatre opérations successives au lieu de cinq) ;
+ // - r² reçoit en plus tiny = σ²·2⁻⁶⁴ (dans la première fma, sans opération de
+ //   plus) : tiny est très inférieur à la précision de r² pour toute paire réelle
+ //   (r² ≥ 10⁻³ σ² s'en trouve changé au plus d'un arrondi), et pour une place de
+@@ -84,21 +108,13 @@ struct VectorConstants {
+ //   masque du facteur ; dans l'énergie et le viriel, les places r² ≤ tiny
+ //   (complément, ou paire à distance nulle) sont aussi masquées.
+ template <bool withSums>
+-inline __m256d pairFactors(const VectorConstants& c, __m256d d0, __m256d d1, __m256d d2, __m256d d3,
+-                           __m256d& energy, __m256d& virial) {
+-    const __m256d t0 = _mm256_unpacklo_pd(d0, d1);  // dx0 dx1 | dz0 dz1
+-    const __m256d t1 = _mm256_unpackhi_pd(d0, d1);  // dy0 dy1 | 0   0
+-    const __m256d t2 = _mm256_unpacklo_pd(d2, d3);  // dx2 dx3 | dz2 dz3
+-    const __m256d t3 = _mm256_unpackhi_pd(d2, d3);  // dy2 dy3 | 0   0
+-    const __m256d dx = _mm256_permute2f128_pd(t0, t2, 0x20);
+-    const __m256d dy = _mm256_permute2f128_pd(t1, t3, 0x20);
+-    const __m256d dz = _mm256_permute2f128_pd(t0, t2, 0x31);
+-
+-    const __m256d r2 = _mm256_fmadd_pd(dz, dz, _mm256_fmadd_pd(dy, dy, _mm256_fmadd_pd(dx, dx, c.tiny)));
++inline __m256d pairFactors(const VectorConstants& c, const Columns& d, __m256d& energy, __m256d& virial) {
++    const __m256d r2 = _mm256_fmadd_pd(d.z, d.z, _mm256_fmadd_pd(d.y, d.y, _mm256_fmadd_pd(d.x, d.x, c.tiny)));
+     const __m256d inside = _mm256_cmp_pd(r2, c.cutoffSquared, _CMP_LT_OQ);
+     const __m256d w = _mm256_div_pd(c.sigma2, r2);
+-    const __m256d q = _mm256_mul_pd(_mm256_mul_pd(w, w), w);
+-    const __m256d factor = _mm256_and_pd(inside, _mm256_mul_pd(_mm256_mul_pd(_mm256_fmsub_pd(c.c1, q, c.c2), q), w));
++    const __m256d w2 = _mm256_mul_pd(w, w);
++    const __m256d q = _mm256_mul_pd(w2, w);
++    const __m256d factor = _mm256_and_pd(inside, _mm256_mul_pd(_mm256_fmsub_pd(c.c1, q, c.c2), _mm256_mul_pd(w2, w2)));
+     if constexpr (withSums) {
+         const __m256d counted = _mm256_and_pd(inside, _mm256_cmp_pd(r2, c.tiny, _CMP_GT_OQ));
+         energy = _mm256_add_pd(energy, _mm256_and_pd(counted, _mm256_mul_pd(_mm256_mul_pd(c.energyScale, q),
+@@ -112,39 +128,52 @@ inline __m256d pairFactors(const VectorConstants& c, __m256d d0, __m256d d1, __m
+ // - la liste de chaque atome est complétée à un multiple de 4 (au moins 4) par
+ //   des places qui désignent l'atome lui-même (voir neighbor.cpp) : la liste
+ //   d'un atome se parcourt donc par groupes de quatre, sans reste ;
+-// - le parcours est imbriqué (un atome, puis ses groupes) pour garder f[i] dans
+-//   un registre pendant toute la liste de i : f[i] n'est lu qu'une fois et écrit
+-//   qu'une fois par atome, au lieu d'un aller-retour mémoire à chaque groupe.
++// - le parcours est imbriqué (un atome, puis ses groupes) pour garder la force
++//   sur i dans des registres pendant toute sa liste : f[i] n'est lu qu'une fois
++//   et écrit qu'une fois par atome, au lieu d'un aller-retour mémoire à chaque
++//   groupe.
+ //   L'ancien parcours en une seule boucle, qui repérait le changement d'atome
+ //   sans saut (`i += n == first[i + 1]`), avait un saut de boucle interne en
+ //   moins mais rechargeait et réécrivait f[i] à chaque groupe ; il était 1,6 %
+-//   plus lent sur le cas long et 3,9 % sur le cas du groupe (voir
+-//   docs/JOURNAL.md, tour 2, itération 1) ;
++//   plus lent sur le cas long et 3,9 % sur le cas du groupe (mesure du tour 2
++//   du relais, itération 1) ;
+ // - les quatre différences d_k = xi - x[j_k] sont calculées chacune d'un bloc
+-//   (un Vec3 = 32 octets, 4e élément nul), puis passées à pairFactors ;
++//   (un Vec3 = 32 octets, 4e élément nul), puis transposées pour pairFactors ;
+ // - la force du voisin k est factor_k × d_k : factor_k est recopié dans les quatre
+ //   éléments d'un registre (une permutation par voisin, au lieu des deux d'une
+ //   transposition inverse de (fx, fy, fz)), puis f[j_k] -= factor_k × d_k en une
+ //   seule opération (fnmadd). Les voisins d'un groupe sont distincts ; une place
+-//   de complément retranche 0 de f[i]. La somme des quatre forces est ajoutée à
+-//   f[i]. (Recopier factor_k en écrivant factor en mémoire puis en relisant
+-//   chaque élément, sans permutation, a été essayé : 1,8 fois plus lent, les
+-//   relectures attendent l'écriture ; voir docs/JOURNAL.md, tour 1, itération 10.)
+-template <bool withSums>
+-void interiorPairs(const LennardJones& lj, const NeighborList& list, const std::vector<Vec3>& positions,
+-                   std::vector<Vec3>& forces, PairSums& sums) {
+-    const Vec3* const x = positions.data();
+-    Vec3* const f = forces.data();
++//   de complément retranche 0 de f[i]. (Recopier factor_k en écrivant factor en
++//   mémoire puis en relisant chaque élément, sans permutation, a été essayé :
++//   1,8 fois plus lent, les relectures attendent l'écriture ; mesure du tour 1
++//   du relais, itération 10.)
++// - la force sur i est accumulée en colonnes, avec les différences transposées
++//   déjà calculées : fix += factor × dx, de même pour y et z (trois fma par
++//   groupe, au lieu des deux mul, deux fma et deux add qui sommaient les quatre
++//   forces en lignes) ; les trois colonnes sont sommées une fois par atome, en
++//   fin de liste, et ajoutées à f[i] ;
++// - si advance (computeForcesAndAdvance), l'atome i est intégré dès la fin de sa
++//   liste : sa force est alors complète, puisque les paires de bord ont été
++//   calculées avant et que les atomes suivants n'ont que des voisins j > i (voir
++//   neighbor.hpp) ; pour la même raison, x[i] n'est plus lu par aucune paire et
++//   peut être avancé. Mêmes opérations, dans le même ordre, que la passe
++//   d'intégration de main.cpp (deux fma pour v, une pour x).
++template <bool withSums, bool advance>
++void interiorPairs(const LennardJones& lj, const NeighborList& list, System& system, double dt, PairSums& sums) {
++    Vec3* const x = system.x.data();  // écrit seulement si advance, et seulement x[i] après sa liste
++    Vec3* const v = system.v.data();
++    Vec3* const f = system.f.data();
+     const std::size_t* const first = list.first.data();
+     const int* const neighbors = list.neighbors.data();
+     const VectorConstants c(lj);
++    const __m256d halfStep = _mm256_set1_pd(0.5 * dt), step = _mm256_set1_pd(dt);
+     __m256d energy = _mm256_setzero_pd(), virial = _mm256_setzero_pd();
+ 
+-    // Un atome à la fois : f[i] reste dans un registre pendant toute sa liste.
+-    const std::size_t atoms = positions.size();
++    // Un atome à la fois : la force sur i reste dans des registres pendant toute sa liste.
++    const std::size_t atoms = system.x.size();
+     for (std::size_t i = 0; i < atoms; ++i) {
+-        __m256d fi = _mm256_load_pd(&f[i].x);
+         const __m256d xi = _mm256_load_pd(&x[i].x);
++        __m256d fix = _mm256_setzero_pd(), fiy = fix, fiz = fix;
+         for (std::size_t n = first[i]; n < first[i + 1]; n += 4) {
+             const std::size_t j0 = neighbors[n], j1 = neighbors[n + 1], j2 = neighbors[n + 2], j3 = neighbors[n + 3];
+ 
+@@ -152,7 +181,11 @@ void interiorPairs(const LennardJones& lj, const NeighborList& list, const std::
+             const __m256d d1 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j1].x));
+             const __m256d d2 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j2].x));
+             const __m256d d3 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j3].x));
+-            const __m256d factor = pairFactors<withSums>(c, d0, d1, d2, d3, energy, virial);
++            const Columns d = transpose(d0, d1, d2, d3);
++            const __m256d factor = pairFactors<withSums>(c, d, energy, virial);
++            fix = _mm256_fmadd_pd(factor, d.x, fix);
++            fiy = _mm256_fmadd_pd(factor, d.y, fiy);
++            fiz = _mm256_fmadd_pd(factor, d.z, fiz);
+ 
+             const __m256d b0 = _mm256_permute4x64_pd(factor, 0x00), b1 = _mm256_permute4x64_pd(factor, 0x55);
+             const __m256d b2 = _mm256_permute4x64_pd(factor, 0xAA), b3 = _mm256_permute4x64_pd(factor, 0xFF);
+@@ -164,11 +197,18 @@ void interiorPairs(const LennardJones& lj, const NeighborList& list, const std::
+             _mm256_store_pd(f2, _mm256_fnmadd_pd(b2, d2, _mm256_load_pd(f2)));
+             double* const f3 = &f[j3].x;
+             _mm256_store_pd(f3, _mm256_fnmadd_pd(b3, d3, _mm256_load_pd(f3)));
+-            const __m256d g01 = _mm256_fmadd_pd(b1, d1, _mm256_mul_pd(b0, d0));
+-            const __m256d g23 = _mm256_fmadd_pd(b3, d3, _mm256_mul_pd(b2, d2));
+-            fi = _mm256_add_pd(fi, _mm256_add_pd(g01, g23));
+         }
+-        _mm256_store_pd(&f[i].x, fi);
++        const __m256d fi = _mm256_add_pd(_mm256_load_pd(&f[i].x), sumColumns(fix, fiy, fiz));
++        if constexpr (advance) {
++            __m256d vi = _mm256_load_pd(&v[i].x);
++            vi = _mm256_fmadd_pd(halfStep, fi, vi);  // fin du pas : v += dt/2 f
++            vi = _mm256_fmadd_pd(halfStep, fi, vi);  // début du suivant : v += dt/2 f
++            _mm256_store_pd(&v[i].x, vi);
++            _mm256_store_pd(&x[i].x, _mm256_fmadd_pd(step, vi, xi));  // x += dt v
++            _mm256_store_pd(&f[i].x, _mm256_setzero_pd());            // f nul pour le pas suivant
++        } else {
++            _mm256_store_pd(&f[i].x, fi);
++        }
+     }
+     if constexpr (withSums) {
+         sums.energy += sum4(energy);
+@@ -208,7 +248,7 @@ void boundaryPairs(const LennardJones& lj, const NeighborList& list, const std::
+     for (std::size_t n = 0; n < total; n += 4) {
+         const ImagePair* const p = pairs + n;
+         const __m256d d0 = difference(p[0]), d1 = difference(p[1]), d2 = difference(p[2]), d3 = difference(p[3]);
+-        const __m256d factor = pairFactors<withSums>(c, d0, d1, d2, d3, energy, virial);
++        const __m256d factor = pairFactors<withSums>(c, transpose(d0, d1, d2, d3), energy, virial);
+         applyPair(&f[p[0].i].x, &f[p[0].j].x, _mm256_permute4x64_pd(factor, 0x00), d0);
+         applyPair(&f[p[1].i].x, &f[p[1].j].x, _mm256_permute4x64_pd(factor, 0x55), d1);
+         applyPair(&f[p[2].i].x, &f[p[2].j].x, _mm256_permute4x64_pd(factor, 0xAA), d2);
+@@ -222,11 +262,14 @@ void boundaryPairs(const LennardJones& lj, const NeighborList& list, const std::
+ 
+ #else
+ 
+-// Paires intérieures, version portable.
+-template <bool withSums>
+-void interiorPairs(const LennardJones& lj, const NeighborList& list, const std::vector<Vec3>& x,
+-                   std::vector<Vec3>& f, PairSums& sums) {
+-    for (int i = 0; i < static_cast<int>(x.size()); ++i) {
++// Paires intérieures, version portable. Si advance, l'atome i est intégré dès la
++// fin de sa liste (voir la version AVX2).
++template <bool withSums, bool advance>
++void interiorPairs(const LennardJones& lj, const NeighborList& list, System& system, double dt, PairSums& sums) {
++    std::vector<Vec3>& x = system.x;
++    std::vector<Vec3>& v = system.v;
++    std::vector<Vec3>& f = system.f;
++    for (int i = 0; i < system.size(); ++i) {
+         const Vec3 xi = x[i];
+         Vec3 fi;
+         for (std::size_t n = list.first[i]; n < list.first[i + 1]; ++n) {
+@@ -234,6 +277,12 @@ void interiorPairs(const LennardJones& lj, const NeighborList& list, const std::
+             addPair<withSums>(lj, xi - x[j], fi, f[j], sums);
+         }
+         f[i] += fi;
++        if constexpr (advance) {
++            v[i] += (0.5 * dt) * f[i];
++            v[i] += (0.5 * dt) * f[i];
++            x[i] += dt * v[i];
++            f[i] = Vec3{};
++        }
+     }
+ }
+ 
+@@ -249,25 +298,25 @@ void boundaryPairs(const LennardJones& lj, const NeighborList& list, const std::
+ 
+ #endif
+ 
+-template <bool withSums>
+-PairSums compute(System& system, const NeighborList& list, const LennardJones& potential) {
++template <bool withSums, bool advance>
++PairSums compute(System& system, const NeighborList& list, const LennardJones& potential, double dt) {
+     const LennardJones lj = potential;
+-    const std::vector<Vec3>& x = system.x;
+-    std::vector<Vec3>& f = system.f;
+     PairSums sums;
+ 
+-    // f est nul à l'entrée (voir force.hpp)
+-    interiorPairs<withSums>(lj, list, x, f, sums);  // liste CSR
+-    boundaryPairs<withSums>(lj, list, x, f, sums);  // paires à travers les bords périodiques
++    // f est nul à l'entrée (voir force.hpp). Les paires à travers les bords sont
++    // calculées d'abord : la force d'un atome est ainsi complète dès que la boucle
++    // intérieure a parcouru sa liste, ce que demande advance.
++    boundaryPairs<withSums>(lj, list, system.x, system.f, sums);  // paires à travers les bords périodiques
++    interiorPairs<withSums, advance>(lj, list, system, dt, sums);  // liste CSR
+     return sums;
+ }
+ 
+ }  // namespace
+ 
+-void computeForces(System& system, const NeighborList& list, const LennardJones& potential) {
+-    compute<false>(system, list, potential);
++PairSums computeForcesAndSums(System& system, const NeighborList& list, const LennardJones& potential) {
++    return compute<true, false>(system, list, potential, 0.0);
+ }
+ 
+-PairSums computeForcesAndSums(System& system, const NeighborList& list, const LennardJones& potential) {
+-    return compute<true>(system, list, potential);
++void computeForcesAndAdvance(System& system, const NeighborList& list, const LennardJones& potential, double dt) {
++    compute<false, true>(system, list, potential, dt);
+ }
+diff --git a/src/force.hpp b/src/force.hpp
+index 89d2fea..3701afc 100644
+--- a/src/force.hpp
++++ b/src/force.hpp
+@@ -20,10 +20,17 @@ struct PairSums {
+ };
+ 
+ // Calcule system.f, qui doit être nul à l'entrée : les forces y sont ajoutées
+-// paire par paire. La remise à zéro est faite par celui qui lit f en dernier
+-// (l'intégration dans main.cpp) ou qui l'écrase (NeighborList::build), pour
+-// éviter un parcours de plus du tableau.
+-void computeForces(System& system, const NeighborList& list, const LennardJones& potential);
+-
+-// Idem, et renvoie l'énergie potentielle et le viriel.
++// paire par paire. Renvoie l'énergie potentielle et le viriel. La remise à zéro
++// de f est faite par celui qui le lit en dernier (l'intégration dans main.cpp,
++// ou computeForcesAndAdvance) ou qui l'écrase (NeighborList::build), pour éviter
++// un parcours de plus du tableau.
+ PairSums computeForcesAndSums(System& system, const NeighborList& list, const LennardJones& potential);
++
++// Pas non affichés : calcule les forces (f nul à l'entrée, comme ci-dessus), et,
++// pour chaque atome dès que sa force est complète, termine le pas en cours et
++// commence le suivant (Verlet vitesse) :
++//   v += dt/2 f ; v += dt/2 f ; x += dt v ; f = 0.
++// Ce sont les opérations de la passe d'intégration, faites atome par atome
++// pendant que ses données sont dans le cache, au lieu d'une passe de plus sur
++// x, v et f (voir force.cpp, interiorPairs). Au retour, f est nul.
++void computeForcesAndAdvance(System& system, const NeighborList& list, const LennardJones& potential, double dt);
+diff --git a/src/main.cpp b/src/main.cpp
+index d7f47cf..15ad6ba 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -23,7 +23,7 @@ struct Timings {
+ 
+ // Première moitié d'un pas : demi-mise à jour des vitesses, puis positions.
+ // C'est la dernière lecture des forces avant leur nouveau calcul : elles sont
+-// remises à zéro au passage (computeForces les attend nulles).
++// remises à zéro au passage (le calcul des forces les attend nulles).
+ void advancePositions(System& system, double dt) {
+     for (int i = 0; i < system.size(); ++i) {
+         system.v[i] += (0.5 * dt) * system.f[i];
+@@ -37,18 +37,6 @@ void advanceVelocities(System& system, double dt) {
+     for (int i = 0; i < system.size(); ++i) system.v[i] += (0.5 * dt) * system.f[i];
+ }
+ 
+-// Seconde moitié d'un pas puis première moitié du suivant, en un seul parcours
+-// des tableaux (au lieu de deux) : mêmes opérations, atome par atome. Les forces
+-// sont remises à zéro comme dans advancePositions.
+-void advanceVelocitiesThenPositions(System& system, double dt) {
+-    for (int i = 0; i < system.size(); ++i) {
+-        system.v[i] += (0.5 * dt) * system.f[i];
+-        system.v[i] += (0.5 * dt) * system.f[i];
+-        system.x[i] += dt * system.v[i];
+-        system.f[i] = Vec3{};
+-    }
+-}
+-
+ void printState(int step, const System& system, const PairSums& sums, double time) {
+     const double sumV2 = sumVelocitySquared(system);
+     const double temperature = sumV2 / system.degreesOfFreedom();
+@@ -85,21 +73,22 @@ Timings simulate(System& system, NeighborList& list, const LennardJones& potenti
+             timings.neighbor += now() - before;
+         }
+ 
++        // Pas non affiché : les forces, puis, atome par atome, la fin de ce pas et
++        // la première moitié du suivant (computeForcesAndAdvance). Pas affiché :
++        // l'affichage demande l'énergie, le viriel et les vitesses à la fin du pas.
+         const bool print = isPrintStep(step, p);
+         PairSums sums;
+         const double before = now();
+         if (print)
+             sums = computeForcesAndSums(system, list, potential);
+         else
+-            computeForces(system, list, potential);
++            computeForcesAndAdvance(system, list, potential, p.dt);
+         timings.force += now() - before;
+ 
+-        if (print) {  // l'affichage demande les vitesses à la fin du pas
++        if (print) {
+             advanceVelocities(system, p.dt);
+             printState(step, system, sums, now() - start);
+             if (step < p.steps) advancePositions(system, p.dt);
+-        } else {
+-            advanceVelocitiesThenPositions(system, p.dt);
+         }
+     }
+     timings.total = now() - start;
+diff --git a/src/neighbor.cpp b/src/neighbor.cpp
+index ba10e6b..a868d2a 100644
+--- a/src/neighbor.cpp
++++ b/src/neighbor.cpp
+@@ -60,6 +60,11 @@ struct AtomRange {
+     int image;
+ };
+ 
++// Cellules cell + begin à cell + end - 1, relativement à une cellule cell.
++struct CellSpan {
++    int begin, end;
++};
++
+ struct Grid {
+     GridAxis ax, ay, az;
+     std::vector<int> cellStart;  // atomes de la cellule c : cellStart[c] à cellStart[c + 1] - 1
+@@ -91,6 +96,26 @@ struct Grid {
+         return shifts;
+     }
+ 
++    // Vrai si le demi-voisinage de la cellule (cx, cy, cz) est entièrement dans la
++    // boîte : chacune de ses rangées est alors un seul intervalle sans décalage
++    // périodique, à une distance fixe de la cellule dans la numérotation (innerRows).
++    bool isInner(int cx, int cy, int cz) const {
++        return cx >= ax.reach && cx + ax.reach < ax.cells && cy >= ay.reach && cy + ay.reach < ay.cells &&
++               cz + az.reach < az.cells;
++    }
++
++    // Rangées du demi-voisinage d'une cellule intérieure, dans l'ordre de
++    // halfStencil : cellules d'indice cell + begin à cell + end - 1.
++    std::vector<CellSpan> innerRows() const {
++        std::vector<CellSpan> rows;
++        for (int dz = 0; dz <= az.reach; ++dz)
++            for (int dy = (dz == 0 ? 0 : -ay.reach); dy <= ay.reach; ++dy) {
++                const int row = (dz * ay.cells + dy) * ax.cells;
++                rows.push_back({row + ((dz == 0 && dy == 0) ? 0 : -ax.reach), row + ax.reach + 1});
++            }
++        return rows;
++    }
++
+     // Demi-voisinage de la cellule (cx, cy, cz) : elle-même, puis les cellules
+     // dont le décalage (dz, dy, dx) est positif dans l'ordre lexicographique.
+     // Des deux cellules d'une paire, une seule voit l'autre dans ce demi-voisinage.
+@@ -261,14 +286,44 @@ struct CellNeighborhood {
+                 images.push_back(range);
+                 continue;
+             }
+-            const int length = range.end - range.begin;
+-            for (int k = 0; k < length; k += 8)
+-                for (int l = 0; l < 8; ++l) out[k + l] = range.begin + k + l;
+-            out += length;
++            out = writeRange(out, range.begin, range.end);
+         }
+         size = static_cast<int>(out - interior.data());
+         out[0] = out[1] = out[2] = 0;  // remplace le débordement : indices lus, valides
+     }
++
++    // Idem pour une cellule intérieure (Grid::isInner), sans passer par
++    // halfStencil : mêmes intervalles, dans le même ordre, aucun décalage.
++    void prepareInner(const Grid& grid, int cell, const std::vector<CellSpan>& rows) {
++        const int* const start = grid.cellStart.data() + cell;
++        cellBegin = start[0];
++        candidates = 0;
++        for (const CellSpan& row : rows) candidates += start[row.end] - start[row.begin];
++        if (interior.size() < candidates + 8) interior.resize(candidates + 8);
++
++        images.clear();
++        int* out = interior.data();
++        for (const CellSpan& row : rows) out = writeRange(out, start[row.begin], start[row.end]);
++        size = static_cast<int>(out - interior.data());
++        out[0] = out[1] = out[2] = 0;  // remplace le débordement : indices lus, valides
++    }
++
++private:
++    // Écrit begin … end - 1 à partir de out, par blocs de 8 (boucle de longueur
++    // fixe, qui déborde d'au plus 7 places) ; renvoie out + end - begin.
++    static int* writeRange(int* out, int begin, int end) {
++#if defined(__AVX2__) && defined(__FMA__)
++        __m256i indices = _mm256_add_epi32(_mm256_set1_epi32(begin), _mm256_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7));
++        for (int k = 0; k < end - begin; k += 8) {
++            _mm256_storeu_si256(reinterpret_cast<__m256i*>(out + k), indices);
++            indices = _mm256_add_epi32(indices, _mm256_set1_epi32(8));
++        }
++#else
++        for (int k = 0; k < end - begin; k += 8)
++            for (int l = 0; l < 8; ++l) out[k + l] = begin + k + l;
++#endif
++        return out + (end - begin);
++    }
+ };
+ 
+ // Ajoute à la liste les paires de l'atome i, qui appartient à la cellule dont le
+@@ -310,17 +365,22 @@ void NeighborList::build(System& system) {
+     reservePairs(*this, system);
+     first.resize(system.size() + 1);
+ 
++    const std::vector<CellSpan> innerRows = grid.innerRows();
+     std::vector<AtomRange> ranges;
+     CellNeighborhood hood;
+     std::vector<int> found;
+     for (int cz = 0; cz < grid.az.cells; ++cz)
+         for (int cy = 0; cy < grid.ay.cells; ++cy)
+             for (int cx = 0; cx < grid.ax.cells; ++cx) {
+-                grid.halfStencil(cx, cy, cz, ranges);
+-                hood.prepare(ranges, grid.noImage());
++                const int cell = grid.cellIndex(cx, cy, cz);
++                if (grid.isInner(cx, cy, cz)) {
++                    hood.prepareInner(grid, cell, innerRows);
++                } else {
++                    grid.halfStencil(cx, cy, cz, ranges);
++                    hood.prepare(ranges, grid.noImage());
++                }
+                 found.resize(std::max(found.size(), hood.candidates + 3));
+ 
+-                const int cell = grid.cellIndex(cx, cy, cz);
+                 for (int i = grid.cellStart[cell]; i < grid.cellStart[cell + 1]; ++i)
+                     addPairsOfAtom(*this, system, i, hood, found);
+             }
+diff --git a/src/neighbor.hpp b/src/neighbor.hpp
+index 9ead55c..74513ac 100644
+--- a/src/neighbor.hpp
++++ b/src/neighbor.hpp
+@@ -7,6 +7,13 @@
+ // liste à part, avec le décalage périodique retenu à la construction ; cette liste
+ // est complétée à un multiple de 4 par des paires (0, 0, image nulle), à distance
+ // nulle, dont la force est ignorée (force.cpp la calcule par groupes de quatre).
++//
++// Propriété dont dépend computeForcesAndAdvance (force.cpp) : tout voisin j de
++// la liste intérieure de l'atome i vérifie j > i (hors places de complément,
++// j = i). Les atomes sont rangés par cellule, le demi-voisinage d'une cellule ne
++// contient que des cellules d'indice supérieur ou la cellule elle-même (à partir
++// de i + 1), et toute paire qui passe par une image périodique va dans
++// imagePairs (neighbor.cpp : halfStencil, innerRows et addPairsOfAtom).
+ #pragma once
+ 
+ #include "system.hpp"

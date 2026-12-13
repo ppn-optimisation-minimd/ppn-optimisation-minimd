@@ -1,0 +1,57 @@
+
+6c03383 Sun Dec 13 11:05:06 2026 +0100
+[stricte] Relecture : commentaire de la boucle et variante tolérante documentée
+force.cpp : le commentaire de interiorPairs décrit le parcours imbriqué et
+chiffre l'ancien parcours (1,6 % plus lent sur le cas long, 3,9 % sur le
+cas du groupe). README : boucle imbriquée, f[i] dans un registre, et la
+variante -DSOSIE_ELAGUE (80 % de la peau, approximations et précautions).
+Pas de changement de calcul ; non-régression stricte (34 cas, écart 0).
+
+
+ README.md     | 13 ++++++++++---
+ src/force.cpp |  5 +++--
+ 2 files changed, 13 insertions(+), 5 deletions(-)
+
+0a4345c Sun Dec 13 10:25:48 2026 +0100
+[tolérante] -DSOSIE_ELAGUE : peau de la liste réduite à 80 %
+Variante activée seulement par -DSOSIE_ELAGUE (désactivée par défaut,
+chemin strict inchangé) : la liste de voisins est construite avec
+p.cutoff + 0,8*p.skin au lieu de p.cutoff + p.skin, ce qui retire ~6 %
+des paires de la liste. Les paires qui entrent dans le rayon de coupure
+entre deux constructions sont manquées jusqu'à la suivante.
+
+Non-régression tolérante (1e-2) : 34 cas, écart max 5,0e-3 (P).
+Contrôle physique -s 20 -n 2000 (32 000 atomes, moyennes pas 1000-2000,
+blocs de 100) : T, U, P à 0,4 écart-type combiné au plus de l'origine ;
+énergie totale à 0,03 % près, dérive comparable.
+
+Gain mesuré (CPU 6, médianes de 5) par rapport à la version stricte :
+cas long 11,096 -> 10,815 s (-2,5 %), t_force -3,0 %, t_neigh -1,7 % ;
+cas du groupe 3,624 -> 3,601 s (-0,6 %, non concluant).
+
+Indice : le calcul de trafic et la part des paires hors coupure dans la
+liste (29 % au pas de construction) ; CQA ne voit pas la liste.
+
+
+ src/main.cpp | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+f7a0ca1 Sun Dec 13 10:20:06 2026 +0100
+[stricte] Boucle de forces imbriquée : f[i] gardé dans un registre
+La boucle parcourt maintenant un atome à la fois (boucle interne sur ses
+groupes de 4 voisins) et garde f[i] dans un registre pendant toute la
+liste : un chargement et un magasin de f[i] par atome au lieu d'un
+aller-retour mémoire par groupe. xi est chargé une fois par atome.
+
+Gain mesuré (CPU 6, médianes de 5, options du groupe, même série) :
+t_total cas du groupe 3,762 -> 3,617 s (-3,9 %), t_force -4,7 % ; cas
+long 11,262 -> 11,086 s (-1,6 %), t_force -2,1 %. Non-régression stricte :
+34 cas, écart 0.
+
+Indice : analyse des ports CQA/llvm-mca (CQA boucle 21 : 68 uops dont un
+chargement et un magasin de f[i] par groupe ; 12,83 cycles) et compteurs
+perf (backend/core-bound 34 %, mémoire 19 %).
+
+
+ src/force.cpp | 69 ++++++++++++++++++++++++++++++++---------------------------
+ 1 file changed, 37 insertions(+), 32 deletions(-)

@@ -1,0 +1,21 @@
+# perf stat, it04 (boucle unique), CPU 6
+== it04 -s 100 -n 20
+1 1 20 4000000 5.016709 3.677353 0.936174 0.000000 0.403182 15946709.213784 15946709.213784 PERF_SUMMARY 0.000000
+    34 383 506 533      cpu_core/cycles/                                                      
+   103 590 224 062      cpu_core/instructions/                                                
+     2 909 681 783      cpu_core/branches/                                                    
+        63 416 326      cpu_core/branch-misses/                                               
+       637 358 407      cpu_core/L1-dcache-load-misses/                                       
+        54 418 483      cpu_core/LLC-load-misses/                                             
+       6,524122157 seconds time elapsed
+       6,252183000 seconds user
+== it04 -s 100 -n 60
+1 1 60 4000000 15.124837 11.065864 2.844358 0.000000 1.214615 15867939.750573 15867939.750573 PERF_SUMMARY 0.000000
+    87 709 737 060      cpu_core/cycles/                                                      
+   270 453 857 031      cpu_core/instructions/                                                
+     6 366 242 753      cpu_core/branches/                                                    
+       185 778 817      cpu_core/branch-misses/                                               
+     1 830 241 795      cpu_core/L1-dcache-load-misses/                                       
+       155 319 709      cpu_core/LLC-load-misses/                                             
+      16,637831285 seconds time elapsed
+      16,333677000 seconds user

@@ -1,0 +1,228 @@
+==================== CQA 25 (recu_25_text.json) ====================
+[en-tête] The loop is defined in:
+ - /usr/lib/gcc/x86_64-redhat-linux/16/include/fmaintrin.h:49,97,145
+ - /usr/lib/gcc/x86_64-redhat-linux/16/include/avxintrin.h:127,152,221,298,346,371,634,819,1028,1034
+ - ~/sosieMD/travail/recu/src/force.cpp:148-165
+ - /usr/lib/gcc/x86_64-redhat-linux/16/include/avx2intrin.h:1054
+
+
+[en-tête] The related source loop is not unrolled or unrolled with no peel/tail loop.
+[nombre de chemins] 1
+[moyenne des chemins/header] 40% of peak computational performance is used (9.75 out of 24.00 FLOP per cycle (GFLOPS @ 1GHz))
+[moyenne des chemins/gain] Vectorization
+  <txt>
+    Your loop is highly vectorized.
+    92% of vector register length is used (average across all SSE/AVX instructions).
+    By fully vectorizing your loop, you can lower the cost of an iteration from 16.00 to 14.50 cycles (1.10x speedup).
+  <details>
+    98% of SSE/AVX instructions are used in vector version (process two or more data elements in vector registers):
+     - 95% of SSE/AVX instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+    Since your execution units are vector units, only a fully vectorized loop can use their full power.
+  <workaround>
+     - Recompile with march=alderlake.
+    CQA target is Raptor Lake but compiler target is 
+     - Use vector aligned instructions:
+      1) align your arrays on 32 bytes boundaries: replace { void *p = malloc (size); } with { void *p; posix_memalign (&p, 32, size); }.
+      2) inform your compiler that your arrays are vector aligned: if array 'foo' is 32 bytes-aligned, define a pointer 'p_foo' as __builtin_assume_aligned (foo, 32) and use it instead of 'foo' in the loop.
+[moyenne des chemins/gain] Execution units bottlenecks
+  <txt>
+    Performance is limited by execution of FP multiply or FMA (fused multiply-add) operations (the FP multiply/FMA unit is a bottleneck).
+  <workaround>
+    Reduce the number of FP multiply/FMA instructions
+[moyenne des chemins/potential] FMA
+  <txt>
+    Detected 40 FMA (fused multiply-add) operations.
+    Presence of both ADD/SUB and MUL operations.
+  <workaround>
+    Try to change order in which elements are evaluated (using parentheses) in arithmetic expressions containing both ADD/SUB and MUL operations to enable your compiler to generate FMA instructions wherever possible.
+    Estimated speedup by perfect pairing: 1.23x.
+    For instance a + b*c is a valid FMA (MUL then ADD).
+    However (a+b)* c cannot be translated into an FMA (ADD then MUL).
+[moyenne des chemins/hint] Slow data structures access
+  <txt>
+    Detected data structures (typically arrays) that cannot be efficiently read/written
+  <details>
+     - Constant unknown stride: 4 occurrence(s)
+    Non-unit stride (uncontiguous) accesses are not efficiently using data caches
+  <workaround>
+     - Try to reorganize arrays of structures to structures of arrays
+     - Consider to permute loops (see vectorization gain report)
+[moyenne des chemins/hint] Vector unaligned load/store instructions
+  <txt>
+    Detected 2 suboptimal vector unaligned load/store instructions.
+  <details>
+     - VINSERTF128: 2 occurrences<<list_path_1_vec_align_1>>
+  <workaround>
+     - Recompile with march=alderlake.
+    CQA target is Raptor Lake but compiler target is 
+     - Use vector aligned instructions:
+      1) align your arrays on 32 bytes boundaries: replace { void *p = malloc (size); } with { void *p; posix_memalign (&p, 32, size); }.
+      2) inform your compiler that your arrays are vector aligned: if array 'foo' is 32 bytes-aligned, define a pointer 'p_foo' as __builtin_assume_aligned (foo, 32) and use it instead of 'foo' in the loop.
+    <<image_vec_align>>
+[moyenne des chemins/hint] Type of elements and instruction set
+  <txt>
+    31 AVX instructions are processing arithmetic or math operations on double precision FP elements in vector mode (four at a time).
+[moyenne des chemins/hint] Matching between your loop (in the source code) and the binary loop
+  <txt>
+    The binary loop is composed of 156 FP arithmetical operations:
+     - 76: addition or subtraction (40 inside FMA instructions)
+     - 76: multiply (40 inside FMA instructions)
+     - 4: divide
+    The binary loop is loading 408 bytes (51 double precision FP elements).
+    The binary loop is storing 128 bytes (16 double precision FP elements).
+[moyenne des chemins/hint] Arithmetic intensity
+  <txt>
+    Arithmetic intensity is 0.29 FP operations per loaded or stored byte.
+[moyenne des chemins/expert] General properties
+  <txt>
+    nb instructions    : 70
+    nb uops            : 70
+    loop length        : 329
+    used x86 registers : 10
+    used mmx registers : 0
+    used xmm registers : 3
+    used ymm registers : 16
+    used zmm registers : 0
+    nb stack references: 3
+    ADD-SUB / MUL ratio: 1.00
+[moyenne des chemins/expert] Front-end
+  <txt>
+    MACRO FUSION NOT POSSIBLE
+    FIT IN UOP CACHE
+    micro-operation queue: 12.33 cycles
+    front end            : 12.33 cycles
+[moyenne des chemins/expert] Back-end
+  <txt>
+           | P0    | P1    | P2   | P3   | P4   | P5    | P6   | P7   | P8   | P9   | P10  | P11
+    ---------------------------------------------------------------------------------------------
+    uops   | 16.00 | 15.67 | 5.67 | 5.67 | 2.00 | 15.83 | 4.30 | 2.00 | 2.00 | 2.00 | 4.20 | 5.67
+    cycles | 16.00 | 15.67 | 5.67 | 5.67 | 2.00 | 15.83 | 4.30 | 2.00 | 2.00 | 2.00 | 4.20 | 5.67
+    
+    Execution ports to units layout:
+     - P0 (256 bits): VPU, BRU, ALU, DIV/SQRT
+     - P1 (256 bits): ALU, VPU
+     - P2 (512 bits): load
+     - P3 (512 bits): load
+     - P4 (512 bits): store data
+     - P5 (512 bits): ALU, VPU
+     - P6: ALU, BRU
+     - P7: store address
+     - P8: store address
+     - P9 (512 bits): store data
+     - P10: ALU
+     - P11 (512 bits): load
+    
+    Cycles executing div or sqrt instructions: 8.00
+    Longest recurrence chain latency (RecMII): 3.00
+[moyenne des chemins/expert] Cycles summary
+  <txt>
+    Front-end : 12.33
+    Dispatch  : 16.00
+    DIV/SQRT  : 8.00
+    Data deps.: 3.00
+    Overall L1: 16.00
+[moyenne des chemins/expert] Vectorization ratios
+  <txt>
+    all     : 98%
+    load    : 100%
+    store   : 100%
+    mul     : 100%
+    add-sub : 100%
+    fma     : 100%
+    div/sqrt: 100%
+    other   : 95%
+[moyenne des chemins/expert] Vector efficiency ratios
+  <txt>
+    all     : 92%
+    load    : 100%
+    store   : 100%
+    mul     : 100%
+    add-sub : 100%
+    fma     : 100%
+    div/sqrt: 100%
+    other   : 79%
+[moyenne des chemins/expert] Cycles and memory resources usage
+  <txt>
+    Assuming all data fit into the L1 cache, each iteration of the binary loop takes 16.00 cycles. At this rate:
+     - 13% of peak load performance is reached (25.50 out of 192.00 bytes loaded per cycle (GB/s @ 1GHz))
+     - 6% of peak store performance is reached (8.00 out of 128.00 bytes stored per cycle (GB/s @ 1GHz))
+[moyenne des chemins/expert] Front-end bottlenecks
+  <txt>
+    Found no such bottlenecks.
+[moyenne des chemins/expert] ASM code
+  <txt>
+    In the binary file, the address of the loop is: 4038e8
+    
+    Instruction                                                                       | Nb FU | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | Latency | Recip. throughput | Vectorization
+    ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    MOVSXD (%R8,%RCX,4),%R15                                                          | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOVSXD 0x4(%R8,%RCX,4),%R14                                                       | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOVSXD 0x8(%R8,%RCX,4),%RDX                                                       | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    MOVSXD 0xc(%R8,%RCX,4),%RAX                                                       | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | N/A
+    ADD $0x4,%RCX                                                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    SAL $0x5,%R15                                                                     | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    SAL $0x5,%R14                                                                     | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    SAL $0x5,%RDX                                                                     | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    SAL $0x5,%RAX                                                                     | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0-2     | 0.50              | N/A
+    VSUBPD (%RDI,%R14,1),%YMM8,%YMM7                                                  | 1     | 0    | 0.50 | 0.33 | 0.33 | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.33 | 3       | 0.50              | vect (100.0%)
+    VSUBPD (%RDI,%R15,1),%YMM8,%YMM2                                                  | 1     | 0    | 0.50 | 0.33 | 0.33 | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.33 | 3       | 0.50              | vect (100.0%)
+    VSUBPD (%RDI,%RDX,1),%YMM8,%YMM5                                                  | 1     | 0    | 0.50 | 0.33 | 0.33 | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.33 | 3       | 0.50              | vect (100.0%)
+    VSUBPD (%RDI,%RAX,1),%YMM8,%YMM6                                                  | 1     | 0    | 0.50 | 0.33 | 0.33 | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.33 | 3       | 0.50              | vect (100.0%)
+    ADD %RSI,%R15                                                                     | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    ADD %RSI,%R14                                                                     | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    ADD %RSI,%RDX                                                                     | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    ADD %RSI,%RAX                                                                     | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    VUNPCKLPD %YMM7,%YMM2,%YMM4                                                       | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 1                 | vect (50.0%)
+    VUNPCKHPD %YMM7,%YMM2,%YMM0                                                       | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 1                 | vect (50.0%)
+    VUNPCKLPD %YMM6,%YMM5,%YMM1                                                       | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 1                 | vect (50.0%)
+    VUNPCKHPD %YMM6,%YMM5,%YMM15                                                      | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 1                 | vect (50.0%)
+    VINSERTF128 $0x1,%XMM1,%YMM4,%YMM3                                                | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | vect (50.0%)
+    VINSERTF128 $0x1,%XMM15,%YMM0,%YMM0                                               | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | vect (50.0%)
+    VPERM2F128 $0x31,%YMM1,%YMM4,%YMM1                                                | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | vect (50.0%)
+    VFMADD132PD %YMM3,%YMM9,%YMM3                                                     | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VFMADD132PD %YMM0,%YMM3,%YMM0                                                     | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VFMADD132PD %YMM1,%YMM0,%YMM1                                                     | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VDIVPD %YMM1,%YMM13,%YMM0                                                         | 1     | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 13-15   | 8                 | vect (100.0%)
+    VCMPPD $0x11,%YMM14,%YMM1,%YMM4                                                   | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMULPD %YMM0,%YMM0,%YMM15                                                         | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMULPD %YMM0,%YMM15,%YMM3                                                         | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMOVAPD -0x18(%RSP),%YMM15                                                        | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0-1     | 0.33              | vect (100.0%)
+    VFMSUB213PD -0x38(%RSP),%YMM3,%YMM15                                              | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VMULPD %YMM15,%YMM0,%YMM0                                                         | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMULPD %YMM3,%YMM0,%YMM15                                                         | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VANDPD %YMM15,%YMM4,%YMM0                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    VCMPPD $0x1e,%YMM9,%YMM1,%YMM15                                                   | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMULPD %YMM0,%YMM1,%YMM1                                                          | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VANDPD %YMM15,%YMM4,%YMM4                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    VADDPD 0xb2fa(%RIP),%YMM3,%YMM15                                                  | 1     | 0    | 0.50 | 0.33 | 0.33 | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.33 | 3       | 0.50              | vect (100.0%)
+    VMULPD -0x58(%RSP),%YMM3,%YMM3                                                    | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VMULPD %YMM3,%YMM15,%YMM15                                                        | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VANDPD %YMM15,%YMM4,%YMM3                                                         | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    VANDPD %YMM1,%YMM4,%YMM4                                                          | 1     | 0.33 | 0.33 | 0    | 0    | 0    | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.33              | vect (100.0%)
+    VPERMPD $-0x56,%YMM0,%YMM1                                                        | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | vect (100.0%)
+    VADDPD %YMM4,%YMM11,%YMM11                                                        | 1     | 0    | 0.50 | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 0.50              | vect (100.0%)
+    VBROADCASTSD %XMM0,%YMM4                                                          | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | scal (25.0%)
+    VADDPD %YMM3,%YMM12,%YMM12                                                        | 1     | 0    | 0.50 | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 0.50              | vect (100.0%)
+    VMOVAPD %YMM4,%YMM15                                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0-1     | 0.17              | vect (100.0%)
+    VPERMPD $0x55,%YMM0,%YMM3                                                         | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | vect (100.0%)
+    VPERMPD $-0x1,%YMM0,%YMM0                                                         | 1     | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 1                 | vect (100.0%)
+    VFNMADD213PD (%R15),%YMM2,%YMM15                                                  | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VMULPD %YMM4,%YMM2,%YMM2                                                          | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMOVAPD %YMM15,(%R15)                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VMOVAPD %YMM3,%YMM15                                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0-1     | 0.17              | vect (100.0%)
+    VFNMADD213PD (%R14),%YMM7,%YMM15                                                  | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VFMADD231PD %YMM7,%YMM3,%YMM2                                                     | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMULPD %YMM1,%YMM5,%YMM7                                                          | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMOVAPD %YMM15,(%R14)                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VMOVAPD %YMM1,%YMM15                                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0-1     | 0.17              | vect (100.0%)
+    VFNMADD213PD (%RDX),%YMM5,%YMM15                                                  | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VMOVAPD %YMM15,(%RDX)                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VMOVAPD %YMM0,%YMM15                                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0-1     | 0.17              | vect (100.0%)
+    VFMADD132PD %YMM6,%YMM7,%YMM0                                                     | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VFNMADD213PD (%RAX),%YMM6,%YMM15                                                  | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VADDPD %YMM0,%YMM2,%YMM5                                                          | 1     | 0    | 0.50 | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 0.50              | vect (100.0%)
+    VMOVAPD %YMM15,(%RAX)                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    CMP (%R9),%RCX                                                                    | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.33 | 1       | 0.33              | N/A
+    VADDPD %YMM5,%YMM10,%YMM10                                                        | 1     | 0    | 0.50 | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 3       | 0.50              | vect (100.0%)
+    JB 4038e8 <_Z20computeForcesAndSumsR6SystemRK12NeighborListRK12LennardJones+0xe8> | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+

@@ -1,0 +1,21 @@
+# perf stat, it02 (AVX2), CPU 6
+== it02 -s 100 -n 20
+1 1 20 4000000 5.184797 3.829318 0.915040 0.000000 0.440439 15429726.251552 15429726.251552 PERF_SUMMARY 0.000000
+    35 277 887 189      cpu_core/cycles/                                                      
+    98 298 900 502      cpu_core/instructions/                                                
+     3 127 746 511      cpu_core/branches/                                                    
+        65 072 183      cpu_core/branch-misses/                                               
+       526 210 323      cpu_core/L1-dcache-load-misses/                                       
+        34 412 976      cpu_core/LLC-load-misses/                                             
+       6,692705993 seconds time elapsed
+       6,402538000 seconds user
+== it02 -s 100 -n 60
+1 1 60 4000000 15.940565 11.893433 2.764270 0.000000 1.282862 15055928.147134 15055928.147134 PERF_SUMMARY 0.000000
+    92 036 583 210      cpu_core/cycles/                                                      
+   255 329 037 384      cpu_core/instructions/                                                
+     7 054 330 406      cpu_core/branches/                                                    
+       345 458 494      cpu_core/branch-misses/                                               
+     1 544 080 795      cpu_core/L1-dcache-load-misses/                                       
+        97 491 831      cpu_core/LLC-load-misses/                                             
+      17,452765530 seconds time elapsed
+      17,155553000 seconds user

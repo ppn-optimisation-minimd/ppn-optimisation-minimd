@@ -1,0 +1,53 @@
+Serie 'it5_cellules', cas 'long' (-i ~/sosieMD/outils/entrees/in.param_analyse -s 100 -n 60), 5 executions par version, CPU 6
+  chauffe origine : t_total=36.028602 s
+  run 1 origine : t_total=36.026516 s  wall=37.58 s  cpu=6  T=56C
+  run 1 recu : t_total=11.407803 s  wall=12.47 s  cpu=6  T=56C
+  run 1 it4 : t_total=10.512219 s  wall=11.56 s  cpu=6  T=56C
+  run 1 it5 : t_total=10.300825 s  wall=11.29 s  cpu=6  T=59C
+  run 2 origine : t_total=36.045913 s  wall=37.62 s  cpu=6  T=56C
+  run 2 recu : t_total=11.677745 s  wall=12.74 s  cpu=6  T=55C
+  run 2 it4 : t_total=10.405363 s  wall=11.46 s  cpu=6  T=56C
+  run 2 it5 : t_total=10.333004 s  wall=11.31 s  cpu=6  T=56C
+  run 3 origine : t_total=36.116712 s  wall=37.68 s  cpu=6  T=57C
+  run 3 recu : t_total=11.545744 s  wall=12.60 s  cpu=6  T=55C
+  run 3 it4 : t_total=10.537559 s  wall=11.61 s  cpu=6  T=56C
+  run 3 it5 : t_total=10.372043 s  wall=11.37 s  cpu=6  T=56C
+  run 4 origine : t_total=36.109413 s  wall=37.69 s  cpu=6  T=58C
+  run 4 recu : t_total=11.617472 s  wall=12.68 s  cpu=6  T=55C
+  run 4 it4 : t_total=10.550801 s  wall=11.62 s  cpu=6  T=57C
+  run 4 it5 : t_total=10.293264 s  wall=11.29 s  cpu=6  T=56C
+  run 5 origine : t_total=36.452285 s  wall=38.02 s  cpu=6  T=56C
+  run 5 recu : t_total=11.554244 s  wall=12.60 s  cpu=6  T=55C
+  run 5 it4 : t_total=10.473027 s  wall=11.55 s  cpu=6  T=56C
+  run 5 it5 : t_total=10.243683 s  wall=11.23 s  cpu=6  T=55C
+
+== série it5_cellules | cas long | référence origine | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+origine       t_total     5     36.109     36.150      0.173   0.48                  
+recu          t_total     5     11.554     11.561      0.101   0.87   +68.0  x3.125  concluant
+it4           t_total     5     10.512     10.496      0.059   0.56   +70.9  x3.435  concluant
+it5           t_total     5     10.301     10.309      0.048   0.46   +71.5  x3.505  concluant
+origine       t_force     5     32.399     32.385      0.039   0.12                  
+recu          t_force     5      8.938      8.942      0.072   0.80   +72.4  x3.625  concluant
+it4           t_force     5      8.854      8.831      0.060   0.68   +72.7  x3.659  concluant
+it5           t_force     5      8.783      8.792      0.046   0.52   +72.9  x3.689  concluant
+origine       t_neigh     5      2.750      2.816      0.141   5.02                  
+recu          t_neigh     5      1.631      1.632      0.006   0.35   +40.7  x1.686  concluant
+it4           t_neigh     5      1.636      1.638      0.007   0.40   +40.5  x1.681  concluant
+it5           t_neigh     5      1.490      1.489      0.003   0.20   +45.8  x1.846  concluant
+origine       t_comm      5      0.000      0.000      0.000   0.00                  
+recu          t_comm      5      0.000      0.000      0.000   0.00                  
+it4           t_comm      5      0.000      0.000      0.000   0.00                  
+it5           t_comm      5      0.000      0.000      0.000   0.00                  
+origine       t_other     5      0.952      0.949      0.014   1.46                  
+recu          t_other     5      0.982      0.986      0.030   3.01    -3.1  x0.970  non concluant (seuil 6.0 %)
+it4           t_other     5      0.027      0.027      0.000   1.60   +97.1 x34.867  concluant
+it5           t_other     5      0.028      0.028      0.001   2.72   +97.0 x33.629  concluant
+origine       init_s      5      1.568      1.568      0.011   0.68                  
+recu          init_s      5      1.062      1.057      0.007   0.69   +32.3  x1.476  concluant
+it4           init_s      5      1.069      1.064      0.012   1.15   +31.8  x1.467  concluant
+it5           init_s      5      0.989      0.989      0.009   0.87   +36.9  x1.585  concluant
+origine       mem_Mo      5    970.848    970.875      0.120   0.01                  
+recu          mem_Mo      5   1080.414   1080.472      0.142   0.01   -11.3  x0.899  concluant
+it4           mem_Mo      5   1080.414   1080.391      0.071   0.01   -11.3  x0.899  concluant
+it5           mem_Mo      5   1080.410   1080.473      0.138   0.01   -11.3  x0.899  concluant

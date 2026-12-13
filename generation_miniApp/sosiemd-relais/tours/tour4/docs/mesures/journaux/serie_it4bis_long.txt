@@ -1,0 +1,65 @@
+Serie 'it4_bis', cas 'long' (-i ~/sosieMD/outils/entrees/in.param_analyse -s 100 -n 60), 8 executions par version, CPU 6
+  chauffe origine : t_total=35.958820 s
+  run 1 origine : t_total=35.934386 s  wall=37.48 s  cpu=6  T=54C
+  run 1 recu : t_total=11.308930 s  wall=12.36 s  cpu=6  T=54C
+  run 1 it3 : t_total=10.283983 s  wall=11.34 s  cpu=6  T=55C
+  run 1 it4 : t_total=10.162181 s  wall=11.21 s  cpu=6  T=56C
+  run 2 origine : t_total=36.114887 s  wall=37.67 s  cpu=6  T=55C
+  run 2 recu : t_total=11.473515 s  wall=12.55 s  cpu=6  T=57C
+  run 2 it3 : t_total=10.621375 s  wall=11.68 s  cpu=6  T=55C
+  run 2 it4 : t_total=10.434659 s  wall=11.50 s  cpu=6  T=56C
+  run 3 origine : t_total=36.068590 s  wall=37.65 s  cpu=6  T=56C
+  run 3 recu : t_total=11.633430 s  wall=12.70 s  cpu=6  T=55C
+  run 3 it3 : t_total=10.597638 s  wall=11.67 s  cpu=6  T=56C
+  run 3 it4 : t_total=10.552219 s  wall=11.61 s  cpu=6  T=56C
+  run 4 origine : t_total=36.103843 s  wall=37.68 s  cpu=6  T=57C
+  run 4 recu : t_total=11.836282 s  wall=12.91 s  cpu=6  T=54C
+  run 4 it3 : t_total=10.777366 s  wall=11.85 s  cpu=6  T=56C
+  run 4 it4 : t_total=10.541564 s  wall=11.61 s  cpu=6  T=56C
+  run 5 origine : t_total=36.139859 s  wall=37.72 s  cpu=6  T=57C
+  run 5 recu : t_total=11.551667 s  wall=12.62 s  cpu=6  T=56C
+  run 5 it3 : t_total=10.653867 s  wall=11.74 s  cpu=6  T=56C
+  run 5 it4 : t_total=10.628382 s  wall=11.71 s  cpu=6  T=56C
+  run 6 origine : t_total=36.151742 s  wall=37.72 s  cpu=6  T=55C
+  run 6 recu : t_total=11.698526 s  wall=12.77 s  cpu=6  T=55C
+  run 6 it3 : t_total=10.679132 s  wall=11.77 s  cpu=6  T=56C
+  run 6 it4 : t_total=10.441691 s  wall=11.51 s  cpu=6  T=56C
+  run 7 origine : t_total=36.065089 s  wall=37.66 s  cpu=6  T=56C
+  run 7 recu : t_total=11.658265 s  wall=12.72 s  cpu=6  T=54C
+  run 7 it3 : t_total=10.607600 s  wall=11.68 s  cpu=6  T=55C
+  run 7 it4 : t_total=10.306282 s  wall=11.38 s  cpu=6  T=56C
+  run 8 origine : t_total=36.020374 s  wall=37.57 s  cpu=6  T=55C
+  run 8 recu : t_total=11.693801 s  wall=12.78 s  cpu=6  T=55C
+  run 8 it3 : t_total=10.566828 s  wall=11.65 s  cpu=6  T=55C
+  run 8 it4 : t_total=10.561004 s  wall=11.63 s  cpu=6  T=56C
+
+== série it4_bis | cas long | référence origine | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+origine       t_total     8     36.086     36.075      0.071   0.20                  
+recu          t_total     8     11.646     11.607      0.161   1.39   +67.7  x3.099  concluant
+it3           t_total     8     10.614     10.598      0.142   1.34   +70.6  x3.400  concluant
+it4           t_total     8     10.492     10.453      0.154   1.48   +70.9  x3.440  concluant
+origine       t_force     8     32.396     32.389      0.041   0.13                  
+recu          t_force     8      8.999      8.969      0.115   1.29   +72.2  x3.600  concluant
+it3           t_force     8      8.946      8.928      0.137   1.53   +72.4  x3.621  concluant
+it4           t_force     8      8.828      8.789      0.146   1.66   +72.7  x3.670  concluant
+origine       t_neigh     8      2.754      2.752      0.012   0.45                  
+recu          t_neigh     8      1.636      1.636      0.005   0.29   +40.6  x1.683  concluant
+it3           t_neigh     8      1.646      1.643      0.007   0.44   +40.2  x1.673  concluant
+it4           t_neigh     8      1.639      1.637      0.010   0.63   +40.5  x1.680  concluant
+origine       t_comm      8      0.000      0.000      0.000   0.00                  
+recu          t_comm      8      0.000      0.000      0.000   0.00                  
+it3           t_comm      8      0.000      0.000      0.000   0.00                  
+it4           t_comm      8      0.000      0.000      0.000   0.00                  
+origine       t_other     8      0.936      0.934      0.024   2.54                  
+recu          t_other     8      1.011      1.002      0.043   4.34    -8.0  x0.926  non concluant (seuil 8.7 %)
+it3           t_other     8      0.027      0.027      0.001   2.49   +97.1 x34.184  concluant
+it4           t_other     8      0.027      0.027      0.001   2.21   +97.1 x34.700  concluant
+origine       init_s      8      1.572      1.569      0.017   1.10                  
+recu          init_s      8      1.070      1.069      0.010   0.96   +32.0  x1.470  concluant
+it3           init_s      8      1.073      1.074      0.012   1.15   +31.8  x1.466  concluant
+it4           init_s      8      1.068      1.067      0.010   0.95   +32.1  x1.472  concluant
+origine       mem_Mo      8    970.852    970.875      0.068   0.01                  
+recu          mem_Mo      8   1080.410   1080.441      0.115   0.01   -11.3  x0.899  concluant
+it3           mem_Mo      8   1080.406   1080.436      0.107   0.01   -11.3  x0.899  concluant
+it4           mem_Mo      8   1080.400   1080.382      0.033   0.00   -11.3  x0.899  concluant

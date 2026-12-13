@@ -1,0 +1,47 @@
+Serie 'rang', cas 'groupe' (-i ~/sosieMD-relais/outils/entrees/in.param_analyse -s 100), 7 executions par version, CPU 6
+  chauffe origine : t_total=8.044939 s
+  run 1 origine : t_total=8.034673 s  wall=9.58 s  cpu=6  T=66C
+  run 1 depart : t_total=3.630874 s  wall=4.66 s  cpu=6  T=67C
+  run 1 c01 : t_total=3.634951 s  wall=4.67 s  cpu=6  T=67C
+  run 2 origine : t_total=8.043408 s  wall=9.58 s  cpu=6  T=67C
+  run 2 depart : t_total=3.629714 s  wall=4.66 s  cpu=6  T=66C
+  run 2 c01 : t_total=3.628965 s  wall=4.65 s  cpu=6  T=67C
+  run 3 origine : t_total=8.041658 s  wall=9.59 s  cpu=6  T=67C
+  run 3 depart : t_total=3.627739 s  wall=4.66 s  cpu=6  T=67C
+  run 3 c01 : t_total=3.633799 s  wall=4.66 s  cpu=6  T=67C
+  run 4 origine : t_total=8.044455 s  wall=9.59 s  cpu=6  T=68C
+  run 4 depart : t_total=3.798909 s  wall=4.83 s  cpu=6  T=66C
+  run 4 c01 : t_total=3.637961 s  wall=4.67 s  cpu=6  T=67C
+  run 5 origine : t_total=8.032870 s  wall=9.57 s  cpu=6  T=68C
+  run 5 depart : t_total=3.631933 s  wall=4.66 s  cpu=6  T=67C
+  run 5 c01 : t_total=3.642521 s  wall=4.67 s  cpu=6  T=68C
+  run 6 origine : t_total=8.047660 s  wall=9.59 s  cpu=6  T=67C
+  run 6 depart : t_total=3.634959 s  wall=4.66 s  cpu=6  T=66C
+  run 6 c01 : t_total=3.629860 s  wall=4.66 s  cpu=6  T=67C
+  run 7 origine : t_total=8.049539 s  wall=9.59 s  cpu=6  T=66C
+  run 7 depart : t_total=3.644785 s  wall=4.67 s  cpu=6  T=64C
+  run 7 c01 : t_total=3.631684 s  wall=4.67 s  cpu=6  T=67C
+
+== série rang | cas groupe | référence origine | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+origine       t_total     7      8.043      8.042      0.006   0.08                  
+depart        t_total     7      3.632      3.657      0.063   1.72   +54.8  x2.215  concluant
+c01           t_total     7      3.634      3.634      0.005   0.13   +54.8  x2.213  concluant
+origine       t_force     7      6.848      6.848      0.007   0.10                  
+depart        t_force     7      2.793      2.811      0.046   1.63   +59.2  x2.452  concluant
+c01           t_force     7      2.796      2.795      0.003   0.12   +59.2  x2.450  concluant
+origine       t_neigh     7      0.902      0.903      0.005   0.52                  
+depart        t_neigh     7      0.539      0.539      0.002   0.42   +40.2  x1.673  concluant
+c01           t_neigh     7      0.541      0.540      0.003   0.59   +40.1  x1.668  concluant
+origine       t_comm      7      0.000      0.000      0.000   0.00                  
+depart        t_comm      7      0.000      0.000      0.000   0.00                  
+c01           t_comm      7      0.000      0.000      0.000   0.00                  
+origine       t_other     7      0.290      0.291      0.002   0.83                  
+depart        t_other     7      0.301      0.307      0.017   5.61    -3.7  x0.964  non concluant (seuil 11.2 %)
+c01           t_other     7      0.299      0.299      0.002   0.79    -3.0  x0.971  concluant
+origine       init_s      7      1.542      1.542      0.004   0.28                  
+depart        init_s      7      1.029      1.029      0.003   0.27   +33.3  x1.499  concluant
+c01           init_s      7      1.030      1.030      0.006   0.56   +33.2  x1.497  concluant
+origine       mem_Mo      7    970.852    970.839      0.027   0.00                  
+depart        mem_Mo      7   1080.418   1080.468      0.180   0.02   -11.3  x0.899  concluant
+c01           mem_Mo      7   1080.414   1080.432      0.135   0.01   -11.3  x0.899  concluant

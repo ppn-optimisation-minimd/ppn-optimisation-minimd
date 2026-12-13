@@ -1,0 +1,540 @@
+==================== CQA 22 (it2_22_text.json) ====================
+[en-tête] The loop is defined in:
+ - /usr/lib/gcc/x86_64-redhat-linux/16/include/fmaintrin.h:49,97,145
+ - ~/sosieMD/code/src/force.cpp:152-172
+ - /usr/lib/gcc/x86_64-redhat-linux/16/include/avxintrin.h:127,152,221,298,346,371,634,813,819,1028,1034
+ - /usr/lib/gcc/x86_64-redhat-linux/16/include/avx2intrin.h:1054
+
+
+[en-tête] Warnings:
+Non-innermost loop: analyzing only self part (ignoring child loops).
+[en-tête] The structure of this loop is probably <if then [else] end>.
+
+[en-tête] The presence of multiple execution paths is typically the main/first bottleneck.
+Try to simplify control inside loop: ideally, try to remove all conditional expressions, for example by (if applicable):
+ - hoisting them (moving them outside the loop)
+ - turning them into conditional moves, MIN or MAX
+
+
+[en-tête] Ex: if (x<0) x=0 => x = (x<0 ? 0 : x) (or MAX(0,x) after defining the corresponding macro)
+
+[nombre de chemins] 2
+[moyenne des chemins/header] 30% of peak computational performance is used (7.43 out of 24.00 FLOP per cycle (GFLOPS @ 1GHz))
+[moyenne des chemins/gain] Vectorization
+  <txt>
+    Your loop is partially vectorized.
+    84% of vector register length is used (average across all SSE/AVX instructions).
+    By fully vectorizing your loop, you can lower the cost of an iteration from 3.25 to 3.00 cycles (1.08x speedup).
+  <details>
+    84% of SSE/AVX instructions are used in vector version (process two or more data elements in vector registers):
+     - 69% of SSE/AVX loads are used in vector version.
+     - 66% of SSE/AVX instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+    Since your execution units are vector units, only a fully vectorized loop can use their full power.
+  <workaround>
+     - Recompile with march=alderlake.
+    CQA target is Raptor Lake but compiler target is 
+     - Use vector aligned instructions:
+      1) align your arrays on 32 bytes boundaries: replace { void *p = malloc (size); } with { void *p; posix_memalign (&p, 32, size); }.
+      2) inform your compiler that your arrays are vector aligned: if array 'foo' is 32 bytes-aligned, define a pointer 'p_foo' as __builtin_assume_aligned (foo, 32) and use it instead of 'foo' in the loop.
+[moyenne des chemins/potential] FMA
+  <txt>
+    Detected 12 FMA (fused multiply-add) operations.
+[moyenne des chemins/hint] Slow data structures access
+  <txt>
+    Detected data structures (typically arrays) that cannot be efficiently read/written
+  <details>
+     - Constant unknown stride: 5 occurrence(s)
+    Non-unit stride (uncontiguous) accesses are not efficiently using data caches
+  <workaround>
+     - Try to reorganize arrays of structures to structures of arrays
+     - Consider to permute loops (see vectorization gain report)
+[moyenne des chemins/hint] Type of elements and instruction set
+  <txt>
+    3 AVX instructions are processing arithmetic or math operations on double precision FP elements in vector mode (four at a time).
+[moyenne des chemins/hint] Matching between your loop (in the source code) and the binary loop
+  <txt>
+    The binary loop is composed of 24 FP arithmetical operations:
+     - 12: addition or subtraction (all inside FMA instructions)
+     - 12: multiply (all inside FMA instructions)
+    The binary loop is loading 160 bytes (20 double precision FP elements).
+    The binary loop is storing 112 bytes (14 double precision FP elements).
+[moyenne des chemins/hint] Arithmetic intensity
+  <txt>
+    Arithmetic intensity is 0.09 FP operations per loaded or stored byte.
+[moyenne des chemins/expert] General properties
+  <txt>
+    nb instructions    : 19.50
+    nb uops            : 18.50
+    loop length        : 98.50
+    used x86 registers : 9.50
+    used mmx registers : 0
+    used xmm registers : 1
+    used ymm registers : 4
+    used zmm registers : 0
+    nb stack references: 1.50
+[moyenne des chemins/expert] Front-end
+  <txt>
+    MACRO FUSION NOT POSSIBLE
+    micro-operation queue: 3.25 cycles
+    front end            : 3.25 cycles
+[moyenne des chemins/expert] Back-end
+  <txt>
+           | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11
+    ------------------------------------------------------------------------------------------
+    uops   | 2.00 | 1.50 | 2.17 | 2.17 | 1.75 | 0.60 | 1.50 | 1.75 | 1.75 | 1.75 | 0.40 | 2.17
+    cycles | 2.00 | 1.50 | 2.17 | 2.17 | 1.75 | 0.60 | 1.50 | 1.75 | 1.75 | 1.75 | 0.40 | 2.17
+    
+    Execution ports to units layout:
+     - P0 (256 bits): VPU, BRU, ALU, DIV/SQRT
+     - P1 (256 bits): ALU, VPU
+     - P2 (512 bits): load
+     - P3 (512 bits): load
+     - P4 (512 bits): store data
+     - P5 (512 bits): ALU, VPU
+     - P6: ALU, BRU
+     - P7: store address
+     - P8: store address
+     - P9 (512 bits): store data
+     - P10: ALU
+     - P11 (512 bits): load
+    
+    Cycles executing div or sqrt instructions: NA
+    Longest recurrence chain latency (RecMII): 1.00
+[moyenne des chemins/expert] Cycles summary
+  <txt>
+    Front-end : 3.25
+    Dispatch  : 2.17
+    Data deps.: 1.00
+    Overall L1: 3.25
+[moyenne des chemins/expert] Vectorization ratios
+  <txt>
+    INT
+    all    : 0%
+    load   : 0%
+    store  : NA (no store vectorizable/vectorized instructions)
+    mul    : NA (no mul vectorizable/vectorized instructions)
+    add-sub: NA (no add-sub vectorizable/vectorized instructions)
+    fma    : NA (no fma vectorizable/vectorized instructions)
+    other  : 0%
+    FP
+    all     : 100%
+    load    : 100%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 100%
+    INT+FP
+    all     : 84%
+    load    : 69%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 66%
+[moyenne des chemins/expert] Vector efficiency ratios
+  <txt>
+    INT
+    all    : 25%
+    load   : 25%
+    store  : NA (no store vectorizable/vectorized instructions)
+    mul    : NA (no mul vectorizable/vectorized instructions)
+    add-sub: NA (no add-sub vectorizable/vectorized instructions)
+    fma    : NA (no fma vectorizable/vectorized instructions)
+    other  : 25%
+    FP
+    all     : 95%
+    load    : 100%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 75%
+    INT+FP
+    all     : 84%
+    load    : 76%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 58%
+[moyenne des chemins/expert] Cycles and memory resources usage
+  <txt>
+    Assuming all data fit into the L1 cache, each iteration of the binary loop takes 3.25 cycles. At this rate:
+     - 25% of peak load performance is reached (49.14 out of 192.00 bytes loaded per cycle (GB/s @ 1GHz))
+     - 26% of peak store performance is reached (34.29 out of 128.00 bytes stored per cycle (GB/s @ 1GHz))
+[chemin 1/header] 28% of peak computational performance is used (6.86 out of 24.00 FLOP per cycle (GFLOPS @ 1GHz))
+[chemin 1/gain] Code clean check
+  <txt>
+    Detected a slowdown caused by scalar integer instructions (typically used for address computation).
+    By removing them, you can lower the cost of an iteration from 3.50 to 2.67 cycles (1.31x speedup).
+  <workaround>
+     - Try to reorganize arrays of structures to structures of arrays
+     - Consider to permute loops (see vectorization gain report)
+[chemin 1/gain] Vectorization
+  <txt>
+    Your loop is partially vectorized.
+    85% of vector register length is used (average across all SSE/AVX instructions).
+    By fully vectorizing your loop, you can lower the cost of an iteration from 3.50 to 3.25 cycles (1.08x speedup).
+  <details>
+    85% of SSE/AVX instructions are used in vector version (process two or more data elements in vector registers):
+     - 71% of SSE/AVX loads are used in vector version.
+     - 66% of SSE/AVX instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+    Since your execution units are vector units, only a fully vectorized loop can use their full power.
+  <workaround>
+     - Recompile with march=alderlake.
+    CQA target is Raptor Lake but compiler target is 
+     - Use vector aligned instructions:
+      1) align your arrays on 32 bytes boundaries: replace { void *p = malloc (size); } with { void *p; posix_memalign (&p, 32, size); }.
+      2) inform your compiler that your arrays are vector aligned: if array 'foo' is 32 bytes-aligned, define a pointer 'p_foo' as __builtin_assume_aligned (foo, 32) and use it instead of 'foo' in the loop.
+[chemin 1/gain] Execution units bottlenecks
+  <txt>
+    Found no such bottlenecks but see expert reports for more complex bottlenecks.
+[chemin 1/potential] FMA
+  <txt>
+    Detected 12 FMA (fused multiply-add) operations.
+[chemin 1/hint] Slow data structures access
+  <txt>
+    Detected data structures (typically arrays) that cannot be efficiently read/written
+  <details>
+     - Constant unknown stride: 5 occurrence(s)
+    Non-unit stride (uncontiguous) accesses are not efficiently using data caches
+  <workaround>
+     - Try to reorganize arrays of structures to structures of arrays
+     - Consider to permute loops (see vectorization gain report)
+[chemin 1/hint] Type of elements and instruction set
+  <txt>
+    3 AVX instructions are processing arithmetic or math operations on double precision FP elements in vector mode (four at a time).
+[chemin 1/hint] Matching between your loop (in the source code) and the binary loop
+  <txt>
+    The binary loop is composed of 24 FP arithmetical operations:
+     - 12: addition or subtraction (all inside FMA instructions)
+     - 12: multiply (all inside FMA instructions)
+    The binary loop is loading 176 bytes (22 double precision FP elements).
+    The binary loop is storing 128 bytes (16 double precision FP elements).
+[chemin 1/hint] Arithmetic intensity
+  <txt>
+    Arithmetic intensity is 0.08 FP operations per loaded or stored byte.
+[chemin 1/expert] General properties
+  <txt>
+    nb instructions    : 21
+    nb uops            : 20
+    loop length        : 107
+    used x86 registers : 10
+    used mmx registers : 0
+    used xmm registers : 1
+    used ymm registers : 4
+    used zmm registers : 0
+    nb stack references: 2
+[chemin 1/expert] Front-end
+  <txt>
+    ASSUMED MACRO FUSION
+    FIT IN UOP CACHE
+    micro-operation queue: 3.50 cycles
+    front end            : 3.50 cycles
+[chemin 1/expert] Back-end
+  <txt>
+           | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11
+    ------------------------------------------------------------------------------------------
+    uops   | 2.00 | 1.50 | 2.33 | 2.33 | 2.00 | 0.60 | 1.50 | 2.00 | 2.00 | 2.00 | 0.40 | 2.33
+    cycles | 2.00 | 1.50 | 2.33 | 2.33 | 2.00 | 0.60 | 1.50 | 2.00 | 2.00 | 2.00 | 0.40 | 2.33
+    
+    Execution ports to units layout:
+     - P0 (256 bits): VPU, BRU, ALU, DIV/SQRT
+     - P1 (256 bits): ALU, VPU
+     - P2 (512 bits): load
+     - P3 (512 bits): load
+     - P4 (512 bits): store data
+     - P5 (512 bits): ALU, VPU
+     - P6: ALU, BRU
+     - P7: store address
+     - P8: store address
+     - P9 (512 bits): store data
+     - P10: ALU
+     - P11 (512 bits): load
+    
+    Cycles executing div or sqrt instructions: NA
+    Longest recurrence chain latency (RecMII): 1.00
+[chemin 1/expert] Cycles summary
+  <txt>
+    Front-end : 3.50
+    Dispatch  : 2.33
+    Data deps.: 1.00
+    Overall L1: 3.50
+[chemin 1/expert] Vectorization ratios
+  <txt>
+    INT
+    all    : 0%
+    load   : 0%
+    store  : NA (no store vectorizable/vectorized instructions)
+    mul    : NA (no mul vectorizable/vectorized instructions)
+    add-sub: NA (no add-sub vectorizable/vectorized instructions)
+    fma    : NA (no fma vectorizable/vectorized instructions)
+    other  : 0%
+    FP
+    all     : 100%
+    load    : 100%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 100%
+    INT+FP
+    all     : 85%
+    load    : 71%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 66%
+[chemin 1/expert] Vector efficiency ratios
+  <txt>
+    INT
+    all    : 25%
+    load   : 25%
+    store  : NA (no store vectorizable/vectorized instructions)
+    mul    : NA (no mul vectorizable/vectorized instructions)
+    add-sub: NA (no add-sub vectorizable/vectorized instructions)
+    fma    : NA (no fma vectorizable/vectorized instructions)
+    other  : 25%
+    FP
+    all     : 95%
+    load    : 100%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 75%
+    INT+FP
+    all     : 85%
+    load    : 78%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 58%
+[chemin 1/expert] Cycles and memory resources usage
+  <txt>
+    Assuming all data fit into the L1 cache, each iteration of the binary loop takes 3.50 cycles. At this rate:
+     - 26% of peak load performance is reached (50.29 out of 192.00 bytes loaded per cycle (GB/s @ 1GHz))
+     - 28% of peak store performance is reached (36.57 out of 128.00 bytes stored per cycle (GB/s @ 1GHz))
+[chemin 1/expert] Front-end bottlenecks
+  <txt>
+    Performance is limited by instruction throughput (loading/decoding program instructions to execution core) (front-end is a bottleneck).
+    
+    By removing all these bottlenecks, you can lower the cost of an iteration from 3.50 to 2.33 cycles (1.50x speedup).
+[chemin 1/expert] ASM code
+  <txt>
+    In the binary file, the address of the loop is: 4039d0
+    
+    Instruction                                                                             | Nb FU | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | Latency | Recip. throughput | Vectorization
+    ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    MOV -0x8(%R10),%RSI                                                                     | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (25.0%)
+    ADD $0x1,%RBX                                                                           | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VMOVAPD (%R8,%R11,1),%YMM8                                                              | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0-1     | 0.33              | vect (100.0%)
+    VMOVAPD (%RDI,%R11,1),%YMM7                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0-1     | 0.33              | vect (100.0%)
+    CMP (%R10),%RSI                                                                         | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.33 | 1       | 0.33              | scal (25.0%)
+    JAE 403b11 <_Z23computeForcesAndAdvanceR6SystemRK12NeighborListRK12LennardJonesd+0x401> | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    VMOVAPD %YMM5,-0x20(%RSP)                                                               | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    NOPL (%RAX,%RAX,1)                                                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 0.17              | N/A
+    VMOVAPD -0x20(%RSP),%YMM5                                                               | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0-1     | 0.33              | vect (100.0%)
+    VMOVAPD %YMM5,%YMM14                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0-1     | 0.17              | vect (100.0%)
+    ADD $0x8,%R10                                                                           | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VFMADD213PD (%R12,%R11,1),%YMM8,%YMM14                                                  | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VFMADD132PD %YMM5,%YMM14,%YMM8                                                          | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMOVAPD %YMM8,(%R12,%R11,1)                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VFMADD132PD -0x40(%RSP),%YMM7,%YMM8                                                     | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VXORPD %XMM7,%XMM7,%XMM7                                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 0.17              | vect (50.0%)
+    VMOVAPD %YMM8,(%RDI,%R11,1)                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VMOVAPD %YMM7,(%R8,%R11,1)                                                              | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    ADD $0x20,%R11                                                                          | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    CMP %R13,%RBX                                                                           | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    JB 4039d0 <_Z23computeForcesAndAdvanceR6SystemRK12NeighborListRK12LennardJonesd+0x2c0>  | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+[chemin 2/header] 33% of peak computational performance is used (8.00 out of 24.00 FLOP per cycle (GFLOPS @ 1GHz))
+[chemin 2/gain] Code clean check
+  <txt>
+    Detected a slowdown caused by scalar integer instructions (typically used for address computation).
+    By removing them, you can lower the cost of an iteration from 3.00 to 2.33 cycles (1.29x speedup).
+  <workaround>
+     - Try to reorganize arrays of structures to structures of arrays
+     - Consider to permute loops (see vectorization gain report)
+[chemin 2/gain] Vectorization
+  <txt>
+    Your loop is partially vectorized.
+    83% of vector register length is used (average across all SSE/AVX instructions).
+    By fully vectorizing your loop, you can lower the cost of an iteration from 3.00 to 2.75 cycles (1.09x speedup).
+  <details>
+    83% of SSE/AVX instructions are used in vector version (process two or more data elements in vector registers):
+     - 66% of SSE/AVX loads are used in vector version.
+     - 66% of SSE/AVX instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+    Since your execution units are vector units, only a fully vectorized loop can use their full power.
+  <workaround>
+     - Recompile with march=alderlake.
+    CQA target is Raptor Lake but compiler target is 
+     - Use vector aligned instructions:
+      1) align your arrays on 32 bytes boundaries: replace { void *p = malloc (size); } with { void *p; posix_memalign (&p, 32, size); }.
+      2) inform your compiler that your arrays are vector aligned: if array 'foo' is 32 bytes-aligned, define a pointer 'p_foo' as __builtin_assume_aligned (foo, 32) and use it instead of 'foo' in the loop.
+[chemin 2/gain] Execution units bottlenecks
+  <txt>
+    Found no such bottlenecks but see expert reports for more complex bottlenecks.
+[chemin 2/potential] FMA
+  <txt>
+    Detected 12 FMA (fused multiply-add) operations.
+[chemin 2/hint] Type of elements and instruction set
+  <txt>
+    3 AVX instructions are processing arithmetic or math operations on double precision FP elements in vector mode (four at a time).
+[chemin 2/hint] Matching between your loop (in the source code) and the binary loop
+  <txt>
+    The binary loop is composed of 24 FP arithmetical operations:
+     - 12: addition or subtraction (all inside FMA instructions)
+     - 12: multiply (all inside FMA instructions)
+    The binary loop is loading 144 bytes (18 double precision FP elements).
+    The binary loop is storing 96 bytes (12 double precision FP elements).
+[chemin 2/hint] Arithmetic intensity
+  <txt>
+    Arithmetic intensity is 0.10 FP operations per loaded or stored byte.
+[chemin 2/expert] General properties
+  <txt>
+    nb instructions    : 18
+    nb uops            : 17
+    loop length        : 90
+    used x86 registers : 9
+    used mmx registers : 0
+    used xmm registers : 1
+    used ymm registers : 4
+    used zmm registers : 0
+    nb stack references: 1
+[chemin 2/expert] Front-end
+  <txt>
+    ASSUMED MACRO FUSION
+    FIT IN UOP CACHE
+    micro-operation queue: 3.00 cycles
+    front end            : 3.00 cycles
+[chemin 2/expert] Back-end
+  <txt>
+           | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11
+    ------------------------------------------------------------------------------------------
+    uops   | 2.00 | 1.50 | 2.00 | 2.00 | 1.50 | 0.60 | 1.50 | 1.50 | 1.50 | 1.50 | 0.40 | 2.00
+    cycles | 2.00 | 1.50 | 2.00 | 2.00 | 1.50 | 0.60 | 1.50 | 1.50 | 1.50 | 1.50 | 0.40 | 2.00
+    
+    Execution ports to units layout:
+     - P0 (256 bits): VPU, BRU, ALU, DIV/SQRT
+     - P1 (256 bits): ALU, VPU
+     - P2 (512 bits): load
+     - P3 (512 bits): load
+     - P4 (512 bits): store data
+     - P5 (512 bits): ALU, VPU
+     - P6: ALU, BRU
+     - P7: store address
+     - P8: store address
+     - P9 (512 bits): store data
+     - P10: ALU
+     - P11 (512 bits): load
+    
+    Cycles executing div or sqrt instructions: NA
+    Longest recurrence chain latency (RecMII): 1.00
+[chemin 2/expert] Cycles summary
+  <txt>
+    Front-end : 3.00
+    Dispatch  : 2.00
+    Data deps.: 1.00
+    Overall L1: 3.00
+[chemin 2/expert] Vectorization ratios
+  <txt>
+    INT
+    all    : 0%
+    load   : 0%
+    store  : NA (no store vectorizable/vectorized instructions)
+    mul    : NA (no mul vectorizable/vectorized instructions)
+    add-sub: NA (no add-sub vectorizable/vectorized instructions)
+    fma    : NA (no fma vectorizable/vectorized instructions)
+    other  : 0%
+    FP
+    all     : 100%
+    load    : 100%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 100%
+    INT+FP
+    all     : 83%
+    load    : 66%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 66%
+[chemin 2/expert] Vector efficiency ratios
+  <txt>
+    INT
+    all    : 25%
+    load   : 25%
+    store  : NA (no store vectorizable/vectorized instructions)
+    mul    : NA (no mul vectorizable/vectorized instructions)
+    add-sub: NA (no add-sub vectorizable/vectorized instructions)
+    fma    : NA (no fma vectorizable/vectorized instructions)
+    other  : 25%
+    FP
+    all     : 95%
+    load    : 100%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 75%
+    INT+FP
+    all     : 83%
+    load    : 75%
+    store   : 100%
+    mul     : NA (no mul vectorizable/vectorized instructions)
+    add-sub : NA (no add-sub vectorizable/vectorized instructions)
+    fma     : 100%
+    div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+    other   : 58%
+[chemin 2/expert] Cycles and memory resources usage
+  <txt>
+    Assuming all data fit into the L1 cache, each iteration of the binary loop takes 3.00 cycles. At this rate:
+     - 25% of peak load performance is reached (48.00 out of 192.00 bytes loaded per cycle (GB/s @ 1GHz))
+     - 25% of peak store performance is reached (32.00 out of 128.00 bytes stored per cycle (GB/s @ 1GHz))
+[chemin 2/expert] Front-end bottlenecks
+  <txt>
+    Performance is limited by instruction throughput (loading/decoding program instructions to execution core) (front-end is a bottleneck).
+    
+    By removing all these bottlenecks, you can lower the cost of an iteration from 3.00 to 2.00 cycles (1.50x speedup).
+[chemin 2/expert] ASM code
+  <txt>
+    In the binary file, the address of the loop is: 4039d0
+    
+    Instruction                                                                             | Nb FU | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | Latency | Recip. throughput | Vectorization
+    ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    MOV -0x8(%R10),%RSI                                                                     | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 1       | 0.33              | scal (25.0%)
+    ADD $0x1,%RBX                                                                           | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VMOVAPD (%R8,%R11,1),%YMM8                                                              | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0-1     | 0.33              | vect (100.0%)
+    VMOVAPD (%RDI,%R11,1),%YMM7                                                             | 1     | 0    | 0    | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0-1     | 0.33              | vect (100.0%)
+    CMP (%R10),%RSI                                                                         | 1     | 0.20 | 0.20 | 0.33 | 0.33 | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.33 | 1       | 0.33              | scal (25.0%)
+    JAE 403b11 <_Z23computeForcesAndAdvanceR6SystemRK12NeighborListRK12LennardJonesd+0x401> | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+    VMOVAPD %YMM5,%YMM14                                                                    | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0-1     | 0.17              | vect (100.0%)
+    ADD $0x8,%R10                                                                           | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    VFMADD213PD (%R12,%R11,1),%YMM8,%YMM14                                                  | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VFMADD132PD %YMM5,%YMM14,%YMM8                                                          | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 4       | 0.50              | vect (100.0%)
+    VMOVAPD %YMM8,(%R12,%R11,1)                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VFMADD132PD -0x40(%RSP),%YMM7,%YMM8                                                     | 1     | 0.50 | 0.50 | 0.33 | 0.33 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 4       | 0.50              | vect (100.0%)
+    VXORPD %XMM7,%XMM7,%XMM7                                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0       | 0.17              | vect (50.0%)
+    VMOVAPD %YMM8,(%RDI,%R11,1)                                                             | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    VMOVAPD %YMM7,(%R8,%R11,1)                                                              | 1     | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0.50 | 0.50 | 0.50 | 0    | 0    | 0-1     | 0.50              | vect (100.0%)
+    ADD $0x20,%R11                                                                          | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1       | 0.17              | N/A
+    CMP %R13,%RBX                                                                           | 1     | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0.20 | 0    | 0    | 0    | 0.20 | 0    | 1       | 0.20              | N/A
+    JB 4039d0 <_Z23computeForcesAndAdvanceR6SystemRK12NeighborListRK12LennardJonesd+0x2c0>  | 1     | 0.50 | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0    | 0    | 0    | 0    | 0       | 0.50              | N/A
+

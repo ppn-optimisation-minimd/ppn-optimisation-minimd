@@ -1,0 +1,151 @@
+diff --git a/README.md b/README.md
+index 4efa0fe..2b063eb 100644
+--- a/README.md
++++ b/README.md
+@@ -96,15 +96,22 @@ calcul ; la non-régression teste les deux. Ce que cela impose aux données :
+   par des places qui désignent l'atome lui-même ; `imagePairs` est complétée à
+   un multiple de 4 par des paires (0, 0, image nulle). Ces places sont à distance
+   nulle et ne contribuent à rien.
+-- La boucle de forces parcourt toute la liste par groupes de quatre voisins, en
+-  une seule boucle, sans saut dépendant des données : la coupure et les places de
+-  complément sont des masques.
++- La boucle de forces parcourt un atome à la fois, sa liste par groupes de quatre
++  voisins, sans saut dépendant des données : la coupure et les places de
++  complément sont des masques. `f[i]` reste dans un registre pendant la liste.
+ - La construction prépare une fois par cellule la liste des candidats de son
+   demi-voisinage, que chaque atome parcourt quatre par quatre (`findAmong`).
+ 
+ Les arrondis diffèrent de la version scalaire (ordre des opérations, forme du
+ facteur de force) ; les résultats restent dans la tolérance de 10⁻⁶.
+ 
++**Variante tolérante (`-DSOSIE_ELAGUE`).** Compilée avec `-DSOSIE_ELAGUE`, la
++liste de voisins n'est construite qu'avec 80 % de la peau demandée : environ 6 %
++des paires disparaissent, et celles qui entrent dans le rayon de coupure entre
++deux constructions sont manquées. Le calcul n'est plus identique à l'origine
++(écart < 1 % en non-régression, contrôlé physiquement), d'où l'option séparée,
++désactivée par défaut.
++
+ **Durées.** `t_force` couvre toutes les paires, y compris celles des bords.
+ `t_neigh` comprend le repliement des positions, le tri et la remise à zéro de
+ `f`. La remise à zéro de `f` après l'intégration est comptée dans `t_other`.
+diff --git a/src/force.cpp b/src/force.cpp
+index cb536d8..49f9661 100644
+--- a/src/force.cpp
++++ b/src/force.cpp
+@@ -110,11 +110,16 @@ inline __m256d pairFactors(const VectorConstants& c, __m256d d0, __m256d d1, __m
+ 
+ // Paires intérieures, version AVX2 : quatre voisins à la fois.
+ // - la liste de chaque atome est complétée à un multiple de 4 (au moins 4) par
+-//   des places qui désignent l'atome lui-même (voir neighbor.cpp). La liste
+-//   entière se parcourt alors par groupes de quatre en une seule boucle, et
+-//   l'atome courant i avance d'une unité quand un groupe commence la liste
+-//   suivante : aucun saut ne dépend des données (une boucle par atome finissait
+-//   par un saut mal prédit, qui vidait le pipeline à chaque atome) ;
++//   des places qui désignent l'atome lui-même (voir neighbor.cpp) : la liste
++//   d'un atome se parcourt donc par groupes de quatre, sans reste ;
++// - le parcours est imbriqué (un atome, puis ses groupes) pour garder f[i] dans
++//   un registre pendant toute la liste de i : f[i] n'est lu qu'une fois et écrit
++//   qu'une fois par atome, au lieu d'un aller-retour mémoire à chaque groupe.
++//   L'ancien parcours en une seule boucle, qui repérait le changement d'atome
++//   sans saut (`i += n == first[i + 1]`), avait un saut de boucle interne en
++//   moins mais rechargeait et réécrivait f[i] à chaque groupe ; il était 1,6 %
++//   plus lent sur le cas long et 3,9 % sur le cas du groupe (voir
++//   docs/JOURNAL.md, tour 2, itération 1) ;
+ // - les quatre différences d_k = xi - x[j_k] sont calculées chacune d'un bloc
+ //   (un Vec3 = 32 octets, 4e élément nul), puis passées à pairFactors ;
+ // - la force du voisin k est factor_k × d_k : factor_k est recopié dans les quatre
+@@ -124,7 +129,7 @@ inline __m256d pairFactors(const VectorConstants& c, __m256d d0, __m256d d1, __m
+ //   de complément retranche 0 de f[i]. La somme des quatre forces est ajoutée à
+ //   f[i]. (Recopier factor_k en écrivant factor en mémoire puis en relisant
+ //   chaque élément, sans permutation, a été essayé : 1,8 fois plus lent, les
+-//   relectures attendent l'écriture ; voir docs/JOURNAL.md, itération 10.)
++//   relectures attendent l'écriture ; voir docs/JOURNAL.md, tour 1, itération 10.)
+ template <bool withSums>
+ void interiorPairs(const LennardJones& lj, const NeighborList& list, const std::vector<Vec3>& positions,
+                    std::vector<Vec3>& forces, PairSums& sums) {
+@@ -132,37 +137,38 @@ void interiorPairs(const LennardJones& lj, const NeighborList& list, const std::
+     Vec3* const f = forces.data();
+     const std::size_t* const first = list.first.data();
+     const int* const neighbors = list.neighbors.data();
+-    const std::size_t total = list.neighbors.size();
+     const VectorConstants c(lj);
+     __m256d energy = _mm256_setzero_pd(), virial = _mm256_setzero_pd();
+ 
+-    std::size_t i = 0;
+-    for (std::size_t n = 0; n < total; n += 4) {
+-        i += n == first[i + 1];  // chaque liste a au moins un groupe : i avance d'au plus 1
+-        // Indices lus une fois (sinon GCC les relit après chaque écriture dans f).
+-        const std::size_t j0 = neighbors[n], j1 = neighbors[n + 1], j2 = neighbors[n + 2], j3 = neighbors[n + 3];
+-
++    // Un atome à la fois : f[i] reste dans un registre pendant toute sa liste.
++    const std::size_t atoms = positions.size();
++    for (std::size_t i = 0; i < atoms; ++i) {
++        __m256d fi = _mm256_load_pd(&f[i].x);
+         const __m256d xi = _mm256_load_pd(&x[i].x);
+-        const __m256d d0 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j0].x));
+-        const __m256d d1 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j1].x));
+-        const __m256d d2 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j2].x));
+-        const __m256d d3 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j3].x));
+-        const __m256d factor = pairFactors<withSums>(c, d0, d1, d2, d3, energy, virial);
++        for (std::size_t n = first[i]; n < first[i + 1]; n += 4) {
++            const std::size_t j0 = neighbors[n], j1 = neighbors[n + 1], j2 = neighbors[n + 2], j3 = neighbors[n + 3];
+ 
+-        const __m256d b0 = _mm256_permute4x64_pd(factor, 0x00), b1 = _mm256_permute4x64_pd(factor, 0x55);
+-        const __m256d b2 = _mm256_permute4x64_pd(factor, 0xAA), b3 = _mm256_permute4x64_pd(factor, 0xFF);
+-        double* const f0 = &f[j0].x;
+-        _mm256_store_pd(f0, _mm256_fnmadd_pd(b0, d0, _mm256_load_pd(f0)));
+-        double* const f1 = &f[j1].x;
+-        _mm256_store_pd(f1, _mm256_fnmadd_pd(b1, d1, _mm256_load_pd(f1)));
+-        double* const f2 = &f[j2].x;
+-        _mm256_store_pd(f2, _mm256_fnmadd_pd(b2, d2, _mm256_load_pd(f2)));
+-        double* const f3 = &f[j3].x;
+-        _mm256_store_pd(f3, _mm256_fnmadd_pd(b3, d3, _mm256_load_pd(f3)));
+-        const __m256d g01 = _mm256_fmadd_pd(b1, d1, _mm256_mul_pd(b0, d0));
+-        const __m256d g23 = _mm256_fmadd_pd(b3, d3, _mm256_mul_pd(b2, d2));
+-        double* const fi = &f[i].x;
+-        _mm256_store_pd(fi, _mm256_add_pd(_mm256_load_pd(fi), _mm256_add_pd(g01, g23)));
++            const __m256d d0 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j0].x));
++            const __m256d d1 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j1].x));
++            const __m256d d2 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j2].x));
++            const __m256d d3 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j3].x));
++            const __m256d factor = pairFactors<withSums>(c, d0, d1, d2, d3, energy, virial);
++
++            const __m256d b0 = _mm256_permute4x64_pd(factor, 0x00), b1 = _mm256_permute4x64_pd(factor, 0x55);
++            const __m256d b2 = _mm256_permute4x64_pd(factor, 0xAA), b3 = _mm256_permute4x64_pd(factor, 0xFF);
++            double* const f0 = &f[j0].x;
++            _mm256_store_pd(f0, _mm256_fnmadd_pd(b0, d0, _mm256_load_pd(f0)));
++            double* const f1 = &f[j1].x;
++            _mm256_store_pd(f1, _mm256_fnmadd_pd(b1, d1, _mm256_load_pd(f1)));
++            double* const f2 = &f[j2].x;
++            _mm256_store_pd(f2, _mm256_fnmadd_pd(b2, d2, _mm256_load_pd(f2)));
++            double* const f3 = &f[j3].x;
++            _mm256_store_pd(f3, _mm256_fnmadd_pd(b3, d3, _mm256_load_pd(f3)));
++            const __m256d g01 = _mm256_fmadd_pd(b1, d1, _mm256_mul_pd(b0, d0));
++            const __m256d g23 = _mm256_fmadd_pd(b3, d3, _mm256_mul_pd(b2, d2));
++            fi = _mm256_add_pd(fi, _mm256_add_pd(g01, g23));
++        }
++        _mm256_store_pd(&f[i].x, fi);
+     }
+     if constexpr (withSums) {
+         sums.energy += sum4(energy);
+diff --git a/src/main.cpp b/src/main.cpp
+index d7f47cf..62dbaf4 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -108,7 +108,16 @@ Timings simulate(System& system, NeighborList& list, const LennardJones& potenti
+ 
+ void run(const Parameters& p) {
+     System system = createSystem(p);
++#ifdef SOSIE_ELAGUE
++    // Variante tolérante : la liste de voisins n'est construite qu'avec 80 % de
++    // la peau demandée. Environ 6 % des paires de la liste disparaissent, et
++    // celles qui entrent dans le rayon de coupure entre deux constructions sont
++    // manquées jusqu'à la suivante. À 100 % (chemin par défaut), la liste est
++    // celle de la version d'origine.
++    NeighborList list(p.cutoff + 0.8 * p.skin);
++#else
+     NeighborList list(p.cutoff + p.skin);
++#endif
+     const LennardJones potential(p.epsilon, p.sigma, p.cutoff);
+ 
+     std::printf("# sosieMD : %i atomes, boite %g x %g x %g, %i pas\n", system.size(), system.box.x, system.box.y,

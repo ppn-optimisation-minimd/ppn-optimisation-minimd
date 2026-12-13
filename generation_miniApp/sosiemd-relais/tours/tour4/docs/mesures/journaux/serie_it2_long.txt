@@ -1,0 +1,41 @@
+Serie 'it2_integration', cas 'long' (-i ~/sosieMD/outils/entrees/in.param_analyse -s 100 -n 60), 5 executions par version, CPU 6
+  chauffe origine : t_total=36.225410 s
+  run 1 origine : t_total=36.066263 s  wall=37.61 s  cpu=6  T=51C
+  run 1 recu : t_total=11.073956 s  wall=12.10 s  cpu=6  T=51C
+  run 1 it2 : t_total=10.425904 s  wall=11.45 s  cpu=6  T=52C
+  run 2 origine : t_total=36.036478 s  wall=37.58 s  cpu=6  T=53C
+  run 2 recu : t_total=11.065941 s  wall=12.09 s  cpu=6  T=52C
+  run 2 it2 : t_total=10.463157 s  wall=11.49 s  cpu=6  T=53C
+  run 3 origine : t_total=36.217681 s  wall=37.77 s  cpu=6  T=53C
+  run 3 recu : t_total=11.073920 s  wall=12.09 s  cpu=6  T=51C
+  run 3 it2 : t_total=10.456086 s  wall=11.49 s  cpu=6  T=52C
+  run 4 origine : t_total=36.013663 s  wall=37.56 s  cpu=6  T=53C
+  run 4 recu : t_total=11.048869 s  wall=12.07 s  cpu=6  T=52C
+  run 4 it2 : t_total=10.621818 s  wall=11.65 s  cpu=6  T=53C
+  run 5 origine : t_total=36.014259 s  wall=37.56 s  cpu=6  T=54C
+  run 5 recu : t_total=11.095956 s  wall=12.13 s  cpu=6  T=53C
+  run 5 it2 : t_total=10.464676 s  wall=11.50 s  cpu=6  T=53C
+
+== série it2_integration | cas long | référence origine | CPU 6 ==
+version       grandeur    n    médiane    moyenne écart-type   CV %  gain %  accél.  verdict
+origine       t_total     5     36.036     36.070      0.085   0.24                  
+recu          t_total     5     11.074     11.072      0.017   0.15   +69.3  x3.254  concluant
+it2           t_total     5     10.463     10.486      0.077   0.74   +71.0  x3.444  concluant
+origine       t_force     5     32.455     32.449      0.024   0.07                  
+recu          t_force     5      8.592      8.592      0.012   0.14   +73.5  x3.777  concluant
+it2           t_force     5      8.828      8.849      0.074   0.84   +72.8  x3.676  concluant
+origine       t_neigh     5      2.721      2.755      0.077   2.79                  
+recu          t_neigh     5      1.606      1.606      0.005   0.30   +41.0  x1.695  concluant
+it2           t_neigh     5      1.610      1.611      0.007   0.43   +40.8  x1.690  concluant
+origine       t_comm      5      0.000      0.000      0.000   0.00                  
+recu          t_comm      5      0.000      0.000      0.000   0.00                  
+it2           t_comm      5      0.000      0.000      0.000   0.00                  
+origine       t_other     5      0.865      0.866      0.003   0.30                  
+recu          t_other     5      0.874      0.874      0.002   0.24    -1.0  x0.990  concluant
+it2           t_other     5      0.026      0.026      0.001   3.55   +97.0 x33.225  concluant
+origine       init_s      5      1.546      1.546      0.003   0.21                  
+recu          init_s      5      1.024      1.024      0.007   0.65   +33.8  x1.510  concluant
+it2           init_s      5      1.028      1.030      0.005   0.46   +33.5  x1.504  concluant
+origine       mem_Mo      5    970.848    970.849      0.051   0.01                  
+recu          mem_Mo      5   1080.410   1080.374      0.060   0.01   -11.3  x0.899  concluant
+it2           mem_Mo      5   1080.410   1080.383      0.038   0.00   -11.3  x0.899  concluant

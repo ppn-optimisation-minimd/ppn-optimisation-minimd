@@ -1,0 +1,7 @@
+# perf stat --cputype=core -M ... (top-down), it02, cas long, CPU 6 — mesures multiplexées, indicatives
+tma_divider 20,5 % (ARITH.DIV_ACTIVE 18,93 G cycles) ; tma_ports_utilization 14,8 % ; tma_shuffles_256b 3,5 %
+tma_l1_bound 5,8 % ; tma_l2_bound 0,3 % ; tma_l3_bound 1,4 % ; tma_l3_miss_bound 7,2 % ; tma_store_bound 3,2 %
+TopdownL1 : backend 76,7 % (memory 34,6 %, core 41,6 %), bad_speculation 1,6 %, frontend 4,3 %, retiring 17,5 % (valeurs peu cohérentes entre elles : multiplexage à 50 %)
+tma_bottleneck_compute_bound_est 32,5 ; tma_bottleneck_mispredictions 1,7
+
+# perf record -e branch-misses (it02, long) : computeForces 48,1 %, findWithin 42,3 %, build 5,3 %

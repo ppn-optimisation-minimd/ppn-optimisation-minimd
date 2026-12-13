@@ -1,0 +1,21 @@
+# perf stat, it01 (force sans branchement), CPU 6
+== it01 -s 100 -n 20
+1 1 20 4000000 7.696085 6.500655 0.894274 0.000000 0.301155 10394895.957955 10394895.957955 PERF_SUMMARY 0.000000
+    49 485 822 270      cpu_core/cycles/                                                      
+   155 847 417 514      cpu_core/instructions/                                                
+     5 458 863 745      cpu_core/branches/                                                    
+        77 642 137      cpu_core/branch-misses/                                               
+       228 500 555      cpu_core/L1-dcache-load-misses/                                       
+        30 743 191      cpu_core/LLC-load-misses/                                             
+       9,381695423 seconds time elapsed
+       9,115863000 seconds user
+== it01 -s 100 -n 60
+1 1 60 4000000 22.626497 19.011649 2.722861 0.000000 0.891987 10607033.010165 10607033.010165 PERF_SUMMARY 0.000000
+   128 231 087 762      cpu_core/cycles/                                                      
+   414 106 626 662      cpu_core/instructions/                                                
+    13 738 307 162      cpu_core/branches/                                                    
+       357 403 288      cpu_core/branch-misses/                                               
+       632 347 864      cpu_core/L1-dcache-load-misses/                                       
+        89 315 171      cpu_core/LLC-load-misses/                                             
+      24,315146896 seconds time elapsed
+      24,028480000 seconds user
