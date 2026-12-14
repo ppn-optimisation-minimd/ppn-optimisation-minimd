@@ -83,19 +83,68 @@ Points chauds rapportés par MAQAO:
 
 #### Améliorations apportées
 
+Voyant les points chauds rapportés par MAQAO, nous avons choisis de focaliser nos optimisations sur les fichiers `neighbor.cpp` et `force_lj.cpp`.
 
-<u>Comparatif:</u>
+##### 1 - neighbor.cpp
 
-| | MiniMD | Version optimisée |
+<u>**Optimisation 1:**</u> Boucle l221-242
+
+1. Extraction du calcul invariant `type_i * ntypes` en dehors de la boucle (déjà optimisé par GCC).
+2. Réorganisation des multiplications pour réduire les dépendances dans le calcul de `sr6` et `force`.
+3. Directive `__restrict` sur les pointeurs `x` et `f`.
+
+| | Baseline | Optimisation 1 |
 | :--- | :---: | :---: |
 | <b>Temps d'éxecution</b> | 47.53 | |
 
-<u>Points chauds:</u>
+Nous n'obtenons aucun gain clair, les modifications ne sont pas retenues.
 
-| Exclusive coverage | MiniMD | Version optimisée |
+<u>**Optimisation 2:**</u> l218-241
+
+1. Précalcul des constantes `c12`, `c6`, `e12` et `e6`.
+2. Simplification du calcul de la force et de l'énergie.
+
+| | Baseline | Optimisation 2 |
 | :--- | :---: | :---: |
-| <b>`Force::compute`</b> | 43.40% | |
-| <b>`Neighbor::build`</b> | 16.75% | |
+| <b>Temps d'éxecution</b> | 47.53 | |
+
+Passage de 7 à 5 instructions pour le calcul de la force après la division.
+Apparition de l'instruction `FNMSUB`.
+Boucle toujours non vectorisée selon GCC.
+
+
+
+<u>**Optimisation 3:**</u> Padding des données
+
+1. Activation de `PAD4` dans `Makefile.openmpi`
+2. Passage de 3 à 4 éléments par atome
+
+| | Baseline | Optimisation 2 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | 47.53 | |
+
+Remplacement de `ADD` par `UBFM` dans le calcul des indices.
+Pas d'amélioration de la vectorisation.
+Augmentation de 33,33% de l'espace par atome dans les tableaux concernés.（3->4）
+
+##### 2 - force_lj.cpp
+
+<u>**Optimisation 3:**</u> l212-346
+
+1. Création de deux groupes d'accumulateurs indépendants
+2. Déroulage de la boucle d'un facteur 2
+
+| | Optimisation 2 | Optimisation 3 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> |  | |
+
+Registres d'accumulation indépendants.
+Boucle toujours non vectorisée.
+
+
+#### Résultats
+
+
 
 ### Optimisations de MiniMD avec LLM
 
