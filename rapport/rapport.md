@@ -54,7 +54,7 @@ Rapport général de MAQAO:
 <p><b>Figure 1:</b> Métriques globales mesurées par MAQAO sur la baseline</p>
 </div>
 
-Ce score peut suggérer un striding $n$ ou non-déterminé dans une ou plusieurs boucles chaudes. Nous pourrions alors envisager une réécriture de certaines structures de données de AoS vers SoA, si possible.
+Ce score peut suggérer un striding $n$ ou non-déterminé dans une ou plusieurs boucles chaudes, c'est ce que l'on observe dans le calcul des forces: les coordonnées des atomes sont récupérées à partir des indices de la liste des voisins. Ainsi, nous avons des accès en mémoire pas toujours contigus. Nous pourrions alors envisager une réécriture de certaines structures de données de AoS vers SoA, si possible.
 
 Speedups potentiels:
 
