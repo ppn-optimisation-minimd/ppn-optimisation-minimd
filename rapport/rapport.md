@@ -96,6 +96,7 @@ Voyant les points chauds rapportés par MAQAO, nous avons choisis de focaliser n
 | | Baseline | Optimisation 1 |
 | :--- | :---: | :---: |
 | <b>Temps d'éxecution</b> | 47.53 | |
+| <b>Exclusive coverage</b> | 43.40% |  |
 
 Nous n'obtenons aucun gain clair, les modifications ne sont pas retenues.
 
@@ -107,39 +108,120 @@ Nous n'obtenons aucun gain clair, les modifications ne sont pas retenues.
 | | Baseline | Optimisation 2 |
 | :--- | :---: | :---: |
 | <b>Temps d'éxecution</b> | 47.53 | |
+| <b>Exclusive coverage</b> | 43.40% |  |
 
 Passage de 7 à 5 instructions pour le calcul de la force après la division.
 Apparition de l'instruction `FNMSUB`.
 Boucle toujours non vectorisée selon GCC.
 
 
+##### 2 - force_lj.cpp
 
-<u>**Optimisation 3:**</u> Padding des données
+<u>**Optimisation 1:**</u> l214-230
 
-1. Activation de `PAD4` dans `Makefile.openmpi`
-2. Passage de 3 à 4 éléments par atome
+Le calcul `type_i`*`ntypes` dans `force_lj.cpp` ne dépend pas de k. L'objectif est de sortir ce calcul de la boucle interne pour éviter une multiplication à chaque itération.
+
+| | Baseline | Optimisation 1 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | 47.53 |  |
+| <b>Exclusive coverage</b> | 16.75% |  |
+
+GCC semble déjà sortir le calcul `type_i`*`ntypes` de la boucle interne avec -O3. <br>
+Aucun gain de performance clair n'est observé, cette modification n'est donc pas retenue.
+
+<u>**Optimisation 2:**</u> l230-238
+
+Dans `force_lj.cpp`, plusieurs multiplications se suivent pour calculer `sr6` et force. L'objectif est de réduire les dépendances entre les multiplications pour permettre au processeur d'exécuter certaines opérations en parallèle.
 
 | | Baseline | Optimisation 2 |
 | :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 | |
+| <b>Temps d'éxecution</b> | 47.53 |  |
+| <b>Exclusive coverage</b> | 16.75% |  |
 
-Remplacement de `ADD` par `UBFM` dans le calcul des indices.
-Pas d'amélioration de la vectorisation.
-Augmentation de 33,33% de l'espace par atome dans les tableaux concernés.（3->4）
+La modification de l'ordre des multiplications est bien visible dans l'assembleur. Cependant, aucun gain de performance clair n'est observé.
 
-##### 2 - force_lj.cpp
+<u>**Optimisations 3:**</u> l206-217
 
-<u>**Optimisation 3:**</u> l212-346
+Les paramètres `cutforcesq`, `sigma6` et `epsilon` sont vérifiés avant les boucles. <br>
+Si les paramètres sont identiques pour tous les types d'atomes, leurs valeurs sont chargées avant les boucles. Le calcul de type_ij et les accès aux tableaux deviennent inutiles dans la boucle interne. <br>
+Si les paramètres sont différents, le calcul original est conservé.
+
+| | Baseline | Optimisation 3 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | 47.53 |  |
+| <b>Exclusive coverage</b> | 16.75% |  |
+
+Cette optimisation est une candidate à retenir.
+
+<u>**Optimisation 4:**</u> l221-240
+
+1. Remplacement du `if` de coupure par un masque de bits
+2. Utilisation de `rsq_safe` pour le calcul de `sr2`
+
+Le but est de réduire les branchements et faciliter la vectorisation.
+
+| | Optimisation 3 | Optimisation 4 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> |  |  |
+| <b>Exclusive coverage</b> |  |  |
+
+Le temps passé dans la fonction augmente et la vectorisation ne s'améliore pas.
+L'optimisation n'est pas retenue.
+
+<u>**Optimisation 5:**</u> l199-
+
+1. Précalcul des constantes `c12`, `c6`, `e12` et `e6` en dehors des boucles
+2. Réorganisation du calcul de `sr6` et de la force
+3. Réduction du nombre de multiplications
+
+| | Baseline | Optimisation 5 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | 47.53 |  |
+| <b>Exclusive coverage</b> | 16.75% |  |
+
+Réduction du temps d'exécution, l'optimisation est conservée.
+
+<u>**Optimisation 6:**</u> l212-346
 
 1. Création de deux groupes d'accumulateurs indépendants
 2. Déroulage de la boucle d'un facteur 2
 
-| | Optimisation 2 | Optimisation 3 |
+| | Optimisation 5 | Optimisation 6 |
 | :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  | |
+| <b>Temps d'éxecution</b> |  |  |
+| <b>Exclusive coverage</b> |  |  |
 
 Registres d'accumulation indépendants.
 Boucle toujours non vectorisée.
+Optimisation conservée.
+
+<u>**Optimisation 7:**</u>
+
+1. Remplacement de int par `std::ptrdiff_t` pour `jp0`, `jp1` et `jp`
+2. Réduction des instructions entières signalées par CQA
+
+| | Optimisation 6 | Optimisation 7 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> |  |  |
+| <b>Exclusive coverage</b> |  |  |
+
+Calcul des adresses simplifié. Légère amélioration des métriques statiques. Aucun gain dynamique clair selon LPROF.
+Optimisation conservée.
+
+##### 3 - Optimisations globales
+
+<u>**Padding des données**</u>
+
+1. Activation de `PAD4` dans `Makefile.openmpi`
+2. Passage de 3 à 4 éléments par atome
+
+| | Version optimisée | Optimisation pad4 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> |  | |
+
+Remplacement de `ADD` par `UBFM` dans le calcul des indices.
+Pas d'amélioration de la vectorisation.
+Augmentation de 33,33% de l'espace par atome dans les tableaux concernés.
 
 
 #### Résultats
