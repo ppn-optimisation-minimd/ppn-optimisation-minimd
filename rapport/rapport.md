@@ -83,7 +83,7 @@ Points chauds rapportés par MAQAO:
 
 #### Améliorations apportées
 
-Voyant les points chauds rapportés par MAQAO, nous avons choisis de focaliser nos optimisations sur les fichiers `neighbor.cpp` et `force_lj.cpp`.
+Voyant les points chauds rapportés par MAQAO, nous avons choisis de focaliser nos optimisations sur les fichiers `neighbor.cpp` et `force_lj.cpp`. Les résultats suivants ont été mesurés indépendement des potentielles optimisations apportées par un autre fichier.
 
 ##### 1 - neighbor.cpp
 
