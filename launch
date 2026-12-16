@@ -4,12 +4,9 @@ mkdir -p results/incremental
 
 mapfile -t hashes < <(grep -oP '(?<=- Hash: `)[^`]+' OPTIM-REPORT.md)
 for hash in "${hashes[@]}"; do
-  maqao oneview \
-    -R1 \
-    --mpi-command="mpirun -np 1" \
-    --xp=results/incremental/maqao_$hash \
-    --show-program-output \
-    -- optim-group-binaries/miniMD_$hash \
+  echo "measuring perf for build $hash"
+  perf stat \
+    optim-group-binaries/miniMD_$hash \
     -i launcher/in.param_analyse.miniMD \
-    -s 100
+    2>&1 >/dev/null | grep seconds
 done
