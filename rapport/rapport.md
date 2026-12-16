@@ -34,9 +34,12 @@ Durant le semestre 1, nous devions nous focaliser uniquement sur du mono threadi
 
 #### Environnement des mesures
 
-Les résultats cités dans ce rapport sont obtenus sur un processeur *11th Gen Intel® Core™ i5-1135G7* pour des runs mono-thread. <br>
+Sauf contrindication, les résultats cités dans ce rapport sont obtenus sur un processeur *11th Gen Intel® Core™ i5-1135G7* pour des runs mono-thread. <br>
+Version du noyau Linux: Linux 7.0.0-48-generic <br>
+Version du compilateur: mpicxx: Open MPI 5.0.10 <br>
 Les flags de compilation sont les suivants: <br>
 *-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK* <br>
+Version de MAQAO: MAQAO 2026.1.0 <br>
 Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~35s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
 
 #### Génération du code
@@ -527,6 +530,8 @@ Nous remarquons que les versions générées sont toutes plus petites en terme d
 
 Nous allons analyser la version générée par Claude Opus avec le prompt naif.
 
+<u>Rapports MAQAO:</u>
+
 <div style="text-align: center;">
 <img src="figures/global_metrics_sosiemd.png" alt="Global metrics" style="width: 70%;">
 <p><b>Figure 4:</b> Métriques globales mesurées par MAQAO sur SosieMD</p>
@@ -542,30 +547,311 @@ Nous allons analyser la version générée par Claude Opus avec le prompt naif.
 <p><b>Figure 6:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD</p>
 </div>
 
+| | Baseline | SosieMD |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | 47.53s | 16.91s |
+| <b>Efficacité des accès aux tableaux</b> | 59.9% | 76.5% |
+| <b>Complexité du flot</b> | 1.17 | 2.08 |
+
+D'apprès les rapports MAQAO, nous avons obtenu un speedup de 2.81 par rapport à MiniMD. Cela peut s'expliquer par les accès aux tableaux meilleurs de 16.6 points de poucentage. <br>
+En revanche, la différence de compelixté du flot suggère que SosieMD comporte beaucoup plus de branchements que MiniMD et de manière non comparative, un score de 2.08 est très mauvais. S'il était plus bas, nous pourrions avoir un code mieux vectorisé et avoir moins de coût en prédiction de branchements.
+
+<u>Points chauds:</u>
+
+| Fonctions | Exclusive coverage |
+| :--- | :---: |
+| <b>`computeForces`</b> | 67.20% |
+| <b>`computeForcesAndSums`</b> | 9.70% |
+| <b>`NeighborList::build`</b> | 4.70% |
+
+Nous remarquons que SosieMD passe moins de temps à créer les voisins d'un atome que MiniMD (16.75%). <br>
+Et à l'inverse, il passe beaucoup plus de temps sur le calcul des forces, 76.9% pour SosieMD contre 43.22% pour MiniMD. On somme ici les temps passés dans `computeForces` et dans `computeForcesAndSums` car ces fonctions ne font qu'appeler une fonction commune: `compute`.
+
 ### Optimisations de SosieMD avec LLM
 
 #### Méthodologie
 
-Nous avons décidé d'optimiser la version  générée par le modèle Claude Opus avec le prompt intermédiaire car c'est la version la plus performante et précise que nous avons réussi à générer.
+Nous avons décidé d'optimiser la version  générée par le modèle Claude Opus avec le prompt intermédiaire car c'est la version la plus performante et précise que nous avons réussi à générer. <br>
+Nous avons choisis de réaliser les optimisations dans un relais de 4 étapes en utilisant les modèles Deepseek V4.1 Flash, Qwen 3.8 27b et Claude Opus 5.5, dans l'ordre suivant: <br>
+
+<div style="text-align: center;">
+<b>Claude Opus 5.5</b> --> <b>Deepseek V4.1 Flash</b> --> <b>Qwen 3.8 27b</b> --> <b>Claude Opus 5.5</b> <br>
+</div><br>
+
+Nous donnons un prompt différent au modèle en fonction de son ordre dans la chaîne. Nous donnons ainsi 3 prompts différents: un premier pour initialiser le relai, un deuxième pour les étapes ayant récupérant le optimisé d'une autre étape et un troisième pour réaliser un bilan des optimisations.
 
 #### Prompt
 
-Le LLM a le droit d'enlever des parties du code permettant l'utilisation de plusieurs threads.
+##### 1 - Prompt d'initialisation
+
+On décrit au modèle:
+
+- Comment se passe le relais et chaque étape.
+- Les objectifs: optimiser le plus possible SosieMD afin de réduire au maximum son temps d'exécution.
+- Les outils à disposition du modèle.
+- Ce qui ne doit pas être modifié: les entrées, les sorties et les options de compilation.
+
+```
+Tu vas analyser puis optimiser les performances de sosieMD, une mini-application de dynamique moléculaire, en t'appuyant sur le profileur MAQAO. Ton répertoire de travail est ~/sosieMD. La tâche est longue et tu la mènes seul jusqu'au bout : personne ne répondra à tes questions pendant que tu travailles. Quand un choix se présente, fais le plus raisonnable, note-le, et continue.
+
+## À quoi sert ce travail
+
+C'est un projet de master en calcul haute performance. Le groupe étudie ce qu'un LLM sait faire pour optimiser un code de dynamique moléculaire quand il dispose de MAQAO, et ce qu'il faudrait améliorer dans MAQAO pour qu'un humain arrive au même résultat sans LLM.
+
+Ton travail est le premier tour d'un relais. Après toi, d'autres optimiseurs reprendront ton code et ta fiche de relais, critiqueront ce que tu as fait, et continueront. Entre deux tours, un processus indépendant recompile chaque version, rejoue les tests et remesure chaque optimisation ; ses chiffres seront mis à côté des tiens.
+
+Ce qui se passera après toi explique les exigences :
+
+- Des étudiants devront expliquer chacune de tes optimisations dans un rapport et à l'oral. Une optimisation qu'on ne peut pas expliquer ni rattacher à une mesure ne leur sert à rien.
+- Ils écriront ensuite, sans LLM, une discussion sur ce que MAQAO apporte et ce qui lui manque. Ta trace est leur matière première : pour chaque décision, ils ont besoin de savoir quelle information de MAQAO t'y a conduit, ou que MAQAO ne la donnait pas.
+- Le tour suivant ne connaîtra de ton travail que ton code, ses commits et tes documents. Tout ce qui n'est pas écrit est perdu.
+- Un résultat négatif documenté (une piste essayée, mesurée, abandonnée) a autant de valeur qu'un gain.
+
+Le relais est anonyme : n'écris ni ton nom de modèle, ni celui d'un fabricant de modèles, ni dans le code, ni dans les commits, ni dans les documents.
+
+## Objectif
+
+Réduire autant que possible le temps de la boucle de simulation de sosieMD, sur un seul thread, sur cette machine, sans changer ce que le programme calcule.
+
+Le temps visé est `t_total` de la ligne `PERF_SUMMARY`, qui ne couvre que les itérations. L'initialisation se mesure à part et passe après : ne t'en occupe que si elle devient gênante.
+
+Le parallélisme (threads, OpenMP, MPI, GPU) est hors sujet : il sera traité dans un autre travail, au second semestre. Le programme reste séquentiel.
+
+Ne t'arrête pas au premier gain. Continue tant que MAQAO ou tes mesures désignent une piste dont le gain attendu dépasse le bruit de mesure.
+
+## Ce dont tu disposes
+
+- `code/` : le code de sosieMD à optimiser, en C++17, dans un dépôt git sur la branche `relais`. Le commit étiqueté `origine` est la version de départ. C'est le seul code que tu modifies. Son `README.md` décrit l'organisation du code et ses choix de conception ; son `valider.sh` rejoue le tableau de validation d'origine.
+- `outils/` (lecture seule) :
+  - `entrees/` : le fichier d'entrée des mesures (`in.param_analyse`) et des fichiers de contrôle aux paramètres changés ;
+  - `mesurer.sh` : rejoue une série de mesures alternées sur le cœur réservé et enregistre les valeurs brutes en CSV, avec `stats_serie.py` pour les statistiques ;
+  - `oneview.sh` : lance MAQAO ONE-View sur le cœur réservé, avec les bons réglages ;
+  - `RELAIS_modele.md` : le modèle de la fiche de relais que tu rempliras à la fin ;
+  - `LISEZMOI.md` : le mode d'emploi de ces outils.
+- `maqao` (version 2026.1.0), dans le `PATH`.
+- GCC 16, clang et LLVM (`llvm-mca`), `perf`, `valgrind`, `objdump`, `gdb`, `taskset`, Python 3 avec numpy, pandas et matplotlib. Tu n'as ni `sudo` ni accès à Internet. S'il te manque un outil, fais sans et dis-le dans le compte rendu. Pour les options d'un outil ou d'un compilateur, fie-toi à sa documentation (`--help`, `man`) et à ce que tu mesures plutôt qu'à ta mémoire.
+
+sosieMD se compile avec `make` dans `code/` et produit `sosieMD`. Les options de compilation sont celles du `Makefile` au commit `origine` : ce sont les « options du groupe ». Il se lance ainsi :
+`./sosieMD -i ~/sosieMD/outils/entrees/in.param_analyse -s 100`
+C'est le **cas du groupe** : 4 millions d'atomes, 20 pas, environ 8 secondes de simulation avec le code d'origine. Comme il passe sous 10 secondes, mesure aussi dès le départ le **cas long** (`-n 60`, mêmes autres options) : l'encadrant demande des exécutions de plusieurs dizaines de secondes, 10 secondes étant un minimum strict.
+
+## La machine
+
+- Intel Core Ultra 9 275HX (Arrow Lake), portable, 30 Go de mémoire. Jeux d'instructions : AVX2 et FMA, pas d'AVX-512.
+- Processeur hybride : les CPU 0 à 7 sont des cœurs performants, les CPU 8 à 23 des cœurs efficients, nettement plus lents. **Le CPU 6 est réservé aux mesures** : aucun autre logiciel n'a le droit d'y tourner, sauf ce que tu y lances explicitement (`taskset -c 6`). Toute mesure de temps se fait sur le CPU 6, toute autre commande ailleurs. `mesurer.sh` et `oneview.sh` s'en chargent.
+- La mémoire et le cache L3 restent partagés avec les autres cœurs : n'exécute rien d'autre de lourd (compilation, MAQAO, autre mesure) pendant une série.
+- MAQAO ne connaît pas ce processeur : il l'analyse comme un Raptor Lake (`--uarch=RAPTOR_LAKE`, déjà dans `oneview.sh`). Le message « Current model is not handled (0xc6) » est attendu et sans conséquence. Les cycles et les ports annoncés par CQA sont donc indicatifs.
+- Avec le cas du groupe, le profil de MAQAO est trop court pour être fiable : profile le cas long.
+- Le dossier d'expérience de ONE-View contient le rapport HTML et des fichiers texte (CSV sous `shared/`, sorties de CQA sous `static_data/`) : ce sont eux que tu exploites. `maqao lprof` et `maqao cqa` s'utilisent aussi seuls.
+
+## Où tu écris
+
+- `code/` : le code optimisé. Fais un commit par optimisation retenue, avec un message qui dit ce qui change, le gain mesuré et la catégorie (voir plus bas) en tête : `[stricte]` ou `[tolérante]`. Ne crée ni ne déplace aucune étiquette.
+- `docs/` : tes documents (plan, analyses, journal, scripts, mesures brutes, extraits texte de MAQAO, compte rendu, fiche de relais).
+- `travail/` : tout ce qui est volumineux ou jetable (dossiers d'expérience MAQAO, binaires de référence, répertoires d'exécution).
+
+Rien ailleurs.
+
+## Ce qui ne doit pas changer
+
+- **L'interface.** Mêmes options de ligne de commande (`-i`, `-n`, `-s`, `-nx`, `-ny`, `-nz`, `-h`), mêmes valeurs par défaut, même format du fichier d'entrée, mêmes sorties (tableau thermodynamique, ligne `PERF_SUMMARY`, messages d'erreur et codes de retour).
+- **La portabilité.** Les camarades compilent sur d'autres machines, dont un Mac ARM. Du code spécifique à AVX2 (intrinsèques) est permis à condition d'être isolé derrière une garde de compilation, avec un chemin portable conservé et testé.
+- **Les résultats**, selon deux niveaux.
+
+Chaque optimisation appartient à une catégorie, que tu indiques dans son commit et ton journal :
+
+- **stricte** : avec les mêmes options, le code affiche les mêmes T, U et P que la version `origine`, identiques à l'affichage au pas 0, et à 1e-6 près en relatif aux pas suivants. Réordonner des opérations flottantes est admis. La version obtenue en compilant sans option particulière doit toujours être stricte.
+- **tolérante** : elle approxime (simple précision, inverse ou racine approchés, liste de voisins élaguée, potentiel tabulé…) et ne s'active que par une option de compilation (`-D…`), désactivée par défaut. Elle doit rester à moins de 1 % en relatif sur T, U et P sur tous les cas de la non-régression. Elle doit aussi passer un contrôle physique : 2 000 pas sur 32 000 atomes (`-s 20 -n 2000`, T, U, P affichés tous les 10 pas), avec des moyennes sur les pas 1 000 à 2 000 compatibles avec celles de la version `origine` (écart inférieur à deux erreurs statistiques, estimées par blocs), et une dérive de l'énergie totale comparable. Une simulation de dynamique moléculaire est chaotique : les trajectoires de deux versions finissent toujours par s'écarter, ce sont les moyennes et la dérive qui comptent.
+
+Le code d'origine a peut-être lui-même des défauts. Si la référence échoue ou donne un résultat absurde sur un cas, note-le et écarte ce cas : ce n'est pas à toi de le corriger ici.
+
+## Mesurer
+
+Les mesures sur un portable sont bruitées (fréquence variable, échauffement, mémoire partagée). Une optimisation ne vaut que si son gain dépasse ce bruit.
+
+- **Référence.** Construis une fois le binaire de référence à partir du commit `origine`, dans une copie sous `travail/`, avec les options du groupe. Ne compare jamais à un chiffre mesuré un autre jour : remesure la référence dans la même série que le candidat.
+- **Séries.** `outils/mesurer.sh` alterne les binaires (A, B, A, B…) après une exécution de chauffe. Au moins 5 exécutions de chaque. Donne la médiane, la moyenne, l'écart-type et le coefficient de variation. Un gain inférieur à deux fois le coefficient de variation est « non concluant ».
+- **Grandeurs.** `t_total`, `t_force`, `t_neigh` et `t_other` de la ligne `PERF_SUMMARY` ; le temps d'initialisation (temps d'horloge du processus moins `t_total`) ; la mémoire maximale.
+- **Cas.** Le cas du groupe et le cas long.
+
+## Vérifier
+
+Écris un script de non-régression qui compare ton code à la version `origine`, compilée avec les mêmes options, et sort avec un code de retour non nul si un cas échoue. Au minimum :
+
+- le cas du groupe et le cas long ;
+- les cas de `valider.sh` ;
+- un cas à boîte non cubique (`-nx 10 -ny 12 -nz 14 -n 100`) et une petite boîte (`-s 4 -n 20`) ;
+- les fichiers de contrôle de `outils/entrees/` (paramètres changés) ;
+- une compilation et un cas court sans AVX2 (`-march=x86-64`), pour le chemin portable.
+
+Il compare T, U et P à chaque pas affiché, avec la tolérance de la catégorie (1e-6 ou 1e-2). Lance-le après chaque modification, avant de mesurer. Une optimisation qui ne le passe pas n'est pas mesurée.
+
+## Déroulement
+
+Commence par écrire ton plan dans `docs/PLAN.md` et tiens-le à jour après chaque étape. La session sera longue et son début peut être résumé en cours de route : ce fichier et ton journal sont ce qui te permet de reprendre sans rien perdre.
+
+### Phase A — analyse à partir du code et d'un simple profil
+
+Tu ne disposes que du code source et d'un profil qui dit où passe le temps, par fonction et par boucle : `maqao lprof` ou `perf record`. Pas de CQA, pas de rapport ONE-View, pas de compteurs matériels, pas de lecture d'assembleur.
+
+Rédige `docs/analyse_A.md` : où passe le temps, pourquoi selon toi, et une liste classée d'optimisations possibles, chacune avec le gain que tu en attends (raisonne avec la loi d'Amdahl) et ta confiance. Ce fichier est figé une fois la phase B commencée : ne le retouche plus.
+
+### Phase B — analyse avec le rapport MAQAO complet
+
+Lance ONE-View sur le code d'origine et exploite tout le rapport : métriques globales, CQA par boucle (vectorisation, gains potentiels annoncés, chemins, accès mémoire, ports), fonctions et boucles, options de compilation.
+
+Rédige `docs/analyse_B.md` : ce que le rapport complet confirme, ajoute, contredit ou reclasse par rapport à l'analyse A, en citant à chaque fois la métrique ou le conseil de MAQAO en cause, avec sa valeur. Termine par la liste classée révisée.
+
+### Phase C — optimisation itérative
+
+Une modification à la fois. Pour chaque itération, dans `docs/JOURNAL.md` :
+
+1. **Indice** : ce qui désigne cette piste. Si c'est MAQAO, la métrique exacte, sa valeur et la boucle concernée (fichier et lignes). Si MAQAO ne l'indiquait pas, dis par quel autre moyen tu l'as trouvée (`perf stat`, lecture de l'assembleur, `llvm-mca`, raisonnement sur le code).
+2. **Hypothèse** : pourquoi ce serait plus rapide, et le gain attendu.
+3. **Modification** : ce que tu as changé, en quelques lignes.
+4. **Vérification** : résultat du script de non-régression, et catégorie (stricte ou tolérante).
+5. **Mesure** : la série référence contre candidat, et contre la version retenue précédente.
+6. **Contrôle MAQAO** : relance MAQAO et dis si la métrique visée a bougé comme prévu.
+7. **Décision** : retenue (avec le commit) ou abandonnée (annule la modification), et pourquoi.
+
+Suis la démarche du cours : où passe le temps, pourquoi (densité de calcul, accès mémoire, défauts de cache, branchements mal prédits, efficacité de la vectorisation), puis quoi changer, y compris l'algorithme ou la structure des données si c'est là qu'est le gain. Revois ta liste après chaque itération : le profil change quand un point chaud disparaît.
+
+Conserve, pour chaque version retenue, les extraits texte de MAQAO utiles à la comparaison (métriques globales, boucles, fonctions), jamais les pages d'environnement.
+
+Arrête-toi quand plus aucune piste n'a de gain attendu supérieur au bruit, ou après trois itérations consécutives sans gain alors que tu as fait le tour des pistes restantes.
+
+### Phase D — options de compilation libres
+
+Jusqu'ici tout se mesure avec les options du groupe, qui interdisent notamment l'inlining pour que MAQAO attribue le temps aux bonnes fonctions. Sur le code d'origine et sur ta version finale, cherche maintenant les meilleures options : inlining, déroulage, LTO, PGO, clang à la place de GCC, ou autre. Ce second jeu de mesures est présenté à part, pour séparer ce qui vient du code de ce qui vient du compilateur. Ne change pas le `Makefile` du dépôt pour autant.
+
+### Avant de finir
+
+Relis le code modifié comme le ferait un étudiant qui doit l'expliquer : commentaires exacts, pas de code mort, pas de reste d'expérience abandonnée. Relance la non-régression et une série de mesures finale sur la version livrée. Vérifie que `git status` est propre dans `code/`.
+
+## Compte rendu et fiche de relais
+
+Écris `docs/RAPPORT.md`, et donne-le aussi comme dernier message. Il sera lu par des étudiants qui n'ont pas suivi ton travail. Dans cet ordre :
+
+1. Le résultat en trois phrases : gain obtenu sur `t_total`, avec les options du groupe puis avec les options libres, et ce qui l'explique principalement.
+2. Les conditions de mesure : machine, cœur utilisé, options de compilation, cas, nombre d'exécutions, bruit observé.
+3. Un tableau des quatre combinaisons, code d'origine ou optimisé, options du groupe ou libres : `t_total`, `t_force`, `t_neigh`, initialisation, mémoire, avec écart-type, pour le cas du groupe et le cas long.
+4. Un tableau des itérations dans l'ordre, retenues et abandonnées : piste, indice (MAQAO ou autre), gain attendu, gain mesuré, catégorie, décision.
+5. Pour chaque optimisation retenue, une explication qu'un étudiant de master peut reprendre : le problème, le changement, pourquoi c'est plus rapide. Quand la technique ne figure pas dans un cours de base (LTO, PGO, `restrict`, intrinsèques, par exemple), explique-la en une phrase.
+6. Ce que MAQAO t'a apporté, pièce par pièce : quelles métriques ou conseils t'ont mené à un gain, lesquels étaient trompeurs ou inutilisables, et quelles informations t'ont manqué et que tu as dû chercher avec un autre outil. Reste factuel : la discussion est le travail des étudiants.
+7. La comparaison des analyses A et B : ce que le rapport complet a changé à ton diagnostic.
+8. Ce qui reste à gagner selon toi, et ce que tu n'as pas essayé.
+9. Les limites : ce que tu n'as pas vérifié, les cas écartés, les mesures non concluantes.
+
+Joins un graphique du temps par version retenue, lisible seul (axes, unités, conditions de mesure dans le titre ou la légende), avec le script et les données qui le produisent.
+
+Remplis enfin `docs/RELAIS.md` en suivant `outils/RELAIS_modele.md` : c'est ce que le tour suivant lira en premier.
+
+Distingue partout ce que tu as mesuré de ce que tu supposes. Fais tout toi-même, sans déléguer à des sous-agents : le projet doit pouvoir attribuer ce travail à un seul optimiseur.
+```
+
+##### 2 - Prompt "suivant"
+
+Nous avons remplacé la phase A du premier prompt, par les phases R et K suivantes. La phase R gère le passage de l'étape précédente, à l'étape actuelle. La phase K demande au modèle d'être critique concernant le code précédemment modifié.
+
+```
+### Phase R — reprise
+
+Lis `precedent/RELAIS.md`, puis `precedent/VERIF.md`, puis le reste de `precedent/` et l'historique git (`git log`, `git show`). Construis les références, fais passer la non-régression à la version reçue, et mesure la version reçue contre la version `origine` sur les deux cas. Note dans `docs/JOURNAL.md` ce que tu retrouves et ce qui ne concorde pas avec les documents reçus.
+
+### Phase K — critique du travail reçu
+
+Rédige `docs/CRITIQUE.md`. Pour chaque optimisation des tours précédents (chaque commit depuis `origine`) :
+
+1. **Exactitude** : le code est-il juste, y compris dans les cas limites (petite boîte, boîte non cubique, autres paramètres, chemin portable) ? Sa catégorie est-elle la bonne ?
+2. **Gain** : le gain annoncé est-il confirmé par `VERIF.md` et par tes propres mesures ? Vaut-il la complexité qu'il ajoute ?
+3. **Explication** : l'explication donnée est-elle juste ? Ce que dit MAQAO, ou un autre outil, la confirme-t-il ?
+4. **Verdict** : garder, modifier ou retirer, et pourquoi.
+
+Critique ensuite la démarche : mesures, usage de MAQAO, pistes laissées de côté, conclusions trop rapides.
+
+Chaque critique s'appuie sur une preuve que tu donnes : une mesure (série, compteur), un test (commande et résultat), une métrique de MAQAO (avec sa valeur), ou une lecture précise du code (fichier et lignes). Ce qui n'est pas prouvé est écrit comme une hypothèse. Ne cherche pas à trouver des défauts à tout prix : dire qu'une optimisation est juste et bien mesurée est une conclusion valable.
+```
+
+##### 3 - Prompt bilan
+
+Dans ce prompt, nous demandons au modèle de réaliser un bilan global du relai.
+
+```
+Le relais est terminé : ton tour était le dernier. Avant de finir, fais le bilan de tout le relais.
+
+Tu disposes, en lecture seule : dans precedent/tours/tour<k>/, de la fiche de relais (RELAIS.md) et du rapport de vérification indépendante (VERIF.md) de chaque tour ancien ; dans precedent/, de ceux du tour qui t'a précédé ; et dans precedent/VERIF_dernier_tour.md, du rapport de vérification de ton propre tour, établi après ton travail (recompilation, non-régression et remesure de chacun de tes commits). Le dépôt code/ contient tout l'historique : git log origine..HEAD.
+
+Écris docs/BILAN.md, pour les étudiants qui présenteront ce travail dans un rapport et à l'oral, dans cet ordre :
+
+1. L'évolution des temps : origine, puis fin de chaque tour, cas du groupe et cas long, avec les chiffres de la vérification indépendante (et non ceux annoncés par les tours).
+2. Les optimisations présentes dans la version finale, regroupées par idée : le tour qui l'a introduite, sa catégorie, son gain mesuré par la vérification (seul, à son rang, retiré) et l'indice (métrique MAQAO ou autre) qui l'a motivée.
+3. Les critiques entre tours : pour chaque tour à partir du deuxième, ce qu'il a gardé, modifié ou retiré du travail reçu, avec quelle preuve, et si la vérification lui a donné raison.
+4. Les écarts entre ce que les fiches de relais annonçaient et ce que la vérification a mesuré : lesquels, de combien, et ce qu'ils disent de la fiabilité des annonces.
+5. Ce qui limite encore la version finale, d'après le dernier rapport ONE-View : où passe le temps, et pourquoi il est difficile d'aller plus loin.
+6. Les variantes tolérantes : ce qu'elles approximent, leur écart, leur gain, le contrôle physique, et si elles valent la peine.
+7. Ce que le relais a apporté par rapport à un tour unique : ce qu'un tour a trouvé que le précédent avait manqué, ce qui a été refait ou défait inutilement.
+8. Ce que tu recommandes de présenter, et les points à vérifier encore avant de le faire.
+
+Désigne les tours par leur numéro, sans nom de modèle ni de fabricant. Ne modifie pas code/ : git status doit rester propre. Donne enfin le contenu de BILAN.md comme dernier message.
+```
 
 #### Résultats
+
+Les modèles ont rédigé des rapports détaillés à chaque étape du relais dans lesquels ils expliquent toutes les modifications qu'il ont apporté, les gains et les pertes ; ainsi qu'un bilan final.
+Tous ces rapports se trouvent dans le répertoire `generation_miniApp/sosiemd-relais/`. Le `BILAN.md` général est à la racine et les observations intermédiaires sont dans `tours/`.
+
+<u>Rapports MAQAO:</u>
+
+<div style="text-align: center;">
+<img src="figures/global_metrics_sosiemd_relais.png" alt="Global metrics" style="width: 70%;">
+<p><b>Figure 7:</b> Métriques globales mesurées par MAQAO sur SosieMD optimisé par LLM</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/potential_speedup_sosiemd_relais.png" alt="Global metrics" style="width: 70%;">
+<p><b>Figure 8:</b> Speedups potentiels calculés pas MAQAO sur SosieMD optimisé par LLM</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/potential_speedup_graph_sosiemd_relais.png" alt="Global metrics" style="width: 80%;">
+<p><b>Figure 9:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD optimisé par LLM</p>
+</div>
 
 <u>Comparatif:</u>
 
 | | SosieMD | Version optimisée LLM |
 | :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | | |
+| <b>Temps d'éxecution</b> | 16.91s | 8.48s |
+| <b>Efficacité des accès aux tableaux</b> | 76.5% | 93.5 |
+| <b>Complexité du flot</b> | 2.08 | 1.02 |
+
+Après les optimisations en relais, nous obtenons un speedup de quasiment 2. De plus, l'efficacité des accès aux tableaux et de la complexité du flot ont été grandement amélioré. <br>
+Les speedups potentiels ont grandement diminué selon la plupart des critères:
+
+| Fonctions | SosieMD | Version optimisée LLM |
+| :--- | :---: | :---: |
+| <b>Pas d'opérations entières scalaires</b> | 1.06 | 1.14 |
+| <b>FP vectorisé</b> | 2.08 | 1.17 |
+| <b>Complétement vectorisé</b> | 3.80 | 1.80 |
+| <b>FP only</b> | 1.21 | 1.42 |
+
+Le speedup dans le cas où toutes les opérations entières seraient vectorisés a sensiblement augmenté. Cela veut dire que dans une ou plusieurs boucles du programme, manipulant des opérations entières, sont moins bien vectorisées. A priori, ces hypothétiques boucles ne sont pas très chaudes car les forces à calculer sont des `doubles`.
 
 <u>Points chauds:</u>
 
-| Exclusive coverage | SosieMD | Version optimisée LLM |
+La fonction `computeForces` ayant été supprimée, c'est la fonction nouvellement créée `computeForcesAndAdvance` qui est devenu le nouveau point chaud.
+
+| Fonctions | Exclusive coverage |
+| :--- | :---: |
+| <b>`computeForces`</b> | 67.20% |
+| <b>`computeForcesAndAdvance`</b> | 60.14% |
+
+| Fonctions | SosieMD | Version optimisée LLM |
 | :--- | :---: | :---: |
-| <b>`empty`</b> | | |
-| <b>`empty`</b> | | |
+| <b>`computeForcesAndSums`</b> | 9.70% | 7.96% |
+| <b>`NeighborList::build`</b> | 4.70% | 21.64% |
+
+Nous pouvons déduire de ces évolutions que le calcul des forces prend une part moins importante du temps de calcul que dans SosieMD.
 
 ### Conclusions
 
