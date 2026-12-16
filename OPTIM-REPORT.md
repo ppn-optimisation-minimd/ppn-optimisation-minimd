@@ -23,13 +23,15 @@
   2. Supposition que `type_ij` est constamment nul pour éviter un accès à un tableau dans la boucle intérieure
   3. Substition de toutes valeurs dépendant de `type_ij` (évalué en `0`)
 
-## Plein de petites optis de Zexu (je documente plus tard)
+## 4. Tentative d'optimisation ForceLJ (MAUVAISE)
 
 - Auteur: Antoine
-- Hashes: `f44e82dfa2e9f92b9d26e8aa603cdc27d89dd58a` - `576f84bc2d25bec706f36adf952e9dbee29a3ce5`
-- Détails: ?
+- Hash: `c99b812fd66cb82bde50090b4e795552e73a7573`
+- Détails:
+  1. Activation du flag PAD4 (probablement la raison pour laquelle l'opti marche pas, demander à Zexu pourquoi il a fait une chose pareille)
+  2. Extraction d'invariants, réorganisation des opérations arithmétiques
 
-## 4. Optimisation ForceLJ::compute
+## 5. Optimisation ForceLJ::compute
 
 - Auteur: Joseph
 - Hash: `ec4ce7c34771afeaaad8085b1a03713464064eda`
@@ -37,7 +39,7 @@
   1. Réordonnage d'une expression pour extraire un invariant
   2. Garantie de non-aliasing `__restrict` sur tableaux `x` et `f`
 
-## 5. Réécriture de ForceLJ::compute
+## 6. Réécriture de ForceLJ::compute
 
 - Auteur: Antoine
 - Hash: `c4a4050d7a6a512634f665f14be7224e30eeb513`
