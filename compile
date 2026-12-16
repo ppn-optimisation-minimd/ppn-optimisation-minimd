@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+OUTPUT="$(pwd)/optim-group-binaries"
+
+mkdir -p "$OUTPUT"
+mapfile -t hashes < <(grep -oP '(?<=- Hash: `)[^`]+' OPTIM-REPORT.md)
+
+for hash in "${hashes[@]}"; do
+	cd optim-group
+	git checkout "$hash" 2>/dev/null
+	echo "compiling hash $hash"
+	make -C ref openmpi 2>/dev/null
+	mv ref/miniMD_openmpi "$OUTPUT/miniMD_$hash"
+	rm -rf ref/Obj_openmpi
+	git switch -
+	cd ..
+done
+
+echo "done!"
