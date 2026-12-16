@@ -34,9 +34,12 @@ Durant le semestre 1, nous devions nous focaliser uniquement sur du mono threadi
 
 #### Environnement des mesures
 
-Les résultats cités dans ce rapport sont obtenus sur un processeur *11th Gen Intel® Core™ i5-1135G7* pour des runs mono-thread. <br>
+Sauf contrindication, les résultats cités dans ce rapport sont obtenus sur un processeur *11th Gen Intel® Core™ i5-1135G7* pour des runs mono-thread. <br>
+Version du noyau Linux: Linux 7.0.0-48-generic <br>
+Version du compilateur: mpicxx: Open MPI 5.0.10 <br>
 Les flags de compilation sont les suivants: <br>
 *-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK* <br>
+Version de MAQAO: MAQAO 2026.1.0 <br>
 Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~35s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
 
 #### Génération du code
@@ -527,6 +530,8 @@ Nous remarquons que les versions générées sont toutes plus petites en terme d
 
 Nous allons analyser la version générée par Claude Opus avec le prompt naif.
 
+<u>Rapports MAQAO:</u>
+
 <div style="text-align: center;">
 <img src="figures/global_metrics_sosiemd.png" alt="Global metrics" style="width: 70%;">
 <p><b>Figure 4:</b> Métriques globales mesurées par MAQAO sur SosieMD</p>
@@ -542,12 +547,32 @@ Nous allons analyser la version générée par Claude Opus avec le prompt naif.
 <p><b>Figure 6:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD</p>
 </div>
 
+| | Baseline | SosieMD |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | 47.53s | 16.91s |
+| <b>Efficacité des accès aux tableaux</b> | 59.9% | 76.5% |
+| <b>Complexité du flot</b> | 1.17 | 2.08 |
+
+D'apprès les rapports MAQAO, nous avons obtenu un speedup de 2.81 par rapport à MiniMD. Cela peut s'expliquer par les accès aux tableaux meilleurs de 16.6 points de poucentage. <br>
+En revanche, la différence de compelixté du flot suggère que SosieMD comporte beaucoup plus de branchements que MiniMD et de manière non comparative, un score de 2.08 est très mauvais. S'il était plus bas, nous pourrions avoir un code mieux vectorisé et avoir moins de coût en prédiction de branchements.
+
+<u>Points chauds:</u>
+
+| Fonctions | Exclusive coverage |
+| :--- | :---: |
+| <b>`computeForces`</b> | 67.20% |
+| <b>`computeForcesAndSums`</b> | 9.70% |
+| <b>`NeighborList::build`</b> | 4.70% |
+
+Nous remarquons que SosieMD passe moins de temps à créer les voisins d'un atome que MiniMD (16.75%). <br>
+Et à l'inverse, il passe beaucoup plus de temps sur le calcul des forces, 76.9% pour SosieMD contre 43.22% pour MiniMD. On somme ici les temps passés dans `computeForces` et dans `computeForcesAndSums` car ces fonctions ne font qu'appeler une fonction commune: `compute`.
+
 ### Optimisations de SosieMD avec LLM
 
 #### Méthodologie
 
 Nous avons décidé d'optimiser la version  générée par le modèle Claude Opus avec le prompt intermédiaire car c'est la version la plus performante et précise que nous avons réussi à générer. <br>
-Nous avons choisis de réaliser les optimisations dans un relai de 4 étapes en utilisant les modèles Deepseek V4.1 Flash, Qwen 3.8 27b et Claude Opus 5.5, dans l'ordre suivant: <br>
+Nous avons choisis de réaliser les optimisations dans un relais de 4 étapes en utilisant les modèles Deepseek V4.1 Flash, Qwen 3.8 27b et Claude Opus 5.5, dans l'ordre suivant: <br>
 
 <div style="text-align: center;">
 <b>Claude Opus 5.5</b> --> <b>Deepseek V4.1 Flash</b> --> <b>Qwen 3.8 27b</b> --> <b>Claude Opus 5.5</b> <br>
@@ -724,7 +749,7 @@ Remplis enfin `docs/RELAIS.md` en suivant `outils/RELAIS_modele.md` : c'est ce q
 Distingue partout ce que tu as mesuré de ce que tu supposes. Fais tout toi-même, sans déléguer à des sous-agents : le projet doit pouvoir attribuer ce travail à un seul optimiseur.
 ```
 
-##### 2 - Prompt suivant
+##### 2 - Prompt "suivant"
 
 Nous avons remplacé la phase A du premier prompt, par les phases R et K suivantes. La phase R gère le passage de l'étape précédente, à l'étape actuelle. La phase K demande au modèle d'être critique concernant le code précédemment modifié.
 
@@ -772,18 +797,61 @@ Désigne les tours par leur numéro, sans nom de modèle ni de fabricant. Ne mod
 
 #### Résultats
 
+Les modèles ont rédigé des rapports détaillés à chaque étape du relais dans lesquels ils expliquent toutes les modifications qu'il ont apporté, les gains et les pertes ; ainsi qu'un bilan final.
+Tous ces rapports se trouvent dans le répertoire `generation_miniApp/sosiemd-relais/`. Le `BILAN.md` général est à la racine et les observations intermédiaires sont dans `tours/`.
+
+<u>Rapports MAQAO:</u>
+
+<div style="text-align: center;">
+<img src="figures/global_metrics_sosiemd_relais.png" alt="Global metrics" style="width: 70%;">
+<p><b>Figure 7:</b> Métriques globales mesurées par MAQAO sur SosieMD optimisé par LLM</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/potential_speedup_sosiemd_relais.png" alt="Global metrics" style="width: 70%;">
+<p><b>Figure 8:</b> Speedups potentiels calculés pas MAQAO sur SosieMD optimisé par LLM</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/potential_speedup_graph_sosiemd_relais.png" alt="Global metrics" style="width: 80%;">
+<p><b>Figure 9:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD optimisé par LLM</p>
+</div>
+
 <u>Comparatif:</u>
 
 | | SosieMD | Version optimisée LLM |
 | :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | | |
+| <b>Temps d'éxecution</b> | 16.91s | 8.48s |
+| <b>Efficacité des accès aux tableaux</b> | 76.5% | 93.5 |
+| <b>Complexité du flot</b> | 2.08 | 1.02 |
+
+Après les optimisations en relais, nous obtenons un speedup de quasiment 2. De plus, l'efficacité des accès aux tableaux et de la complexité du flot ont été grandement amélioré. <br>
+Les speedups potentiels ont grandement diminué selon la plupart des critères:
+
+| Fonctions | SosieMD | Version optimisée LLM |
+| :--- | :---: | :---: |
+| <b>Pas d'opérations entières scalaires</b> | 1.06 | 1.14 |
+| <b>FP vectorisé</b> | 2.08 | 1.17 |
+| <b>Complétement vectorisé</b> | 3.80 | 1.80 |
+| <b>FP only</b> | 1.21 | 1.42 |
+
+Le speedup dans le cas où toutes les opérations entières seraient vectorisés a sensiblement augmenté. Cela veut dire que dans une ou plusieurs boucles du programme, manipulant des opérations entières, sont moins bien vectorisées. A priori, ces hypothétiques boucles ne sont pas très chaudes car les forces à calculer sont des `doubles`.
 
 <u>Points chauds:</u>
 
-| Exclusive coverage | SosieMD | Version optimisée LLM |
+La fonction `computeForces` ayant été supprimée, c'est la fonction nouvellement créée `computeForcesAndAdvance` qui est devenu le nouveau point chaud.
+
+| Fonctions | Exclusive coverage |
+| :--- | :---: |
+| <b>`computeForces`</b> | 67.20% |
+| <b>`computeForcesAndAdvance`</b> | 60.14% |
+
+| Fonctions | SosieMD | Version optimisée LLM |
 | :--- | :---: | :---: |
-| <b>`empty`</b> | | |
-| <b>`empty`</b> | | |
+| <b>`computeForcesAndSums`</b> | 9.70% | 7.96% |
+| <b>`NeighborList::build`</b> | 4.70% | 21.64% |
+
+Nous pouvons déduire de ces évolutions que le calcul des forces prend une part moins importante du temps de calcul que dans SosieMD.
 
 ### Conclusions
 
