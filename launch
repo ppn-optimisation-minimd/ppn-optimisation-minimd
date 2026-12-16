@@ -1,12 +1,45 @@
 #!/usr/bin/env bash
 
-mkdir -p results/incremental
+set -euo pipefail
 
+usage() {
+  echo "usage: $0 <maqao|perf>" >&2
+  exit 1
+}
+
+[[ $# -eq 1 ]] || usage
+
+MODE="$1"
+BINS="$(pwd)/optim-group-binaries"
+OUT="$(pwd)/results/incremental"
+
+case "$MODE" in
+  maqao|perf) ;;
+  *) echo "error: bad mode '$MODE'" >&2; usage ;;
+esac
+
+mkdir -p "$OUT"
 mapfile -t hashes < <(grep -oP '(?<=- Hash: `)[^`]+' OPTIM-REPORT.md)
-for hash in "${hashes[@]}"; do
-  echo "measuring perf for build $hash"
-  perf stat \
-    optim-group-binaries/miniMD_$hash \
-    -i launcher/in.param_analyse.miniMD \
-    2>&1 >/dev/null | grep seconds
+
+for ((i = 0; i < ${#hashes[@]}; i++)); do
+  hash="${hashes[$i]}"
+  case "$MODE" in
+    maqao)
+      echo "generating report for build $hash"
+      maqao oneview \
+        -R1 \
+        --mpi-command="mpirun -np 1" \
+        --xp="$OUT/minimd_${i}_${hash}" \
+        -- "$BINS/miniMD_$hash" \
+        -i launcher/in.param_analyse.miniMD \
+        -s 100
+      ;;
+    perf)
+      echo "measuring perf for build $hash"
+      perf stat \
+        "$BINS/miniMD_$hash" \
+        -i launcher/in.param_analyse.miniMD \
+        2>&1 >/dev/null | grep seconds
+      ;;
+  esac
 done
