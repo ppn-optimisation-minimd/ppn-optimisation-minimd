@@ -233,26 +233,119 @@ Augmentation de 33,33% de l'espace par atome dans les tableaux concernés.
 
 ### Optimisations de MiniMD avec LLM
 
-Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les rapports de MAQAO car notre harnais ne prend pas en charge les archives sans pour autant déclencher une erreur. Le LLM a alors crée par lui-même des rapports MAQAO fictifs pour ensuite réaliser les optimisations sur les points chauds que MAQAO aurait pu lui remonter.
+#### Echec
+
+Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les rapports de MAQAO car notre harnais (Odysseus) ne prend pas en charge les archives sans pour autant déclencher une erreur. Le LLM a alors crée par lui-même des rapports MAQAO fictifs pour ensuite réaliser les optimisations sur les points chauds que MAQAO aurait pu lui remonter.
+
+#### Méthodologie
+
+L'optimisation a été confiée successivement à deux modèles, utilisés via *Claude Code*:
+
+| Modèle | Identifiant | Effort de réflexion | Taille du contexte | Versions produites |
+| :--- | :---: | :---: | :---: | :---: |
+| <b>Claude Fable 5.2</b> | `claude-fable-5-2` | high | À COMPLÉTER | v01 à v11 |
+| <b>Claude Opus 5.5</b> | `claude-opus-5-5` | xhigh | À COMPLÉTER | v12 à v17t |
+
+Opus 5.5 reprend la v11 de Fable, commence par critiquer son travail, puis poursuit l'optimisation. Chaque optimisation retenue fait l'objet d'un commit. Avant d'être mesurée, chaque version doit passer une non-régression de 34 cas (fichiers d'entrée, tailles et options de MiniMD différents) qui compare T, U et P à ceux de MiniMD. <br>
+Nous distinguons deux catégories d'optimisations:
+
+- **Stricte**: T, U et P égaux à ceux de MiniMD à $10^{-6}$ près.
+- **Tolérante**: écart inférieur à 1%, et contrôle physique sur 2000 pas (moyennes de T, U, P et dérive de l'énergie comparables à MiniMD). Une optimisation tolérante n'est activée que par une option de compilation.
+
+<u>Environnement:</u> Les mesures de cette section ont été réalisées sur une autre machine que celle de la section précédente, les temps ne sont donc pas comparables à ceux de la baseline, seules les accélérations le sont.
+
+- Processeur *Intel® Core™ Ultra 9 275HX* (8 cœurs performants, 16 cœurs efficients, AVX2, sans AVX-512), sur secteur.
+- Un cœur performant (le CPU 6) est réservé aux mesures: aucun autre programme n'est autorisé à s'y exécuter.
+- Linux 7.3.8 (Fedora 45), GCC 16.2.1, Open MPI 5.0.9, MAQAO 2026.1.0, avec les mêmes flags de compilation que le groupe.
+
+<u>Commande:</u> Toutes les mesures et tous les profils MAQAO de cette section utilisent la même commande: `-i in.param_analyse.miniMD -s 100 -n 60` (4 millions d'atomes, 60 pas). Avec les 20 pas du fichier d'entrée, les dernières versions ne tournent que 3.5 s et MAQAO juge le profil trop court. Avec 60 pas, tous les profils dépassent 11 s. <br>
+Le temps mesuré est `t_total`, le temps de la boucle de simulation (hors initialisation). Chaque temps est la médiane de 5 exécutions d'une série où toutes les versions sont lancées à tour de rôle. Un gain n'est retenu que s'il dépasse deux fois le coefficient de variation de la série.
 
 #### Prompt
 
-TO DO
+Le prompt donné à Claude Fable 5.2 (environ 2 500 mots) impose une démarche en quatre phases:
+
+1. Analyse A: à partir du code et d'un simple profil par fonction et par boucle (`maqao lprof`).
+2. Analyse B: à partir du rapport ONE-View complet, en indiquant ce qu'il confirme, ajoute ou contredit par rapport à l'analyse A.
+3. Optimisation itérative: pour chaque piste, l'indice qui la désigne, le gain attendu, la modification, la non-régression, la mesure, un contrôle avec MAQAO et la décision.
+4. Options de compilation libres (autres compilateurs, LTO, PGO), présentées à part.
+
+Avec Claude Opus 5.5, nous avons procédé par 6 prompts successifs: critique du travail de Fable, gain de chaque optimisation prise seule, traitement en priorité de la boucle la plus coûteuse selon MAQAO quitte à réécrire l'algorithme, classement stricte ou tolérante, et réservation d'un cœur pour les mesures. <br>
+Les prompts complets sont dans le dépôt `minimd-optim-llm`: `claude-fable-5/PROMPT.txt` et `claude-opus-5.5/PROMPTS.md`.
+
+#### Améliorations apportées
+
+Gain de chaque version par rapport à la précédente (Figure 5), et indice qui a conduit à l'optimisation:
+
+| Version | Fichier | Modification | Indice | Gain |
+| :--- | :--- | :--- | :--- | :---: |
+| <b>v01</b> | `atom.cpp` | Tableaux d'atomes agrandis d'un facteur 1.5 | MAQAO: catégories *System* et *IO* | +1.7% (initialisation: 20.3 → 6.0 s) |
+| <b>v02</b> | `force_lj.cpp` | `if` de coupure remplacé par un masque, `#pragma omp simd` | CQA: 2 chemins, vectorisation 40% | −33.3% |
+| <b>v03</b> | `force_lj.cpp` | Noyau AVX2 écrit à la main, 4 paires à la fois | ONE-View: boucles de reliquat scalaires | −20.4% |
+| <b>v04</b> | `types.h` | Atomes sur 4 réels alignés (un registre AVX2) | *perf*: accès à cheval sur deux lignes de cache | −5.5% |
+| <b>v05</b> | `neighbor.cpp` | Construction des listes vectorisée, sans branchement | CQA: 7 chemins, vectorisation 25% | −28.2% |
+| <b>v06</b> | `neighbor.cpp` | Listes de voisins rangées bout à bout | lecture du code (MAQAO muet) | −21.8% |
+| <b>v07</b> | `integrate.cpp` | Boucles d'intégration à plat | ONE-View: efficacité de vectorisation 73.6% | −1.1% |
+| <b>v08</b> | `integrate.cpp` | Demi-pas d'intégration fusionnés | CQA: boucles limitées par la mémoire | −3.3% |
+| <b>v09</b> | `ljs.cpp` | Tri spatial des atomes dès l'initialisation | lecture du code (MAQAO muet) | −1.8% |
+| <b>v10</b> | `force_lj.cpp` | Préchargement logiciel (`prefetch`) | mesures (MAQAO muet) | −6.5% |
+| <b>v11</b> | `types.h` | Grandes pages (`madvise`) | raisonnement sur le TLB | −1.2% |
+| <b>v12</b> | `neighbor.cpp` | Test de distance sur 8 candidats | ONE-View: boucle de test des candidats | −3.8% |
+| <b>v13</b> | `neighbor.cpp` | Construction des listes répartie entre threads (semestre 2) | - | +0.3%, non concluant |
+| <b>v14</b> | `neighbor.cpp` | Cases plus petites: 145 candidats par atome au lieu de 285 | ONE-View: construction des listes | −5.3% |
+| <b>v15</b> | `force_lj.cpp` | $\sigma^{2}$ au numérateur: une multiplication de moins | ONE-View: boucle de force | −1.6% |
+| <b>v16</b> | `neighbor.cpp` | Correctif de la v13 (listes de threads qui se chevauchaient) | vérification indépendante | −0.1%, non concluant |
+| <b>v17t</b> | `force_lj.cpp` | Précision mixte (tolérante, `-DLJ_MIXED`) | CQA: plus que 4% à gagner par la vectorisation | −7.5% |
+
+Les versions v01 à v11 sont de Claude Fable 5.2, les versions v12 à v17t de Claude Opus 5.5. La v01 ne vise que l'initialisation, qui n'est pas comprise dans `t_total`.
 
 #### Résultats
 
 <u>Comparatif:</u>
 
-| | MiniMD | Version optimisée LLM |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 | |
+| | MiniMD | Fable 5.2 (v11) | Opus 5.5 (v16, stricte) | Opus 5.5 (v17t, tolérante) |
+| :--- | :---: | :---: | :---: | :---: |
+| <b>Temps de simulation (`t_total`)</b> | 46.78 s | 11.69 s | 10.47 s | 9.68 s |
+| <b>Accélération</b> | x1 | x4.00 | x4.47 | x4.83 |
+| <b>Temps d'initialisation</b> | 20.3 s | 3.0 s | 2.7 s | 2.7 s |
+| <b>Mémoire</b> | 2435 Mo | 1801 Mo | 1826 Mo | 1996 Mo |
+| <b>Écart maximal sur T, U, P</b> | - | 0 | 0 | $9.5e^{-6}$ |
 
-<u>Points chauds:</u>
+<div style="text-align: center;">
+<img src="figures/llm_minimd_chaine_versions.png" alt="Versions LLM de MiniMD" style="width: 90%;">
+<p><b>Figure 5:</b> Temps de simulation de chaque version, optimisations ajoutées une à une</p>
+</div>
 
-| Exclusive coverage | MiniMD | Version optimisée LLM |
+<div style="text-align: center;">
+<img src="figures/llm_minimd_maqao_versions.png" alt="MAQAO sur chaque version" style="width: 100%;">
+<p><b>Figure 6:</b> Ce que mesure MAQAO sur chaque version: boucle de force, construction des listes, Array Access Efficiency</p>
+</div>
+
+<u>Speedup et erreur:</u>
+
+| Version | Accélération | Écart maximal sur T, U, P | Décision |
+| :--- | :---: | :---: | :--- |
+| <b>v16</b> (stricte) | x4.47 | 0 sur les 34 cas | version par défaut |
+| <b>v17t</b> précision mixte | x4.83 | $9.5e^{-6}$ sur les 34 cas, physique validée sur 2000 pas | conservée, activée par option |
+| <b>Élagage de la liste</b> (`-DLJ_PRUNE`) | environ 7% de plus que la v16 (mesure sur 20 pas) | $6.9e^{-6}$ près de notre cas, mais 2.75% sur P pour un système chaud (T = 5, ρ = 0.6) | écartée |
+
+Un gain n'a de sens que si le résultat reste juste. La v17t gagne 7.5% au prix d'un écart 1 000 fois inférieur au seuil de 1%, et plus petit que l'incertitude statistique de T, U et P sur 2000 pas. L'élagage gagne autant, mais son écart dépend du système simulé: il a été écarté.
+
+<u>Métriques globales de MAQAO avant et après optimisation:</u>
+
+| | MiniMD | Version optimisée LLM (v16) |
 | :--- | :---: | :---: |
-| <b>`Force::compute`</b> | 43.40% | |
-| <b>`Neighbor::build`</b> | 16.75% | |
+| <b>Couverture de `ForceLJ::compute`</b> | 58.5% (38.3 s) | 68.6% (8.2 s) |
+| <b>Couverture de `Neighbor::build`</b> | 15.7% (10.3 s) | 11.7% (1.4 s) |
+| <b>Temps passé dans les boucles</b> | 76.6% | 94.7% |
+| <b>Array Access Efficiency</b> | 27.2% | 92.7% |
+| <b>Speedup si entièrement vectorisé</b> | 2.15 | 1.16 |
+| <b>Flow Complexity</b> | 1.14 | 1.04 |
+
+Couverture en temps inclusif. La part du calcul des forces augmente car le reste a été davantage réduit: en temps, il est divisé par 4.7.
+
+<u>Comparaison avec MiniMD optimisé sans LLM:</u>
+
 
 ### Génération d'un programme équivalent: SosieMD
 
