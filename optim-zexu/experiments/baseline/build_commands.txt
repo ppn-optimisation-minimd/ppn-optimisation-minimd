@@ -1,0 +1,33 @@
+if [ ! -d Obj_openmpi ]; then mkdir Obj_openmpi; fi
+cp -p ljs.cpp input.cpp integrate.cpp atom.cpp force_lj.cpp force_eam.cpp neighbor.cpp thermo.cpp comm.cpp timer.cpp output.cpp setup.cpp ljs.h atom.h force.h neighbor.h thermo.h timer.h comm.h integrate.h threadData.h variant.h openmp.h force_lj.h force_eam.h types.h Obj_openmpi
+cp Makefile.openmpi Obj_openmpi/Makefile
+cd Obj_openmpi; \
+make  "OBJ = ljs.o input.o integrate.o atom.o force_lj.o force_eam.o neighbor.o thermo.o comm.o timer.o output.o setup.o" "INC = ljs.h atom.h force.h neighbor.h thermo.h timer.h comm.h integrate.h threadData.h variant.h openmp.h force_lj.h force_eam.h types.h" "EXE = ../miniMD_openmpi" ../miniMD_openmpi
+make[1]: Entering directory '/root/task1-baseline/ref/Obj_openmpi'
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E ljs.cpp > ljs.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c ljs.2.cpp -o ljs.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E input.cpp > input.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c input.2.cpp -o input.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E integrate.cpp > integrate.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c integrate.2.cpp -o integrate.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E atom.cpp > atom.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c atom.2.cpp -o atom.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E force_lj.cpp > force_lj.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c force_lj.2.cpp -o force_lj.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E force_eam.cpp > force_eam.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c force_eam.2.cpp -o force_eam.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E neighbor.cpp > neighbor.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c neighbor.2.cpp -o neighbor.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E thermo.cpp > thermo.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c thermo.2.cpp -o thermo.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E comm.cpp > comm.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c comm.2.cpp -o comm.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E timer.cpp > timer.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c timer.2.cpp -o timer.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E output.cpp > output.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c output.2.cpp -o output.o
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -E setup.cpp > setup.2.cpp
+mpicxx -O3 -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK -DPRECISION=2 -g   -c setup.2.cpp -o setup.o
+mpicxx  -O3 -fopenmp -DPRECISION=2 -g  ljs.o input.o integrate.o atom.o force_lj.o force_eam.o neighbor.o thermo.o comm.o timer.o output.o setup.o   -o ../miniMD_openmpi
+size ../miniMD_openmpi
+make[1]: Leaving directory '/root/task1-baseline/ref/Obj_openmpi'

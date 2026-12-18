@@ -1,0 +1,1195 @@
+
+** [MAQAO] Error: Architecture aarch64 is not recognized or not supported for assembly.
+
+** [MAQAO] Error: Architecture aarch64 is not recognized or not supported for assembly.
+
+** [MAQAO] Error: Architecture aarch64 is not recognized or not supported for assembly.
+
+** [MAQAO] Error: Architecture aarch64 is not recognized or not supported for assembly.
+Target micro-architecture is: ARM NEOVERSE V2 (run maqao --list-procs to review related processors).
+
+[MAQAO] Info: Assuming lines 524 and 526 correspond to the same source loop
+Section 1: Function: ForceLJ::compute(Atom&, Neighbor&, Comm&, int)
+===================================================================
+
+These loops are supposed to be defined in: /root/task1-optim8-incremental/Obj_openmpi/force_lj.cpp
+
+
+Section 1.1: Binary loop #56
+============================
+
+The loop is defined in /root/task1-optim8-incremental/Obj_openmpi/force_lj.cpp:229-254,267-287.
+
+The related source loop is multi-versionned.
+This loop has 4 execution paths.
+
+The presence of multiple execution paths is typically the main/first bottleneck.
+Try to simplify control inside loop: ideally, try to remove all conditional expressions, for example by (if applicable):
+ - hoisting them (moving them outside the loop)
+ - turning them into conditional moves, MIN or MAX
+
+
+Ex: if (x<0) x=0 => x = (x<0 ? 0 : x) (or MAX(0,x) after defining the corresponding macro)
+
+16% of peak computational performance is used (5.27 out of 32.00 FLOP per cycle (GFLOPS @ 1GHz))
+
+Section 1.1.1.1: Path #1
+========================
+
+Code clean check
+----------------
+Detected a slowdown caused by scalar integer instructions (typically used for address computation).
+By removing them, you can lower the cost of an iteration from 10.25 to 4.00 cycles (2.56x speedup).
+Workaround(s):
+ - Try to reorganize arrays of structures to structures of arrays
+ - Consider to permute loops (see vectorization gain report)
+
+
+Vectorization
+-------------
+Your loop is poorly vectorized.
+Only 63% of vector register length is used (average across all VPU instructions).
+By fully vectorizing your loop, you can lower the cost of an iteration from 10.25 to 6.75 cycles (1.52x speedup).
+29% of VPU instructions are used in vector version (process two or more data elements in vector registers):
+ - 40% of VPU loads are used in vector version.
+ - 50% of VPU stores are used in vector version.
+ - 50% of VPU addition or subtraction instructions are used in vector version.
+ - 0% of VPU multiply instructions are used in vector version.
+ - 28% of VPU fused multiply-add instructions are used in vector version.
+ - 0% of VPU divide and square root instructions are used in vector version.
+ - 42% of VPU instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+Since your execution units are vector units, only a fully vectorized loop can use their full power.
+
+Workaround(s):
+ - Try another compiler or update/tune your current one
+ - Remove inter-iterations dependences from your loop and make it unit-stride:
+  * If your arrays have 2 or more dimensions, check whether elements are accessed contiguously and, otherwise, try to permute loops accordingly:
+C storage order is row-major: for(i) for(j) a[j][i] = b[j][i]; (slow, non stride 1) => for(i) for(j) a[i][j] = b[i][j]; (fast, stride 1)
+  * If your loop streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+for(i) a[i].x = b[i].x; (slow, non stride 1) => for(i) a.x[i] = b.x[i]; (fast, stride 1)
+
+
+Expensive FP math instructions/calls
+------------------------------------
+Detected performance impact from expensive FP math instructions/calls.
+By removing/reexpressing them, you can lower the cost of an iteration from 10.25 to 9.75 cycles (1.05x speedup).
+
+FMA
+---
+Detected 18 FMA (fused multiply-add) operations.
+Presence of both ADD/SUB and MUL operations.
+Workaround(s):
+Try to change order in which elements are evaluated (using parentheses) in arithmetic expressions containing both ADD/SUB and MUL operations to enable your compiler to generate FMA instructions wherever possible.
+For instance a + b*c is a valid FMA (MUL then ADD).
+However (a+b)* c cannot be translated into an FMA (ADD then MUL).
+
+Matching between your loop (in the source code) and the binary loop
+-------------------------------------------------------------------
+The binary loop is composed of 54 FP arithmetical operations:
+ - 24: addition or subtraction (18 inside FMA instructions)
+ - 28: multiply (18 inside FMA instructions)
+ - 2: divide
+The binary loop is loading 6 bytes.
+
+Arithmetic intensity
+--------------------
+Arithmetic intensity is 9.00 FP operations per loaded or stored byte.
+
+General properties
+------------------
+nb instructions    : 60
+nb uops            : 60
+loop length        : 240
+used w registers   : 0
+used x registers   : 10
+used b registers   : 0
+used h registers   : 0
+used s registers   : 2
+used d registers   : 23
+used q registers   : 5
+used v registers   : 11
+used z registers   : 0
+nb stack references: 0
+ADD-SUB / MUL ratio: 0.40
+
+
+Front-end
+---------
+MACRO FUSION NOT POSSIBLE
+FIT IN UOP CACHE
+micro-operation queue: 7.50 cycles
+front end            : 7.50 cycles
+
+
+Back-end
+--------
+       | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8    | P9    | P10   | P11   | P12  | P13  | P14  | P15  | P16
+---------------------------------------------------------------------------------------------------------------------------------
+uops   | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 10.25 | 10.25 | 10.25 | 10.25 | 4.67 | 4.67 | 4.67 | 0.00 | 0.00
+cycles | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 10.25 | 10.25 | 10.25 | 10.25 | 4.67 | 4.67 | 4.67 | 0.00 | 0.00
+
+Execution ports to units layout:
+ - P0: BRU
+ - P1: BRU
+ - P2: ALU
+ - P3: ALU
+ - P4: ALU
+ - P5: ALU
+ - P6: ALU
+ - P7: ALU
+ - P8 (128 bits): VPU, FP store data, ALU, DIV/SQRT
+ - P9 (128 bits): VPU, ALU, FP store data
+ - P10 (128 bits): VPU, ALU, DIV/SQRT
+ - P11 (128 bits): ALU, VPU
+ - P12 (256 bits): store address, load
+ - P13 (256 bits): store address, load
+ - P14 (256 bits): load
+ - P15 (64 bits): store data
+ - P16 (64 bits): store data
+
+Cycles executing div or sqrt instructions: 3.50-6.99
+Longest recurrence chain latency (RecMII): 0.00
+
+
+Cycles summary
+--------------
+Front-end : 7.50
+Dispatch  : 10.25
+DIV/SQRT  : 3.50-6.99
+Data deps.: 0.00
+Overall L1: 10.25
+
+
+Vectorization ratios
+--------------------
+INT
+all    : 47%
+load   : 40%
+store  : 50%
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 60%
+FP
+all     : 18%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 0%
+add-sub : 50%
+fma     : 28%
+div/sqrt: 0%
+other   : 0%
+INT+FP
+all     : 29%
+load    : 40%
+store   : 50%
+mul     : 0%
+add-sub : 50%
+fma     : 28%
+div/sqrt: 0%
+other   : 42%
+
+
+Vector efficiency ratios
+------------------------
+INT
+all    : 71%
+load   : 65%
+store  : 75%
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 80%
+FP
+all     : 59%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 50%
+add-sub : 75%
+fma     : 64%
+div/sqrt: 50%
+other   : 50%
+INT+FP
+all     : 63%
+load    : 65%
+store   : 75%
+mul     : 50%
+add-sub : 75%
+fma     : 64%
+div/sqrt: 50%
+other   : 71%
+
+
+Cycles and memory resources usage
+---------------------------------
+Assuming all data fit into the L1 cache, each iteration of the binary loop takes 10.25 cycles. At this rate:
+ - 0% of peak load performance is reached (0.59 out of 96.00 bytes loaded per cycle (GB/s @ 1GHz))
+
+
+Front-end bottlenecks
+---------------------
+Found no such bottlenecks.
+
+ASM code
+--------
+In the binary file, the address of the loop is: 12b68
+
+Instruction                                                    | Nb FU | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | P12  | P13  | P14  | P15 | P16 | Latency | Recip. throughput | Vectorization
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+LDRSW X18, [X1]                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 4       | 0.33              | scal (25.0%)
+UBFM X17, X18, #59, #58                                        | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+ADD X12, X17, #16                                              | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+LDR Q23, [X19, X17]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+LDR D8, [X19, X12]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FSUB V1.2D, V4.2D, V23.2D                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FSUB D9, D27, S8                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+MOV D0, V1.D[1]                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+FMUL D29, D0, D0                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMADD D30, D1, D1, D29                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMADD D5, D9, D9, D30                                          | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FCMPE D26, D5                                                  | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 2       | 1                 | scal (50.0%)
+B.LS 12bd8 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x7e8> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+FDIV D2, D18, D5                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0.50 | 0    | 0    | 0    | 0    | 0   | 0   | 7-15    | 1.75-3.50         | scal (50.0%)
+LDR Q22, [X20, X17]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+FMUL D24, D2, D2                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMUL D25, D31, D2                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FNMSUB D17, D24, D25, D16                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMUL D19, D24, D24                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMUL D3, D19, D17                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+DUP V23.2D, V3.D[0]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FMADD D7, D9, D3, D7                                           | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMLA V6.2D, V1.2D, V3.D[0]                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | vect (100.0%)
+FMLS V22.2D, V23.2D, V1.2D                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | vect (100.0%)
+STR Q22, [X20, X17]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0.50 | 0    | 0    | 0.50 | 0.50 | 0    | 0   | 0   | 2       | 0.50              | vect (100.0%)
+LDR D21, [X20, X12]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FMSUB D8, D9, D3, D21                                          | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+STR D8, [X20, X12]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0.50 | 0    | 0    | 0.50 | 0.50 | 0    | 0   | 0   | 2       | 0.50              | scal (50.0%)
+LDRSW X4, [X1, #4]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 4       | 0.33              | scal (25.0%)
+ADD X1, X1, #8                                                 | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+UBFM X14, X4, #59, #58                                         | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+ADD X15, X14, #16                                              | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+LDR Q1, [X19, X14]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+LDR D9, [X19, X15]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FSUB V29.2D, V4.2D, V1.2D                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FSUB D30, D27, S9                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+MOV D0, V29.D[1]                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+FMUL D5, D0, D0                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMADD D2, D29, D29, D5                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMADD D24, D30, D30, D2                                        | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FCMPE D26, D24                                                 | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 2       | 1                 | scal (50.0%)
+B.LS 12c50 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x860> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+FDIV D25, D18, D24                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0.50 | 0    | 0    | 0    | 0    | 0   | 0   | 7-15    | 1.75-3.50         | scal (50.0%)
+LDR Q17, [X20, X14]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+ORR V21.16B, V17.16B, V17.16B                                  | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FMUL D19, D25, D25                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMUL D3, D31, D25                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FNMSUB D23, D19, D3, D16                                       | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMUL D22, D19, D19                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMUL D8, D22, D23                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+DUP V1.2D, V8.D[0]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FMADD D28, D30, D8, D28                                        | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMLA V20.2D, V29.2D, V8.D[0]                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | vect (100.0%)
+FMLS V21.2D, V1.2D, V29.2D                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | vect (100.0%)
+STR Q21, [X20, X14]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0.50 | 0    | 0    | 0.50 | 0.50 | 0    | 0   | 0   | 2       | 0.50              | vect (100.0%)
+LDR D9, [X20, X15]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FMSUB D29, D30, D8, D9                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+STR D29, [X20, X15]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0.50 | 0    | 0    | 0.50 | 0.50 | 0    | 0   | 0   | 2       | 0.50              | scal (50.0%)
+CMP X1, X24                                                    | 1     | 0    | 0    | 0.25 | 0.25 | 0    | 0    | 0.25 | 0.25 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.33              | N/A
+B.NE 12b68 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x778> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+
+
+Section 1.1.1.2: Path #2
+========================
+
+Code clean check
+----------------
+Detected a slowdown caused by scalar integer instructions (typically used for address computation).
+By removing them, you can lower the cost of an iteration from 6.75 to 2.67 cycles (2.53x speedup).
+Workaround(s):
+ - Try to reorganize arrays of structures to structures of arrays
+ - Consider to permute loops (see vectorization gain report)
+
+
+Vectorization
+-------------
+Your loop is poorly vectorized.
+Only 61% of vector register length is used (average across all VPU instructions).
+By fully vectorizing your loop, you can lower the cost of an iteration from 6.75 to 4.37 cycles (1.54x speedup).
+25% of VPU instructions are used in vector version (process two or more data elements in vector registers):
+ - 37% of VPU loads are used in vector version.
+ - 50% of VPU stores are used in vector version.
+ - 50% of VPU addition or subtraction instructions are used in vector version.
+ - 0% of VPU multiply instructions are used in vector version.
+ - 22% of VPU fused multiply-add instructions are used in vector version.
+ - 0% of VPU divide and square root instructions are used in vector version.
+ - 20% of VPU instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+Since your execution units are vector units, only a fully vectorized loop can use their full power.
+
+Workaround(s):
+ - Try another compiler or update/tune your current one
+ - Remove inter-iterations dependences from your loop and make it unit-stride:
+  * If your arrays have 2 or more dimensions, check whether elements are accessed contiguously and, otherwise, try to permute loops accordingly:
+C storage order is row-major: for(i) for(j) a[j][i] = b[j][i]; (slow, non stride 1) => for(i) for(j) a[i][j] = b[i][j]; (fast, stride 1)
+  * If your loop streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+for(i) a[i].x = b[i].x; (slow, non stride 1) => for(i) a.x[i] = b.x[i]; (fast, stride 1)
+
+
+FMA
+---
+Detected 11 FMA (fused multiply-add) operations.
+Presence of both ADD/SUB and MUL operations.
+Workaround(s):
+Try to change order in which elements are evaluated (using parentheses) in arithmetic expressions containing both ADD/SUB and MUL operations to enable your compiler to generate FMA instructions wherever possible.
+For instance a + b*c is a valid FMA (MUL then ADD).
+However (a+b)* c cannot be translated into an FMA (ADD then MUL).
+
+Matching between your loop (in the source code) and the binary loop
+-------------------------------------------------------------------
+The binary loop is composed of 35 FP arithmetical operations:
+ - 17: addition or subtraction (11 inside FMA instructions)
+ - 17: multiply (11 inside FMA instructions)
+ - 1: divide
+The binary loop is loading 6 bytes.
+
+Arithmetic intensity
+--------------------
+Arithmetic intensity is 5.83 FP operations per loaded or stored byte.
+
+General properties
+------------------
+nb instructions    : 44
+nb uops            : 44
+loop length        : 176
+used w registers   : 0
+used x registers   : 10
+used b registers   : 0
+used h registers   : 0
+used s registers   : 2
+used d registers   : 20
+used q registers   : 3
+used v registers   : 7
+used z registers   : 0
+nb stack references: 0
+ADD-SUB / MUL ratio: 0.67
+
+
+Front-end
+---------
+MACRO FUSION NOT POSSIBLE
+FIT IN UOP CACHE
+micro-operation queue: 5.50 cycles
+front end            : 5.50 cycles
+
+
+Back-end
+--------
+       | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | P12  | P13  | P14  | P15  | P16
+-----------------------------------------------------------------------------------------------------------------------------
+uops   | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 6.75 | 6.75 | 6.75 | 6.75 | 3.33 | 3.33 | 3.33 | 0.00 | 0.00
+cycles | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 6.75 | 6.75 | 6.75 | 6.75 | 3.33 | 3.33 | 3.33 | 0.00 | 0.00
+
+Execution ports to units layout:
+ - P0: BRU
+ - P1: BRU
+ - P2: ALU
+ - P3: ALU
+ - P4: ALU
+ - P5: ALU
+ - P6: ALU
+ - P7: ALU
+ - P8 (128 bits): VPU, FP store data, ALU, DIV/SQRT
+ - P9 (128 bits): VPU, ALU, FP store data
+ - P10 (128 bits): VPU, ALU, DIV/SQRT
+ - P11 (128 bits): ALU, VPU
+ - P12 (256 bits): store address, load
+ - P13 (256 bits): store address, load
+ - P14 (256 bits): load
+ - P15 (64 bits): store data
+ - P16 (64 bits): store data
+
+Cycles executing div or sqrt instructions: 1.75-3.50
+Longest recurrence chain latency (RecMII): 0.00
+
+
+Cycles summary
+--------------
+Front-end : 5.50
+Dispatch  : 6.75
+DIV/SQRT  : 1.75-3.50
+Data deps.: 0.00
+Overall L1: 6.75
+
+
+Vectorization ratios
+--------------------
+INT
+all    : 38%
+load   : 37%
+store  : 50%
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 33%
+FP
+all     : 18%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 0%
+add-sub : 50%
+fma     : 22%
+div/sqrt: 0%
+other   : 0%
+INT+FP
+all     : 25%
+load    : 37%
+store   : 50%
+mul     : 0%
+add-sub : 50%
+fma     : 22%
+div/sqrt: 0%
+other   : 20%
+
+
+Vector efficiency ratios
+------------------------
+INT
+all    : 65%
+load   : 62%
+store  : 75%
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 66%
+FP
+all     : 59%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 50%
+add-sub : 75%
+fma     : 61%
+div/sqrt: 50%
+other   : 50%
+INT+FP
+all     : 61%
+load    : 62%
+store   : 75%
+mul     : 50%
+add-sub : 75%
+fma     : 61%
+div/sqrt: 50%
+other   : 60%
+
+
+Cycles and memory resources usage
+---------------------------------
+Assuming all data fit into the L1 cache, each iteration of the binary loop takes 6.75 cycles. At this rate:
+ - 0% of peak load performance is reached (0.89 out of 96.00 bytes loaded per cycle (GB/s @ 1GHz))
+
+
+Front-end bottlenecks
+---------------------
+Found no such bottlenecks.
+
+ASM code
+--------
+In the binary file, the address of the loop is: 12b68
+
+Instruction                                                    | Nb FU | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | P12  | P13  | P14  | P15 | P16 | Latency | Recip. throughput | Vectorization
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+LDRSW X18, [X1]                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 4       | 0.33              | scal (25.0%)
+UBFM X17, X18, #59, #58                                        | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+ADD X12, X17, #16                                              | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+LDR Q23, [X19, X17]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+LDR D8, [X19, X12]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FSUB V1.2D, V4.2D, V23.2D                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FSUB D9, D27, S8                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+MOV D0, V1.D[1]                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+FMUL D29, D0, D0                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMADD D30, D1, D1, D29                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMADD D5, D9, D9, D30                                          | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FCMPE D26, D5                                                  | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 2       | 1                 | scal (50.0%)
+B.LS 12bd8 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x7e8> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+FDIV D2, D18, D5                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0.50 | 0    | 0    | 0    | 0    | 0   | 0   | 7-15    | 1.75-3.50         | scal (50.0%)
+LDR Q22, [X20, X17]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+FMUL D24, D2, D2                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMUL D25, D31, D2                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FNMSUB D17, D24, D25, D16                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMUL D19, D24, D24                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMUL D3, D19, D17                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+DUP V23.2D, V3.D[0]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FMADD D7, D9, D3, D7                                           | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMLA V6.2D, V1.2D, V3.D[0]                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | vect (100.0%)
+FMLS V22.2D, V23.2D, V1.2D                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | vect (100.0%)
+STR Q22, [X20, X17]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0.50 | 0    | 0    | 0.50 | 0.50 | 0    | 0   | 0   | 2       | 0.50              | vect (100.0%)
+LDR D21, [X20, X12]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FMSUB D8, D9, D3, D21                                          | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+STR D8, [X20, X12]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0.50 | 0    | 0    | 0.50 | 0.50 | 0    | 0   | 0   | 2       | 0.50              | scal (50.0%)
+LDRSW X4, [X1, #4]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 4       | 0.33              | scal (25.0%)
+ADD X1, X1, #8                                                 | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+UBFM X14, X4, #59, #58                                         | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+ADD X15, X14, #16                                              | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+LDR Q1, [X19, X14]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+LDR D9, [X19, X15]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FSUB V29.2D, V4.2D, V1.2D                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FSUB D30, D27, S9                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+MOV D0, V29.D[1]                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+FMUL D5, D0, D0                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMADD D2, D29, D29, D5                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMADD D24, D30, D30, D2                                        | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FCMPE D26, D24                                                 | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 2       | 1                 | scal (50.0%)
+B.LS 12c50 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x860> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+CMP X1, X24                                                    | 1     | 0    | 0    | 0.25 | 0.25 | 0    | 0    | 0.25 | 0.25 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.33              | N/A
+B.NE 12b68 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x778> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+
+
+Section 1.1.1.3: Path #3
+========================
+
+Code clean check
+----------------
+Detected a slowdown caused by scalar integer instructions (typically used for address computation).
+By removing them, you can lower the cost of an iteration from 7.00 to 2.67 cycles (2.62x speedup).
+Workaround(s):
+ - Try to reorganize arrays of structures to structures of arrays
+ - Consider to permute loops (see vectorization gain report)
+
+
+Vectorization
+-------------
+Your loop is poorly vectorized.
+Only 62% of vector register length is used (average across all VPU instructions).
+By fully vectorizing your loop, you can lower the cost of an iteration from 7.00 to 4.62 cycles (1.51x speedup).
+27% of VPU instructions are used in vector version (process two or more data elements in vector registers):
+ - 37% of VPU loads are used in vector version.
+ - 50% of VPU stores are used in vector version.
+ - 50% of VPU addition or subtraction instructions are used in vector version.
+ - 0% of VPU multiply instructions are used in vector version.
+ - 22% of VPU fused multiply-add instructions are used in vector version.
+ - 0% of VPU divide and square root instructions are used in vector version.
+ - 33% of VPU instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+Since your execution units are vector units, only a fully vectorized loop can use their full power.
+
+Workaround(s):
+ - Try another compiler or update/tune your current one
+ - Remove inter-iterations dependences from your loop and make it unit-stride:
+  * If your arrays have 2 or more dimensions, check whether elements are accessed contiguously and, otherwise, try to permute loops accordingly:
+C storage order is row-major: for(i) for(j) a[j][i] = b[j][i]; (slow, non stride 1) => for(i) for(j) a[i][j] = b[i][j]; (fast, stride 1)
+  * If your loop streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+for(i) a[i].x = b[i].x; (slow, non stride 1) => for(i) a.x[i] = b.x[i]; (fast, stride 1)
+
+
+FMA
+---
+Detected 11 FMA (fused multiply-add) operations.
+Presence of both ADD/SUB and MUL operations.
+Workaround(s):
+Try to change order in which elements are evaluated (using parentheses) in arithmetic expressions containing both ADD/SUB and MUL operations to enable your compiler to generate FMA instructions wherever possible.
+For instance a + b*c is a valid FMA (MUL then ADD).
+However (a+b)* c cannot be translated into an FMA (ADD then MUL).
+
+Matching between your loop (in the source code) and the binary loop
+-------------------------------------------------------------------
+The binary loop is composed of 35 FP arithmetical operations:
+ - 17: addition or subtraction (11 inside FMA instructions)
+ - 17: multiply (11 inside FMA instructions)
+ - 1: divide
+The binary loop is loading 6 bytes.
+
+Arithmetic intensity
+--------------------
+Arithmetic intensity is 5.83 FP operations per loaded or stored byte.
+
+General properties
+------------------
+nb instructions    : 45
+nb uops            : 45
+loop length        : 180
+used w registers   : 0
+used x registers   : 10
+used b registers   : 0
+used h registers   : 0
+used s registers   : 2
+used d registers   : 20
+used q registers   : 4
+used v registers   : 8
+used z registers   : 0
+nb stack references: 0
+ADD-SUB / MUL ratio: 0.67
+
+
+Front-end
+---------
+MACRO FUSION NOT POSSIBLE
+FIT IN UOP CACHE
+micro-operation queue: 5.63 cycles
+front end            : 5.63 cycles
+
+
+Back-end
+--------
+       | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | P12  | P13  | P14  | P15  | P16
+-----------------------------------------------------------------------------------------------------------------------------
+uops   | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 7.00 | 7.00 | 7.00 | 7.00 | 3.33 | 3.33 | 3.33 | 0.00 | 0.00
+cycles | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 7.00 | 7.00 | 7.00 | 7.00 | 3.33 | 3.33 | 3.33 | 0.00 | 0.00
+
+Execution ports to units layout:
+ - P0: BRU
+ - P1: BRU
+ - P2: ALU
+ - P3: ALU
+ - P4: ALU
+ - P5: ALU
+ - P6: ALU
+ - P7: ALU
+ - P8 (128 bits): VPU, FP store data, ALU, DIV/SQRT
+ - P9 (128 bits): VPU, ALU, FP store data
+ - P10 (128 bits): VPU, ALU, DIV/SQRT
+ - P11 (128 bits): ALU, VPU
+ - P12 (256 bits): store address, load
+ - P13 (256 bits): store address, load
+ - P14 (256 bits): load
+ - P15 (64 bits): store data
+ - P16 (64 bits): store data
+
+Cycles executing div or sqrt instructions: 1.75-3.50
+Longest recurrence chain latency (RecMII): 0.00
+
+
+Cycles summary
+--------------
+Front-end : 5.63
+Dispatch  : 7.00
+DIV/SQRT  : 1.75-3.50
+Data deps.: 0.00
+Overall L1: 7.00
+
+
+Vectorization ratios
+--------------------
+INT
+all    : 42%
+load   : 37%
+store  : 50%
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 50%
+FP
+all     : 18%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 0%
+add-sub : 50%
+fma     : 22%
+div/sqrt: 0%
+other   : 0%
+INT+FP
+all     : 27%
+load    : 37%
+store   : 50%
+mul     : 0%
+add-sub : 50%
+fma     : 22%
+div/sqrt: 0%
+other   : 33%
+
+
+Vector efficiency ratios
+------------------------
+INT
+all    : 67%
+load   : 62%
+store  : 75%
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 75%
+FP
+all     : 59%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 50%
+add-sub : 75%
+fma     : 61%
+div/sqrt: 50%
+other   : 50%
+INT+FP
+all     : 62%
+load    : 62%
+store   : 75%
+mul     : 50%
+add-sub : 75%
+fma     : 61%
+div/sqrt: 50%
+other   : 66%
+
+
+Cycles and memory resources usage
+---------------------------------
+Assuming all data fit into the L1 cache, each iteration of the binary loop takes 7.00 cycles. At this rate:
+ - 0% of peak load performance is reached (0.86 out of 96.00 bytes loaded per cycle (GB/s @ 1GHz))
+
+
+Front-end bottlenecks
+---------------------
+Found no such bottlenecks.
+
+ASM code
+--------
+In the binary file, the address of the loop is: 12b68
+
+Instruction                                                    | Nb FU | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | P12  | P13  | P14  | P15 | P16 | Latency | Recip. throughput | Vectorization
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+LDRSW X18, [X1]                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 4       | 0.33              | scal (25.0%)
+UBFM X17, X18, #59, #58                                        | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+ADD X12, X17, #16                                              | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+LDR Q23, [X19, X17]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+LDR D8, [X19, X12]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FSUB V1.2D, V4.2D, V23.2D                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FSUB D9, D27, S8                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+MOV D0, V1.D[1]                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+FMUL D29, D0, D0                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMADD D30, D1, D1, D29                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMADD D5, D9, D9, D30                                          | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FCMPE D26, D5                                                  | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 2       | 1                 | scal (50.0%)
+B.LS 12bd8 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x7e8> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+LDRSW X4, [X1, #4]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 4       | 0.33              | scal (25.0%)
+ADD X1, X1, #8                                                 | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+UBFM X14, X4, #59, #58                                         | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+ADD X15, X14, #16                                              | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+LDR Q1, [X19, X14]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+LDR D9, [X19, X15]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FSUB V29.2D, V4.2D, V1.2D                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FSUB D30, D27, S9                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+MOV D0, V29.D[1]                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+FMUL D5, D0, D0                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMADD D2, D29, D29, D5                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMADD D24, D30, D30, D2                                        | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FCMPE D26, D24                                                 | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 2       | 1                 | scal (50.0%)
+B.LS 12c50 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x860> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+FDIV D25, D18, D24                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0    | 0.50 | 0    | 0    | 0    | 0    | 0   | 0   | 7-15    | 1.75-3.50         | scal (50.0%)
+LDR Q17, [X20, X14]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+ORR V21.16B, V17.16B, V17.16B                                  | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FMUL D19, D25, D25                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMUL D3, D31, D25                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FNMSUB D23, D19, D3, D16                                       | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMUL D22, D19, D19                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMUL D8, D22, D23                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+DUP V1.2D, V8.D[0]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FMADD D28, D30, D8, D28                                        | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMLA V20.2D, V29.2D, V8.D[0]                                   | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | vect (100.0%)
+FMLS V21.2D, V1.2D, V29.2D                                     | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | vect (100.0%)
+STR Q21, [X20, X14]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0.50 | 0    | 0    | 0.50 | 0.50 | 0    | 0   | 0   | 2       | 0.50              | vect (100.0%)
+LDR D9, [X20, X15]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FMSUB D29, D30, D8, D9                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+STR D29, [X20, X15]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.50 | 0.50 | 0    | 0    | 0.50 | 0.50 | 0    | 0   | 0   | 2       | 0.50              | scal (50.0%)
+CMP X1, X24                                                    | 1     | 0    | 0    | 0.25 | 0.25 | 0    | 0    | 0.25 | 0.25 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.33              | N/A
+B.NE 12b68 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x778> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+
+
+Section 1.1.1.4: Path #4
+========================
+
+Code clean check
+----------------
+Detected a slowdown caused by scalar integer instructions (typically used for address computation).
+By removing them, you can lower the cost of an iteration from 3.63 to 1.33 cycles (2.72x speedup).
+Workaround(s):
+ - Try to reorganize arrays of structures to structures of arrays
+ - Consider to permute loops (see vectorization gain report)
+
+
+Vectorization
+-------------
+Your loop is poorly vectorized.
+Only 57% of vector register length is used (average across all VPU instructions).
+By fully vectorizing your loop, you can lower the cost of an iteration from 3.63 to 2.69 cycles (1.35x speedup).
+20% of VPU instructions are used in vector version (process two or more data elements in vector registers):
+ - 33% of VPU loads are used in vector version.
+ - 50% of VPU addition or subtraction instructions are used in vector version.
+ - 0% of VPU multiply instructions are used in vector version.
+ - 0% of VPU fused multiply-add instructions are used in vector version.
+ - 0% of VPU instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+Since your execution units are vector units, only a fully vectorized loop can use their full power.
+
+Workaround(s):
+ - Try another compiler or update/tune your current one
+ - Remove inter-iterations dependences from your loop and make it unit-stride:
+  * If your arrays have 2 or more dimensions, check whether elements are accessed contiguously and, otherwise, try to permute loops accordingly:
+C storage order is row-major: for(i) for(j) a[j][i] = b[j][i]; (slow, non stride 1) => for(i) for(j) a[i][j] = b[i][j]; (fast, stride 1)
+  * If your loop streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+for(i) a[i].x = b[i].x; (slow, non stride 1) => for(i) a.x[i] = b.x[i]; (fast, stride 1)
+
+
+FMA
+---
+Detected 4 FMA (fused multiply-add) operations.
+Presence of both ADD/SUB and MUL operations.
+Workaround(s):
+Try to change order in which elements are evaluated (using parentheses) in arithmetic expressions containing both ADD/SUB and MUL operations to enable your compiler to generate FMA instructions wherever possible.
+For instance a + b*c is a valid FMA (MUL then ADD).
+However (a+b)* c cannot be translated into an FMA (ADD then MUL).
+
+Matching between your loop (in the source code) and the binary loop
+-------------------------------------------------------------------
+The binary loop is composed of 16 FP arithmetical operations:
+ - 10: addition or subtraction (4 inside FMA instructions)
+ - 6: multiply (4 inside FMA instructions)
+The binary loop is loading 6 bytes.
+
+Arithmetic intensity
+--------------------
+Arithmetic intensity is 2.67 FP operations per loaded or stored byte.
+
+General properties
+------------------
+nb instructions    : 29
+nb uops            : 29
+loop length        : 116
+used w registers   : 0
+used x registers   : 9
+used b registers   : 0
+used h registers   : 0
+used s registers   : 2
+used d registers   : 11
+used q registers   : 2
+used v registers   : 4
+used z registers   : 0
+nb stack references: 0
+ADD-SUB / MUL ratio: 2.00
+
+
+Front-end
+---------
+MACRO FUSION NOT POSSIBLE
+FIT IN UOP CACHE
+micro-operation queue: 3.63 cycles
+front end            : 3.63 cycles
+
+
+Back-end
+--------
+       | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | P12  | P13  | P14  | P15  | P16
+-----------------------------------------------------------------------------------------------------------------------------
+uops   | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 3.50 | 3.50 | 3.50 | 3.50 | 2.00 | 2.00 | 2.00 | 0.00 | 0.00
+cycles | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 3.50 | 3.50 | 3.50 | 3.50 | 2.00 | 2.00 | 2.00 | 0.00 | 0.00
+
+Execution ports to units layout:
+ - P0: BRU
+ - P1: BRU
+ - P2: ALU
+ - P3: ALU
+ - P4: ALU
+ - P5: ALU
+ - P6: ALU
+ - P7: ALU
+ - P8 (128 bits): VPU, FP store data, ALU, DIV/SQRT
+ - P9 (128 bits): VPU, ALU, FP store data
+ - P10 (128 bits): VPU, ALU, DIV/SQRT
+ - P11 (128 bits): ALU, VPU
+ - P12 (256 bits): store address, load
+ - P13 (256 bits): store address, load
+ - P14 (256 bits): load
+ - P15 (64 bits): store data
+ - P16 (64 bits): store data
+
+Cycles executing div or sqrt instructions: NA
+Longest recurrence chain latency (RecMII): 0.00
+
+
+Cycles summary
+--------------
+Front-end : 3.63
+Dispatch  : 3.50
+Data deps.: 0.00
+Overall L1: 3.63
+
+
+Vectorization ratios
+--------------------
+INT
+all    : 25%
+load   : 33%
+store  : NA (no store vectorizable/vectorized instructions)
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 0%
+FP
+all     : 16%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 0%
+add-sub : 50%
+fma     : 0%
+div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+other   : 0%
+INT+FP
+all     : 20%
+load    : 33%
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 0%
+add-sub : 50%
+fma     : 0%
+div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+other   : 0%
+
+
+Vector efficiency ratios
+------------------------
+INT
+all    : 56%
+load   : 58%
+store  : NA (no store vectorizable/vectorized instructions)
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 50%
+FP
+all     : 58%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 50%
+add-sub : 75%
+fma     : 50%
+div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+other   : 50%
+INT+FP
+all     : 57%
+load    : 58%
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 50%
+add-sub : 75%
+fma     : 50%
+div/sqrt: NA (no div/sqrt vectorizable/vectorized instructions)
+other   : 50%
+
+
+Cycles and memory resources usage
+---------------------------------
+Assuming all data fit into the L1 cache, each iteration of the binary loop takes 3.63 cycles. At this rate:
+ - 1% of peak load performance is reached (1.66 out of 96.00 bytes loaded per cycle (GB/s @ 1GHz))
+
+
+Front-end bottlenecks
+---------------------
+Performance is limited by instruction throughput (loading/decoding program instructions to execution core) (front-end is a bottleneck).
+
+
+ASM code
+--------
+In the binary file, the address of the loop is: 12b68
+
+Instruction                                                    | Nb FU | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | P12  | P13  | P14  | P15 | P16 | Latency | Recip. throughput | Vectorization
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+LDRSW X18, [X1]                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 4       | 0.33              | scal (25.0%)
+UBFM X17, X18, #59, #58                                        | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+ADD X12, X17, #16                                              | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+LDR Q23, [X19, X17]                                            | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+LDR D8, [X19, X12]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FSUB V1.2D, V4.2D, V23.2D                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FSUB D9, D27, S8                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+MOV D0, V1.D[1]                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+FMUL D29, D0, D0                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMADD D30, D1, D1, D29                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMADD D5, D9, D9, D30                                          | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FCMPE D26, D5                                                  | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 2       | 1                 | scal (50.0%)
+B.LS 12bd8 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x7e8> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+LDRSW X4, [X1, #4]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 4       | 0.33              | scal (25.0%)
+ADD X1, X1, #8                                                 | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+UBFM X14, X4, #59, #58                                         | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+ADD X15, X14, #16                                              | 1     | 0    | 0    | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0.17 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.17              | N/A
+LDR Q1, [X19, X14]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | vect (100.0%)
+LDR D9, [X19, X15]                                             | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.33 | 0.33 | 0.33 | 0   | 0   | 6       | 0.33              | scal (50.0%)
+FSUB V29.2D, V4.2D, V1.2D                                      | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | vect (100.0%)
+FSUB D30, D27, S9                                              | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+MOV D0, V29.D[1]                                               | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 2       | 0.25              | scal (50.0%)
+FMUL D5, D0, D0                                                | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 3       | 0.25              | scal (50.0%)
+FMADD D2, D29, D29, D5                                         | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FMADD D24, D30, D30, D2                                        | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0.25 | 0.25 | 0.25 | 0.25 | 0    | 0    | 0    | 0   | 0   | 4       | 0.25              | scal (50.0%)
+FCMPE D26, D24                                                 | 1     | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 1    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 2       | 1                 | scal (50.0%)
+B.LS 12c50 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x860> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+CMP X1, X24                                                    | 1     | 0    | 0    | 0.25 | 0.25 | 0    | 0    | 0.25 | 0.25 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.33              | N/A
+B.NE 12b68 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x778> | 1     | 0.50 | 0.50 | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0    | 0   | 0   | 1       | 0.50              | N/A
+
+
+Section 1.1.1.5: Average path
+=============================
+
+Vectorization
+-------------
+Your loop is poorly vectorized.
+Only 61% of vector register length is used (average across all VPU instructions).
+By fully vectorizing your loop, you can lower the cost of an iteration from 6.91 to 4.61 cycles (1.50x speedup).
+25% of VPU instructions are used in vector version (process two or more data elements in vector registers):
+ - 37% of VPU loads are used in vector version.
+ - 50% of VPU stores are used in vector version.
+ - 50% of VPU addition or subtraction instructions are used in vector version.
+ - 0% of VPU multiply instructions are used in vector version.
+ - 18% of VPU fused multiply-add instructions are used in vector version.
+ - 0% of VPU divide and square root instructions are used in vector version.
+ - 24% of VPU instructions that are not load, store, addition, subtraction nor multiply instructions are used in vector version.
+Since your execution units are vector units, only a fully vectorized loop can use their full power.
+
+Workaround(s):
+ - Try another compiler or update/tune your current one
+ - Remove inter-iterations dependences from your loop and make it unit-stride:
+  * If your arrays have 2 or more dimensions, check whether elements are accessed contiguously and, otherwise, try to permute loops accordingly:
+C storage order is row-major: for(i) for(j) a[j][i] = b[j][i]; (slow, non stride 1) => for(i) for(j) a[i][j] = b[i][j]; (fast, stride 1)
+  * If your loop streams arrays of structures (AoS), try to use structures of arrays instead (SoA):
+for(i) a[i].x = b[i].x; (slow, non stride 1) => for(i) a.x[i] = b.x[i]; (fast, stride 1)
+
+
+FMA
+---
+Detected 11 FMA (fused multiply-add) operations.
+Presence of both ADD/SUB and MUL operations.
+Workaround(s):
+Try to change order in which elements are evaluated (using parentheses) in arithmetic expressions containing both ADD/SUB and MUL operations to enable your compiler to generate FMA instructions wherever possible.
+For instance a + b*c is a valid FMA (MUL then ADD).
+However (a+b)* c cannot be translated into an FMA (ADD then MUL).
+
+Matching between your loop (in the source code) and the binary loop
+-------------------------------------------------------------------
+The binary loop is composed of 35 FP arithmetical operations:
+ - 17: addition or subtraction (11 inside FMA instructions)
+ - 17: multiply (11 inside FMA instructions)
+ - 1: divide
+The binary loop is loading 6 bytes.
+
+Arithmetic intensity
+--------------------
+Arithmetic intensity is 5.83 FP operations per loaded or stored byte.
+
+General properties
+------------------
+nb instructions    : 44.50
+nb uops            : 44.50
+loop length        : 178
+used w registers   : 0
+used x registers   : 9.75
+used b registers   : 0
+used h registers   : 0
+used s registers   : 2
+used d registers   : 18.50
+used q registers   : 3.50
+used v registers   : 7.50
+used z registers   : 0
+nb stack references: 0
+ADD-SUB / MUL ratio: 0.93
+
+
+Front-end
+---------
+MACRO FUSION NOT POSSIBLE
+front end: 5.56 cycles
+
+
+Back-end
+--------
+       | P0   | P1   | P2   | P3   | P4   | P5   | P6   | P7   | P8   | P9   | P10  | P11  | P12  | P13  | P14  | P15  | P16
+-----------------------------------------------------------------------------------------------------------------------------
+uops   | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 6.88 | 6.88 | 6.88 | 6.88 | 3.33 | 3.33 | 3.33 | 0.00 | 0.00
+cycles | 1.50 | 1.50 | 1.08 | 1.08 | 1.00 | 1.00 | 0.92 | 0.92 | 6.88 | 6.88 | 6.88 | 6.88 | 3.33 | 3.33 | 3.33 | 0.00 | 0.00
+
+Execution ports to units layout:
+ - P0: BRU
+ - P1: BRU
+ - P2: ALU
+ - P3: ALU
+ - P4: ALU
+ - P5: ALU
+ - P6: ALU
+ - P7: ALU
+ - P8 (128 bits): VPU, FP store data, ALU, DIV/SQRT
+ - P9 (128 bits): VPU, ALU, FP store data
+ - P10 (128 bits): VPU, ALU, DIV/SQRT
+ - P11 (128 bits): ALU, VPU
+ - P12 (256 bits): store address, load
+ - P13 (256 bits): store address, load
+ - P14 (256 bits): load
+ - P15 (64 bits): store data
+ - P16 (64 bits): store data
+
+Cycles executing div or sqrt instructions: 1.75-3.50
+Longest recurrence chain latency (RecMII): 0.00
+
+
+Cycles summary
+--------------
+Front-end : 5.56
+Dispatch  : 6.88
+DIV/SQRT  : 1.75-3.50
+Data deps.: 0.00
+Overall L1: 6.91
+
+
+Vectorization ratios
+--------------------
+INT
+all    : 38%
+load   : 37%
+store  : 50%
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 35%
+FP
+all     : 17%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 0%
+add-sub : 50%
+fma     : 18%
+div/sqrt: 0%
+other   : 0%
+INT+FP
+all     : 25%
+load    : 37%
+store   : 50%
+mul     : 0%
+add-sub : 50%
+fma     : 18%
+div/sqrt: 0%
+other   : 24%
+
+
+Vector efficiency ratios
+------------------------
+INT
+all    : 65%
+load   : 62%
+store  : 75%
+mul    : NA (no mul vectorizable/vectorized instructions)
+add-sub: NA (no add-sub vectorizable/vectorized instructions)
+fma    : NA (no fma vectorizable/vectorized instructions)
+other  : 67%
+FP
+all     : 58%
+load    : NA (no load vectorizable/vectorized instructions)
+store   : NA (no store vectorizable/vectorized instructions)
+mul     : 50%
+add-sub : 75%
+fma     : 59%
+div/sqrt: 50%
+other   : 50%
+INT+FP
+all     : 61%
+load    : 62%
+store   : 75%
+mul     : 50%
+add-sub : 75%
+fma     : 59%
+div/sqrt: 50%
+other   : 62%
+
+
+Cycles and memory resources usage
+---------------------------------
+Assuming all data fit into the L1 cache, each iteration of the binary loop takes 6.91 cycles. At this rate:
+ - 1% of peak load performance is reached (1.00 out of 96.00 bytes loaded per cycle (GB/s @ 1GHz))
+
+
+
+All innermost loops were analyzed.
+

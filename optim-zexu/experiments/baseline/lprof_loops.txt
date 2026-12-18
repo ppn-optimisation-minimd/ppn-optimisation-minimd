@@ -1,0 +1,33 @@
+
+** [MAQAO] Error: Cannot open /root/task1-baseline/lprof-baseline/cluster_elapsed_time.txt in r mode: No such file or directory
+
+* [MAQAO] Info: Unknown category for libc symbol (node 9b6dafa29e64): $x (libc.so.6) => set to SYSTEM
+
+* [MAQAO] Info: Unknown category for libc symbol (node 9b6dafa29e64): $x (libc.so.6) => set to SYSTEM
+                                        Categorization 
+###############################################################################################
+#  Cluster  |  Walltime (s)  |  Exe (%)  |  MPI (%)  |  System (%)  |  IO (%)  |  Others (%)  #
+###############################################################################################
+#  Cluster  |  3.83          |  96.90    |  0.13     |  1.42        |  0.39    |  1.16        #
+###############################################################################################
+
+                                                                                                                Cluster * 3.83s
+###############################################################################################################################################################################################################################################
+#  Loop ID  |      Module      |                  Source Info                   |                  Function Name                   |    Level    |  Coverage (%)  |  Time w.r.t Walltime (s)  |    Time Min (node)    |    Time Max (node)    #
+###############################################################################################################################################################################################################################################
+#  65       |  miniMD_openmpi  |  force_lj.cpp:221-242                          |  ForceLJ::compute(Atom&, Neighbor&, Comm&, int)  |  Innermost  |  74.45         |  2.85                     |  2.85 (9b6dafa29e64)  |  2.85 (9b6dafa29e64)  #
+#  177      |  miniMD_openmpi  |  neighbor.cpp:168-179                          |  Neighbor::build(Atom&)                          |  Innermost  |  14.32         |  0.55                     |  0.55 (9b6dafa29e64)  |  0.55 (9b6dafa29e64)  #
+#  173      |  miniMD_openmpi  |  neighbor.cpp:144-150,168                      |  Neighbor::build(Atom&)                          |  InBetween  |  2.71          |  0.10                     |  0.10 (9b6dafa29e64)  |  0.10 (9b6dafa29e64)  #
+#  64       |  miniMD_openmpi  |  force_lj.cpp:206-212,216,221,228-230,254-256  |  ForceLJ::compute(Atom&, Neighbor&, Comm&, int)  |  Outermost  |  1.68          |  0.06                     |  0.06 (9b6dafa29e64)  |  0.06 (9b6dafa29e64)  #
+#  101      |  miniMD_openmpi  |  force_lj.cpp:221-248                          |  ForceLJ::compute(Atom&, Neighbor&, Comm&, int)  |  Innermost  |  1.16          |  0.04                     |  0.04 (9b6dafa29e64)  |  0.04 (9b6dafa29e64)  #
+#  220      |  miniMD_openmpi  |  comm.cpp:776-782                              |  Comm::borders(Atom&)                            |  Innermost  |  0.39          |  0.01                     |  0.01 (9b6dafa29e64)  |  0.01 (9b6dafa29e64)  #
+#  36       |  miniMD_openmpi  |  atom.cpp:394-403                              |  Atom::sort(Neighbor&)                           |  Innermost  |  0.39          |  0.01                     |  0.01 (9b6dafa29e64)  |  0.01 (9b6dafa29e64)  #
+#  22       |  miniMD_openmpi  |  integrate.cpp:63-65                           |  Integrate::finalIntegrate()                     |  Single     |  0.39          |  0.01                     |  0.01 (9b6dafa29e64)  |  0.01 (9b6dafa29e64)  #
+#  34       |  miniMD_openmpi  |  atom.cpp:191-193                              |  Atom::unpack_reverse(int, int*, double*)        |  Single     |  0.39          |  0.01                     |  0.01 (9b6dafa29e64)  |  0.01 (9b6dafa29e64)  #
+#  176      |  miniMD_openmpi  |  neighbor.cpp:150-165                          |  Neighbor::build(Atom&)                          |  Innermost  |  0.26          |  0.01                     |  0.01 (9b6dafa29e64)  |  0.01 (9b6dafa29e64)  #
+#  66       |  miniMD_openmpi  |  force_lj.cpp:195-196                          |  ForceLJ::compute(Atom&, Neighbor&, Comm&, int)  |  Single     |  0.13          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+#  172      |  miniMD_openmpi  |  neighbor.cpp:239-241,247-250,278-299          |  Neighbor::binatoms(Atom&, int)                  |  Innermost  |  0.13          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+#  33       |  miniMD_openmpi  |  atom.cpp:178                                  |  Atom::pack_reverse(int, int, double*)           |  Single     |  0.13          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+#  20       |  miniMD_openmpi  |  integrate.cpp:50-55                           |  Integrate::initialIntegrate()                   |  Single     |  0.13          |  0.00                     |  0.00 (9b6dafa29e64)  |  0.00 (9b6dafa29e64)  #
+###############################################################################################################################################################################################################################################
+
