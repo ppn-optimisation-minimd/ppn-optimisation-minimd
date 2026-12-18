@@ -284,11 +284,38 @@ f[i * PAD + 2] += fiz0 + fiz1;
 
 #### Résultats
 
+Nous avons retracé l'évolution du code en fonction de nos apports suivant 3 critères: le temps d'exécution, l'efficacité des accès aux tableaux et la complexité du flot.
 
+<div style="text-align: center;">
+<img src="figures/minimd_temps_d_exécution.png" alt="Temps d'exécution" style="width: 80%;">
+<p><b>Figure 4:</b> Évolution du temps d'exécution en fonction de l'optimisation apportée</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/minimd_efficacité_des_accès_aux_tableaux.png" alt="Efficacité des accès aux tableaux" style="width: 80%;">
+<p><b>Figure 5:</b> Évolution de l'efficacité des accès aux tableaux en fonction de l'optimisation apportée</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/minimd_compléxité_du_flot.png" alt="Complexité du flot" style="width: 80%;">
+<p><b>Figure 6:</b> Évolution de la complexité du flot en fonction de l'optimisation apportée</p>
+</div>
+
+Nous pouvons remarquer que nos optimisation ont eu tendance à augmenter la complexité du flot mais paradoxalement nous avons gagné en temps d'exécution. <br>
+
+<u>Comparaison avec la baseline:</u>
+
+| | Baseline | Optimisation 6 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | 47.53 |  |
+| <b>Efficacité des accès aux tableaux</b> | 59.9 |  |
+| <b>Complexité du flot</b> | 1.17 |  |
+
+Rappel: Ce tableau a été complété avec des données mesurées sur un autre machine que celle utilisée jusqu'ici dans cette partie, ce qui explique les différences de résultats.
 
 ## III - Optimisations de MiniMD avec LLM
 
-#### Echec
+#### Premier Echec
 
 Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les rapports de MAQAO car notre harnais (Odysseus) ne prend pas en charge les archives sans pour autant déclencher une erreur. Le LLM a alors crée par lui-même des rapports MAQAO fictifs pour ensuite réaliser les optimisations sur les points chauds que MAQAO aurait pu lui remonter.
 
