@@ -1,4 +1,18 @@
-## Projet de programmation numérique: Optimisation avec MAQAO d'un code MiniMD
+<style>
+body { font-size: 11pt; }
+table { font-size: 9pt; line-height: 1.25; }
+th, td { padding: 3px 6px; }
+div p { font-size: 9.5pt; }
+body code,
+code {
+  color: #1f4e79 !important;
+  background: #eef2f7;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+</style>
+
+# **Projet de programmation numérique: Optimisation avec MAQAO d'un code MiniMD**
 
 <u>Github:</u> https://github.com/ppn-optimisation-minimd/ppn-optimisation-minimd
 
@@ -11,18 +25,21 @@
 
 ### Sommaire
 
-- Introduction
-- Performances de MiniMD et optimisations sans LLM
-- Optimisations de MiniMD avec LLM
-- Génération d'un programme équivalent: SosieMD
-- Optimisations de SosieMD avec LLM
-- Conclusions
+- I - Introduction - *p1*
+- II - Performances de MiniMD et optimisations sans LLM - *p2*
+- III - Optimisations de MiniMD avec LLM - *p10*
+- IV - Génération d'un programme équivalent: SosieMD - *p16*
+- V - Optimisations de SosieMD avec LLM - *p25*
+- VI - Conclusion - *p36*
 
-### Introduction
+## **I - Introduction**
 
 #### Présentation des objectifs
 
-Les objectifs du projet sont d'apporter des optimisations à la mini app MiniMD en se servant du profiler MAQAO. Les optimisations doivent, d'une part, être apportées par un humain sans l'aide d'un LLM. Et d'autre part, être apportées par un LLM en lui fournissant les rapports de MAQAO.
+Les objectifs du projet sont les suivants: <br>
+Dans un premier temps, nous devons apporter des optimisations à la mini app MiniMD en se servant du profiler MAQAO. Les optimisations doivent, d'une part, être apportées par un humain sans l'aide d'un LLM. Et d'autre part, être apportées par un LLM en se servant de rapports MAQAO. <br>
+Dans un second temps, nous devons générer une mini app équivalente à MiniMD, puis optimiser cette mini app à l'aide d'un LLM. <br>
+
 MiniMD possède plusieurs versions:
 
 - `ref`: Version référence servant de baseline.
@@ -30,23 +47,29 @@ MiniMD possède plusieurs versions:
 - `kokkos`: Version utilisant la library Kokkos, permettant notamment de lancer les calculs sur un GPU grâce à la library Kokkos.
 - `target`: Version permettant de lancer les calculs sur un accélérateur matériel.
 
-Durant le semestre 1, nous devions nous focaliser uniquement sur du mono threading, nous avons donc travaillé sur la version `ref` de MiniMD.
+Durant le premier semestre, nous devions nous focaliser uniquement sur du mono threading, nous avons donc travaillé sur la version `ref` de MiniMD.
+<br><br><br>
 
 #### Environnement des mesures
 
-Sauf contrindication, les résultats cités dans ce rapport sont obtenus sur un processeur *11th Gen Intel® Core™ i5-1135G7* pour des runs mono-thread. <br>
-Version du noyau Linux: Linux 7.0.0-48-generic <br>
-Version du compilateur: mpicxx: Open MPI 5.0.10 <br>
-Les flags de compilation sont les suivants: <br>
-*-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK* <br>
-Version de MAQAO: MAQAO 2026.1.0 <br>
+Nous avons utilisé la version 2026.1.0 de MAQAO. <br>
 Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~35s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
+
+Toutes les mesures de comparaison entre les versions finales de chaque programmes ont été réalisées avec la machine suivante: <br>
+- Processeur: `11th Gen Intel® Core™ i5-1135G7` <br>
+- 8 Go de RAM
+- Version du noyau Linux: `Linux 7.0.0-48-generic #48-Ubuntu` <br>
+- Version du compilateur: `mpicxx: Open MPI 5.0.10` <br>
+
+Et avec les flags de compilation suivants: <br>
+`-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK` <br>
 
 #### Génération du code
 
 Nous avons à notre disposition des tokens pour utiliser des modèles hébergés à Reims via une API. Nous communiquons avec cette API grâce au logiciel *Open Code*. Nous avons également utilisé un abonnement personnel au LLM *Claude Opus*.
+A noter qu'à l'origine nous comptions utiliser le harnais Odysseus pour discuter avec les LLMs.
 
-### Performances de MiniMD et optimisations sans LLM
+## **II - Performances de MiniMD et optimisations sans LLM**
 
 #### Performance de la baseline
 
@@ -83,178 +106,389 @@ Points chauds rapportés par MAQAO:
 
 - `Force::compute` dans le fichier `force_lj.cpp`. `Exclusive Coverage`: 43.40%. Cette fonction contient exclusivement des branchements afin d'appeler une version de compute en accord avec les attributs de l'objet sur lequel la méthode est appelée.
 - `Neighbor::build` dans le fichier `neighbor.cpp`. `Exclusive Coverage`: 16.75%. Cette fonction construit la liste des atomes voisins d'un atome donné.
+<br><br>
 
 #### Améliorations apportées
 
-Voyant les points chauds rapportés par MAQAO, nous avons choisis de focaliser nos optimisations sur les fichiers `neighbor.cpp` et `force_lj.cpp`. Les résultats suivants ont été mesurés indépendement des potentielles optimisations apportées par un autre fichier.
+Voyant les points chauds rapportés par MAQAO, nous avons choisis de focaliser nos optimisations sur les fichiers `neighbor.cpp` et `force_lj.cpp`. Les résultats comparatifs suivants ont été mesurés sur cette machine: <br>
 
-##### 1 - neighbor.cpp
+- Compilateur: `mpicxx` (`Open MPI 5.0.9`, `x86_64-pc-linux-gnu-g++ (Gentoo 16.2.1_p20261212 p1)`)
+- CPU: `AMD Ryzen 7 5800X 8-Core Processor`
+- OS: `Gentoo Linux x86_64`
+- Noyau: `Linux 7.3.8-gentoo-dist-bin`
 
-<u>**Optimisation 1:**</u> Boucle l221-242
+<u>**1. Ajout du flag `-march=native`**</u>
 
-1. Extraction du calcul invariant `type_i * ntypes` en dehors de la boucle (déjà optimisé par GCC).
-2. Réorganisation des multiplications pour réduire les dépendances dans le calcul de `sr6` et `force`.
-3. Directive `__restrict` sur les pointeurs `x` et `f`.
+- Auteur: Joseph
+- Hash: `8c9813429fcd07264879a88072e4e6d3a56ffd11`
+- Détails:
+  1. Ajout du flag de compilation `-march=native`
 
-| | Baseline | Optimisation 1 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 | |
-| <b>Exclusive coverage</b> | 43.40% |  |
+|                                | Baseline | Optim 1 |
+|--------------------------------|----------|---------|
+| Temps total (s)                | `49.65`  | `48.28` |
+| Score d'options de compilation | `0%`     | `75%`   |
+| Efficacité accès tableaux      | `23.2%`  | `29.1%` |
+| Complexité du flot             | `1.20`   | `1.21`  |
 
-Nous n'obtenons aucun gain clair, les modifications ne sont pas retenues.
+Le flag de compilation `-march=native` permet au compilateur de générer des
+instructions spécifiques à l'architecture du CPU utilisé, notamment des
+instructions spécialisées pour les opérations arithmétiques sur des vecteurs
+(SIMD).
 
-<u>**Optimisation 2:**</u> l218-241
+<u>**2. Optimisation sur `Neighbor::build`**</u>
 
-1. Précalcul des constantes `c12`, `c6`, `e12` et `e6`.
-2. Simplification du calcul de la force et de l'énergie.
+- Auteur: Joseph
+- Hash: `cf23b55a0537ba73497c0ae674f8760fb2663fc5`
+- Détails:
+  1. Réécriture de la boucle sans branchements (vectorisation)
+  2. Substitution d'une variable `type_j`
 
-| | Baseline | Optimisation 2 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 | |
-| <b>Exclusive coverage</b> | 43.40% |  |
+<br><br><br><br><br><br><br><br><br><br>
+|                                           | Optim 1  | Optim 2 |
+|-------------------------------------------|----------|---------|
+| Temps total (s)                           | `48.28`  | `47.77` |
+| Efficacité accès tableaux                 | `29.1%`  | `27.2%` |
+| Complexité du flot                        | `1.21`   | `1.02`  |
+| `Neighbor::build` Temps max (s)           | `10.59`  | `9.78`  |
+| `Neighbor::build` Nb. stack refs          | `1.0`    | `0.0`   |
+| `Neighbor::build` Cycles front-end        | `5.33`   | `4.50`  |
+| `Neighbor::build` Vectorization ratio all | `0`      | `0`     |
+| `Neighbor::build` Stride 1                | *NA*     | `1.0`   |
 
-Passage de 7 à 5 instructions pour le calcul de la force après la division.
-Apparition de l'instruction `FNMSUB`.
-Boucle toujours non vectorisée selon GCC.
+Selon le rapport MAQAO, la boucle la plus intérieure de `Neighbor::build`
+constituait un point chaud du programme. Nous avons remarqué la présence d'un
+mot clé `continue` qui impliquait un branchement difficile à prédire pendant
+runtime, et avons trouvé un moyen d'exprimer la même boucle sans branchement
+avec un masque bitwise.
 
+On remarque que le score de vectorisation de la boucle n'a pas augmenté.
+Enlever les branchements de la boucle n'a pas suffi au compilateur pour
+générer du code vectorisé, car le travail est intrinsèquement séquentiel.
 
-##### 2 - force_lj.cpp
+Durant l'exécution de cette boucle, on remarque que le processeur passe plus
+de temps à calculer des opérations arithmétiques. Le coût de ces opérations
+est amorti par le fait que le processeur n'ait plus besoin d'effectuer de
+branchements.
 
-<u>**Optimisation 1:**</u> l214-230
+<u>**3. Optimisation calcul voisins ForceLJ**</u>
 
-Le calcul `type_i`*`ntypes` dans `force_lj.cpp` ne dépend pas de k. L'objectif est de sortir ce calcul de la boucle interne pour éviter une multiplication à chaque itération.
+- Auteur: Zexu
+- Hash: `f7c1532fc61f3b739cb2481dbcd0a01414c9b991`
+- Détails:
+  1. Ajout de flags: `-Ofast -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer`
+  2. Suppression de branchements inutiles (on utilise un seul thread) dans `ForceLJ::compute`
+  3. Extraire expression répétitive `j * PAD` dans un binding nommé
+  4. Supposition que `type_ij` est constamment nul pour éviter un accès à un tableau dans la boucle intérieure
+  5. Substition de toutes valeurs dépendant de `type_ij` (évalué en `0`)
 
-| | Baseline | Optimisation 1 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 |  |
-| <b>Exclusive coverage</b> | 16.75% |  |
+<br><br><br><br><br><br>
+|                                            | Optim 2  | Optim 3  |
+|--------------------------------------------|----------|----------|
+| Temps total (s)                            | `47.77`  | `45.58`  |
+| Score d'options de compilation             | `75%`    | `100%`   |
+| Efficacité accès tableaux                  | `27.2%`  | `65.5%`  |
+| Complexité du flot                         | `1.21`   | `1.65`   |
+| `ForceLJ::compute` Temps max (s)           | `30.91`  | `27.33`  |
+| `ForceLJ::compute` Ratio vectorisation     | `19.09%` | `30.69%` |
+| `ForceLJ::compute` Nb. stack refs          | `0.50`   | `0.0`    |
 
-GCC semble déjà sortir le calcul `type_i`*`ntypes` de la boucle interne avec -O3. <br>
-Aucun gain de performance clair n'est observé, cette modification n'est donc pas retenue.
+Dans la version de départ, `sr6` est calculé par trois multiplications qui se
+suivent, chacune attendant la précédente. On a décomposé le calcul en produits
+intermédiaires (`sr2_2`, `sr2_sig`, `eps_sr2`) pour que les deux premières
+multiplications soient indépendantes. La chaîne passe de trois à deux niveaux.
+On pense que ce réordonnage du calcul aurait été effectué par `gcc`
+automatiquement.
 
-<u>**Optimisation 2:**</u> l230-238
+Dans la boucle interne, chaque voisin déclenche le calcul de `type_ij`, puis
+trois lectures : `cutforcesq`, `sigma6` et `epsilon`. Or, comme on le voit
+avec le Round 7 (?), ces paramètres sont identiques pour toutes les paires de
+type dans `ljs.cpp`. Les trois lectures renvoient donc toujours la même
+valeur. Le code machine change vraiment : les paramètres restent dans les
+registres `D9`, `D12` et `D13` et les calculs d'incides ainsi que certains
+chargements ont disparu. `gcc` ne pouvait pas le faire seul, parce qu'il ne
+peut pas prouver que les valeurs du tableau sont égales entre elles.
 
-Dans `force_lj.cpp`, plusieurs multiplications se suivent pour calculer `sr6` et force. L'objectif est de réduire les dépendances entre les multiplications pour permettre au processeur d'exécuter certaines opérations en parallèle.
+<u>**4. Tentative d'optimisation ForceLJ**</u>
 
-| | Baseline | Optimisation 2 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 |  |
-| <b>Exclusive coverage</b> | 16.75% |  |
+- Auteur: Zexu
+- Hash: `c99b812fd66cb82bde50090b4e795552e73a7573`
+- Détails:
+  1. Suppression du flag `-march=native`
+  2. Activation du flag PAD4
+  3. Extraction d'invariants, réorganisation des opérations arithmétiques
 
-La modification de l'ordre des multiplications est bien visible dans l'assembleur. Cependant, aucun gain de performance clair n'est observé.
+|                                            | Optim 3  | Optim 4  |
+|--------------------------------------------|----------|----------|
+| Temps total (s)                            | `45.58`  | `57.25`  |
+| Efficacité accès tableaux                  | `65.5%`  | `45.1%`  |
+| Complexité du flot                         | `1.65`   | `1.18`   |
+| `ForceLJ::compute` Temps max (s)           | `27.33`  | `26.64`  |
+| `ForceLJ::compute` Ratio vectorisation     | `30.69%` | `15.34%` |
 
-<u>**Optimisations 3:**</u> l206-217
+*(La suppression accidentelle du flag `-march=native`, gravée à jamais dans
+l'arbre Git, fausse naturellement nos mesures. Cependant, il est intéressant
+de remarquer que le temps de calcul de `ForceLJ::compute` a baissé malgré
+l'absence manifeste de vectorisation, et autres instructions spécialisées)*
 
-Les paramètres `cutforcesq`, `sigma6` et `epsilon` sont vérifiés avant les boucles. <br>
-Si les paramètres sont identiques pour tous les types d'atomes, leurs valeurs sont chargées avant les boucles. Le calcul de type_ij et les accès aux tableaux deviennent inutiles dans la boucle interne. <br>
-Si les paramètres sont différents, le calcul original est conservé.
+<br><br>
+Les expressions de la force et de l'énergie contenaient encore des produits de constantes recalculés pour chaque voisin. On a précalculé `c12`, `c6`, `e12` et `e6` avant les boucles et réécrit les expressions pour retirer ces multiplications.
 
-| | Baseline | Optimisation 3 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 |  |
-| <b>Exclusive coverage</b> | 16.75% |  |
+Dans l'assembleur, le calcul de la force après la division passe de sept à
+cinq instructions, et un `FNMSUB` apparaît. La boucle reste non vectorisée,
+donc le gain est modeste (environ `1%`), mais il va dans le sens de CQA.
 
-Cette optimisation est une candidate à retenir.
+<u>**5. Optimisation ForceLJ::compute**</u>
 
-<u>**Optimisation 4:**</u> l221-240
+- Auteur: Joseph
+- Hash: `ec4ce7c34771afeaaad8085b1a03713464064eda`
+- Détails:
+  1. Réintroduction du flag `-march=native`
+  2. Réordonnage d'une expression pour extraire un invariant
+  3. Garantie de non-aliasing `__restrict` sur tableaux `x` et `f`
 
-1. Remplacement du `if` de coupure par un masque de bits
-2. Utilisation de `rsq_safe` pour le calcul de `sr2`
+*(Comme spécifié au dessus, on considère que les mesures sur la quatrième
+optimisation ne sont pas fiables. On va donc comparer cette optimisation au
+build précédent)*
 
-Le but est de réduire les branchements et faciliter la vectorisation.
+|                                            | Optim 3  | Optim 5  |
+|--------------------------------------------|----------|----------|
+| Temps total (s)                            | `45.58`  | `45.55`  |
+| Efficacité accès tableaux                  | `65.5%`  | `65.4%`  |
+| Complexité du flot                         | `1.65`   | `1.66`   |
+| `ForceLJ::compute` Temps max (s)           | `27.33`  | `27.51`  |
 
-| | Optimisation 3 | Optimisation 4 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  |  |
-| <b>Exclusive coverage</b> |  |  |
+Aucun changement observé entre les deux rapports CQA, on suppose que `gcc` est
+capable d'effectuer ces optimisations automatiquement. Extraire l'invariant
+dans l'expression arithmétique n'a pas changé le code machine.
 
-Le temps passé dans la fonction augmente et la vectorisation ne s'améliore pas.
-L'optimisation n'est pas retenue.
+<u>**6. Réécriture de ForceLJ::compute**</u>
 
-<u>**Optimisation 5:**</u> l199-
+- Auteur: Zexu
+- Hash: `c4a4050d7a6a512634f665f14be7224e30eeb513`
+- Détails:
+  1. Extraction d'invariants constants
+  2. Introduction de deux accumulateurs indépendants pour favoriser la vectorisation
 
-1. Précalcul des constantes `c12`, `c6`, `e12` et `e6` en dehors des boucles
-2. Réorganisation du calcul de `sr6` et de la force
-3. Réduction du nombre de multiplications
+<br><br><br><br><br><br><br><br>
+|                                            | Optim 5  | Optim 6  |
+|--------------------------------------------|----------|----------|
+| Temps total (s)                            | `45.55`  | `45.54`  |
+| Efficacité accès tableaux                  | `65.5%`  | `37.3%`  |
+| Complexité du flot                         | `1.66`   | `1.65`   |
+| `ForceLJ::compute` Temps max (s)           | `27.51`  | `27.38`  |
+| `ForceLJ::compute` Cycles front-end        | `8.0`    | `7.17`   |
+| `ForceLJ::compute` Ratio vectorisation all | `30.69%` | `38.27`  |
+| `ForceLJ::compute` Stride 0                | `1.75`   | `0.00`   |
+| `ForceLJ::compute` Stride 1                | `0.00`   | `1.00`   |
+| `ForceLJ::compute` Octets par cycle        | `12.50`  | `13.91`  |
 
-| | Baseline | Optimisation 5 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 |  |
-| <b>Exclusive coverage</b> | 16.75% |  |
+Après l'optimisation 5, les contributions de tous les voisins sont encore additionnées dans les mêmes accumulateurs `fix`, `fiy` et `fiz`. L'assembleur de la boucle 55 le montre bien: dans le chemin 1, deux `FMADD` écrivent successivement dans `D5`, ainsi la seconde doit attendre le résultat de la première instruction.
 
-Réduction du temps d'exécution, l'optimisation est conservée.
+```asm
+FMADD D5, D9, D2, D5
+FMADD D5, D7, D17, D5
+```
 
-<u>**Optimisation 6:**</u> l212-346
+Nous avons donc séparé les accumulateurs en deux groupes (`fix0`, `fiy0`, `fiz0` et `fix1`, `fiy1`, `fiz1`). Cela a permis de dérouler la boucle d'un facteur 2. <br>
+Les deux groupes sont finalement additionnés à la fin du traitement:
 
-1. Création de deux groupes d'accumulateurs indépendants
-2. Déroulage de la boucle d'un facteur 2
-
-| | Optimisation 5 | Optimisation 6 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  |  |
-| <b>Exclusive coverage</b> |  |  |
-
-Registres d'accumulation indépendants.
-Boucle toujours non vectorisée.
-Optimisation conservée.
-
-<u>**Optimisation 7:**</u>
-
-1. Remplacement de int par `std::ptrdiff_t` pour `jp0`, `jp1` et `jp`
-2. Réduction des instructions entières signalées par CQA
-
-| | Optimisation 6 | Optimisation 7 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  |  |
-| <b>Exclusive coverage</b> |  |  |
-
-Calcul des adresses simplifié. Légère amélioration des métriques statiques. Aucun gain dynamique clair selon LPROF.
-Optimisation conservée.
-
-##### 3 - Optimisations globales
-
-<u>**Padding des données**</u>
-
-1. Activation de `PAD4` dans `Makefile.openmpi`
-2. Passage de 3 à 4 éléments par atome
-
-| | Version optimisée | Optimisation pad4 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  | |
-
-Remplacement de `ADD` par `UBFM` dans le calcul des indices.
-Pas d'amélioration de la vectorisation.
-Augmentation de 33,33% de l'espace par atome dans les tableaux concernés.
-
+```cpp
+f[i * PAD + 0] += fix0 + fix1;
+f[i * PAD + 1] += fiy0 + fiy1;
+f[i * PAD + 2] += fiz0 + fiz1;
+```
 
 #### Résultats
 
+Nous avons retracé l'évolution du code en fonction de nos apports suivant 3 critères: le temps d'exécution, l'efficacité des accès aux tableaux et la complexité du flot.
 
+<div style="text-align: center;">
+<img src="figures/minimd_temps_d_exécution.png" alt="Temps d'exécution" style="width: 80%;">
+<p><b>Figure 4:</b> Évolution du temps d'exécution en fonction de l'optimisation apportée</p>
+</div>
 
-### Optimisations de MiniMD avec LLM
+<div style="text-align: center;">
+<img src="figures/minimd_efficacité_des_accès_aux_tableaux.png" alt="Efficacité des accès aux tableaux" style="width: 80%;">
+<p><b>Figure 5:</b> Évolution de l'efficacité des accès aux tableaux en fonction de l'optimisation apportée</p>
+</div>
 
-Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les rapports de MAQAO car notre harnais ne prend pas en charge les archives sans pour autant déclencher une erreur. Le LLM a alors crée par lui-même des rapports MAQAO fictifs pour ensuite réaliser les optimisations sur les points chauds que MAQAO aurait pu lui remonter.
+<div style="text-align: center;">
+<img src="figures/minimd_compléxité_du_flot.png" alt="Complexité du flot" style="width: 80%;">
+<p><b>Figure 6:</b> Évolution de la complexité du flot en fonction de l'optimisation apportée</p>
+</div>
+
+Nous pouvons remarquer que nos optimisation ont eu tendance à augmenter la complexité du flot mais paradoxalement nous avons gagné en temps d'exécution. <br>
+
+<u>Comparaison avec la baseline:</u>
+
+| | Baseline | Optimisation 6 |
+| :--- | :---: | :---: |
+| <b>Temps d'éxecution</b> | 47.53s | 44.05s |
+| <b>Efficacité des accès aux tableaux</b> | 59.9% | 74.9% |
+| <b>Complexité du flot</b> | 1.17 | 1.48 |
+
+Rappel: Ce tableau a été complété avec des données mesurées sur un autre machine que celle utilisée jusqu'ici dans cette partie, ce qui explique les différences de résultats. <br>
+Nous avons obtenu une amélioration de de 15 points de pourcentage en efficacité des accès aux tableaux mais perdu 0.31 points en compléxité du flot pour un gain total de 3.48s. <br>
+Nous avons réussi à améliorer légèrement le temps d'exécution tout en gardant une précision parfaite: chaque optimisation ci-dessus à le même résultat en sortie que MiniMD pour un même fichier d'entrée.
+
+## **III - Optimisations de MiniMD avec LLM**
+
+#### Premier Echec
+
+Lors de nos premiers essais de prompt, le LLM n'avait pas réussi à lire les rapports de MAQAO car notre harnais (Odysseus) ne prend pas en charge les archives sans pour autant déclencher une erreur. Le LLM a alors crée par lui-même des rapports MAQAO fictifs pour ensuite réaliser les optimisations sur les points chauds que MAQAO aurait pu lui remonter.
+
+<br><br><br><br>
+#### Méthodologie
+
+L'optimisation a été confiée successivement à deux modèles, utilisés via *Claude Code*:
+
+| Modèle | Effort de réflexion | Contexte max atteint (sur 1M) | Nombre de tokens utilisés | Tokens produits | Réponses | Versions produites |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| <b>Claude Fable 5.2</b> | high | 707 000 | 100.8M | 379 000 | 240 | v01 à v11 |
+| <b>Claude Opus 5.5</b> | xhigh | 630 000 | 152.6M | 845 000 | 528 | v12 à v17t |
+
+Opus 5.5 reprend la v11 de Fable, commence par critiquer son travail, puis poursuit l'optimisation. Chaque optimisation retenue fait l'objet d'un commit. Avant d'être mesurée, chaque version doit passer une non-régression de 34 cas (fichiers d'entrée, tailles et options de MiniMD différents) qui compare T, U et P à ceux de MiniMD. <br>
+Nous distinguons deux catégories d'optimisations:
+
+- **Stricte**: T, U et P égaux à ceux de MiniMD à $10^{-6}$ près.
+- **Tolérante**: écart inférieur à 1%, et contrôle physique sur 2000 pas (moyennes de T, U, P et dérive de l'énergie comparables à MiniMD). Une optimisation tolérante n'est activée que par une option de compilation.
+
+<u>Environnement:</u> <br>
+Les mesures de cette section ont été réalisées sur une autre machine que celle de la section précédente, les temps ne sont donc pas comparables à ceux de la baseline, seules les accélérations le sont.
+
+- Processeur `Intel® Core™ Ultra 9 275HX` (8 cœurs performants, 16 cœurs efficients, AVX2, sans AVX-512), sur secteur.
+- Un cœur performant (le CPU 6) est réservé aux mesures: aucun autre programme n'est autorisé à s'y exécuter.
+- `Linux 7.3.8` (Fedora 45), compilateur `mpicxx: Open MPI 5.0.10` (GCC 16.2.1), avec les mêmes flags de compilation que le groupe.
+
+<u>Commande:</u> <br>
+Toutes les mesures et tous les profils MAQAO de cette section utilisent la même commande: `-i in.param_analyse.miniMD -s 100 -n 60` (4 millions d'atomes, 60 pas). Avec les 20 pas du fichier d'entrée, les dernières versions ne tournent que 3.5 s et MAQAO juge le profil trop court. Avec 60 pas, tous les profils dépassent 10 s. <br>
+Le temps mesuré est `t_total`, le temps de la boucle de simulation (hors initialisation). Chaque temps est la médiane de 5 exécutions d'une série où toutes les versions sont lancées à tour de rôle. Un gain n'est retenu que s'il dépasse deux fois le coefficient de variation de la série.
 
 #### Prompt
 
-TO DO
+Le prompt donné à Claude Fable 5.2 impose une démarche en quatre phases:
+
+1. Analyse A: à partir du code et d'un simple profil par fonction et par boucle (`maqao lprof`).
+2. Analyse B: à partir du rapport ONE-View complet, en indiquant ce qu'il confirme, ajoute ou contredit par rapport à l'analyse A.
+3. Optimisation itérative: pour chaque piste, l'indice qui la désigne, le gain attendu, la modification, la non-régression, la mesure, un contrôle avec MAQAO et la décision.
+4. Options de compilation libres (autres compilateurs, LTO, PGO), présentées à part.
+
+Avec Claude Opus 5.5, nous avons procédé par 6 prompts successifs: critique du travail de Fable, gain de chaque optimisation prise seule, traitement en priorité de la boucle la plus coûteuse selon MAQAO quitte à réécrire l'algorithme, classement stricte ou tolérante, et réservation d'un cœur pour les mesures. <br>
+Les prompts complets sont dans le dépôt `minimd-optim-llm`: `claude-fable-5/PROMPT.txt` et `claude-opus-5.5/PROMPTS.md`.
+
+#### Améliorations apportées
+
+Gain de chaque version par rapport à la précédente (Figure 7), et indice qui a conduit à l'optimisation:
+
+| Version | Fichier | Modification | Indice | Gain |
+| :--- | :--- | :--- | :--- | :---: |
+| <b>v01</b> | `atom.cpp` | Tableaux d'atomes agrandis d'un facteur 1.5 | MAQAO: catégories *System* et *IO* | +1.7% (initialisation: 20.3 → 6.0 s) |
+| <b>v02</b> | `force_lj.cpp` | `if` de coupure remplacé par un masque, `#pragma omp simd` | CQA: 2 chemins, vectorisation 40% | −33.3% |
+| <b>v03</b> | `force_lj.cpp` | Noyau AVX2 écrit à la main, 4 paires à la fois | ONE-View: boucles de reliquat scalaires | −20.4% |
+| <b>v04</b> | `types.h` | Atomes sur 4 réels alignés (un registre AVX2) | *perf*: accès à cheval sur deux lignes de cache | −5.5% |
+| <b>v05</b> | `neighbor.cpp` | Construction des listes vectorisée, sans branchement | CQA: 7 chemins, vectorisation 25% | −28.2% |
+| <b>v06</b> | `neighbor.cpp` | Listes de voisins rangées bout à bout | lecture du code (MAQAO muet) | −21.8% |
+| <b>v07</b> | `integrate.cpp` | Boucles d'intégration à plat | ONE-View: efficacité de vectorisation 73.6% | −1.1% |
+| <b>v08</b> | `integrate.cpp` | Demi-pas d'intégration fusionnés | CQA: boucles limitées par la mémoire | −3.3% |
+| <b>v09</b> | `ljs.cpp` | Tri spatial des atomes dès l'initialisation | lecture du code (MAQAO muet) | −1.8% |
+| <b>v10</b> | `force_lj.cpp` | Préchargement logiciel (`prefetch`) | mesures (MAQAO muet) | −6.5% |
+| <b>v11</b> | `types.h` | Grandes pages (`madvise`) | raisonnement sur le TLB | −1.2% |
+| <b>v12</b> | `neighbor.cpp` | Test de distance sur 8 candidats | ONE-View: boucle de test des candidats | −3.8% |
+| <b>v13</b> | `neighbor.cpp` | Construction des listes répartie entre threads (semestre 2) | - | +0.3%, non concluant |
+| <b>v14</b> | `neighbor.cpp` | Cases plus petites: 145 candidats par atome au lieu de 285 | ONE-View: construction des listes | −5.3% |
+| <b>v15</b> | `force_lj.cpp` | $\sigma^{2}$ au numérateur: une multiplication de moins | ONE-View: boucle de force | −1.6% |
+| <b>v16</b> | `neighbor.cpp` | Correctif de la v13 (listes de threads qui se chevauchaient) | vérification indépendante | −0.1%, non concluant |
+| <b>v17t</b> | `force_lj.cpp` | Précision mixte (tolérante, `-DLJ_MIXED`) | CQA: plus que 4% à gagner par la vectorisation | −7.5% |
+
+Les versions v01 à v11 sont de Claude Fable 5.2, les versions v12 à v17t de Claude Opus 5.5. La v01 ne vise que l'initialisation, qui n'est pas comprise dans `t_total`.
+
+<u>Synergies entre optimisations:</u>
+
+Les versions sont cumulatives. Nous avons aussi mesuré, dans une même série, plusieurs optimisations appliquées seules à MiniMD, et retirées de la v16:
+
+| Gain sur `t_total` | Seule sur MiniMD | Ajoutée à son rang | Retirée de la v16 |
+| :--- | :---: | :---: | :---: |
+| <b>v01</b> (tableaux agrandis) | ≈ 0 | +1.7% | ≈ 0 |
+| <b>v02</b> (masque) | −33.2% | −33.3% | - |
+| <b>v02 + v03</b> (noyau AVX2) | −45.3% | −46.9% | - |
+| <b>v05</b> (listes vectorisées) | −13.0% | −28.2% | - |
+| <b>v07</b> (intégration à plat) | ≈ 0 | −1.1% | ≈ 0 |
+| <b>v08</b> (demi-pas fusionnés) | ≈ 0 | −3.3% | −3.5% |
+| <b>v09</b> (tri spatial) | −1.8% | −1.8% | −1.4% |
+| <b>v10</b> (préchargement) | - | −6.5% | −2.9% |
+| <b>v11</b> (grandes pages) | ≈ 0 | −1.2% | ≈ 0 |
+| <b>v14</b> (cases plus petites) | −4.9% | −5.3% | −5.1% |
+| <b>v15</b> ($\sigma^{2}$ au numérateur) | - | −1.6% | −2.0% |
+
+≈ 0: écart sous 0.5%; -: optimisation qui ne peut pas être appliquée seule ou retirée.
+
+Les gains ne s'additionnent pas: la fusion des demi-pas (v08) ne gagne rien seule mais −3.3% une fois les forces accélérées, et la vectorisation des listes (v05) rapporte deux fois plus après celle des forces. À l'inverse, la v07 et les grandes pages (v11) n'apportent plus rien dans la v16.
+
+<u>Ce qu'un simple profil suffisait à trouver:</u>
+
+L'analyse A de Claude Fable 5.2, faite avec le code et un simple profil par fonction et par boucle, avait déjà identifié les deux boucles chaudes, le branchement de coupure, la liste de voisins surdimensionnée, le tri tardif et le coût de l'initialisation. Elle contenait toutes les optimisations retenues par Fable, sauf le préchargement et les grandes pages. <br>
+Le rapport ONE-View complet (analyse B) a chiffré ces pistes (nombre de chemins, speedups potentiels), a remonté la construction des listes dans le classement, et a servi de contrôle après chaque optimisation. En revanche, il n'a rien signalé pour les listes bout à bout (−21.8%) ni pour le tri, qui viennent de la lecture du code.
+<br><br><br><br>
 
 #### Résultats
 
 <u>Comparatif:</u>
 
-| | MiniMD | Version optimisée LLM |
+| | MiniMD | Fable 5.2 (v11) | Opus 5.5 (v16, stricte) | Opus 5.5 (v17t, tolérante) |
+| :--- | :---: | :---: | :---: | :---: |
+| <b>Temps de simulation (`t_total`)</b> | 46.78 s | 11.69 s | 10.47 s | 9.68 s |
+| <b>Accélération</b> | x1 | x4.00 | x4.47 | x4.83 |
+| <b>Temps d'initialisation</b> | 20.3 s | 3.0 s | 2.7 s | 2.7 s |
+| <b>Mémoire</b> | 2435 Mo | 1801 Mo | 1826 Mo | 1996 Mo |
+| <b>Écart maximal sur T, U, P</b> | - | 0 | 0 | $9.5e^{-6}$ |
+
+<div style="text-align: center;">
+<img src="figures/llm_minimd_chaine_versions.png" alt="Versions LLM de MiniMD" style="width: 90%;">
+<p><b>Figure 7:</b> Temps de simulation de chaque version, optimisations ajoutées une à une</p>
+</div>
+
+<div style="text-align: center;">
+<img src="figures/llm_minimd_maqao_versions.png" alt="MAQAO sur chaque version" style="width: 100%;">
+<p><b>Figure 8:</b> Ce que mesure MAQAO sur chaque version: boucle de force, construction des listes, Array Access Efficiency</p>
+</div>
+
+<u>Speedup et erreur:</u>
+
+| Version | Accélération | Écart maximal sur T, U, P | Décision |
+| :--- | :---: | :---: | :--- |
+| <b>v16</b> (stricte) | x4.47 | 0 sur les 34 cas | version par défaut |
+| <b>v17t</b> précision mixte | x4.83 | $9.5e^{-6}$ sur les 34 cas, physique validée sur 2000 pas | conservée, activée par option |
+| <b>Élagage de la liste</b> (`-DLJ_PRUNE`) | environ 7% de plus que la v16 (mesure sur 20 pas) | $6.9e^{-6}$ près de notre cas, mais 2.75% sur P pour un système chaud (T = 5, ρ = 0.6) | écartée |
+
+Un gain n'a de sens que si le résultat reste juste. La v17t gagne 7.5% au prix d'un écart 1 000 fois inférieur au seuil de 1%, et plus petit que l'incertitude statistique de T, U et P sur 2000 pas. L'élagage gagnait un peu moins dans un essai à 20 pas, et son écart dépend du système simulé: il a été écarté.
+
+<u>Métriques globales de MAQAO avant et après optimisation:</u>
+
+| | MiniMD | Version optimisée LLM (v16) |
 | :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 | |
+| <b>Couverture de `ForceLJ::compute`</b> | 58.5% (38.3 s) | 68.6% (8.2 s) |
+| <b>Couverture de `Neighbor::build`</b> | 15.6% (10.3 s) | 11.7% (1.4 s) |
+| <b>Temps passé dans les boucles</b> | 76.6% | 94.7% |
+| <b>Efficacité des accès aux tableaux</b> | 27.2% | 92.7% |
+| <b>Speedup si entièrement vectorisé</b> | 2.15 | 1.16 |
+| <b>Complexité du flot</b> | 1.14 | 1.04 |
 
-<u>Points chauds:</u>
+Couverture en temps inclusif. La part du calcul des forces augmente car le reste a été davantage réduit: en temps, il est divisé par 4.7.
+<br><br><br><br>
 
-| Exclusive coverage | MiniMD | Version optimisée LLM |
+<u>Comparaison avec MiniMD optimisé sans LLM:</u>
+
+| | Optimisé sans LLM | Optimisé avec LLM |
 | :--- | :---: | :---: |
-| <b>`Force::compute`</b> | 43.40% | |
-| <b>`Neighbor::build`</b> | 16.75% | |
+| <b>Temps d'éxecution</b> | 44.05s | 11.13s |
+| <b>Efficacité des accès aux tableaux</b> | 59.9% | 92.2% |
+| <b>Complexité du flot</b> | 1.48 | 1.02 |
 
-### Génération d'un programme équivalent: SosieMD
+Rappel: Ce tableau a été complété avec des données mesurées sur une autre machine que celle utilisée jusqu'ici dans cette partie, ce qui explique les différences de résultats. <br>
+Les résultats sont sans appels, la version optimisée avec LLM est 4x plus rapide que celle que nous avons optimisé. La localité en mémoire est aussi meilleure et elle contient moins de branchements.
+
+## **IV - Génération d'un programme équivalent: SosieMD**
 
 Nous allons désormais nous intéresser à la génération de programmes équivalents à MiniMD afin d'analyser l'aptitude d'un LLM à produire un code efficace. <br>
 Dans la suite, nous appelerons ce programme SosieMD.
@@ -469,6 +703,8 @@ Les 3 versions donnent des sorties assez éloignées de MiniMD pour un même fic
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> | - | 44min | 18min | 33min |
+| <b>Taille du contexte</b> | - | 204 000 | 110 000 | 258 000 |
+| <b>Nombre de tokens utilisés</b> | - | 9.9M | 3.6M | 11.7M |
 | <b>Temps d'éxecution</b> | 47.53 s | 89.41 | 47.97 | 19.58 s |
 | <b>Taille</b> | 234.1 Ko | 24.1 Ko | 33.8 Ko | 33.1 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 4 fichiers | 4 fichiers | 11 fichiers |
@@ -483,6 +719,8 @@ Les sorties des programmes sont fidèles à celles de MiniMD.
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> | - | 1h 7min | 13min | 9min |
+| <b>Taille du contexte</b> | - | 183 000 | 63 000 | 109 000 |
+| <b>Nombre de tokens utilisés</b> | - | 8.1M | 1.2M | 1M |
 | <b>Temps d'éxecution</b> | 47.53 s | 52.93 s | 34.06 s | 16.82 s |
 | <b>Taille</b> | 234.1 Ko | 24.21 Ko | 29.7 Ko | 27.3 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 3 fichiers | 5 fichiers | 10 fichiers |
@@ -497,6 +735,8 @@ Les sorties des programmes sont fidèles à celle de MiniMD.
 | | MiniMD | Qwenn | Deepseek Flash | Claude Opus |
 | :--- | :---: | :---: | :---: | :---: |
 | <b>Temps de génération</b> | - | 1h 9min | 17min | 27 min |
+| <b>Taille du contexte</b> | - | 208 000 | 134 000 | 261 000 |
+| <b>Nombre de tokens utilisés</b> | - | 12.5M | 3.3M | 9.9M |
 | <b>Temps d'éxecution</b> | 47.53 s | 33.92 s | 26.89 s | 21.30 s |
 | <b>Taille</b> | 234.1 Ko | 25 Ko | 27.9 Ko | 25.1 Ko |
 | <b>Nombre de fichiers</b> | 27 fichiers | 1 fichier | 3 fichiers | 9 fichiers |
@@ -534,17 +774,17 @@ Nous allons analyser la version générée par Claude Opus avec le prompt naif.
 
 <div style="text-align: center;">
 <img src="figures/global_metrics_sosiemd.png" alt="Global metrics" style="width: 70%;">
-<p><b>Figure 4:</b> Métriques globales mesurées par MAQAO sur SosieMD</p>
+<p><b>Figure 9:</b> Métriques globales mesurées par MAQAO sur SosieMD</p>
 </div>
 
 <div style="text-align: center;">
 <img src="figures/potential_speedup_sosiemd.png" alt="Global metrics" style="width: 70%;">
-<p><b>Figure 5:</b> Speedups potentiels calculés pas MAQAO sur SosieMD</p>
+<p><b>Figure 10:</b> Speedups potentiels calculés pas MAQAO sur SosieMD</p>
 </div>
 
 <div style="text-align: center;">
 <img src="figures/potential_speedup_graph_sosiemd.png" alt="Global metrics" style="width: 80%;">
-<p><b>Figure 6:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD</p>
+<p><b>Figure 11:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD</p>
 </div>
 
 | | Baseline | SosieMD |
@@ -567,7 +807,7 @@ En revanche, la différence de compelixté du flot suggère que SosieMD comporte
 Nous remarquons que SosieMD passe moins de temps à créer les voisins d'un atome que MiniMD (16.75%). <br>
 Et à l'inverse, il passe beaucoup plus de temps sur le calcul des forces, 76.9% pour SosieMD contre 43.22% pour MiniMD. On somme ici les temps passés dans `computeForces` et dans `computeForcesAndSums` car ces fonctions ne font qu'appeler une fonction commune: `compute`.
 
-### Optimisations de SosieMD avec LLM
+## **V - Optimisations de SosieMD avec LLM**
 
 #### Méthodologie
 
@@ -579,6 +819,7 @@ Nous avons choisis de réaliser les optimisations dans un relais de 4 étapes en
 </div><br>
 
 Nous donnons un prompt différent au modèle en fonction de son ordre dans la chaîne. Nous donnons ainsi 3 prompts différents: un premier pour initialiser le relai, un deuxième pour les étapes ayant récupérant le optimisé d'une autre étape et un troisième pour réaliser un bilan des optimisations.
+<br><br><br><br><br><br><br>
 
 #### Prompt
 
@@ -797,6 +1038,12 @@ Désigne les tours par leur numéro, sans nom de modèle ni de fabricant. Ne mod
 
 #### Résultats
 
+| | Tour 1 | Tour 2 | Tour 3 | Tour 4 |
+| :--- | :---: | :---: | :---: | :---: |
+| <b>Modèles</b> | Claude Opus | Deepseek Flash | Qwenn | Claude Opus |
+| <b>Taille du contexte</b> | 366 000 | 268 000 | 208 000 | 366 000 |
+| <b>Nombre de tokens utilisés</b> | 53.7M | 23.5M | 23.2M | 49.9M |
+
 Les modèles ont rédigé des rapports détaillés à chaque étape du relais dans lesquels ils expliquent toutes les modifications qu'il ont apporté, les gains et les pertes ; ainsi qu'un bilan final.
 Tous ces rapports se trouvent dans le répertoire `generation_miniApp/sosiemd-relais/`. Le `BILAN.md` général est à la racine et les observations intermédiaires sont dans `tours/`.
 
@@ -804,17 +1051,17 @@ Tous ces rapports se trouvent dans le répertoire `generation_miniApp/sosiemd-re
 
 <div style="text-align: center;">
 <img src="figures/global_metrics_sosiemd_relais.png" alt="Global metrics" style="width: 70%;">
-<p><b>Figure 7:</b> Métriques globales mesurées par MAQAO sur SosieMD optimisé par LLM</p>
+<p><b>Figure 12:</b> Métriques globales mesurées par MAQAO sur SosieMD optimisé par LLM</p>
 </div>
 
 <div style="text-align: center;">
 <img src="figures/potential_speedup_sosiemd_relais.png" alt="Global metrics" style="width: 70%;">
-<p><b>Figure 8:</b> Speedups potentiels calculés pas MAQAO sur SosieMD optimisé par LLM</p>
+<p><b>Figure 13:</b> Speedups potentiels calculés pas MAQAO sur SosieMD optimisé par LLM</p>
 </div>
 
 <div style="text-align: center;">
 <img src="figures/potential_speedup_graph_sosiemd_relais.png" alt="Global metrics" style="width: 80%;">
-<p><b>Figure 9:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD optimisé par LLM</p>
+<p><b>Figure 14:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD optimisé par LLM</p>
 </div>
 
 <u>Comparatif:</u>
@@ -822,13 +1069,13 @@ Tous ces rapports se trouvent dans le répertoire `generation_miniApp/sosiemd-re
 | | SosieMD | Version optimisée LLM |
 | :--- | :---: | :---: |
 | <b>Temps d'éxecution</b> | 16.91s | 8.48s |
-| <b>Efficacité des accès aux tableaux</b> | 76.5% | 93.5 |
+| <b>Efficacité des accès aux tableaux</b> | 76.5% | 93.5% |
 | <b>Complexité du flot</b> | 2.08 | 1.02 |
 
 Après les optimisations en relais, nous obtenons un speedup de quasiment 2. De plus, l'efficacité des accès aux tableaux et de la complexité du flot ont été grandement amélioré. <br>
 Les speedups potentiels ont grandement diminué selon la plupart des critères:
 
-| Fonctions | SosieMD | Version optimisée LLM |
+| Critère | SosieMD | Version optimisée LLM |
 | :--- | :---: | :---: |
 | <b>Pas d'opérations entières scalaires</b> | 1.06 | 1.14 |
 | <b>FP vectorisé</b> | 2.08 | 1.17 |
@@ -853,6 +1100,41 @@ La fonction `computeForces` ayant été supprimée, c'est la fonction nouvelleme
 
 Nous pouvons déduire de ces évolutions que le calcul des forces prend une part moins importante du temps de calcul que dans SosieMD.
 
-### Conclusions
+## **VI - Conclusion**
 
-TO DO
+#### Comparaison des programmes
+
+##### 1 - Temps d'exécution
+
+<div style="text-align: center;">
+<img src="figures/comparaison_temps.png" alt="Comparaison temps" style="width: 80%;">
+<p><b>Figure 15:</b> Comparaison des temps d'exécution des différents programmes</p>
+</div>
+
+Les 3 versions générées ou modifiées par un LLM s'exécutent toutes en moins de 20s. La version optimisée sans LLM a quant à elle plus de difficultés: un speedup de 1.1 est vraiment faible.
+<br><br><br><br><br><br><br><br><br><br><br><br>
+
+##### 2 - Efficacité des accès aux tableaux
+
+<div style="text-align: center;">
+<img src="figures/comparaison_array_access.png" alt="Comparaison array access" style="width: 80%;">
+<p><b>Figure 16:</b> Comparaison de l'efficacité des accès aux tableaux des différents programmes</p>
+</div>
+
+C'est le critère qui a été le plus simple à améliorer par nous même. Nous arrivons à égaler SosieMD. Nous remarquons également que les 2 versions optimisées avec LLM arrivent à un plafond de verre autour des 95% d'efficacité. Nous pouvons en déduire que peut importe l'architecture d'origine du code, il est quand même possible d'arriver à améliorer convenablement la localité en mémoire des accès aux tableaux.
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+##### 3 - Complexité du flot
+
+<div style="text-align: center;">
+<img src="figures/comparaison_flot.png" alt="Comparaison flot" style="width: 80%;">
+<p><b>Figure 17:</b> Comparaison des complexités du flot des différents programmes</p>
+</div>
+
+Les optimisations que nous avons apporté augmentent la complexité du flot de MiniMD et SosieMD a une structure vraiment mauvaise à ce niveau là. Cependant les LLMs ont été extrêmement performants pour réduire la complexité du flot et ce quelque soit la structure initiale.
+
+#### Analyse générale
+
+Les LLMs ont été bien plus performants que nous sur tous les points pour optimiser du code. Les optimisations de MiniMD et de SosieMD par des LLMs sont bien meilleures que les versions originales: speedup x4.3 pour MiniMD, et x2 pour SosieMD. <br>
+Ces speedups ont été réalisés en préservant la correction de MiniMD. En effet, chaque optimisation ajoutée par un LLM a dû passer une série de tests, conformément aux prompts fournis, afin de vérifier que les valeurs résultantes soient bien les mêmes que celles de MiniMD de sorte à éviter que des boucles entières de calculs ne soient occultées. <br>
+En ce qui concerne la génération de code, Claude Opus a généré un code bien plus rapide que MiniMD (speedup x2.8) bien que nous lui ayons dit de ne pas produire un code trop optimisé. Cette condition peut expliquer la complexité du flot si mauvaise.
