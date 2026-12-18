@@ -18,7 +18,7 @@ efficacite = [59.9, 74.9, 92.2, 76.5, 93.5]
 complexite = [1.17, 1.48, 1.02, 2.08, 1.02]
 
 colors = ["#7F7F7F", "#56B4E9", "#0072B2", "#E69F00", "#D55E00"]
-hatches = ["", "//", "", "//", ""]
+hatches = ["", "", "//", "//", "//"]
 
 x = np.arange(len(methods))
 base_t = temps[0]
@@ -41,7 +41,7 @@ legend_handles = [
         edgecolor="#222222",
         linewidth=0.7,
         hatch="//",
-        label="Optimisé sans LLM",
+        label="Généré et/ou optimisé par LLM",
     )
 ]
 
