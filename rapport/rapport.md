@@ -94,146 +94,193 @@ Points chauds rapportés par MAQAO:
 
 #### Améliorations apportées
 
-Voyant les points chauds rapportés par MAQAO, nous avons choisis de focaliser nos optimisations sur les fichiers `neighbor.cpp` et `force_lj.cpp`. Les résultats suivants ont été mesurés indépendement des potentielles optimisations apportées par un autre fichier.
+Voyant les points chauds rapportés par MAQAO, nous avons choisis de focaliser nos optimisations sur les fichiers `neighbor.cpp` et `force_lj.cpp`. Les résultats comparatifs suivants ont été mesurés sur cette machine: <br>
 
-##### 1 - neighbor.cpp
+- Compilateur: `mpicxx` (`Open MPI 5.0.9`, `x86_64-pc-linux-gnu-g++ (Gentoo 16.2.1_p20261212 p1)`)
+- CPU: `AMD Ryzen 7 5800X 8-Core Processor`
+- OS: `Gentoo Linux x86_64`
+- Noyau: `Linux 7.3.8-gentoo-dist-bin`
 
-<u>**Optimisation 1:**</u> Boucle l221-242
+<u>**1. Ajout du flag `-march=native`**</u>
 
-1. Extraction du calcul invariant `type_i * ntypes` en dehors de la boucle (déjà optimisé par GCC).
-2. Réorganisation des multiplications pour réduire les dépendances dans le calcul de `sr6` et `force`.
-3. Directive `__restrict` sur les pointeurs `x` et `f`.
+- Auteur: Joseph
+- Hash: `8c9813429fcd07264879a88072e4e6d3a56ffd11`
+- Détails:
+  1. Ajout du flag de compilation `-march=native`
 
-| | Baseline | Optimisation 1 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 | |
-| <b>Exclusive coverage</b> | 43.40% |  |
+|                                | Baseline | Optim 1 |
+|--------------------------------|----------|---------|
+| Temps total (s)                | `49.65`  | `48.28` |
+| Score d'options de compilation | `0%`     | `75%`   |
+| Efficacité accès tableaux      | `23.2%`  | `29.1%` |
+| Complexité du flot             | `1.20`   | `1.21`  |
 
-Nous n'obtenons aucun gain clair, les modifications ne sont pas retenues.
+Le flag de compilation `-march=native` permet au compilateur de générer des
+instructions spécifiques à l'architecture du CPU utilisé, notamment des
+instructions spécialisées pour les opérations arithmétiques sur des vecteurs
+(SIMD).
 
-<u>**Optimisation 2:**</u> l218-241
+<u>**2. Optimisation sur `Neighbor::build`**</u>
 
-1. Précalcul des constantes `c12`, `c6`, `e12` et `e6`.
-2. Simplification du calcul de la force et de l'énergie.
+- Auteur: Joseph
+- Hash: `cf23b55a0537ba73497c0ae674f8760fb2663fc5`
+- Détails:
+  1. Réécriture de la boucle sans branchements (vectorisation)
+  2. Substitution d'une variable `type_j`
 
-| | Baseline | Optimisation 2 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 | |
-| <b>Exclusive coverage</b> | 43.40% |  |
+|                                           | Optim 1  | Optim 2 |
+|-------------------------------------------|----------|---------|
+| Temps total (s)                           | `48.28`  | `47.77` |
+| Efficacité accès tableaux                 | `29.1%`  | `27.2%` |
+| Complexité du flot                        | `1.21`   | `1.02`  |
+| `Neighbor::build` Temps max (s)           | `10.59`  | `9.78`  |
+| `Neighbor::build` Nb. stack refs          | `1.0`    | `0.0`   |
+| `Neighbor::build` Cycles front-end        | `5.33`   | `4.50`  |
+| `Neighbor::build` Vectorization ratio all | `0`      | `0`     |
+| `Neighbor::build` Stride 1                | *NA*     | `1.0`   |
 
-Passage de 7 à 5 instructions pour le calcul de la force après la division.
-Apparition de l'instruction `FNMSUB`.
-Boucle toujours non vectorisée selon GCC.
+Selon le rapport MAQAO, la boucle la plus intérieure de `Neighbor::build`
+constituait un point chaud du programme. Nous avons remarqué la présence d'un
+mot clé `continue` qui impliquait un branchement difficile à prédire pendant
+runtime, et avons trouvé un moyen d'exprimer la même boucle sans branchement
+avec un masque bitwise.
 
+On remarque que le score de vectorisation de la boucle n'a pas augmenté.
+Enlever les branchements de la boucle n'a pas suffi au compilateur pour
+générer du code vectorisé, car le travail est intrinsèquement séquentiel.
 
-##### 2 - force_lj.cpp
+Durant l'exécution de cette boucle, on remarque que le processeur passe plus
+de temps à calculer des opérations arithmétiques. Le coût de ces opérations
+est amorti par le fait que le processeur n'ait plus besoin d'effectuer de
+branchements.
 
-<u>**Optimisation 1:**</u> l214-230
+<u>**3. Optimisation calcul voisins ForceLJ**</u>
 
-Le calcul `type_i`*`ntypes` dans `force_lj.cpp` ne dépend pas de k. L'objectif est de sortir ce calcul de la boucle interne pour éviter une multiplication à chaque itération.
+- Auteur: Zexu
+- Hash: `f7c1532fc61f3b739cb2481dbcd0a01414c9b991`
+- Détails:
+  1. Ajout de flags: `-Ofast -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer`
+  2. Suppression de branchements inutiles (on utilise un seul thread) dans `ForceLJ::compute`
+  3. Extraire expression répétitive `j * PAD` dans un binding nommé
+  4. Supposition que `type_ij` est constamment nul pour éviter un accès à un tableau dans la boucle intérieure
+  5. Substition de toutes valeurs dépendant de `type_ij` (évalué en `0`)
 
-| | Baseline | Optimisation 1 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 |  |
-| <b>Exclusive coverage</b> | 16.75% |  |
+|                                            | Optim 2  | Optim 3  |
+|--------------------------------------------|----------|----------|
+| Temps total (s)                            | `47.77`  | `45.58`  |
+| Score d'options de compilation             | `75%`    | `100%`   |
+| Efficacité accès tableaux                  | `27.2%`  | `65.5%`  |
+| Complexité du flot                         | `1.21`   | `1.65`   |
+| `ForceLJ::compute` Temps max (s)           | `30.91`  | `27.33`  |
+| `ForceLJ::compute` Ratio vectorisation     | `19.09%` | `30.69%` |
+| `ForceLJ::compute` Nb. stack refs          | `0.50`   | `0.0`    |
 
-GCC semble déjà sortir le calcul `type_i`*`ntypes` de la boucle interne avec -O3. <br>
-Aucun gain de performance clair n'est observé, cette modification n'est donc pas retenue.
+Dans la version de départ, `sr6` est calculé par trois multiplications qui se
+suivent, chacune attendant la précédente. On a décomposé le calcul en produits
+intermédiaires (`sr2_2`, `sr2_sig`, `eps_sr2`) pour que les deux premières
+multiplications soient indépendantes. La chaîne passe de trois à deux niveaux.
+On pense que ce réordonnage du calcul aurait été effectué par `gcc`
+automatiquement.
 
-<u>**Optimisation 2:**</u> l230-238
+Dans la boucle interne, chaque voisin déclenche le calcul de `type_ij`, puis
+trois lectures : `cutforcesq`, `sigma6` et `epsilon`. Or, comme on le voit
+avec le Round 7 (?), ces paramètres sont identiques pour toutes les paires de
+type dans `ljs.cpp`. Les trois lectures renvoient donc toujours la même
+valeur. Le code machine change vraiment : les paramètres restent dans les
+registres `D9`, `D12` et `D13` et les calculs d'incides ainsi que certains
+chargements ont disparu. `gcc` ne pouvait pas le faire seul, parce qu'il ne
+peut pas prouver que les valeurs du tableau sont égales entre elles.
 
-Dans `force_lj.cpp`, plusieurs multiplications se suivent pour calculer `sr6` et force. L'objectif est de réduire les dépendances entre les multiplications pour permettre au processeur d'exécuter certaines opérations en parallèle.
+<u>**4. Tentative d'optimisation ForceLJ**</u>
 
-| | Baseline | Optimisation 2 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 |  |
-| <b>Exclusive coverage</b> | 16.75% |  |
+- Auteur: Zexu
+- Hash: `c99b812fd66cb82bde50090b4e795552e73a7573`
+- Détails:
+  1. Suppression du flag `-march=native`
+  2. Activation du flag PAD4
+  3. Extraction d'invariants, réorganisation des opérations arithmétiques
 
-La modification de l'ordre des multiplications est bien visible dans l'assembleur. Cependant, aucun gain de performance clair n'est observé.
+|                                            | Optim 3  | Optim 4  |
+|--------------------------------------------|----------|----------|
+| Temps total (s)                            | `45.58`  | `57.25`  |
+| Efficacité accès tableaux                  | `65.5%`  | `45.1%`  |
+| Complexité du flot                         | `1.65`   | `1.18`   |
+| `ForceLJ::compute` Temps max (s)           | `27.33`  | `26.64`  |
+| `ForceLJ::compute` Ratio vectorisation     | `30.69%` | `15.34%` |
 
-<u>**Optimisations 3:**</u> l206-217
+*(La suppression accidentelle du flag `-march=native`, gravée à jamais dans
+l'arbre Git, fausse naturellement nos mesures. Cependant, il est intéressant
+de remarquer que le temps de calcul de `ForceLJ::compute` a baissé malgré
+l'absence manifeste de vectorisation, et autres instructions spécialisées)*
 
-Les paramètres `cutforcesq`, `sigma6` et `epsilon` sont vérifiés avant les boucles. <br>
-Si les paramètres sont identiques pour tous les types d'atomes, leurs valeurs sont chargées avant les boucles. Le calcul de type_ij et les accès aux tableaux deviennent inutiles dans la boucle interne. <br>
-Si les paramètres sont différents, le calcul original est conservé.
+Les expressions de la force et de l'énergie contenaient encore des produits de
+constantes recalculés pour chaque voisin. On a précalculé `c12`, `c6`, `e12`
+et `e6` avant les boucles et réécrit les expressions pour retirer ces
+multiplications.
 
-| | Baseline | Optimisation 3 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 |  |
-| <b>Exclusive coverage</b> | 16.75% |  |
+Dans l'assembleur, le calcul de la force après la division passe de sept à
+cinq instructions, et un `FNMSUB` apparaît. La boucle reste non vectorisée,
+donc le gain est modeste (environ `1%`), mais il va dans le sens de CQA.
 
-Cette optimisation est une candidate à retenir.
+<u>**5. Optimisation ForceLJ::compute**</u>
 
-<u>**Optimisation 4:**</u> l221-240
+- Auteur: Joseph
+- Hash: `ec4ce7c34771afeaaad8085b1a03713464064eda`
+- Détails:
+  1. Réintroduction du flag `-march=native`
+  2. Réordonnage d'une expression pour extraire un invariant
+  3. Garantie de non-aliasing `__restrict` sur tableaux `x` et `f`
 
-1. Remplacement du `if` de coupure par un masque de bits
-2. Utilisation de `rsq_safe` pour le calcul de `sr2`
+*(Comme spécifié au dessus, on considère que les mesures sur la quatrième
+optimisation ne sont pas fiables. On va donc comparer cette optimisation au
+build précédent)*
 
-Le but est de réduire les branchements et faciliter la vectorisation.
+|                                            | Optim 3  | Optim 5  |
+|--------------------------------------------|----------|----------|
+| Temps total (s)                            | `45.58`  | `45.55`  |
+| Efficacité accès tableaux                  | `65.5%`  | `65.4%`  |
+| Complexité du flot                         | `1.65`   | `1.66`   |
+| `ForceLJ::compute` Temps max (s)           | `27.33`  | `27.51`  |
 
-| | Optimisation 3 | Optimisation 4 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  |  |
-| <b>Exclusive coverage</b> |  |  |
+Aucun changement observé entre les deux rapports CQA, on suppose que `gcc` est
+capable d'effectuer ces optimisations automatiquement. Extraire l'invariant
+dans l'expression arithmétique n'a pas changé le code machine.
 
-Le temps passé dans la fonction augmente et la vectorisation ne s'améliore pas.
-L'optimisation n'est pas retenue.
+<u>**6. Réécriture de ForceLJ::compute**</u>
 
-<u>**Optimisation 5:**</u> l199-
+- Auteur: Zexu
+- Hash: `c4a4050d7a6a512634f665f14be7224e30eeb513`
+- Détails:
+  1. Extraction d'invariants constants
+  2. Introduction de deux accumulateurs indépendants pour favoriser la vectorisation
 
-1. Précalcul des constantes `c12`, `c6`, `e12` et `e6` en dehors des boucles
-2. Réorganisation du calcul de `sr6` et de la force
-3. Réduction du nombre de multiplications
+|                                            | Optim 5  | Optim 6  |
+|--------------------------------------------|----------|----------|
+| Temps total (s)                            | `45.55`  | `45.54`  |
+| Efficacité accès tableaux                  | `65.5%`  | `37.3%`  |
+| Complexité du flot                         | `1.66`   | `1.65`   |
+| `ForceLJ::compute` Temps max (s)           | `27.51`  | `27.38`  |
+| `ForceLJ::compute` Cycles front-end        | `8.0`    | `7.17`   |
+| `ForceLJ::compute` Ratio vectorisation all | `30.69%` | `38.27`  |
+| `ForceLJ::compute` Stride 0                | `1.75`   | `0.00`   |
+| `ForceLJ::compute` Stride 1                | `0.00`   | `1.00`   |
+| `ForceLJ::compute` Octets par cycle        | `12.50`  | `13.91`  |
 
-| | Baseline | Optimisation 5 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 |  |
-| <b>Exclusive coverage</b> | 16.75% |  |
+Après l'optimisation 5, les contributions de tous les voisins sont encore additionnées dans les mêmes accumulateurs `fix`, `fiy` et `fiz`. L'assembleur de la boucle 55 le montre bien: dans le chemin 1, deux `FMADD` écrivent successivement dans `D5`, ainsi la seconde doit attendre le résultat de la première instruction.
 
-Réduction du temps d'exécution, l'optimisation est conservée.
+```asm
+FMADD D5, D9, D2, D5
+FMADD D5, D7, D17, D5
+```
 
-<u>**Optimisation 6:**</u> l212-346
+Nous avons donc séparé les accumulateurs en deux groupes (`fix0`, `fiy0`, `fiz0` et `fix1`, `fiy1`, `fiz1`). Cela a permis de dérouler la boucle d'un facteur 2. <br>
+Les deux groupes sont finalement additionnés à la fin du traitement:
 
-1. Création de deux groupes d'accumulateurs indépendants
-2. Déroulage de la boucle d'un facteur 2
-
-| | Optimisation 5 | Optimisation 6 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  |  |
-| <b>Exclusive coverage</b> |  |  |
-
-Registres d'accumulation indépendants.
-Boucle toujours non vectorisée.
-Optimisation conservée.
-
-<u>**Optimisation 7:**</u>
-
-1. Remplacement de int par `std::ptrdiff_t` pour `jp0`, `jp1` et `jp`
-2. Réduction des instructions entières signalées par CQA
-
-| | Optimisation 6 | Optimisation 7 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  |  |
-| <b>Exclusive coverage</b> |  |  |
-
-Calcul des adresses simplifié. Légère amélioration des métriques statiques. Aucun gain dynamique clair selon LPROF.
-Optimisation conservée.
-
-##### 3 - Optimisations globales
-
-<u>**Padding des données**</u>
-
-1. Activation de `PAD4` dans `Makefile.openmpi`
-2. Passage de 3 à 4 éléments par atome
-
-| | Version optimisée | Optimisation pad4 |
-| :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  | |
-
-Remplacement de `ADD` par `UBFM` dans le calcul des indices.
-Pas d'amélioration de la vectorisation.
-Augmentation de 33,33% de l'espace par atome dans les tableaux concernés.
-
+```cpp
+f[i * PAD + 0] += fix0 + fix1;
+f[i * PAD + 1] += fiy0 + fiy1;
+f[i * PAD + 2] += fiz0 + fiz1;
+```
 
 #### Résultats
 
