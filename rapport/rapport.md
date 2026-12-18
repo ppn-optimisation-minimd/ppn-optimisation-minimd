@@ -1021,7 +1021,7 @@ Tous ces rapports se trouvent dans le répertoire `generation_miniApp/sosiemd-re
 | | SosieMD | Version optimisée LLM |
 | :--- | :---: | :---: |
 | <b>Temps d'éxecution</b> | 16.91s | 8.48s |
-| <b>Efficacité des accès aux tableaux</b> | 76.5% | 93.5 |
+| <b>Efficacité des accès aux tableaux</b> | 76.5% | 93.5% |
 | <b>Complexité du flot</b> | 2.08 | 1.02 |
 
 Après les optimisations en relais, nous obtenons un speedup de quasiment 2. De plus, l'efficacité des accès aux tableaux et de la complexité du flot ont été grandement amélioré. <br>
@@ -1054,4 +1054,26 @@ Nous pouvons déduire de ces évolutions que le calcul des forces prend une part
 
 ## **VI - Conclusions**
 
-TO DO
+| | Baseline | Optimisé sans LLM | Optimisé avec LLM | SosieMD | SosieMD optimisée LLM |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| <b>Temps d'éxecution</b> | 47.53s  | 44.05s | 11.13s | 16.91s | 8.48s |
+| <b>Efficacité des accès aux tableaux</b> | 59.9% | 74.9% | 92.2% | 76.5% | 93.5% |
+| <b>Complexité du flot</b> | 1.17 | 1.48 | 1.02 | 2.08 | 1.02 |
+
+
+<div style="text-align: center;">
+<img src="figures/comparaison_temps.png" alt="Comparaison temps" style="width: 80%;">
+<p><b>Figure 15:</b> Comparaison des temps d'exécution des différents programmes</p>
+</div>
+<br>
+
+<div style="text-align: center;">
+<img src="figures/comparaison_array_access.png" alt="Comparaison array access" style="width: 80%;">
+<p><b>Figure 16:</b> Comparaison de l'efficacité des accès aux tableaux des différents programmes</p>
+</div>
+<br>
+
+<div style="text-align: center;">
+<img src="figures/comparaison_flot.png" alt="Comparaison flot" style="width: 80%;">
+<p><b>Figure 17:</b> Comparaison des complexité du flot des différents programmes</p>
+</div>
