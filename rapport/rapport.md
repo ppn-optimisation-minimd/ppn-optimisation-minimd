@@ -1,4 +1,4 @@
-# Projet de programmation numérique: Optimisation avec MAQAO d'un code MiniMD
+# **Projet de programmation numérique: Optimisation avec MAQAO d'un code MiniMD**
 
 <u>Github:</u> https://github.com/ppn-optimisation-minimd/ppn-optimisation-minimd
 
@@ -11,14 +11,14 @@
 
 ### Sommaire
 
-- Introduction
-- Performances de MiniMD et optimisations sans LLM
-- Optimisations de MiniMD avec LLM
-- Génération d'un programme équivalent: SosieMD
-- Optimisations de SosieMD avec LLM
-- Conclusions
+- I - Introduction - *p1*
+- II - Performances de MiniMD et optimisations sans LLM - *p2*
+- III - Optimisations de MiniMD avec LLM - *p9*
+- IV - Génération d'un programme équivalent: SosieMD - *p14*
+- V - Optimisations de SosieMD avec LLM - *p24*
+- VI - Conclusions - *p34*
 
-## I - Introduction
+## **I - Introduction**
 
 #### Présentation des objectifs
 
@@ -41,20 +41,20 @@ Nous avons utilisé la version 2026.1.0 de MAQAO. <br>
 Toutes les mesures de performance par MAQAO sont réalisées sur un même fichier d'entrée, calibré pour obtenir un run d'une petite minute (~15s d'initialisation et ~35s de simulation) afin que MAQAO puisse réaliser des mesures intéressantes. <br>
 
 Toutes les mesures de comparaison entre les versions finales de chaque programmes ont été réalisées avec la machine suivante: <br>
-- Processeur: *11th Gen Intel® Core™ i5-1135G7* <br>
+- Processeur: `11th Gen Intel® Core™ i5-1135G7` <br>
 - 8 Go de RAM
-- Version du noyau Linux: Linux 7.0.0-48-generic <br>
-- Version du compilateur: mpicxx: Open MPI 5.0.10 <br>
+- Version du noyau Linux: `Linux 7.0.0-48-generic #48-Ubuntu` <br>
+- Version du compilateur: `mpicxx: Open MPI 5.0.10` <br>
 
 Et avec les flags de compilation suivants: <br>
-*-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK* <br>
+`-Ofast -g -march=native -mprefer-vector-width=512 -funroll-loops -fno-inline-functions -fno-omit-frame-pointer -DMPICH_IGNORE_CXX_SEEK -fopenmp -DNOCHUNK` <br>
 
 #### Génération du code
 
 Nous avons à notre disposition des tokens pour utiliser des modèles hébergés à Reims via une API. Nous communiquons avec cette API grâce au logiciel *Open Code*. Nous avons également utilisé un abonnement personnel au LLM *Claude Opus*.
 A noter qu'à l'origine nous comptions utiliser le harnais Odysseus pour discuter avec les LLMs.
 
-## II - Performances de MiniMD et optimisations sans LLM
+## **II - Performances de MiniMD et optimisations sans LLM**
 
 #### Performance de la baseline
 
@@ -307,13 +307,15 @@ Nous pouvons remarquer que nos optimisation ont eu tendance à augmenter la comp
 
 | | Baseline | Optimisation 6 |
 | :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> | 47.53 |  |
-| <b>Efficacité des accès aux tableaux</b> | 59.9 |  |
-| <b>Complexité du flot</b> | 1.17 |  |
+| <b>Temps d'éxecution</b> | 47.53s | 44.05s |
+| <b>Efficacité des accès aux tableaux</b> | 59.9% | 74.9% |
+| <b>Complexité du flot</b> | 1.17 | 1.48 |
 
-Rappel: Ce tableau a été complété avec des données mesurées sur un autre machine que celle utilisée jusqu'ici dans cette partie, ce qui explique les différences de résultats.
+Rappel: Ce tableau a été complété avec des données mesurées sur un autre machine que celle utilisée jusqu'ici dans cette partie, ce qui explique les différences de résultats. <br>
+Nous avons obtenu une amélioration de de 15 points de pourcentage en efficacité des accès aux tableaux mais perdu 0.31 points en compléxité du flot pour un gain total de 3.48s. <br>
+Nous avons réussi à améliorer légèrement les performances mais le bilan reste très mitigé.
 
-## III - Optimisations de MiniMD avec LLM
+## **III - Optimisations de MiniMD avec LLM**
 
 #### Premier Echec
 
@@ -325,8 +327,8 @@ L'optimisation a été confiée successivement à deux modèles, utilisés via *
 
 | Modèle | Identifiant | Effort de réflexion | Taille du contexte | Versions produites |
 | :--- | :---: | :---: | :---: | :---: |
-| <b>Claude Fable 5.2</b> | `claude-fable-5-2` | high | À COMPLÉTER | v01 à v11 |
-| <b>Claude Opus 5.5</b> | `claude-opus-5-5` | xhigh | À COMPLÉTER | v12 à v17t |
+| <b>Claude Fable 5.2</b> | `claude-fable-5-2` | high | >200 000 | v01 à v11 |
+| <b>Claude Opus 5.5</b> | `claude-opus-5-5` | xhigh | >200 000 | v12 à v17t |
 
 Opus 5.5 reprend la v11 de Fable, commence par critiquer son travail, puis poursuit l'optimisation. Chaque optimisation retenue fait l'objet d'un commit. Avant d'être mesurée, chaque version doit passer une non-régression de 34 cas (fichiers d'entrée, tailles et options de MiniMD différents) qui compare T, U et P à ceux de MiniMD. <br>
 Nous distinguons deux catégories d'optimisations:
@@ -334,13 +336,15 @@ Nous distinguons deux catégories d'optimisations:
 - **Stricte**: T, U et P égaux à ceux de MiniMD à $10^{-6}$ près.
 - **Tolérante**: écart inférieur à 1%, et contrôle physique sur 2000 pas (moyennes de T, U, P et dérive de l'énergie comparables à MiniMD). Une optimisation tolérante n'est activée que par une option de compilation.
 
-<u>Environnement:</u> Les mesures de cette section ont été réalisées sur une autre machine que celle de la section précédente, les temps ne sont donc pas comparables à ceux de la baseline, seules les accélérations le sont.
+<u>Environnement:</u> <br>
+Les mesures de cette section ont été réalisées sur une autre machine que celle de la section précédente, les temps ne sont donc pas comparables à ceux de la baseline, seules les accélérations le sont.
 
 - Processeur *Intel® Core™ Ultra 9 275HX* (8 cœurs performants, 16 cœurs efficients, AVX2, sans AVX-512), sur secteur.
 - Un cœur performant (le CPU 6) est réservé aux mesures: aucun autre programme n'est autorisé à s'y exécuter.
-- Linux 7.3.8 (Fedora 45), GCC 16.2.1, Open MPI 5.0.9, MAQAO 2026.1.0, avec les mêmes flags de compilation que le groupe.
+- Linux 7.3.8 (Fedora 45), GCC 16.2.1, Open MPI 5.0.9, avec les mêmes flags de compilation que le groupe.
 
-<u>Commande:</u> Toutes les mesures et tous les profils MAQAO de cette section utilisent la même commande: `-i in.param_analyse.miniMD -s 100 -n 60` (4 millions d'atomes, 60 pas). Avec les 20 pas du fichier d'entrée, les dernières versions ne tournent que 3.5 s et MAQAO juge le profil trop court. Avec 60 pas, tous les profils dépassent 11 s. <br>
+<u>Commande:</u> <br>
+Toutes les mesures et tous les profils MAQAO de cette section utilisent la même commande: `-i in.param_analyse.miniMD -s 100 -n 60` (4 millions d'atomes, 60 pas). Avec les 20 pas du fichier d'entrée, les dernières versions ne tournent que 3.5 s et MAQAO juge le profil trop court. Avec 60 pas, tous les profils dépassent 11 s. <br>
 Le temps mesuré est `t_total`, le temps de la boucle de simulation (hors initialisation). Chaque temps est la médiane de 5 exécutions d'une série où toutes les versions sont lancées à tour de rôle. Un gain n'est retenu que s'il dépasse deux fois le coefficient de variation de la série.
 
 #### Prompt
@@ -395,12 +399,12 @@ Les versions v01 à v11 sont de Claude Fable 5.2, les versions v12 à v17t de Cl
 
 <div style="text-align: center;">
 <img src="figures/llm_minimd_chaine_versions.png" alt="Versions LLM de MiniMD" style="width: 90%;">
-<p><b>Figure 5:</b> Temps de simulation de chaque version, optimisations ajoutées une à une</p>
+<p><b>Figure 7:</b> Temps de simulation de chaque version, optimisations ajoutées une à une</p>
 </div>
 
 <div style="text-align: center;">
 <img src="figures/llm_minimd_maqao_versions.png" alt="MAQAO sur chaque version" style="width: 100%;">
-<p><b>Figure 6:</b> Ce que mesure MAQAO sur chaque version: boucle de force, construction des listes, Array Access Efficiency</p>
+<p><b>Figure 8:</b> Ce que mesure MAQAO sur chaque version: boucle de force, construction des listes, Array Access Efficiency</p>
 </div>
 
 <u>Speedup et erreur:</u>
@@ -420,9 +424,9 @@ Un gain n'a de sens que si le résultat reste juste. La v17t gagne 7.5% au prix 
 | <b>Couverture de `ForceLJ::compute`</b> | 58.5% (38.3 s) | 68.6% (8.2 s) |
 | <b>Couverture de `Neighbor::build`</b> | 15.7% (10.3 s) | 11.7% (1.4 s) |
 | <b>Temps passé dans les boucles</b> | 76.6% | 94.7% |
-| <b>Array Access Efficiency</b> | 27.2% | 92.7% |
+| <b>Efficacité des accès aux tableaux</b> | 27.2% | 92.7% |
 | <b>Speedup si entièrement vectorisé</b> | 2.15 | 1.16 |
-| <b>Flow Complexity</b> | 1.14 | 1.04 |
+| <b>Complexité du flot</b> | 1.14 | 1.04 |
 
 Couverture en temps inclusif. La part du calcul des forces augmente car le reste a été davantage réduit: en temps, il est divisé par 4.7.
 
@@ -430,11 +434,14 @@ Couverture en temps inclusif. La part du calcul des forces augmente car le reste
 
 | | Optimisé sans LLM | Optimisé avec LLM |
 | :--- | :---: | :---: |
-| <b>Temps d'éxecution</b> |  | 11.13s |
-| <b>Efficacité des accès aux tableaux</b> |  | 92.2% |
-| <b>Complexité du flot</b> |  | 1.02 |
+| <b>Temps d'éxecution</b> | 44.5s | 11.13s |
+| <b>Efficacité des accès aux tableaux</b> | 59.9% | 92.2% |
+| <b>Complexité du flot</b> | 1.48 | 1.02 |
 
-## IV - Génération d'un programme équivalent: SosieMD
+Rappel: Ce tableau a été complété avec des données mesurées sur un autre machine que celle utilisée jusqu'ici dans cette partie, ce qui explique les différences de résultats. <br>
+Les résultats sont sans appels, la version optimisée avec LLM est 4x plus rapide que celle que nous avons optimisé. La localité en mémoire est aussi meilleure et elle contient moins de branchements.
+
+## **IV - Génération d'un programme équivalent: SosieMD**
 
 Nous allons désormais nous intéresser à la génération de programmes équivalents à MiniMD afin d'analyser l'aptitude d'un LLM à produire un code efficace. <br>
 Dans la suite, nous appelerons ce programme SosieMD.
@@ -720,17 +727,17 @@ Nous allons analyser la version générée par Claude Opus avec le prompt naif.
 
 <div style="text-align: center;">
 <img src="figures/global_metrics_sosiemd.png" alt="Global metrics" style="width: 70%;">
-<p><b>Figure 4:</b> Métriques globales mesurées par MAQAO sur SosieMD</p>
+<p><b>Figure 9:</b> Métriques globales mesurées par MAQAO sur SosieMD</p>
 </div>
 
 <div style="text-align: center;">
 <img src="figures/potential_speedup_sosiemd.png" alt="Global metrics" style="width: 70%;">
-<p><b>Figure 5:</b> Speedups potentiels calculés pas MAQAO sur SosieMD</p>
+<p><b>Figure 10:</b> Speedups potentiels calculés pas MAQAO sur SosieMD</p>
 </div>
 
 <div style="text-align: center;">
 <img src="figures/potential_speedup_graph_sosiemd.png" alt="Global metrics" style="width: 80%;">
-<p><b>Figure 6:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD</p>
+<p><b>Figure 11:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD</p>
 </div>
 
 | | Baseline | SosieMD |
@@ -753,7 +760,7 @@ En revanche, la différence de compelixté du flot suggère que SosieMD comporte
 Nous remarquons que SosieMD passe moins de temps à créer les voisins d'un atome que MiniMD (16.75%). <br>
 Et à l'inverse, il passe beaucoup plus de temps sur le calcul des forces, 76.9% pour SosieMD contre 43.22% pour MiniMD. On somme ici les temps passés dans `computeForces` et dans `computeForcesAndSums` car ces fonctions ne font qu'appeler une fonction commune: `compute`.
 
-## V - Optimisations de SosieMD avec LLM
+## **V - Optimisations de SosieMD avec LLM**
 
 #### Méthodologie
 
@@ -996,17 +1003,17 @@ Tous ces rapports se trouvent dans le répertoire `generation_miniApp/sosiemd-re
 
 <div style="text-align: center;">
 <img src="figures/global_metrics_sosiemd_relais.png" alt="Global metrics" style="width: 70%;">
-<p><b>Figure 7:</b> Métriques globales mesurées par MAQAO sur SosieMD optimisé par LLM</p>
+<p><b>Figure 12:</b> Métriques globales mesurées par MAQAO sur SosieMD optimisé par LLM</p>
 </div>
 
 <div style="text-align: center;">
 <img src="figures/potential_speedup_sosiemd_relais.png" alt="Global metrics" style="width: 70%;">
-<p><b>Figure 8:</b> Speedups potentiels calculés pas MAQAO sur SosieMD optimisé par LLM</p>
+<p><b>Figure 13:</b> Speedups potentiels calculés pas MAQAO sur SosieMD optimisé par LLM</p>
 </div>
 
 <div style="text-align: center;">
 <img src="figures/potential_speedup_graph_sosiemd_relais.png" alt="Global metrics" style="width: 80%;">
-<p><b>Figure 9:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD optimisé par LLM</p>
+<p><b>Figure 14:</b> Graphique des speedups potentiels calculés par MAQAO sur SosieMD optimisé par LLM</p>
 </div>
 
 <u>Comparatif:</u>
@@ -1020,7 +1027,7 @@ Tous ces rapports se trouvent dans le répertoire `generation_miniApp/sosiemd-re
 Après les optimisations en relais, nous obtenons un speedup de quasiment 2. De plus, l'efficacité des accès aux tableaux et de la complexité du flot ont été grandement amélioré. <br>
 Les speedups potentiels ont grandement diminué selon la plupart des critères:
 
-| Fonctions | SosieMD | Version optimisée LLM |
+| Critère | SosieMD | Version optimisée LLM |
 | :--- | :---: | :---: |
 | <b>Pas d'opérations entières scalaires</b> | 1.06 | 1.14 |
 | <b>FP vectorisé</b> | 2.08 | 1.17 |
@@ -1045,6 +1052,6 @@ La fonction `computeForces` ayant été supprimée, c'est la fonction nouvelleme
 
 Nous pouvons déduire de ces évolutions que le calcul des forces prend une part moins importante du temps de calcul que dans SosieMD.
 
-## VI - Conclusions
+## **VI - Conclusions**
 
 TO DO
