@@ -27,10 +27,10 @@ code {
 
 - I - Introduction - *p1*
 - II - Performances de MiniMD et optimisations sans LLM - *p2*
-- III - Optimisations de MiniMD avec LLM - *p9*
-- IV - Génération d'un programme équivalent: SosieMD - *p14*
-- V - Optimisations de SosieMD avec LLM - *p24*
-- VI - Conclusion - *p34*
+- III - Optimisations de MiniMD avec LLM - *p10*
+- IV - Génération d'un programme équivalent: SosieMD - *p16*
+- V - Optimisations de SosieMD avec LLM - *p25*
+- VI - Conclusion - *p36*
 
 ## **I - Introduction**
 
