@@ -1,0 +1,18 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/deepseek-v4.1-flash/simulation.cpp: 29 - 151
+--------------------------------------------------------------------------------
+
+29:     if (d > halfL) {
+30:         d -= L;
+31:     } else if (d < -halfL) {
+32:         d += L;
+[...]
+142:                     for (int j = s.cellHead[cell]; j != -1; j = s.cellNext[j]) {
+143:                         if (static_cast<std::size_t>(j) <= i) {
+144:                             continue;
+145:                         }
+146:                         double dx = minimumImage(s.x[j] - xi, s.Lx, halfLx);
+147:                         double dy = minimumImage(s.y[j] - yi, s.Ly, halfLy);
+148:                         double dz = minimumImage(s.z[j] - zi, s.Lz, halfLz);
+149:                         const double r2 = dx * dx + dy * dy + dz * dz;
+150:                         if (r2 < rlist2) {
+151:                             ++count;

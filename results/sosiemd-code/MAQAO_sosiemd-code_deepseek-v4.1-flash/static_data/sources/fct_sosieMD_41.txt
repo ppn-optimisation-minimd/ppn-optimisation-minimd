@@ -1,0 +1,28 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 323 - 347
+--------------------------------------------------------------------------------
+
+323: int Simulation::coord2bin(double x, double y, double z) const {
+324:   int ix, iy, iz;
+325:   if (x >= lx_)
+326:     ix = static_cast<int>((x - lx_) * bininvx_) + nbinx_ - mbinxlo_;
+327:   else if (x >= 0.0)
+328:     ix = static_cast<int>(x * bininvx_) - mbinxlo_;
+329:   else
+330:     ix = static_cast<int>(x * bininvx_) - mbinxlo_ - 1;
+331: 
+332:   if (y >= ly_)
+333:     iy = static_cast<int>((y - ly_) * bininvy_) + nbiny_ - mbinylo_;
+334:   else if (y >= 0.0)
+335:     iy = static_cast<int>(y * bininvy_) - mbinylo_;
+336:   else
+337:     iy = static_cast<int>(y * bininvy_) - mbinylo_ - 1;
+338: 
+339:   if (z >= lz_)
+340:     iz = static_cast<int>((z - lz_) * bininvz_) + nbinz_ - mbinzlo_;
+341:   else if (z >= 0.0)
+342:     iz = static_cast<int>(z * bininvz_) - mbinzlo_;
+343:   else
+344:     iz = static_cast<int>(z * bininvz_) - mbinzlo_ - 1;
+345: 
+346:   return iz * mbiny_ * mbinx_ + iy * mbinx_ + ix + 1;
+347: }

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>OV - sosieMD - Profiling node sacha-VivoBook-F515EA - process 12313 - thread 12313</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="../css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="../css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="../css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="../css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="../css/global.css" />
+<link rel="stylesheet" type="text/css" href="../css/maqao_menu.css" />
+<script src="../js/jquery-1.9.0.min.js" ></script>
+<script src="../js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="../js/grid.locale-en.js" ></script>
+<script src="../js/jquery.jqGrid.min.js" ></script>
+<script src="../js/d3.min.js" ></script>
+<script class="include" src="../js/chart.min.js"></script>
+<script class="include" src="../js/maqao_utils.js"></script>
+<script src="../js/flamegraph.js" ></script>
+<script class="include" src="../js/maqao_menu.js"></script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("../css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("../css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="page_title"><img alt="MAQAO" id="maqao_logo" src="../images/MAQAO_small_logo.png"/><ul id="maqao_menu"><li ><a  href="../index.html">Global</a><ul><li ><a  href="../config.html">Configurations</a></li><li ><a  href="../env.html">Environment Variables</a></li><li ><a  href="../outputs.html">Outputs</a></li><li ><a  href="../log.html">Logs</a></li><li ><a  href="../tools_status.html">Tools Status</a></li></ul></li><li ><a  href="../summary.html">Summary</a></li><li ><a  href="../application.html">Application</a></li><li ><a  href="../fcts_and_loops.html">Functions</a></li><li ><a  href="../loops_index.html">Loops</a></li><li ><a  href="../topology.html">Topology</a><ul><li ><a  href="../lstopo.html">lstopo</a></li><li ><a  href="../lstopo_PU.html">lstopo_PU</a></li><li ><a  href="../lstopo_threads.html">lstopo_threads</a></li></ul></li></ul>
+<span><img alt="options" id="menu_options_icon" src="../images/gear_20.png"  onclick="__open_options ()"/></span>
+</div>
+<script>
+function __change_theme () {
+  var new_theme = document.getElementById("select_theme").value;
+  localStorage.setItem("__MAQAO_OV_theme__", new_theme);
+    loadCSS("../css/"+new_theme+".css");
+}
+function __open_options () {
+  var elem = document.getElementById ("options_configuration");
+  if (elem.dataset.open == "false") {
+    elem.dataset.open = "true";
+    elem.style.display = "block";
+  }
+  else {
+    elem.dataset.open = "false";
+    elem.style.display = "none";
+  }
+}
+</script>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div>
+  <div id="spacer_page_title" ></div>
+  <div id="options_configuration" data-open="false" style="display:none;">
+    <h3 id="options_configuration_header">Report Configuration</h3>
+    <span style="margin-left:10px;"><label for="select_theme">Theme: </label>    <select name="theme" id="select_theme" onchange="__change_theme ()">  <option value="MAQAO_theme">MAQAO_theme</option>  <option value="darkgrey">darkgrey</option>  <option value="cyan">cyan</option></select></span>    <span style="margin-left:10px;"><label for="select_chart_theme">Chart Theme: </label>    <select name="theme" id="select_chart_theme" onchange="__change_chart_theme ()">  <option value="Default_Chart_Theme">Default_Chart_Theme</option>  <option value="grey">grey</option></select></span></div>
+</div>
+<script>
+  let theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    document.getElementById("select_theme").value = theme;
+  }
+  theme = localStorage.getItem("__MAQAO_OV_chart_theme__");
+  if (theme) {
+    document.getElementById("select_chart_theme").value = theme;
+  }
+document.getElementById("spacer_page_title").style.height = (document.getElementById("page_title").clientHeight + 25)+"px";
+var obj = document.getElementById("page_title");
+if (obj) {
+  var elems = document.getElementsByClassName ("_first_menu_level")
+  if (obj.clientHeight < 90) {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "";
+      elems.item(i).style.borderBottomRightRadius = "";
+    }
+  }
+  else {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "10px";
+      elems.item(i).style.borderBottomRightRadius = "10px";
+    }
+  }
+}
+</script>
+<div class="_fixed_box"  id="warning_other_thread_box" style="display: none;" ><h3 class="_header">Warning</h3>
+<div class="_content"><div id="warning_other_thread" style="margin-top:15px; margin-bottom:15px;"></div></div></div><div class="_accordion_box collapsed" ><h3 id="_accordion_header_1" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Environment Variables<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="0" ></span></h3><div id="_accordion_content_1" class="_content collapsed"><pre style="margin: 0px">GJS_DEBUG_TOPICS=JS ERROR;JS LOG</pre>
+<pre style="margin: 0px">EGL_PLATFORM=wayland</pre>
+<pre style="margin: 0px">LESSOPEN=| /usr/bin/lesspipe %s</pre>
+<pre style="margin: 0px">OMPI_FILE_LOCATION=/tmp/ompi.12308/1/0</pre>
+<pre style="margin: 0px">USER=sacha</pre>
+<pre style="margin: 0px">OMPI_COMM_WORLD_NODE_RANK=0</pre>
+<pre style="margin: 0px">OMPI_WORLD_LOCAL_SIZE=1</pre>
+<pre style="margin: 0px">OMPI_COMM_WORLD_RANK=0</pre>
+<pre style="margin: 0px">XDG_SESSION_TYPE=wayland</pre>
+<pre style="margin: 0px">GIT_ASKPASS=/usr/share/code/resources/app/extensions/git/dist/askpass.sh</pre>
+<pre style="margin: 0px">PMIX_RANK=0</pre>
+<pre style="margin: 0px">SHLVL=2</pre>
+<pre style="margin: 0px">OMPI_LIBDIR_LOC=/usr/lib/x86_64-linux-gnu/openmpi/lib</pre>
+<pre style="margin: 0px">HOME=/home/sacha</pre>
+<pre style="margin: 0px">CHROME_DESKTOP=com.microsoft.VSCode.desktop</pre>
+<pre style="margin: 0px">OLDPWD=/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code</pre>
+<pre style="margin: 0px">PMIX_NAMESPACE=prterun-sacha-VivoBook-F515EA-12308@1</pre>
+<pre style="margin: 0px">TERM_PROGRAM_VERSION=1.150.0</pre>
+<pre style="margin: 0px">DESKTOP_SESSION=ubuntu</pre>
+<pre style="margin: 0px">PMIX_GDS_MODULE=shmem2,hash</pre>
+<pre style="margin: 0px">PMIX_SYSTEM_TMPDIR=/tmp</pre>
+<pre style="margin: 0px">IM_CONFIG_ENTRY=profile</pre>
+<pre style="margin: 0px">GIO_LAUNCHED_DESKTOP_FILE=/usr/share/applications/com.microsoft.VSCode.desktop</pre>
+<pre style="margin: 0px">PRTE_LAUNCHED=1</pre>
+<pre style="margin: 0px">OMPI_COMM_WORLD_LOCAL_SIZE=1</pre>
+<pre style="margin: 0px">GTK_MODULES=gail:atk-bridge</pre>
+<pre style="margin: 0px">VSCODE_GIT_ASKPASS_MAIN=/usr/share/code/resources/app/extensions/git/dist/askpass-main.js</pre>
+<pre style="margin: 0px">VSCODE_GIT_ASKPASS_NODE=/usr/share/code/code</pre>
+<pre style="margin: 0px">MANAGERPID=3411</pre>
+<pre style="margin: 0px">SYSTEMD_EXEC_PID=3833</pre>
+<pre style="margin: 0px">VSCODE_PYTHON_AUTOACTIVATE_GUARD=1</pre>
+<pre style="margin: 0px">DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus</pre>
+<pre style="margin: 0px">COLORTERM=truecolor</pre>
+<pre style="margin: 0px">GIO_LAUNCHED_DESKTOP_FILE_PID=4893</pre>
+<pre style="margin: 0px">OMPI_MCA_PREFIXES=mca,opal,ompi,atomic,memheap,scoll,spml,sshmem,bml,coll,fbtl,fcoll,fs,hook,io,mtl,op,osc,part,pml,sharedfp,topo,vprotocol,accelerator,allocator,backtrace,btl,dl,hwloc,if,installdirs,memchecker,memcpy,memory,mpool,patcher,rcache,reachable,shmem,smsc,threads,timer</pre>
+<pre style="margin: 0px">OMPI_UNIVERSE_SIZE=4</pre>
+<pre style="margin: 0px">DEBUGINFOD_URLS=https://debuginfod.ubuntu.com </pre>
+<pre style="margin: 0px">OMPI_MCA_mca_base_component_path=/usr/lib/x86_64-linux-gnu/pmix2/lib/pmix</pre>
+<pre style="margin: 0px">OMPI_WORLD_SIZE=1</pre>
+<pre style="margin: 0px">WAYLAND_DISPLAY=wayland-0</pre>
+<pre style="margin: 0px">PMIX_SERVER_URI2=prterun-sacha-VivoBook-F515EA-12308@0.0;tcp4://127.0.0.1:42483</pre>
+<pre style="margin: 0px">OMPI_MCA_initial_wdir=/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code</pre>
+<pre style="margin: 0px">LOGNAME=sacha</pre>
+<pre style="margin: 0px">PMIX_SERVER_URI3=prterun-sacha-VivoBook-F515EA-12308@0.0;tcp4://127.0.0.1:42483</pre>
+<pre style="margin: 0px">MANAGERPIDFDID=20988</pre>
+<pre style="margin: 0px">JOURNAL_STREAM=10:33049</pre>
+<pre style="margin: 0px">_=../../../maqao.2026.1.0/bin/maqao</pre>
+<pre style="margin: 0px">PMIX_SERVER_URI4=prterun-sacha-VivoBook-F515EA-12308@0.0;tcp4://127.0.0.1:42483</pre>
+<pre style="margin: 0px">MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@ubuntu.service/memory.pressure</pre>
+<pre style="margin: 0px">XDG_SESSION_CLASS=user</pre>
+<pre style="margin: 0px">USERNAME=sacha</pre>
+<pre style="margin: 0px">TERM=xterm-256color</pre>
+<pre style="margin: 0px">OMPI_COMM_WORLD_SIZE=1</pre>
+<pre style="margin: 0px">GNOME_DESKTOP_SESSION_ID=this-is-deprecated</pre>
+<pre style="margin: 0px">FC_FONTATIONS=1</pre>
+<pre style="margin: 0px">PMIX_VERSION=5.0.9a1</pre>
+<pre style="margin: 0px">PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin</pre>
+<pre style="margin: 0px">INVOCATION_ID=07a727043c3d43e3b500e8e1455e2b4c</pre>
+<pre style="margin: 0px">PMIX_BFROP_BUFFER_TYPE=PMIX_BFROP_BUFFER_NON_DESC</pre>
+<pre style="margin: 0px">XDG_MENU_PREFIX=gnome-</pre>
+<pre style="margin: 0px">GNOME_SETUP_DISPLAY=unix:/tmp/.X11-unix/X1</pre>
+<pre style="margin: 0px">XDG_RUNTIME_DIR=/run/user/1000</pre>
+<pre style="margin: 0px">PMIX_SECURITY_MODE=native</pre>
+<pre style="margin: 0px">OMPI_ARGV=lprof -collect-hwc abs-xp=/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/../../../../my_branch/results/sosiemd-relais/MAQAO_sosiemd-relais_relais/tools/lprof_run_0 host=sacha-VivoBook-F515EA</pre>
+<pre style="margin: 0px">DISPLAY=:0</pre>
+<pre style="margin: 0px">LANG=fr_FR.UTF-8</pre>
+<pre style="margin: 0px">XDG_CURRENT_DESKTOP=ubuntu:GNOME</pre>
+<pre style="margin: 0px">PYTHONSTARTUP=/home/sacha/.config/Code/User/workspaceStorage/653cfc27ee0f6d8211b19b01e69c06a9/ms-python.python/pythonrc.py</pre>
+<pre style="margin: 0px">PMIX_PARAM_FILE_PASSED=1</pre>
+<pre style="margin: 0px">PMIX_SERVER_URI21=prterun-sacha-VivoBook-F515EA-12308@0.0;tcp4://127.0.0.1:42483</pre>
+<pre style="margin: 0px">XMODIFIERS=@im=ibus</pre>
+<pre style="margin: 0px">XDG_SESSION_DESKTOP=ubuntu</pre>
+<pre style="margin: 0px">XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.ANQM03</pre>
+<pre style="margin: 0px">LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.swp=00;90:*.tmp=00;90:*.dpkg-dist=00;90:*.dpkg-old=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:</pre>
+<pre style="margin: 0px">VSCODE_GIT_IPC_HANDLE=/run/user/1000/vscode-git-2de3fb18b7.sock</pre>
+<pre style="margin: 0px">TERM_PROGRAM=vscode</pre>
+<pre style="margin: 0px">SSH_AUTH_SOCK=/run/user/1000/gcr/ssh</pre>
+<pre style="margin: 0px">PMIX_SERVER_URI41=prterun-sacha-VivoBook-F515EA-12308@0.0;tcp4://127.0.0.1:42483</pre>
+<pre style="margin: 0px">SHELL=/bin/bash</pre>
+<pre style="margin: 0px">OMPI_NUM_APP_CTX=1</pre>
+<pre style="margin: 0px">QT_ACCESSIBILITY=1</pre>
+<pre style="margin: 0px">GDMSESSION=ubuntu</pre>
+<pre style="margin: 0px">LESSCLOSE=/usr/bin/lesspipe %s %s</pre>
+<pre style="margin: 0px">OMPI_MCA_num_procs=1</pre>
+<pre style="margin: 0px">OMPI_TOOL_NAME=mpirun</pre>
+<pre style="margin: 0px">GPG_AGENT_INFO=/run/user/1000/gnupg/S.gpg-agent:0:1</pre>
+<pre style="margin: 0px">GJS_DEBUG_OUTPUT=stderr</pre>
+<pre style="margin: 0px">VSCODE_GIT_ASKPASS_EXTRA_ARGS=</pre>
+<pre style="margin: 0px">QT_IM_MODULE=ibus</pre>
+<pre style="margin: 0px">PMIX_SERVER_TMPDIR=/tmp/ompi.12308</pre>
+<pre style="margin: 0px">OMPI_COMM_WORLD_LOCAL_RANK=0</pre>
+<pre style="margin: 0px">PWD=/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code</pre>
+<pre style="margin: 0px">OPAL_USER_PARAMS_GIVEN=1</pre>
+<pre style="margin: 0px">XDG_CONFIG_DIRS=/etc/xdg/xdg-ubuntu:/etc/xdg</pre>
+<pre style="margin: 0px">XDG_DATA_DIRS=/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop</pre>
+<pre style="margin: 0px">XDG_SESSION_EXTRA_DEVICE_ACCESS=render:accel</pre>
+<pre style="margin: 0px">OMPI_VERSION=5.0.10</pre>
+<pre style="margin: 0px">OMPI_COMMAND=/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/../../../maqao.2026.1.0/bin/maqao</pre>
+<pre style="margin: 0px">PRTE_SHARED_FS=FALSE</pre>
+<pre style="margin: 0px">QT_IM_MODULES=wayland;ibus</pre>
+<pre style="margin: 0px">MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA=</pre>
+<pre style="margin: 0px">OMPI_MCA_cpu_type=x86_64</pre>
+<pre style="margin: 0px">PMIX_HOSTNAME=sacha-VivoBook-F515EA</pre>
+</div></div><div class="_accordion_box collapsed" ><h3 id="_accordion_header_2" class="_header collapsed" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25B6;</span>Path Number Loops Profile for node sacha-VivoBook-F515EA - process 12313 - thread 12313</h3><div id="_accordion_content_2" class="_content collapsed">      <div style="" >
+      <div style="height: 500px; margin: 0 auto; overflow-x:auto; overflow-y:hidden; padding-left: 30px;"><canvas id="MAQAO_chart_1412"></canvas></div>
+      </div>
+      <script class="code" >
+function __draw_MAQAO_chart_1412 () {
+  let y_type = "linear";
+  const c = Chart.getChart("MAQAO_chart_1412");
+  if (c) {
+    c.update ();
+  }
+  else {
+    const data = [
+      {label: "1", _1: 21, _2: 79.30412364006, _3: 79.30412364006, },
+      {label: "2", _1: 3, _2: 6.9575352072716, _3: 86.261658847332, },
+      {label: "3 to 4", _1: 3, _2: 2.4174486398697, _3: 88.679107487201, },
+      {label: "5 to 8", _1: 0, _2: 0, _3: 88.679107487201, },
+      {label: "9 to 16", _1: 2, _2: 2.4764109253884, _3: 91.15551841259, },
+      {label: "17 to 32", _1: 1, _2: 0.058962166309357, _3: 91.214480578899, },
+      {label: "33 to 64", _1: 0, _2: 0, _3: 91.214480578899, },
+      {label: "> 64", _1: 0, _2: 0, _3: 91.214480578899, },
+      {label: "unknown", _1: 3, _2: 1.9457513689995, _3: 93.160231947899, },
+    ];
+    const legend_labels = ["Number of Loops", "Coverage over Range", "Cumulated Coverage", ];
+    new Chart(
+      document.getElementById("MAQAO_chart_1412"),
+      {
+        options: {
+          animation: false,
+          plugins: {
+            legend: {display: true, position: "bottom",
+},
+          },
+          scales: {
+            x: {title: {display: true, text: "Coverage Range"},},
+            y: {type: y_type, title: {display: true, text: "Number of Loops"},},
+            y2: {title: {display: true, text: "Coverage (%)"}, position: "right", },
+          },
+        },
+        data: {
+          labels: data.map(row => row.label),
+          datasets: [
+            {type: "bar", order: 2, label: legend_labels[0], data: data.map(row => row._1),},
+            {type: "bar", order: 2, yAxisID: "y2", label: legend_labels[1], data: data.map(row => row._2),},
+            {type: "line", order: 1, yAxisID: "y2", label: legend_labels[2], data: data.map(row => row._3),},
+          ],
+        },
+      }
+    );
+  }
+}
+(async function() {
+   __draw_MAQAO_chart_1412 ();
+})();
+      </script></div></div><div class="_fixed_box" ><h3 class="_header">Profiling node sacha-VivoBook-F515EA - process 12313 - thread 12313<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="1" ></span></h3>
+<div class="_content"><div class="_div_table" ><div style="overflow:auto;">
+<input class='downloadCSVButton' id='save_button_182' type='button' value='Download table as CSV' onclick='downloadFileAsCSV(_tree_table_182)' />
+<table id="_tree_table_182" class="_tree_table"><tr><th class="_freezed_row  _left " style="width:60%;"><span></span>Name</th><th class="_freezed_row " style="width:20%;"><span></span>Module</th><th class="_freezed_row " style="width:10%;"><span></span>Coverage (%)</th><th class="_freezed_row " style="width:10%;"><span></span>Time (s)</th></tr>
+<tr class=" _outer_row"  id="_tr_182_1"  ondblclick="_action_4(this,1,-1, '../functions/sosieMD_25.html');"  style="cursor:pointer;"><td id="_tr_182_1-1"  data-_i="1" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>computeForcesAndAdvance(System&, NeighborList const&, LennardJones const&, double)<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_1-2"  data-_i="1" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_1-3"  data-_i="1" data-_j="3"  class=" _centered"  style="font-style: italic;" >60.14</td><td id="_tr_182_1-4"  data-_i="1" data-_j="4"  class=" _centered"  style="font-style: italic;" >5.10</td></tr>
+<tr class="_tree_hidden _tr_182_1"  id="_tr_182_1_1"  ondblclick="_action_4(this,2,-1, '../loops/sosieMD_27.html');"  style="cursor:pointer;"><td id="_tr_182_1_1-1"  data-_i="2" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BA;</span>Loop 27 - force.cpp:174-183 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_1_1-2"  data-_i="2" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_1_1-3"  data-_i="2" data-_j="3"  class=" _centered"  style="font-style: italic;" >51.12</td><td id="_tr_182_1_1-4"  data-_i="2" data-_j="4"  class=" _centered"  style="font-style: italic;" >4.34</td></tr>
+<tr class="_tree_hidden _tr_182_1_1"  id="_tr_182_1_1_1"  ondblclick="_action_4(this,3,-1, '../loops/sosieMD_28.html');"  style="cursor:pointer;"><td id="_tr_182_1_1_1-1"  data-_i="3" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span>Loop 28 - force.cpp:177-183 - sosieMD</td><td id="_tr_182_1_1_1-2"  data-_i="3" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_1_1_1-3"  data-_i="3" data-_j="3"  class=" _centered"  style="font-style: italic;" >51.12</td><td id="_tr_182_1_1_1-4"  data-_i="3" data-_j="4"  class=" _centered"  style="font-style: italic;" >4.34</td></tr>
+<tr class="_tree_hidden _tr_182_1"  id="_tr_182_1_2"  ondblclick="_action_4(this,4,-1, '../loops/sosieMD_29.html');"  style="cursor:pointer;"><td id="_tr_182_1_2-1"  data-_i="4" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 29 - force.cpp:245-255 - sosieMD</td><td id="_tr_182_1_2-2"  data-_i="4" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_1_2-3"  data-_i="4" data-_j="3"  class=" _centered"  style="font-style: italic;" >2.71</td><td id="_tr_182_1_2-4"  data-_i="4" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.23</td></tr>
+<tr class=" _outer_row"  id="_tr_182_2"  ondblclick="_action_4(this,5,-1, '../functions/sosieMD_32.html');"  style="cursor:pointer;"><td id="_tr_182_2-1"  data-_i="5" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>NeighborList::build(System&)<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_2-2"  data-_i="5" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_2-3"  data-_i="5" data-_j="3"  class=" _centered"  style="font-style: italic;" >21.64</td><td id="_tr_182_2-4"  data-_i="5" data-_j="4"  class=" _centered"  style="font-style: italic;" >1.83</td></tr>
+<tr class="_tree_hidden _tr_182_2"  id="_tr_182_2_1"  ondblclick="_action_4(this,6,-1, '../loops/sosieMD_31.html');"  style="cursor:pointer;"><td id="_tr_182_2_1-1"  data-_i="6" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BA;</span>Loop 31 - neighbor.cpp:53-388 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_2_1-2"  data-_i="6" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1-3"  data-_i="6" data-_j="3"  class=" _centered"  style="font-style: italic;" >13.92</td><td id="_tr_182_2_1-4"  data-_i="6" data-_j="4"  class=" _centered"  style="font-style: italic;" >1.18</td></tr>
+<tr class="_tree_hidden _tr_182_2_1"  id="_tr_182_2_1_1"  ondblclick="_action_4(this,7,-1, '../loops/sosieMD_34.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_1-1"  data-_i="7" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:30px;cursor:pointer;" >&#x25BA;</span>Loop 34 - neighbor.cpp:164-388 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_2_1_1-2"  data-_i="7" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_1-3"  data-_i="7" data-_j="3"  class=" _centered"  style="font-style: italic;" >13.56</td><td id="_tr_182_2_1_1-4"  data-_i="7" data-_j="4"  class=" _centered"  style="font-style: italic;" >1.15</td></tr>
+<tr class="_tree_hidden _tr_182_2_1_1"  id="_tr_182_2_1_1_1"  ondblclick="_action_4(this,8,-1, '../loops/sosieMD_39.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_1_1-1"  data-_i="8" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:45px;cursor:pointer;" >&#x25BA;</span>Loop 39 - stl_iterator.h:1058-1560 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_2_1_1_1-2"  data-_i="8" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_1_1-3"  data-_i="8" data-_j="3"  class=" _centered"  style="font-style: italic;" >13.15</td><td id="_tr_182_2_1_1_1-4"  data-_i="8" data-_j="4"  class=" _centered"  style="font-style: italic;" >1.12</td></tr>
+<tr class="_tree_hidden _tr_182_2_1_1_1"  id="_tr_182_2_1_1_1_1"  ondblclick="_action_4(this,9,-1, '../loops/sosieMD_48.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_1_1_1-1"  data-_i="9" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:63px;" >&#x25CB;</span>Loop 48 - neighbor.cpp:210-228 - sosieMD</td><td id="_tr_182_2_1_1_1_1-2"  data-_i="9" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_1_1_1-3"  data-_i="9" data-_j="3"  class=" _centered"  style="font-style: italic;" >12.50</td><td id="_tr_182_2_1_1_1_1-4"  data-_i="9" data-_j="4"  class=" _centered"  style="font-style: italic;" >1.06</td></tr>
+<tr class="_tree_hidden _tr_182_2_1_1_1"  id="_tr_182_2_1_1_1_2"  ondblclick="_action_4(this,10,-1, '../loops/sosieMD_38.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_1_1_2-1"  data-_i="10" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:60px;cursor:pointer;" >&#x25BA;</span>Loop 38 - vec3.hpp:19-21 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_2_1_1_1_2-2"  data-_i="10" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_1_1_2-3"  data-_i="10" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.65</td><td id="_tr_182_2_1_1_1_2-4"  data-_i="10" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.06</td></tr>
+<tr class="_tree_hidden _tr_182_2_1_1_1_2"  id="_tr_182_2_1_1_1_2_1"  ondblclick="_action_4(this,11,-1, '../loops/sosieMD_46.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_1_1_2_1-1"  data-_i="11" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:78px;" >&#x25CB;</span>Loop 46 - vec3.hpp:19-21 - sosieMD</td><td id="_tr_182_2_1_1_1_2_1-2"  data-_i="11" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_1_1_2_1-3"  data-_i="11" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.59</td><td id="_tr_182_2_1_1_1_2_1-4"  data-_i="11" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.05</td></tr>
+<tr class="_tree_hidden _tr_182_2_1_1_1_2"  id="_tr_182_2_1_1_1_2_2"  ondblclick="_action_4(this,12,-1, '../loops/sosieMD_47.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_1_1_2_2-1"  data-_i="12" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:78px;" >&#x25CB;</span>Loop 47 - vector.tcc:114-123 - sosieMD</td><td id="_tr_182_2_1_1_1_2_2-2"  data-_i="12" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_1_1_2_2-3"  data-_i="12" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_2_1_1_1_2_2-4"  data-_i="12" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_tree_hidden _tr_182_2_1_1"  id="_tr_182_2_1_1_2"  ondblclick="_action_4(this,13,-1, '../loops/sosieMD_36.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_1_2-1"  data-_i="13" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:48px;" >&#x25CB;</span>Loop 36 - stl_algobase.h:924-925 - sosieMD</td><td id="_tr_182_2_1_1_2-2"  data-_i="13" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_1_2-3"  data-_i="13" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.41</td><td id="_tr_182_2_1_1_2-4"  data-_i="13" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.04</td></tr>
+<tr class="_tree_hidden _tr_182_2_1"  id="_tr_182_2_1_2"  ondblclick="_action_4(this,14,-1, '../loops/sosieMD_57.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_2-1"  data-_i="14" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span>Loop 57 - neighbor.cpp:301-301 - sosieMD</td><td id="_tr_182_2_1_2-2"  data-_i="14" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_2-3"  data-_i="14" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.29</td><td id="_tr_182_2_1_2-4"  data-_i="14" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.03</td></tr>
+<tr class="_tree_hidden _tr_182_2_1"  id="_tr_182_2_1_3"  ondblclick="_action_4(this,15,-1, '../loops/sosieMD_52.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_3-1"  data-_i="15" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:30px;cursor:pointer;" >&#x25BA;</span>Loop 52 - neighbor.cpp:53-135 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_2_1_3-2"  data-_i="15" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_3-3"  data-_i="15" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_2_1_3-4"  data-_i="15" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_tree_hidden _tr_182_2_1_3"  id="_tr_182_2_1_3_1"  ondblclick="_action_4(this,16,-1, '../loops/sosieMD_53.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_3_1-1"  data-_i="16" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:45px;cursor:pointer;" >&#x25BA;</span>Loop 53 - neighbor.cpp:53-135 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_2_1_3_1-2"  data-_i="16" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_3_1-3"  data-_i="16" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_2_1_3_1-4"  data-_i="16" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_tree_hidden _tr_182_2_1_3_1"  id="_tr_182_2_1_3_1_1"  ondblclick="_action_4(this,17,-1, '../loops/sosieMD_54.html');"  style="cursor:pointer;"><td id="_tr_182_2_1_3_1_1-1"  data-_i="17" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:63px;" >&#x25CB;</span>Loop 54 - vector.tcc:114-123 - sosieMD</td><td id="_tr_182_2_1_3_1_1-2"  data-_i="17" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_1_3_1_1-3"  data-_i="17" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_2_1_3_1_1-4"  data-_i="17" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_tree_hidden _tr_182_2"  id="_tr_182_2_2"  ondblclick="_action_4(this,18,-1, '../loops/sosieMD_65.html');"  style="cursor:pointer;"><td id="_tr_182_2_2-1"  data-_i="18" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 65 - neighbor.cpp:155-155 - sosieMD</td><td id="_tr_182_2_2-2"  data-_i="18" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_2-3"  data-_i="18" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.77</td><td id="_tr_182_2_2-4"  data-_i="18" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.06</td></tr>
+<tr class="_tree_hidden _tr_182_2"  id="_tr_182_2_3"  ondblclick="_action_4(this,19,-1, '../loops/sosieMD_66.html');"  style="cursor:pointer;"><td id="_tr_182_2_3-1"  data-_i="19" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 66 - neighbor.cpp:157-157 - sosieMD</td><td id="_tr_182_2_3-2"  data-_i="19" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_3-3"  data-_i="19" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.71</td><td id="_tr_182_2_3-4"  data-_i="19" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.06</td></tr>
+<tr class="_tree_hidden _tr_182_2"  id="_tr_182_2_4"  ondblclick="_action_4(this,20,-1, '../loops/sosieMD_64.html');"  style="cursor:pointer;"><td id="_tr_182_2_4-1"  data-_i="20" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 64 - neighbor.cpp:52-151 - sosieMD</td><td id="_tr_182_2_4-2"  data-_i="20" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_4-3"  data-_i="20" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.35</td><td id="_tr_182_2_4-4"  data-_i="20" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.03</td></tr>
+<tr class="_tree_hidden _tr_182_2"  id="_tr_182_2_5"  ondblclick="_action_4(this,21,-1, '../loops/sosieMD_68.html');"  style="cursor:pointer;"><td id="_tr_182_2_5-1"  data-_i="21" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 68 - neighbor.cpp:52-146 - sosieMD</td><td id="_tr_182_2_5-2"  data-_i="21" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_5-3"  data-_i="21" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.29</td><td id="_tr_182_2_5-4"  data-_i="21" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.03</td></tr>
+<tr class="_tree_hidden _tr_182_2"  id="_tr_182_2_6"  ondblclick="_action_4(this,22,-1, '../loops/sosieMD_69.html');"  style="cursor:pointer;"><td id="_tr_182_2_6-1"  data-_i="22" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 69 - neighbor.cpp:32-35 - sosieMD</td><td id="_tr_182_2_6-2"  data-_i="22" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_2_6-3"  data-_i="22" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.18</td><td id="_tr_182_2_6-4"  data-_i="22" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class=" _outer_row"  id="_tr_182_3"  ondblclick="_action_4(this,23,-1, '../functions/sosieMD_24.html');"  style="cursor:pointer;"><td id="_tr_182_3-1"  data-_i="23" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>computeForcesAndSums(System&, NeighborList const&, LennardJones const&)<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_3-2"  data-_i="23" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_3-3"  data-_i="23" data-_j="3"  class=" _centered"  style="font-style: italic;" >7.96</td><td id="_tr_182_3-4"  data-_i="23" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.68</td></tr>
+<tr class="_tree_hidden _tr_182_3"  id="_tr_182_3_1"  ondblclick="_action_4(this,24,-1, '../loops/sosieMD_24.html');"  style="cursor:pointer;"><td id="_tr_182_3_1-1"  data-_i="24" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BA;</span>Loop 24 - force.cpp:174-183 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_3_1-2"  data-_i="24" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_3_1-3"  data-_i="24" data-_j="3"  class=" _centered"  style="font-style: italic;" >7.02</td><td id="_tr_182_3_1-4"  data-_i="24" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.60</td></tr>
+<tr class="_tree_hidden _tr_182_3_1"  id="_tr_182_3_1_1"  ondblclick="_action_4(this,25,-1, '../loops/sosieMD_25.html');"  style="cursor:pointer;"><td id="_tr_182_3_1_1-1"  data-_i="25" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span>Loop 25 - force.cpp:177-183 - sosieMD</td><td id="_tr_182_3_1_1-2"  data-_i="25" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_3_1_1-3"  data-_i="25" data-_j="3"  class=" _centered"  style="font-style: italic;" >7.02</td><td id="_tr_182_3_1_1-4"  data-_i="25" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.60</td></tr>
+<tr class="_tree_hidden _tr_182_3"  id="_tr_182_3_2"  ondblclick="_action_4(this,26,-1, '../loops/sosieMD_26.html');"  style="cursor:pointer;"><td id="_tr_182_3_2-1"  data-_i="26" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 26 - force.cpp:245-255 - sosieMD</td><td id="_tr_182_3_2-2"  data-_i="26" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_3_2-3"  data-_i="26" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.35</td><td id="_tr_182_3_2-4"  data-_i="26" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.03</td></tr>
+<tr class=" _outer_row"  id="_tr_182_4"  ondblclick="_action_4(this,27,-1, '../functions/sosieMD_46.html');"  style="cursor:pointer;"><td id="_tr_182_4-1"  data-_i="27" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>createSystem(Parameters const&)<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_4-2"  data-_i="27" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_4-3"  data-_i="27" data-_j="3"  class=" _centered"  style="font-style: italic;" >2.89</td><td id="_tr_182_4-4"  data-_i="27" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.25</td></tr>
+<tr class="_tree_hidden _tr_182_4"  id="_tr_182_4_1"  ondblclick="_action_2(this,28,-1, 'Loop 74 - stl_vector.h:1119-2245 - sosieMD');"  style="cursor:pointer;"><td id="_tr_182_4_1-1"  data-_i="28" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BA;</span>Loop 74 - stl_vector.h:1119-2245 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_4_1-2"  data-_i="28" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_4_1-3"  data-_i="28" data-_j="3"  class=" _centered"  style="font-style: italic;" >2.89</td><td id="_tr_182_4_1-4"  data-_i="28" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.24</td></tr>
+<tr class="_tree_hidden _tr_182_4_1"  id="_tr_182_4_1_1"  ondblclick="_action_2(this,29,-1, 'Loop 72 - system.cpp:14-74 - sosieMD');"  style="cursor:pointer;"><td id="_tr_182_4_1_1-1"  data-_i="29" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:30px;cursor:pointer;" >&#x25BA;</span>Loop 72 - system.cpp:14-74 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_4_1_1-2"  data-_i="29" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_4_1_1-3"  data-_i="29" data-_j="3"  class=" _centered"  style="font-style: italic;" >2.30</td><td id="_tr_182_4_1_1-4"  data-_i="29" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.19</td></tr>
+<tr class="_tree_hidden _tr_182_4_1_1"  id="_tr_182_4_1_1_1"  ondblclick="_action_2(this,30,-1, 'Loop 73 - system.cpp:14-47 - sosieMD');"  style="cursor:pointer;"><td id="_tr_182_4_1_1_1-1"  data-_i="30" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:45px;cursor:pointer;" >&#x25BA;</span>Loop 73 - system.cpp:14-47 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_4_1_1_1-2"  data-_i="30" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_4_1_1_1-3"  data-_i="30" data-_j="3"  class=" _centered"  style="font-style: italic;" >2.30</td><td id="_tr_182_4_1_1_1-4"  data-_i="30" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.19</td></tr>
+<tr class="_tree_hidden _tr_182_4_1_1_1"  id="_tr_182_4_1_1_1_1"  ondblclick="_action_2(this,31,-1, 'Loop 76 - system.cpp:14-47 - sosieMD');"  style="cursor:pointer;"><td id="_tr_182_4_1_1_1_1-1"  data-_i="31" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:60px;cursor:pointer;" >&#x25BA;</span>Loop 76 - system.cpp:14-47 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_4_1_1_1_1-2"  data-_i="31" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_4_1_1_1_1-3"  data-_i="31" data-_j="3"  class=" _centered"  style="font-style: italic;" >2.30</td><td id="_tr_182_4_1_1_1_1-4"  data-_i="31" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.19</td></tr>
+<tr class="_tree_hidden _tr_182_4_1_1_1_1"  id="_tr_182_4_1_1_1_1_1"  ondblclick="_action_4(this,32,-1, '../loops/sosieMD_77.html');"  style="cursor:pointer;"><td id="_tr_182_4_1_1_1_1_1-1"  data-_i="32" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:78px;" >&#x25CB;</span>Loop 77 - vector.tcc:114-123 - sosieMD</td><td id="_tr_182_4_1_1_1_1_1-2"  data-_i="32" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_4_1_1_1_1_1-3"  data-_i="32" data-_j="3"  class=" _centered"  style="font-style: italic;" >2.30</td><td id="_tr_182_4_1_1_1_1_1-4"  data-_i="32" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.19</td></tr>
+<tr class="_tree_hidden _tr_182_4_1"  id="_tr_182_4_1_2"  ondblclick="_action_4(this,33,-1, '../loops/sosieMD_78.html');"  style="cursor:pointer;"><td id="_tr_182_4_1_2-1"  data-_i="33" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span>Loop 78 - vec3.hpp:20-20 - sosieMD</td><td id="_tr_182_4_1_2-2"  data-_i="33" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_4_1_2-3"  data-_i="33" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.24</td><td id="_tr_182_4_1_2-4"  data-_i="33" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class="_tree_hidden _tr_182_4_1"  id="_tr_182_4_1_3"  ondblclick="_action_4(this,34,-1, '../loops/sosieMD_80.html');"  style="cursor:pointer;"><td id="_tr_182_4_1_3-1"  data-_i="34" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span>Loop 80 - vec3.hpp:16-16 - sosieMD</td><td id="_tr_182_4_1_3-2"  data-_i="34" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_4_1_3-3"  data-_i="34" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.24</td><td id="_tr_182_4_1_3-4"  data-_i="34" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class="_tree_hidden _tr_182_4_1"  id="_tr_182_4_1_4"  ondblclick="_action_4(this,35,-1, '../loops/sosieMD_79.html');"  style="cursor:pointer;"><td id="_tr_182_4_1_4-1"  data-_i="35" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span>Loop 79 - vec3.hpp:21-21 - sosieMD</td><td id="_tr_182_4_1_4-2"  data-_i="35" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_4_1_4-3"  data-_i="35" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_4_1_4-4"  data-_i="35" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_tree_hidden _tr_182_4_1"  id="_tr_182_4_1_5"  ondblclick="_action_4(this,36,-1, '../loops/sosieMD_81.html');"  style="cursor:pointer;"><td id="_tr_182_4_1_5-1"  data-_i="36" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span>Loop 81 - vec3.hpp:15-15 - sosieMD</td><td id="_tr_182_4_1_5-2"  data-_i="36" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_4_1_5-3"  data-_i="36" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_4_1_5-4"  data-_i="36" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_5"  ondblclick="_action_3(this,37,-1, 'do_user_addr_fault - kernel');"  style="cursor:pointer;"><td id="_tr_182_5-1"  data-_i="37" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>do_user_addr_fault</td><td id="_tr_182_5-2"  data-_i="37" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_5-3"  data-_i="37" data-_j="3"  class=" _centered"  style="font-style: italic;" >1.06</td><td id="_tr_182_5-4"  data-_i="37" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.09</td></tr>
+<tr class=" _outer_row"  id="_tr_182_6"  ondblclick="_action_3(this,38,-1, '_raw_spin_unlock_irqrestore - kernel');"  style="cursor:pointer;"><td id="_tr_182_6-1"  data-_i="38" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>_raw_spin_unlock_irqrestore</td><td id="_tr_182_6-2"  data-_i="38" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_6-3"  data-_i="38" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.83</td><td id="_tr_182_6-4"  data-_i="38" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.07</td></tr>
+<tr class=" _outer_row"  id="_tr_182_7"  ondblclick="_action_4(this,39,-1, '../functions/sosieMD_27.html');"  style="cursor:pointer;"><td id="_tr_182_7-1"  data-_i="39" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>(anonymous namespace)::advancePositions(System&, double)<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_7-2"  data-_i="39" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_7-3"  data-_i="39" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.83</td><td id="_tr_182_7-4"  data-_i="39" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.07</td></tr>
+<tr class="_tree_hidden _tr_182_7"  id="_tr_182_7_1"  ondblclick="_action_4(this,40,-1, '../loops/sosieMD_30.html');"  style="cursor:pointer;"><td id="_tr_182_7_1-1"  data-_i="40" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 30 - main.cpp:28-31 - sosieMD</td><td id="_tr_182_7_1-2"  data-_i="40" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_7_1-3"  data-_i="40" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.83</td><td id="_tr_182_7_1-4"  data-_i="40" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.07</td></tr>
+<tr class=" _outer_row"  id="_tr_182_8"  ondblclick="_action_4(this,41,-1, '../functions/libc.so.6_3739.html');"  style="cursor:pointer;"><td id="_tr_182_8-1"  data-_i="41" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__memcpy_evex_unaligned_erms</td><td id="_tr_182_8-2"  data-_i="41" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_182_8-3"  data-_i="41" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.65</td><td id="_tr_182_8-4"  data-_i="41" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.06</td></tr>
+<tr class=" _outer_row"  id="_tr_182_9"  ondblclick="_action_4(this,42,-1, '../functions/sosieMD_30.html');"  style="cursor:pointer;"><td id="_tr_182_9-1"  data-_i="42" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>(anonymous namespace)::wrapCoordinate(double, double)</td><td id="_tr_182_9-2"  data-_i="42" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_9-3"  data-_i="42" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.59</td><td id="_tr_182_9-4"  data-_i="42" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.05</td></tr>
+<tr class=" _outer_row"  id="_tr_182_10"  ondblclick="_action_3(this,43,-1, 'try_charge_memcg - kernel');"  style="cursor:pointer;"><td id="_tr_182_10-1"  data-_i="43" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>try_charge_memcg</td><td id="_tr_182_10-2"  data-_i="43" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_10-3"  data-_i="43" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.35</td><td id="_tr_182_10-4"  data-_i="43" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.03</td></tr>
+<tr class=" _outer_row"  id="_tr_182_11"  ondblclick="_action_3(this,44,-1, '__rcu_read_unlock - kernel');"  style="cursor:pointer;"><td id="_tr_182_11-1"  data-_i="44" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__rcu_read_unlock</td><td id="_tr_182_11-2"  data-_i="44" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_11-3"  data-_i="44" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.29</td><td id="_tr_182_11-4"  data-_i="44" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.03</td></tr>
+<tr class=" _outer_row"  id="_tr_182_12"  ondblclick="_action_4(this,45,-1, '../functions/sosieMD_16.html');"  style="cursor:pointer;"><td id="_tr_182_12-1"  data-_i="45" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>main<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_12-2"  data-_i="45" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_12-3"  data-_i="45" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.29</td><td id="_tr_182_12-4"  data-_i="45" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.03</td></tr>
+<tr class="_tree_hidden _tr_182_12"  id="_tr_182_12_1"  ondblclick="_action_2(this,46,-1, 'Loop 18 - main.cpp:16-91 - sosieMD');"  style="cursor:pointer;"><td id="_tr_182_12_1-1"  data-_i="46" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:15px;cursor:pointer;" >&#x25BA;</span>Loop 18 - main.cpp:16-91 - sosieMD<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_12_1-2"  data-_i="46" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_12_1-3"  data-_i="46" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.29</td><td id="_tr_182_12_1-4"  data-_i="46" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.03</td></tr>
+<tr class="_tree_hidden _tr_182_12_1"  id="_tr_182_12_1_1"  ondblclick="_action_4(this,47,-1, '../loops/sosieMD_19.html');"  style="cursor:pointer;"><td id="_tr_182_12_1_1-1"  data-_i="47" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:33px;" >&#x25CB;</span>Loop 19 - vec3.hpp:15-15 - sosieMD</td><td id="_tr_182_12_1_1-2"  data-_i="47" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_12_1_1-3"  data-_i="47" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.29</td><td id="_tr_182_12_1_1-4"  data-_i="47" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.03</td></tr>
+<tr class=" _outer_row"  id="_tr_182_13"  ondblclick="_action_3(this,48,-1, '__rmqueue_pcplist - kernel');"  style="cursor:pointer;"><td id="_tr_182_13-1"  data-_i="48" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__rmqueue_pcplist</td><td id="_tr_182_13-2"  data-_i="48" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_13-3"  data-_i="48" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.24</td><td id="_tr_182_13-4"  data-_i="48" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class=" _outer_row"  id="_tr_182_14"  ondblclick="_action_3(this,49,-1, 'kernel_init_pages - kernel');"  style="cursor:pointer;"><td id="_tr_182_14-1"  data-_i="49" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>kernel_init_pages</td><td id="_tr_182_14-2"  data-_i="49" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_14-3"  data-_i="49" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.24</td><td id="_tr_182_14-4"  data-_i="49" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class=" _outer_row"  id="_tr_182_15"  ondblclick="_action_3(this,50,-1, 'zap_present_ptes.constprop.0 - kernel');"  style="cursor:pointer;"><td id="_tr_182_15-1"  data-_i="50" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>zap_present_ptes.constprop.0</td><td id="_tr_182_15-2"  data-_i="50" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_15-3"  data-_i="50" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.24</td><td id="_tr_182_15-4"  data-_i="50" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class=" _outer_row"  id="_tr_182_16"  ondblclick="_action_4(this,51,-1, '../functions/sosieMD_45.html');"  style="cursor:pointer;"><td id="_tr_182_16-1"  data-_i="51" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>sumVelocitySquared(System const&)<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_16-2"  data-_i="51" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_16-3"  data-_i="51" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.24</td><td id="_tr_182_16-4"  data-_i="51" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class="_tree_hidden _tr_182_16"  id="_tr_182_16_1"  ondblclick="_action_4(this,52,-1, '../loops/sosieMD_71.html');"  style="cursor:pointer;"><td id="_tr_182_16_1-1"  data-_i="52" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 71 - system.cpp:80-80 - sosieMD</td><td id="_tr_182_16_1-2"  data-_i="52" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_16_1-3"  data-_i="52" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.24</td><td id="_tr_182_16_1-4"  data-_i="52" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class=" _outer_row"  id="_tr_182_17"  ondblclick="_action_3(this,53,-1, 'unknown_function - sosieMD');"  style="cursor:pointer;"><td id="_tr_182_17-1"  data-_i="53" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>unknown_function</td><td id="_tr_182_17-2"  data-_i="53" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_17-3"  data-_i="53" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.18</td><td id="_tr_182_17-4"  data-_i="53" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.02</td></tr>
+<tr class=" _outer_row"  id="_tr_182_18"  ondblclick="_action_3(this,54,-1, 'mas_walk - kernel');"  style="cursor:pointer;"><td id="_tr_182_18-1"  data-_i="54" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>mas_walk</td><td id="_tr_182_18-2"  data-_i="54" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_18-3"  data-_i="54" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.12</td><td id="_tr_182_18-4"  data-_i="54" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_19"  ondblclick="_action_3(this,55,-1, '__mem_cgroup_charge - kernel');"  style="cursor:pointer;"><td id="_tr_182_19-1"  data-_i="55" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__mem_cgroup_charge</td><td id="_tr_182_19-2"  data-_i="55" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_19-3"  data-_i="55" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.12</td><td id="_tr_182_19-4"  data-_i="55" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_20"  ondblclick="_action_3(this,56,-1, 'free_pages_and_swap_cache - kernel');"  style="cursor:pointer;"><td id="_tr_182_20-1"  data-_i="56" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>free_pages_and_swap_cache</td><td id="_tr_182_20-2"  data-_i="56" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_20-3"  data-_i="56" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.12</td><td id="_tr_182_20-4"  data-_i="56" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_21"  ondblclick="_action_4(this,57,-1, '../functions/libc.so.6_3746.html');"  style="cursor:pointer;"><td id="_tr_182_21-1"  data-_i="57" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__memset_evex_unaligned_erms</td><td id="_tr_182_21-2"  data-_i="57" data-_j="2"  class=" _centered"  style="word-break:break-all;" >libc.so.6</td><td id="_tr_182_21-3"  data-_i="57" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.12</td><td id="_tr_182_21-4"  data-_i="57" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_22"  ondblclick="_action_3(this,58,-1, 'blk_cgroup_congested - kernel');"  style="cursor:pointer;"><td id="_tr_182_22-1"  data-_i="58" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>blk_cgroup_congested</td><td id="_tr_182_22-2"  data-_i="58" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_22-3"  data-_i="58" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_22-4"  data-_i="58" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_23"  ondblclick="_action_3(this,59,-1, 'lruvec_stat_mod_folio - kernel');"  style="cursor:pointer;"><td id="_tr_182_23-1"  data-_i="59" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>lruvec_stat_mod_folio</td><td id="_tr_182_23-2"  data-_i="59" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_23-3"  data-_i="59" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_23-4"  data-_i="59" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_24"  ondblclick="_action_3(this,60,-1, 'get_mem_cgroup_from_mm - kernel');"  style="cursor:pointer;"><td id="_tr_182_24-1"  data-_i="60" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>get_mem_cgroup_from_mm</td><td id="_tr_182_24-2"  data-_i="60" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_24-3"  data-_i="60" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_24-4"  data-_i="60" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_25"  ondblclick="_action_3(this,61,-1, 'mem_cgroup_from_task - kernel');"  style="cursor:pointer;"><td id="_tr_182_25-1"  data-_i="61" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>mem_cgroup_from_task</td><td id="_tr_182_25-2"  data-_i="61" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_25-3"  data-_i="61" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_25-4"  data-_i="61" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_26"  ondblclick="_action_3(this,62,-1, 'pte_offset_map_lock - kernel');"  style="cursor:pointer;"><td id="_tr_182_26-1"  data-_i="62" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>pte_offset_map_lock</td><td id="_tr_182_26-2"  data-_i="62" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_26-3"  data-_i="62" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_26-4"  data-_i="62" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_27"  ondblclick="_action_3(this,63,-1, 'handle_mm_fault - kernel');"  style="cursor:pointer;"><td id="_tr_182_27-1"  data-_i="63" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>handle_mm_fault</td><td id="_tr_182_27-2"  data-_i="63" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_27-3"  data-_i="63" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_27-4"  data-_i="63" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_28"  ondblclick="_action_3(this,64,-1, '__handle_mm_fault - kernel');"  style="cursor:pointer;"><td id="_tr_182_28-1"  data-_i="64" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__handle_mm_fault</td><td id="_tr_182_28-2"  data-_i="64" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_28-3"  data-_i="64" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_28-4"  data-_i="64" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_29"  ondblclick="_action_3(this,65,-1, 'do_anonymous_page - kernel');"  style="cursor:pointer;"><td id="_tr_182_29-1"  data-_i="65" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>do_anonymous_page</td><td id="_tr_182_29-2"  data-_i="65" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_29-3"  data-_i="65" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_29-4"  data-_i="65" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_30"  ondblclick="_action_3(this,66,-1, 'vm_normal_page - kernel');"  style="cursor:pointer;"><td id="_tr_182_30-1"  data-_i="66" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>vm_normal_page</td><td id="_tr_182_30-2"  data-_i="66" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_30-3"  data-_i="66" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_30-4"  data-_i="66" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_31"  ondblclick="_action_3(this,67,-1, 'lock_vma_under_rcu - kernel');"  style="cursor:pointer;"><td id="_tr_182_31-1"  data-_i="67" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>lock_vma_under_rcu</td><td id="_tr_182_31-2"  data-_i="67" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_31-3"  data-_i="67" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_31-4"  data-_i="67" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_32"  ondblclick="_action_3(this,68,-1, 'anon_vma_interval_tree_insert - kernel');"  style="cursor:pointer;"><td id="_tr_182_32-1"  data-_i="68" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>anon_vma_interval_tree_insert</td><td id="_tr_182_32-2"  data-_i="68" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_32-3"  data-_i="68" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_32-4"  data-_i="68" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_33"  ondblclick="_action_3(this,69,-1, 'mod_node_page_state - kernel');"  style="cursor:pointer;"><td id="_tr_182_33-1"  data-_i="69" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>mod_node_page_state</td><td id="_tr_182_33-2"  data-_i="69" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_33-3"  data-_i="69" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_33-4"  data-_i="69" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_34"  ondblclick="_action_3(this,70,-1, '__rcu_read_lock - kernel');"  style="cursor:pointer;"><td id="_tr_182_34-1"  data-_i="70" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>__rcu_read_lock</td><td id="_tr_182_34-2"  data-_i="70" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_34-3"  data-_i="70" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_34-4"  data-_i="70" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_35"  ondblclick="_action_3(this,71,-1, 'pte_mkwrite - kernel');"  style="cursor:pointer;"><td id="_tr_182_35-1"  data-_i="71" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>pte_mkwrite</td><td id="_tr_182_35-2"  data-_i="71" data-_j="2"  class=" _centered"  style="word-break:break-all;" >kernel</td><td id="_tr_182_35-3"  data-_i="71" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_35-4"  data-_i="71" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class=" _outer_row"  id="_tr_182_36"  ondblclick="_action_4(this,72,-1, '../functions/sosieMD_48.html');"  style="cursor:pointer;"><td id="_tr_182_36-1"  data-_i="72" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span onclick="_click_tree(this)" style="margin-right:5px;margin-left:0px;cursor:pointer;" >&#x25BA;</span>std::vector<Vec3, std::allocator<Vec3> >::_M_default_append(unsigned long)<span onclick="_click_expand(this)" class="span_expand">&#43;</span></td><td id="_tr_182_36-2"  data-_i="72" data-_j="2"  class=" _centered"  style="word-break:break-all;" >sosieMD</td><td id="_tr_182_36-3"  data-_i="72" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_36-4"  data-_i="72" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+<tr class="_tree_hidden _tr_182_36"  id="_tr_182_36_1"  ondblclick="_action_4(this,73,-1, '../loops/sosieMD_84.html');"  style="cursor:pointer;"><td id="_tr_182_36_1-1"  data-_i="73" data-_j="1"  class=" _left"  style="word-break:break-all;" ><span style="margin-right:10px;margin-left:18px;" >&#x25CB;</span>Loop 84 - stl_uninitialized.h:875-875 - sosieMD</td><td id="_tr_182_36_1-2"  data-_i="73" data-_j="2"  class=" _centered"  style="word-break:break-all;" ></td><td id="_tr_182_36_1-3"  data-_i="73" data-_j="3"  class=" _centered"  style="font-style: italic;" >0.06</td><td id="_tr_182_36_1-4"  data-_i="73" data-_j="4"  class=" _centered"  style="font-style: italic;" >0.01</td></tr>
+</table></div>
+</div>
+<script>
+function _action_2 (obj, i, j, p){open("../loops/empty_loop.html?loop="+p+"");}
+function _action_3 (obj, i, j, p){open("../functions/empty_function.html?fct="+p+"");}
+function _action_4 (obj, i, j, p){open(""+p+"");}
+</script>
+<script>
+function _onresize () {
+  __maqao_legacy_onresize ();
+  var d = document.getElementById ("_tree_table_182").parentNode;
+  d.style.maxHeight = (window.innerHeight - getPos (d).y - 20)+"px";
+}
+window.onresize = _onresize;
+addLoadEvent(function(){
+  const queryString = window.location.search;
+  const params = new URLSearchParams(queryString);
+  let origin_thread = params.get("origin");
+  if (origin_thread
+  &&  origin_thread !== "sacha-VivoBook-F515EA_12313_12313") {
+    let e = document.getElementById ("warning_other_thread");
+    if (e) {
+       let elems = origin_thread.split ("_");
+       let tid   = elems[elems.length - 1];
+       let pid   = elems[elems.length - 2];
+       let node  = "";
+       for (let i = 0; i < elems.length - 2; i++) {
+          node += elems[i];
+       }
+       e.innerHTML = "<p>Warning ! Current profile is not the requested thread {node = "+node+"; PID = "+pid+"; TID = "+tid+"} but corresponds to one with a similar structure.</p>"+                     "<p>In order to reduce disk usage, similar threads profiles have not been generated. To generate one profile for each thread, refresh the report adding the option --reduce-threads-files=off</p>";       e = document.getElementById ("warning_other_thread_box");
+       e.style.display = "";    }
+  }
+  __disable_CSV_generator_buttons (["save_button_182"]);
+  _onresize ();
+});
+</script>
+
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = ['Environment variables defined for for the thread.<br/>A value is colored in <span style="background:#e5ccb3; width:20px;">orange</span> when it changes<br/>across threads in a single run.',
+'Coverage and Time are inclusive metrics.'];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+addLoadEvent(function(){
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

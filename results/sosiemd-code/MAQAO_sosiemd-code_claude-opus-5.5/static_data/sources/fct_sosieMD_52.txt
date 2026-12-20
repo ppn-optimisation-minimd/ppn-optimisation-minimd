@@ -1,0 +1,22 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/claude-opus-5.5/src/system.cpp: 81 - 91
+--------------------------------------------------------------------------------
+
+81: void System::wrap() {
+82:   for (int i = 0; i < nlocal; ++i)
+83:     for (int d = 0; d < 3; ++d) {
+84:       double& c = x[i][d];
+85:       if (c < 0.0) c += box[d];
+86:       if (c >= box[d]) c -= box[d];
+87:       if (!(c >= 0.0 && c < box[d]))
+88:         fail("un atome a parcouru plus d'une boîte entre deux reconstructions des voisins "
+89:              "(simulation instable : réduire dt ou K)");
+90:     }
+91: }
+/usr/include/c++/15/bits/basic_string.h: 205 - 896
+--------------------------------------------------------------------------------
+
+205: 	: allocator_type(__a), _M_p(__dat) { }
+[...]
+714: 	_M_construct(__s, __end, forward_iterator_tag());
+[...]
+896:       { _M_dispose(); }

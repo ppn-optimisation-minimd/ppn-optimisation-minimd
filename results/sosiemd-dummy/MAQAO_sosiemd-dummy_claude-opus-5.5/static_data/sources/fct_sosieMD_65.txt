@@ -1,0 +1,22 @@
+/usr/include/c++/15/bits/stl_vector.h: 1282 - 1283
+--------------------------------------------------------------------------------
+
+1282: 	__glibcxx_requires_subscript(__n);
+1283: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/simulation.cpp: 69 - 82
+--------------------------------------------------------------------------------
+
+69: double Simulation::order_parameter() const {
+70:   const double k = 4.0 * kPi / lattice_constant(p_.density);
+71:   const int n = atoms_.nlocal;
+72:   double total = 0.0;
+73:   for (int d = 0; d < 3; ++d) {
+74:     double re = 0.0, im = 0.0;
+75:     for (int i = 0; i < n; ++i) {
+76:       re += std::cos(k * atoms_.x[i][d]);
+77:       im += std::sin(k * atoms_.x[i][d]);
+78:     }
+79:     total += std::hypot(re, im) / n;
+80:   }
+81:   return total / 3.0;
+82: }

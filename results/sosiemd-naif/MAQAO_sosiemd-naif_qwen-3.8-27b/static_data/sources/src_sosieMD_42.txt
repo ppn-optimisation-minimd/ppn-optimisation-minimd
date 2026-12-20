@@ -1,0 +1,11 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 203 - 210
+--------------------------------------------------------------------------------
+
+203:     for (int k = 0; k < N; ++k) {
+204:         int cx = static_cast<int>(atoms[k].x / cellx);
+205:         int cy = static_cast<int>(atoms[k].y / celly);
+206:         int cz = static_cast<int>(atoms[k].z / cellz);
+207:         if (cx >= ncx) cx = ncx - 1;
+208:         if (cy >= ncy) cy = ncy - 1;
+209:         if (cz >= ncz) cz = ncz - 1;
+210:         atom_cell[k] = cx + ncx * (cy + ncy * cz);

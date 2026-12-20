@@ -1,0 +1,13 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 1264
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/claude-opus-5.5/src/system.cpp: 127 - 130
+--------------------------------------------------------------------------------
+
+127: void System::update_images() {
+128:   for (std::size_t g = 0; g < image_src.size(); ++g)
+129:     for (int d = 0; d < 3; ++d) x[nlocal + g][d] = x[image_src[g]][d] + image_shift[g][d];
+130: }

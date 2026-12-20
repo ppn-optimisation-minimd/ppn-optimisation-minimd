@@ -1,0 +1,98 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 2208
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+/usr/include/c++/15/bits/new_allocator.h: 126 - 191
+--------------------------------------------------------------------------------
+
+126:       allocate(size_type __n, const void* = static_cast<const void*>(0))
+[...]
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 647
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+647:     }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/usr/include/c++/15/bits/stl_iterator.h: 1058 - 1058
+--------------------------------------------------------------------------------
+
+1058:       __normal_iterator(const _Iterator& __i) _GLIBCXX_NOEXCEPT
+/usr/include/c++/15/bits/stl_uninitialized.h: 1331 - 1343
+--------------------------------------------------------------------------------
+
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/deepseek-v4.1-flash/src/simulation.cpp: 244 - 279
+--------------------------------------------------------------------------------
+
+244:             for (int j = cell_head_[other_cell]; j >= 0; j = cell_next_[j]) {
+245:                 if (j <= i) {
+246:                     continue;
+247:                 }
+248:                 double dx = x_[i] - x_[j];
+249:                 double dy = y_[i] - y_[j];
+250:                 double dz = z_[i] - z_[j];
+251:                 std::int8_t sx = 0;
+252:                 std::int8_t sy = 0;
+253:                 std::int8_t sz = 0;
+254: 
+255:                 if (dx > half_x) {
+256:                     dx -= box_x_;
+257:                     sx = -1;
+258:                 } else if (dx < -half_x) {
+259:                     dx += box_x_;
+260:                     sx = 1;
+261:                 }
+262:                 if (dy > half_y) {
+263:                     dy -= box_y_;
+264:                     sy = -1;
+265:                 } else if (dy < -half_y) {
+266:                     dy += box_y_;
+267:                     sy = 1;
+268:                 }
+269:                 if (dz > half_z) {
+270:                     dz -= box_z_;
+271:                     sz = -1;
+272:                 } else if (dz < -half_z) {
+273:                     dz += box_z_;
+274:                     sz = 1;
+275:                 }
+276: 
+277:                 const double r2 = dx * dx + dy * dy + dz * dz;
+278:                 if (r2 <= list_cutoff2_) {
+279:                     neighbors_.push_back(Neighbor{j, sx, sy, sz});

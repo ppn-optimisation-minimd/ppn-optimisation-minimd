@@ -1,0 +1,195 @@
+/usr/include/c++/15/bits/stl_vector.h: 392 - 2208
+--------------------------------------------------------------------------------
+
+392:       _M_deallocate(pointer __p, size_t __n)
+393:       {
+394: 	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
+395: 	if (__p)
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1283: 	return *(this->_M_impl._M_start + __n);
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+/usr/include/c++/15/bits/new_allocator.h: 126 - 191
+--------------------------------------------------------------------------------
+
+126:       allocate(size_type __n, const void* = static_cast<const void*>(0))
+[...]
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 1031
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+[...]
+586: 	_Alloc_traits::construct(this->_M_impl,
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+[...]
+820: 					 - this->_M_impl._M_finish);
+821: 
+822: 	  if (__size > max_size() || __navail > max_size() - __size)
+823: 	    __builtin_unreachable();
+824: 
+825: 	  if (__navail >= __n)
+[...]
+850: 		std::__uninitialized_default_n_a(__new_start + __size, __n,
+[...]
+890: 		__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+891: 	      }
+892: 	      // deallocate should be called before assignments to _M_impl,
+893: 	      // to avoid call-clobbering
+894: 
+895: 	      this->_M_impl._M_start = __new_start;
+896: 	      this->_M_impl._M_finish = __new_start + __size + __n;
+897: 	      this->_M_impl._M_end_of_storage = __new_start + __len;
+[...]
+945: 	if (__first != __last)
+946: 	  {
+947: 	    const size_type __n = std::distance(__first, __last);
+948: 	    if (size_type(this->_M_impl._M_end_of_storage
+949: 			  - this->_M_impl._M_finish) >= __n)
+[...]
+974: 		    this->_M_impl._M_finish += __n - __elems_after;
+[...]
+980: 		    this->_M_impl._M_finish += __elems_after;
+[...]
+990: 		pointer __old_start = this->_M_impl._M_start;
+[...]
+1028: 			      this->_M_impl._M_end_of_storage - __old_start);
+1029: 		this->_M_impl._M_start = __new_start;
+1030: 		this->_M_impl._M_finish = __new_finish;
+1031: 		this->_M_impl._M_end_of_storage = __new_start + __len;
+/usr/include/c++/15/bits/stl_algobase.h: 239 - 1148
+--------------------------------------------------------------------------------
+
+239:       if (__b < __a)
+[...]
+263:       if (__a < __b)
+[...]
+925: 	*__first = __val;
+[...]
+1143:       if (__n <= 0)
+1144: 	return __first;
+1145: 
+1146:       __glibcxx_requires_can_increment(__first, __n);
+1147: 
+1148:       std::__fill_a(__first, __first + __n, __value);
+/usr/include/c++/15/bits/stl_iterator.h: 1058 - 1560
+--------------------------------------------------------------------------------
+
+1058:       __normal_iterator(const _Iterator& __i) _GLIBCXX_NOEXCEPT
+1059:       : _M_current(__i) { }
+[...]
+1103: 	++_M_current;
+[...]
+1148:       { return __normal_iterator(_M_current + __n); }
+[...]
+1340:     { return __lhs.base() - __rhs.base(); }
+[...]
+1560: 	++_M_current;
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/vec3.hpp: 11 - 11
+--------------------------------------------------------------------------------
+
+11: inline Vec3 operator-(const Vec3& a, const Vec3& b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
+/usr/include/c++/15/bits/stl_construct.h: 133 - 133
+--------------------------------------------------------------------------------
+
+133:       ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...);
+/usr/include/c++/15/bits/alloc_traits.h: 649 - 649
+--------------------------------------------------------------------------------
+
+649:       { __a.deallocate(__p, __n); }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp: 49 - 198
+--------------------------------------------------------------------------------
+
+49:     int imageOf(int cell) const { return (cell + maxImage * cells) / cells - maxImage; }
+[...]
+73:     int cellIndex(int cx, int cy, int cz) const { return (cz * ay.cells + cy) * ax.cells + cx; }
+74:     int cellOf(const Vec3& x) const { return cellIndex(ax.cellOf(x.x), ay.cellOf(x.y), az.cellOf(x.z)); }
+75: 
+76:     int imageIndex(int ix, int iy, int iz) const {
+77:         return ((iz + az.maxImage) * ay.imageCount() + iy + ay.maxImage) * ax.imageCount() + ix + ax.maxImage;
+[...]
+95:         for (int dz = 0; dz <= az.reach; ++dz)
+96:             for (int dy = (dz == 0 ? 0 : -ay.reach); dy <= ay.reach; ++dy) {
+97:                 const int iz = az.imageOf(cz + dz);
+98:                 const int iy = ay.imageOf(cy + dy);
+99:                 const int row = cellIndex(0, cy + dy - iy * ay.cells, cz + dz - iz * az.cells);
+100:                 // La rangée de cellules est coupée aux frontières périodiques en x.
+101:                 const int begin = (dz == 0 && dy == 0) ? cx : cx - ax.reach;
+102:                 const int end = cx + ax.reach + 1;
+103:                 for (int ix = ax.imageOf(begin); ix * ax.cells < end; ++ix) {
+104:                     const int from = std::max(begin - ix * ax.cells, 0);
+105:                     const int to = std::min(end - ix * ax.cells, ax.cells);
+106:                     ranges.push_back({cellStart[row + from], cellStart[row + to], imageIndex(ix, iy, iz)});
+[...]
+157:     const double cutoffSquared = list.cutoff * list.cutoff;
+158:     list.first[i] = list.neighbors.size();
+159: 
+160:     int count = findWithin(system.x, system.x[i], i + 1, ranges[0].end, cutoffSquared, found.data());
+161:     for (std::size_t n = 1; n < ranges.size(); ++n) {
+162:         const AtomRange& range = ranges[n];
+163:         const Vec3 position = system.x[i] - list.imageShifts[range.image];
+164:         int* const end = found.data() + count;
+165:         const int added = findWithin(system.x, position, range.begin, range.end, cutoffSquared, end);
+166:         if (range.image == noImage)
+167:             count += added;
+168:         else
+169:             for (int k = 0; k < added; ++k) list.imagePairs.push_back({i, end[k], range.image});
+[...]
+191:             for (int cx = 0; cx < grid.ax.cells; ++cx) {
+192:                 grid.halfStencil(cx, cy, cz, ranges);
+193:                 std::size_t candidates = 0;
+194:                 for (const AtomRange& range : ranges) candidates += range.end - range.begin;
+195:                 found.resize(std::max(found.size(), candidates));
+196: 
+197:                 const int cell = grid.cellIndex(cx, cy, cz);
+198:                 for (int i = grid.cellStart[cell]; i < grid.cellStart[cell + 1]; ++i)
+/usr/include/c++/15/bits/stl_uninitialized.h: 144 - 1343
+--------------------------------------------------------------------------------
+
+144:       for (; __first != __last; ++__first, (void)++__result)
+[...]
+270: 	  if (__n > 0) [[__likely__]]
+271: 	    {
+272: 	      using _ValT = typename remove_pointer<_Src>::type;
+273: 	      __builtin_memcpy(std::__niter_base(__result),
+274: 			       std::__niter_base(__first),
+275: 			       __n * sizeof(_ValT));
+276: 	      __result += __n;
+[...]
+895: 	      ++__first;
+[...]
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

@@ -1,0 +1,50 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 270 - 306
+--------------------------------------------------------------------------------
+
+270: void Simulation::compute_forces(double& U_total, double& W_total) {
+271:     U_total = 0.0;
+272:     W_total = 0.0;
+273:     for (Atom& at : atoms) {
+274:         at.fx = 0.0;
+275:         at.fy = 0.0;
+276:         at.fz = 0.0;
+277:     }
+278: 
+279:     const double rc2 = p.rc * p.rc;
+280:     const double sig2 = p.sigma * p.sigma;
+281:     const double eps = p.epsilon;
+282:     for (const Pair& pr : pairs) {
+283:         Atom& ai = atoms[pr.i];
+284:         Atom& aj = atoms[pr.j];
+285:         // L'image de j est figée à la construction : x[j] + ox*Lx, etc.
+286:         const double dx = ai.x - aj.x - pr.ox * Lx;
+287:         const double dy = ai.y - aj.y - pr.oy * Ly;
+288:         const double dz = ai.z - aj.z - pr.oz * Lz;
+289:         const double r2 = dx * dx + dy * dy + dz * dz;
+290:         if (r2 >= rc2)
+291:             continue;  // la liste contient les paires jusqu'à rc + rs
+292:         const double inv_r2 = 1.0 / r2;
+293:         double q = sig2 * inv_r2;
+294:         q = q * q * q;  // q = sigma^6 / r^6
+295:         const double fmag = 48.0 * eps * q * (q - 0.5) * inv_r2;  // F = 48 eps q (q - 1/2) / r^2
+296:         U_total += 4.0 * eps * q * (q - 1.0);
+297:         W_total += 48.0 * eps * q * (q - 0.5);  // F * r^2
+298:         const double fdx = fmag * dx, fdy = fmag * dy, fdz = fmag * dz;
+299:         ai.fx += fdx;
+300:         ai.fy += fdy;
+301:         ai.fz += fdz;
+302:         aj.fx -= fdx;
+303:         aj.fy -= fdy;
+304:         aj.fz -= fdz;
+305:     }
+306: }
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1103
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+[...]
+1103: 	++_M_current;

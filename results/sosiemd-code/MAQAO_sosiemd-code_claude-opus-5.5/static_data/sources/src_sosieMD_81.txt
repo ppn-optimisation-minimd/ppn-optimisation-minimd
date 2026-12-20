@@ -1,0 +1,76 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 2208
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+1424: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+1425: 	  }
+1426: 	else
+1427: 	  _M_realloc_append(__x);
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 647
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+[...]
+586: 	_Alloc_traits::construct(this->_M_impl,
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+647:     }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/claude-opus-5.5/src/system.cpp: 10 - 31
+--------------------------------------------------------------------------------
+
+10:   const int k = seed / q;
+11:   seed = a * (seed - k * q) - r * k;
+12:   if (seed < 0) seed += m;
+13:   return seed * (1.0 / m);
+[...]
+28:       for (int i = 0; i < 2 * p.nx; ++i) {
+29:         if ((i + j + k) % 2 != 0) continue;
+30:         s.x.push_back({0.5 * alat * i, 0.5 * alat * j, 0.5 * alat * k});
+31:         int seed = (k * 2 * p.ny + j) * 2 * p.nx + i + 1;
+/usr/include/c++/15/bits/stl_uninitialized.h: 1331 - 1343
+--------------------------------------------------------------------------------
+
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

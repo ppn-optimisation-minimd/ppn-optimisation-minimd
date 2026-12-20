@@ -1,0 +1,580 @@
+address;source_location;insn;indent
+0x6cc0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:199;ENDBR64;
+0x6cc4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:199;PUSH	%RBP;
+0x6cc5;:0;MOV	%RDI,%RCX;
+0x6cc8;:0;MOV	%RSP,%RBP;
+0x6ccb;:0;PUSH	%R15;
+0x6ccd;:0;PUSH	%R14;
+0x6ccf;:0;PUSH	%R13;
+0x6cd1;:0;PUSH	%R12;
+0x6cd3;:0;PUSH	%RBX;
+0x6cd4;:0;SUB	$0x88,%RSP;
+0x6cdb;/usr/include/c++/15/bits/stl_vector.h:1864;MOV	0xa0(%RDI),%R14;
+0x6ce2;/usr/include/c++/15/bits/stl_vector.h:2241;CMP	%R14,0xa8(%RDI);
+0x6ce9;:0;JE	6cf2 <_ZN10Simulation19build_neighbor_listEv+0x32>;
+0x6ceb;/usr/include/c++/15/bits/stl_vector.h:2245;MOV	%R14,0xa8(%RDI);
+0x6cf2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:203;MOV	0x58(%RCX),%EDX;
+0x6cf5;:0;TEST	%EDX,%EDX;
+0x6cf7;:0;JLE	76d5 <_ZN10Simulation19build_neighbor_listEv+0xa15>;
+0x6cfd;:0;VMOVSD	0x5b73(%RIP),%XMM0;
+0x6d05;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x110(%RCX),%RSI;
+0x6d0c;:0;XOR	%EDI,%EDI;
+0x6d0e;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x88(%RCX),%R13;
+0x6d15;:0;VDIVSD	0xc8(%RCX),%XMM0,%XMM2;
+0x6d1d;:0;VDIVSD	0xd0(%RCX),%XMM0,%XMM1;
+0x6d25;:0;VDIVSD	0xd8(%RCX),%XMM0,%XMM4;
+0x6d2d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:204;VMULSD	(%R13),%XMM2,%XMM3;(42) 
+0x6d33;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:207;MOV	0xb8(%RCX),%R9D;(42) 
+0x6d3a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:205;VMULSD	0x8(%R13),%XMM1,%XMM5;(42) 
+0x6d40;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:208;MOV	0xbc(%RCX),%EDX;(42) 
+0x6d46;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:206;VMULSD	0x10(%R13),%XMM4,%XMM6;(42) 
+0x6d4c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:209;MOV	0xc0(%RCX),%R12D;(42) 
+0x6d53;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:207;LEA	-0x1(%R9),%R8D;(42) 
+0x6d57;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:208;LEA	-0x1(%RDX),%R10D;(42) 
+0x6d5b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:209;LEA	-0x1(%R12),%EBX;(42) 
+0x6d60;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:204;VCVTTSD2SI	%XMM3,%EAX;(42) 
+0x6d64;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:205;VCVTTSD2SI	%XMM5,%R11D;(42) 
+0x6d68;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:206;VCVTTSD2SI	%XMM6,%R15D;(42) 
+0x6d6c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:207;CMP	%EAX,%R9D;(42) 
+0x6d6f;:0;CMOVG	%EAX,%R8D;(42) 
+0x6d73;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:208;CMP	%R11D,%EDX;(42) 
+0x6d76;:0;CMOVG	%R11D,%R10D;(42) 
+0x6d7a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:209;CMP	%R15D,%R12D;(42) 
+0x6d7d;:0;CMOVG	%R15D,%EBX;(42) 
+0x6d81;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:203;ADD	$0x48,%R13;(42) 
+0x6d85;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:210;IMUL	%EDX,%EBX;(42) 
+0x6d88;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:210;ADD	%R10D,%EBX;(42) 
+0x6d8b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:210;IMUL	%R9D,%EBX;(42) 
+0x6d8f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:210;ADD	%R8D,%EBX;(42) 
+0x6d92;:0;MOV	%EBX,(%RSI,%RDI,4);(42) 
+0x6d95;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:203;INC	%RDI;(42) 
+0x6d98;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:203;MOV	0x58(%RCX),%EAX;(42) 
+0x6d9b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:203;CMP	%EDI,%EAX;(42) 
+0x6d9d;:0;JG	6d2d <_ZN10Simulation19build_neighbor_listEv+0x6d>;(42) 
+0x6d9f;/usr/include/c++/15/bits/stl_iterator.h:1059;MOV	0x130(%RCX),%R12;
+0x6da6;/usr/include/c++/15/bits/stl_iterator.h:1059;MOV	0x128(%RCX),%RBX;
+0x6dad;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%R12,%RBX;
+0x6db0;:0;JE	76b9 <_ZN10Simulation19build_neighbor_listEv+0x9f9>;
+0x6db6;/usr/include/c++/15/bits/stl_algobase.h:925;MOV	%R12,%RDX;
+0x6db9;:0;XOR	%ESI,%ESI;
+0x6dbb;:0;MOV	%RBX,%RDI;
+0x6dbe;:0;MOV	%RCX,-0x38(%RBP);
+0x6dc2;:0;SUB	%RBX,%RDX;
+0x6dc5;:0;CALL	2430 <.plt.sec@start+0xf0>;
+0x6dca;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:213;MOV	-0x38(%RBP),%RCX;
+0x6dce;:0;MOV	0x58(%RCX),%ESI;
+0x6dd1;:0;TEST	%ESI,%ESI;
+0x6dd3;:0;JLE	6df3 <_ZN10Simulation19build_neighbor_listEv+0x133>;
+0x6dd5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:213;MOV	0x110(%RCX),%RSI;
+0x6ddc;/usr/include/c++/15/bits/stl_vector.h:1264;XOR	%R13D,%R13D;
+0x6ddf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:214;MOV	(%RSI,%R13,4),%EAX;(41) 
+0x6de3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:213;INC	%R13;(41) 
+0x6de6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:214;INC	%EAX;(41) 
+0x6de8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:214;CLTQ;(41) 
+0x6dea;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:214;INCL	(%RBX,%RAX,4);(41) 
+0x6ded;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:213;CMP	%R13D,0x58(%RCX);(41) 
+0x6df1;:0;JG	6ddf <_ZN10Simulation19build_neighbor_listEv+0x11f>;(41) 
+0x6df3;/usr/include/c++/15/bits/stl_numeric.h:267;CMP	%RBX,%R12;
+0x6df6;:0;JE	6edf <_ZN10Simulation19build_neighbor_listEv+0x21f>;
+0x6dfc;/usr/include/c++/15/bits/stl_iterator.h:1103;LEA	0x4(%RBX),%R15;
+0x6e00;/usr/include/c++/15/bits/stl_numeric.h:271;CMP	%R15,%R12;
+0x6e03;:0;JE	6edf <_ZN10Simulation19build_neighbor_listEv+0x21f>;
+0x6e09;:0;MOV	%R12,%R11;
+0x6e0c;/usr/include/c++/15/bits/stl_numeric.h:269;MOV	(%RBX),%EDI;
+0x6e0e;:0;SUB	%R15,%R11;
+0x6e11;:0;SUB	$0x4,%R11;
+0x6e15;:0;SHR	$0x2,%R11;
+0x6e19;:0;INC	%R11;
+0x6e1c;:0;AND	$0x7,%R11D;
+0x6e20;:0;JE	6e97 <_ZN10Simulation19build_neighbor_listEv+0x1d7>;
+0x6e22;:0;CMP	$0x1,%R11;
+0x6e26;:0;JE	6e87 <_ZN10Simulation19build_neighbor_listEv+0x1c7>;
+0x6e28;:0;CMP	$0x2,%R11;
+0x6e2c;:0;JE	6e7c <_ZN10Simulation19build_neighbor_listEv+0x1bc>;
+0x6e2e;:0;CMP	$0x3,%R11;
+0x6e32;:0;JE	6e71 <_ZN10Simulation19build_neighbor_listEv+0x1b1>;
+0x6e34;:0;CMP	$0x4,%R11;
+0x6e38;:0;JE	6e66 <_ZN10Simulation19build_neighbor_listEv+0x1a6>;
+0x6e3a;:0;CMP	$0x5,%R11;
+0x6e3e;:0;JE	6e5b <_ZN10Simulation19build_neighbor_listEv+0x19b>;
+0x6e40;:0;CMP	$0x6,%R11;
+0x6e44;:0;JE	6e50 <_ZN10Simulation19build_neighbor_listEv+0x190>;
+0x6e46;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	(%R15),%EDI;
+0x6e49;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,(%R15);
+0x6e4c;/usr/include/c++/15/bits/stl_numeric.h:271;LEA	0x8(%RBX),%R15;
+0x6e50;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	(%R15),%EDI;
+0x6e53;/usr/include/c++/15/bits/stl_numeric.h:271;ADD	$0x4,%R15;
+0x6e57;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x4(%R15);
+0x6e5b;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	(%R15),%EDI;
+0x6e5e;/usr/include/c++/15/bits/stl_numeric.h:271;ADD	$0x4,%R15;
+0x6e62;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x4(%R15);
+0x6e66;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	(%R15),%EDI;
+0x6e69;/usr/include/c++/15/bits/stl_numeric.h:271;ADD	$0x4,%R15;
+0x6e6d;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x4(%R15);
+0x6e71;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	(%R15),%EDI;
+0x6e74;/usr/include/c++/15/bits/stl_numeric.h:271;ADD	$0x4,%R15;
+0x6e78;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x4(%R15);
+0x6e7c;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	(%R15),%EDI;
+0x6e7f;/usr/include/c++/15/bits/stl_numeric.h:271;ADD	$0x4,%R15;
+0x6e83;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x4(%R15);
+0x6e87;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	(%R15),%EDI;
+0x6e8a;/usr/include/c++/15/bits/stl_numeric.h:271;ADD	$0x4,%R15;
+0x6e8e;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x4(%R15);
+0x6e92;/usr/include/c++/15/bits/stl_numeric.h:271;CMP	%R15,%R12;
+0x6e95;:0;JE	6edf <_ZN10Simulation19build_neighbor_listEv+0x21f>;
+0x6e97;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	(%R15),%EDI;(40) 
+0x6e9a;/usr/include/c++/15/bits/stl_numeric.h:271;ADD	$0x20,%R15;(40) 
+0x6e9e;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x20(%R15);(40) 
+0x6ea2;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	-0x1c(%R15),%EDI;(40) 
+0x6ea6;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x1c(%R15);(40) 
+0x6eaa;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	-0x18(%R15),%EDI;(40) 
+0x6eae;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x18(%R15);(40) 
+0x6eb2;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	-0x14(%R15),%EDI;(40) 
+0x6eb6;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x14(%R15);(40) 
+0x6eba;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	-0x10(%R15),%EDI;(40) 
+0x6ebe;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x10(%R15);(40) 
+0x6ec2;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	-0xc(%R15),%EDI;(40) 
+0x6ec6;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0xc(%R15);(40) 
+0x6eca;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	-0x8(%R15),%EDI;(40) 
+0x6ece;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x8(%R15);(40) 
+0x6ed2;/usr/include/c++/15/bits/stl_numeric.h:273;ADD	-0x4(%R15),%EDI;(40) 
+0x6ed6;/usr/include/c++/15/bits/stl_numeric.h:274;MOV	%EDI,-0x4(%R15);(40) 
+0x6eda;/usr/include/c++/15/bits/stl_numeric.h:271;CMP	%R15,%R12;(40) 
+0x6edd;:0;JNE	6e97 <_ZN10Simulation19build_neighbor_listEv+0x1d7>;(40) 
+0x6edf;/usr/include/c++/15/bits/stl_iterator.h:1160;SUB	$0x4,%R12;
+0x6ee3;/usr/include/c++/15/bits/stl_vector.h:2215;MOV	$0x7ffffffffffffffc,%R9;
+0x6eed;/usr/include/c++/15/bits/stl_iterator.h:1340;SUB	%RBX,%R12;
+0x6ef0;/usr/include/c++/15/bits/stl_iterator.h:1340;MOV	%R12,-0xb0(%RBP);
+0x6ef7;/usr/include/c++/15/bits/stl_vector.h:2215;CMP	%R12,%R9;
+0x6efa;:0;JB	76f1 <_ZN10Simulation19build_neighbor_listEv+0xa31>;
+0x6f00;/usr/include/c++/15/bits/stl_vector.h:387;MOVQ	$0,-0xa0(%RBP);
+0x6f0b;/usr/include/c++/15/bits/stl_vector.h:387;TEST	%R12,%R12;
+0x6f0e;:0;JE	6f35 <_ZN10Simulation19build_neighbor_listEv+0x275>;
+0x6f10;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%R12,%RDI;
+0x6f13;:0;MOV	%RCX,-0x38(%RBP);
+0x6f17;/usr/include/c++/15/bits/new_allocator.h:151;CALL	24a0 <.plt.sec@start+0x160>;
+0x6f1c;/usr/include/c++/15/bits/stl_uninitialized.h:273;MOV	%R12,%RDX;
+0x6f1f;:0;MOV	%RBX,%RSI;
+0x6f22;:0;MOV	%RAX,%RDI;
+0x6f25;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%RAX,-0xa0(%RBP);
+0x6f2c;/usr/include/c++/15/bits/stl_uninitialized.h:273;CALL	2490 <.plt.sec@start+0x150>;
+0x6f31;/usr/include/c++/15/bits/stl_uninitialized.h:273;MOV	-0x38(%RBP),%RCX;
+0x6f35;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:217;MOVSXD	0x58(%RCX),%R11;
+0x6f39;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:217;TEST	%R11D,%R11D;
+0x6f3c;:0;JLE	6f78 <_ZN10Simulation19build_neighbor_listEv+0x2b8>;
+0x6f3e;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x110(%RCX),%R8;
+0x6f45;:0;MOV	0x140(%RCX),%R10;
+0x6f4c;:0;XOR	%EDX,%EDX;
+0x6f4e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:218;MOVSXD	(%R8,%RDX,4),%RBX;(39) 
+0x6f52;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	-0xa0(%RBP),%RSI;(39) 
+0x6f59;:0;LEA	(%RSI,%RBX,4),%R13;(39) 
+0x6f5d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:218;MOVSXD	(%R13),%RAX;(39) 
+0x6f61;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:218;MOV	%EDX,(%R10,%RAX,4);(39) 
+0x6f65;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:218;LEA	0x1(%RAX),%EDI;(39) 
+0x6f68;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:217;INC	%RDX;(39) 
+0x6f6b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:218;MOV	%EDI,(%R13);(39) 
+0x6f6f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:217;MOVSXD	0x58(%RCX),%R11;(39) 
+0x6f73;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:217;CMP	%EDX,%R11D;(39) 
+0x6f76;:0;JG	6f4e <_ZN10Simulation19build_neighbor_listEv+0x28e>;(39) 
+0x6f78;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:226;IMUL	$0x1a,%R11,%R9;
+0x6f7c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:225;VMOVSD	0x40(%RCX),%XMM7;
+0x6f81;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:225;VMOVSD	0x48(%RCX),%XMM8;
+0x6f86;/usr/include/c++/15/bits/vector.tcc:70;MOV	$0xaaaaaaaaaaaaaaa,%R15;
+0x6f90;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:225;VMOVSD	%XMM7,-0x38(%RBP);
+0x6f95;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:225;VMOVSD	%XMM8,-0x40(%RBP);
+0x6f9a;/usr/include/c++/15/bits/vector.tcc:70;CMP	%R9,%R15;
+0x6f9d;:0;JB	395c <_ZN10Simulation19build_neighbor_listEv.cold+0x28>;
+0x6fa3;/usr/include/c++/15/bits/stl_vector.h:1211;MOV	0xb0(%RCX),%R15;
+0x6faa;/usr/include/c++/15/bits/stl_vector.h:1210;MOV	$-0x5555555555555555,%R8;
+0x6fb4;/usr/include/c++/15/bits/stl_vector.h:1211;SUB	%R14,%R15;
+0x6fb7;/usr/include/c++/15/bits/stl_vector.h:1210;MOV	%R15,%R12;
+0x6fba;:0;SAR	$0x2,%R12;
+0x6fbe;:0;IMUL	%R8,%R12;
+0x6fc2;/usr/include/c++/15/bits/vector.tcc:72;CMP	%R9,%R12;
+0x6fc5;:0;JAE	7027 <_ZN10Simulation19build_neighbor_listEv+0x367>;
+0x6fc7;/usr/include/c++/15/bits/new_allocator.h:151;IMUL	$0x138,%R11,%RBX;
+0x6fce;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	0xa8(%RCX),%R12;
+0x6fd5;:0;MOV	%RCX,-0x48(%RBP);
+0x6fd9;:0;SUB	%R14,%R12;
+0x6fdc;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%RBX,%RDI;
+0x6fdf;:0;CALL	24a0 <.plt.sec@start+0x160>;
+0x6fe4;/usr/include/c++/15/bits/stl_uninitialized.h:1331;TEST	%R12,%R12;
+0x6fe7;:0;MOV	-0x48(%RBP),%RCX;
+0x6feb;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%RAX,%R13;
+0x6fee;/usr/include/c++/15/bits/stl_uninitialized.h:1331;JNE	768a <_ZN10Simulation19build_neighbor_listEv+0x9ca>;
+0x6ff4;/usr/include/c++/15/bits/stl_vector.h:395;TEST	%R14,%R14;
+0x6ff7;:0;JE	700c <_ZN10Simulation19build_neighbor_listEv+0x34c>;
+0x6ff9;/usr/include/c++/15/bits/new_allocator.h:172;MOV	%R15,%RSI;
+0x6ffc;:0;MOV	%R14,%RDI;
+0x6fff;:0;MOV	%RCX,-0x48(%RBP);
+0x7003;/usr/include/c++/15/bits/new_allocator.h:172;CALL	24b0 <.plt.sec@start+0x170>;
+0x7008;/usr/include/c++/15/bits/new_allocator.h:172;MOV	-0x48(%RBP),%RCX;
+0x700c;/usr/include/c++/15/bits/vector.tcc:97;ADD	%R13,%R12;
+0x700f;/usr/include/c++/15/bits/vector.tcc:96;MOV	%R13,0xa0(%RCX);
+0x7016;/usr/include/c++/15/bits/vector.tcc:98;ADD	%RBX,%R13;
+0x7019;/usr/include/c++/15/bits/vector.tcc:97;MOV	%R12,0xa8(%RCX);
+0x7020;/usr/include/c++/15/bits/vector.tcc:98;MOV	%R13,0xb0(%RCX);
+0x7027;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;MOV	0xb8(%RCX),%R14D;
+0x702e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;MOV	0xbc(%RCX),%ESI;
+0x7034;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;MOV	0xc0(%RCX),%EDI;
+0x703a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;MOV	%R14D,%R10D;
+0x703d;:0;IMUL	%ESI,%R10D;
+0x7041;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;IMUL	%EDI,%R10D;
+0x7045;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;TEST	%R10D,%R10D;
+0x7048;:0;JLE	74c3 <_ZN10Simulation19build_neighbor_listEv+0x803>;
+0x704e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:225;VMOVSD	-0x38(%RBP),%XMM9;
+0x7053;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:225;MOVQ	$0,-0xa8(%RBP);
+0x705e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:225;VADDSD	-0x40(%RBP),%XMM9,%XMM10;
+0x7063;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:225;VMULSD	%XMM10,%XMM10,%XMM6;
+0x7068;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x128(%RCX),%RDX;(34) 
+0x706f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:230;MOV	-0xa8(%RBP),%R11;(34) 
+0x7076;:0;MOV	(%RDX,%R11,4),%R15D;(34) 
+0x707a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:230;MOV	0x4(%RDX,%R11,4),%EAX;(34) 
+0x707f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;CMP	%EAX,%R15D;(34) 
+0x7082;:0;JGE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;(34) 
+0x7088;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:229;MOV	0xf8(%RCX),%R9;(34) 
+0x708f;:0;MOVSXD	%R15D,%R12;(34) 
+0x7092;:0;SUB	%R15D,%EAX;(34) 
+0x7095;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:229;ADD	%R12,%RAX;(34) 
+0x7098;:0;LEA	(,%R12,4),%RBX;(34) 
+0x70a0;:0;MOVSXD	(%R9,%R11,4),%R8;(34) 
+0x70a4;:0;SAL	$0x2,%RAX;(34) 
+0x70a8;:0;MOV	%RBX,-0x88(%RBP);(34) 
+0x70af;:0;MOV	%RAX,-0x90(%RBP);(34) 
+0x70b6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:234;TEST	%R8D,%R8D;(34) 
+0x70b9;:0;JLE	74f5 <_ZN10Simulation19build_neighbor_listEv+0x835>;(34) 
+0x70bf;:0;MOV	-0xa8(%RBP),%RSI;(34) 
+0x70c6;:0;MOV	0xe0(%RCX),%R14;(34) 
+0x70cd;:0;IMUL	$0x6c,%RSI,%RDI;(34) 
+0x70d1;:0;LEA	(%RSI,%RSI,2),%R12;(34) 
+0x70d5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:234;LEA	(%R12,%R12,8),%R9;(34) 
+0x70d9;:0;ADD	%R8,%R9;(34) 
+0x70dc;:0;ADD	%R14,%RDI;(34) 
+0x70df;:0;LEA	(%R14,%R9,4),%R8;(34) 
+0x70e3;:0;MOV	%RDI,-0x98(%RBP);(34) 
+0x70ea;:0;MOV	%R8,-0x48(%RBP);(34) 
+0x70ee;:0;XCHG	%AX,%AX;(34) 
+0x70f0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:232;MOV	0x140(%RCX),%RBX;  (36) 
+0x70f7;:0;MOV	-0x88(%RBP),%R13;  (36) 
+0x70fe;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x88(%RCX),%R15;  (36) 
+0x7105;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:232;MOVSXD	(%RBX,%R13,1),%R10;  (36) 
+0x7109;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(%R10,%R10,8),%R11;  (36) 
+0x710d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:232;MOV	%R10,%R8;  (36) 
+0x7110;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(%R15,%R11,8),%R14;  (36) 
+0x7114;:0;MOV	-0x98(%RBP),%R15;  (36) 
+0x711b;:0;MOV	%R15,-0x38(%RBP);  (36) 
+0x711f;:0;NOP;  (36) 
+0x7120;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:236;MOVSXD	(%R15),%RSI;    (37) 
+0x7123;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:236;MOV	(%RDX,%RSI,4),%EAX;    (37) 
+0x7126;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:236;MOV	0x4(%RDX,%RSI,4),%R15D;    (37) 
+0x712b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:237;CMP	%R15D,%EAX;    (37) 
+0x712e;:0;JGE	72e0 <_ZN10Simulation19build_neighbor_listEv+0x620>;    (37) 
+0x7134;:0;MOVSXD	%EAX,%RDX;    (37) 
+0x7137;:0;SUB	%EAX,%R15D;    (37) 
+0x713a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:246;VMOVSD	0x5746(%RIP),%XMM4;    (37) 
+0x7142;:0;ADD	%RDX,%R15;    (37) 
+0x7145;:0;LEA	(,%RDX,4),%RBX;    (37) 
+0x714d;:0;SAL	$0x2,%R15;    (37) 
+0x7151;:0;JMP	7227 <_ZN10Simulation19build_neighbor_listEv+0x567>;    (37) 
+0x7156;:0;NOPW	%CS:(%RAX,%RAX,1);
+0x7160;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:246;VSUBSD	%XMM12,%XMM15,%XMM15;      (38) 
+0x7165;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:246;MOV	$0x1,%R11D;      (38) 
+0x716b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:249;VMOVSD	0x70(%RCX),%XMM1;      (38) 
+0x7170;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:248;VMOVSD	0x8(%R14),%XMM0;      (38) 
+0x7176;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:249;VMULSD	%XMM4,%XMM1,%XMM3;      (38) 
+0x717a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:248;VSUBSD	0x8(%RAX),%XMM0,%XMM2;      (38) 
+0x717f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:249;VCOMISD	%XMM3,%XMM2;      (38) 
+0x7183;:0;JBE	72b8 <_ZN10Simulation19build_neighbor_listEv+0x5f8>;      (38) 
+0x7189;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:249;VSUBSD	%XMM1,%XMM2,%XMM2;      (38) 
+0x718d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:249;MOV	$0x1,%ESI;      (38) 
+0x7192;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:252;VMOVSD	0x78(%RCX),%XMM8;      (38) 
+0x7197;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:251;VMOVSD	0x10(%R14),%XMM7;      (38) 
+0x719d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:252;VMULSD	%XMM4,%XMM8,%XMM9;      (38) 
+0x71a1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:251;VSUBSD	0x10(%RAX),%XMM7,%XMM11;      (38) 
+0x71a6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:252;VCOMISD	%XMM9,%XMM11;      (38) 
+0x71ab;:0;JBE	7290 <_ZN10Simulation19build_neighbor_listEv+0x5d0>;      (38) 
+0x71b1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:252;VSUBSD	%XMM8,%XMM11,%XMM11;      (38) 
+0x71b6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:252;MOV	$0x1,%EDX;      (38) 
+0x71bb;:0;KMOVB	%EDX,%K0;      (38) 
+0x71bf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:254;VMULSD	%XMM2,%XMM2,%XMM12;      (38) 
+0x71c3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:255;VFMADD132SD	%XMM15,%XMM12,%XMM15;      (38) 
+0x71c8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:255;VFMADD132SD	%XMM11,%XMM15,%XMM11;      (38) 
+0x71cd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:255;VCOMISD	%XMM11,%XMM6;      (38) 
+0x71d2;:0;JB	721a <_ZN10Simulation19build_neighbor_listEv+0x55a>;      (38) 
+0x71d4;/usr/include/c++/15/bits/stl_vector.h:1418;MOV	0xa8(%RCX),%R13;      (38) 
+0x71db;/usr/include/c++/15/bits/stl_vector.h:1418;MOV	0xb0(%RCX),%R9;      (38) 
+0x71e2;/usr/include/c++/15/bits/stl_vector.h:1418;CMP	%R9,%R13;      (38) 
+0x71e5;:0;JE	7300 <_ZN10Simulation19build_neighbor_listEv+0x640>;      (38) 
+0x71eb;/usr/include/c++/15/bits/new_allocator.h:191;VMOVD	%R8D,%XMM5;      (38) 
+0x71f0;:0;MOVZX	%R11B,%EAX;      (38) 
+0x71f4;/usr/include/c++/15/bits/new_allocator.h:191;MOV	%ESI,%EDX;      (38) 
+0x71f6;:0;KMOVB	%K0,0xa(%R13);      (38) 
+0x71fc;/usr/include/c++/15/bits/stl_vector.h:1423;ADD	$0xc,%R13;      (38) 
+0x7200;/usr/include/c++/15/bits/new_allocator.h:191;VPINSRD	$0x1,%R12D,%XMM5,%XMM2;      (38) 
+0x7206;/usr/include/c++/15/bits/new_allocator.h:191;MOV	%DL,%AH;      (38) 
+0x7208;:0;VMOVQ	%XMM2,-0xc(%R13);      (38) 
+0x720e;:0;MOV	%AX,-0x4(%R13);      (38) 
+0x7213;/usr/include/c++/15/bits/stl_vector.h:1423;MOV	%R13,0xa8(%RCX);      (38) 
+0x721a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:237;ADD	$0x4,%RBX;      (38) 
+0x721e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:237;CMP	%R15,%RBX;      (38) 
+0x7221;:0;JE	72e0 <_ZN10Simulation19build_neighbor_listEv+0x620>;      (38) 
+0x7227;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:238;MOV	0x140(%RCX),%RDI;      (38) 
+0x722e;:0;MOV	(%RDI,%RBX,1),%R12D;      (38) 
+0x7232;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:239;CMP	%R12D,%R8D;      (38) 
+0x7235;:0;JGE	721a <_ZN10Simulation19build_neighbor_listEv+0x55a>;      (38) 
+0x7237;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:246;VMOVSD	0x68(%RCX),%XMM12;      (38) 
+0x723c;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x88(%RCX),%R10;      (38) 
+0x7243;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:241;MOVSXD	%R12D,%R9;      (38) 
+0x7246;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:245;VMOVSD	(%R14),%XMM11;      (38) 
+0x724b;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(%R9,%R9,8),%R13;      (38) 
+0x724f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:246;VMULSD	%XMM4,%XMM12,%XMM13;      (38) 
+0x7253;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(%R10,%R13,8),%RAX;      (38) 
+0x7257;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:245;VSUBSD	(%RAX),%XMM11,%XMM15;      (38) 
+0x725b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:246;VCOMISD	%XMM13,%XMM15;      (38) 
+0x7260;:0;JA	7160 <_ZN10Simulation19build_neighbor_listEv+0x4a0>;      (38) 
+0x7266;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:247;VXORPD	0x5522(%RIP),%XMM13,%XMM14;      (38) 
+0x726e;:0;XOR	%R11D,%R11D;      (38) 
+0x7271;:0;VCOMISD	%XMM15,%XMM14;      (38) 
+0x7276;:0;JBE	716b <_ZN10Simulation19build_neighbor_listEv+0x4ab>;      (38) 
+0x727c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:247;VADDSD	%XMM12,%XMM15,%XMM15;      (38) 
+0x7281;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:247;MOV	$-0x1,%R11D;      (38) 
+0x7287;:0;JMP	716b <_ZN10Simulation19build_neighbor_listEv+0x4ab>;      (38) 
+0x728c;:0;NOPL	(%RAX);
+0x7290;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:253;VXORPD	0x54f8(%RIP),%XMM9,%XMM10;      (38) 
+0x7298;:0;KXORB	%K0,%K0,%K0;      (38) 
+0x729c;:0;VCOMISD	%XMM11,%XMM10;      (38) 
+0x72a1;:0;JBE	71bf <_ZN10Simulation19build_neighbor_listEv+0x4ff>;      (38) 
+0x72a7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:253;VADDSD	%XMM8,%XMM11,%XMM11;      (38) 
+0x72ac;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:253;KXNORB	%K0,%K0,%K0;      (38) 
+0x72b0;:0;JMP	71bf <_ZN10Simulation19build_neighbor_listEv+0x4ff>;      (38) 
+0x72b5;:0;NOPL	(%RAX);
+0x72b8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:250;VXORPD	0x54d0(%RIP),%XMM3,%XMM5;      (38) 
+0x72c0;:0;XOR	%ESI,%ESI;      (38) 
+0x72c2;:0;VCOMISD	%XMM2,%XMM5;      (38) 
+0x72c6;:0;JBE	7192 <_ZN10Simulation19build_neighbor_listEv+0x4d2>;      (38) 
+0x72cc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:250;VADDSD	%XMM1,%XMM2,%XMM2;      (38) 
+0x72d0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:250;MOV	$-0x1,%ESI;      (38) 
+0x72d5;:0;JMP	7192 <_ZN10Simulation19build_neighbor_listEv+0x4d2>;      (38) 
+0x72da;:0;NOPW	(%RAX,%RAX,1);
+0x72e0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:234;ADDQ	$0x4,-0x38(%RBP);    (37) 
+0x72e5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:234;MOV	-0x38(%RBP),%R15;    (37) 
+0x72e9;:0;CMP	%R15,-0x48(%RBP);    (37) 
+0x72ed;:0;JE	7470 <_ZN10Simulation19build_neighbor_listEv+0x7b0>;    (37) 
+0x72f3;:0;MOV	0x128(%RCX),%RDX;    (37) 
+0x72fa;:0;JMP	7120 <_ZN10Simulation19build_neighbor_listEv+0x460>;    (37) 
+0x72ff;:0;NOP;
+0x7300;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	0xa0(%RCX),%RDI;      (38) 
+0x7307;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	$-0x5555555555555555,%RAX;      (38) 
+0x7311;/usr/include/c++/15/bits/stl_vector.h:2204;MOV	$0xaaaaaaaaaaaaaaa,%RDX;      (38) 
+0x731b;/usr/include/c++/15/bits/stl_vector.h:1119;SUB	%RDI,%R13;      (38) 
+0x731e;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	%RDI,-0x40(%RBP);      (38) 
+0x7322;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	%R13,%R10;      (38) 
+0x7325;/usr/include/c++/15/bits/stl_vector.h:1119;SAR	$0x2,%R10;      (38) 
+0x7329;:0;IMUL	%R10,%RAX;      (38) 
+0x732d;:0;VMOVQ	%RAX,%XMM4;      (38) 
+0x7332;/usr/include/c++/15/bits/stl_vector.h:2204;CMP	%RDX,%RAX;      (38) 
+0x7335;:0;JE	3968 <_ZN10Simulation19build_neighbor_listEv.cold+0x34>;      (38) 
+0x733b;:0;VMOVSD	%XMM6,-0x60(%RBP);      (38) 
+0x7340;/usr/include/c++/15/bits/stl_algobase.h:263;VMOVDQA	0x5458(%RIP),%XMM6;      (38) 
+0x7348;/usr/include/c++/15/bits/stl_vector.h:2208;VMOVDQA	0x5460(%RIP),%XMM15;      (38) 
+0x7350;:0;KMOVB	%K0,-0x72(%RBP);      (38) 
+0x7355;:0;MOV	%RCX,-0x80(%RBP);      (38) 
+0x7359;/usr/include/c++/15/bits/stl_algobase.h:263;VPMAXUQ	%XMM6,%XMM4,%XMM13;      (38) 
+0x735f;:0;MOV	%SIL,-0x71(%RBP);      (38) 
+0x7363;/usr/include/c++/15/bits/stl_vector.h:2207;VPADDQ	%XMM4,%XMM13,%XMM14;      (38) 
+0x7367;:0;MOV	%R11B,-0x70(%RBP);      (38) 
+0x736b;/usr/include/c++/15/bits/stl_vector.h:2208;VPMINUQ	%XMM15,%XMM14,%XMM0;      (38) 
+0x7371;:0;MOV	%R9,-0x68(%RBP);      (38) 
+0x7375;:0;VMOVQ	%XMM0,%RCX;      (38) 
+0x737a;/usr/include/c++/15/bits/stl_vector.h:2208;MOV	%R8D,-0x58(%RBP);      (38) 
+0x737e;/usr/include/c++/15/bits/new_allocator.h:151;LEA	(%RCX,%RCX,2),%RDI;      (38) 
+0x7382;/usr/include/c++/15/bits/new_allocator.h:151;SAL	$0x2,%RDI;      (38) 
+0x7386;:0;MOV	%RDI,-0x50(%RBP);      (38) 
+0x738a;:0;CALL	24a0 <.plt.sec@start+0x160>;      (38) 
+0x738f;/usr/include/c++/15/bits/new_allocator.h:191;MOV	-0x58(%RBP),%R8D;      (38) 
+0x7393;:0;MOVZX	-0x71(%RBP),%ECX;      (38) 
+0x7397;/usr/include/c++/15/bits/stl_uninitialized.h:1331;TEST	%R13,%R13;      (38) 
+0x739a;/usr/include/c++/15/bits/new_allocator.h:191;KMOVB	-0x72(%RBP),%K1;      (38) 
+0x739f;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%RAX,%R9;      (38) 
+0x73a2;/usr/include/c++/15/bits/new_allocator.h:191;MOVZX	-0x70(%RBP),%EDX;      (38) 
+0x73a6;/usr/include/c++/15/bits/stl_uninitialized.h:1331;VMOVSD	-0x60(%RBP),%XMM6;      (38) 
+0x73ab;/usr/include/c++/15/bits/new_allocator.h:191;KMOVB	%K1,0xa(%RAX,%R13,1);      (38) 
+0x73b2;/usr/include/c++/15/bits/new_allocator.h:191;VMOVD	%R8D,%XMM1;      (38) 
+0x73b7;/usr/include/c++/15/bits/stl_uninitialized.h:1331;MOV	-0x68(%RBP),%R11;      (38) 
+0x73bb;:0;VMOVSD	0x54c5(%RIP),%XMM4;      (38) 
+0x73c3;/usr/include/c++/15/bits/new_allocator.h:191;MOV	%CL,%DH;      (38) 
+0x73c5;:0;VPINSRD	$0x1,%R12D,%XMM1,%XMM3;      (38) 
+0x73cb;/usr/include/c++/15/bits/stl_uninitialized.h:1331;MOV	-0x80(%RBP),%RCX;      (38) 
+0x73cf;/usr/include/c++/15/bits/new_allocator.h:191;MOV	%DX,0x8(%RAX,%R13,1);      (38) 
+0x73d5;:0;VMOVQ	%XMM3,(%RAX,%R13,1);      (38) 
+0x73db;/usr/include/c++/15/bits/stl_uninitialized.h:1331;JE	740c <_ZN10Simulation19build_neighbor_listEv+0x74c>;      (38) 
+0x73dd;/usr/include/c++/15/bits/stl_uninitialized.h:1343;MOV	-0x40(%RBP),%RSI;      (38) 
+0x73e1;:0;MOV	%R13,%RDX;      (38) 
+0x73e4;:0;MOV	%RAX,%RDI;      (38) 
+0x73e7;:0;MOV	%RCX,-0x70(%RBP);      (38) 
+0x73eb;:0;CALL	2490 <.plt.sec@start+0x150>;      (38) 
+0x73f0;/usr/include/c++/15/bits/stl_uninitialized.h:1343;MOV	-0x70(%RBP),%RCX;      (38) 
+0x73f4;:0;VMOVSD	0x548c(%RIP),%XMM4;      (38) 
+0x73fc;:0;MOV	-0x68(%RBP),%R11;      (38) 
+0x7400;:0;VMOVSD	-0x60(%RBP),%XMM6;      (38) 
+0x7405;:0;MOV	%RAX,%R9;      (38) 
+0x7408;:0;MOV	-0x58(%RBP),%R8D;      (38) 
+0x740c;/usr/include/c++/15/bits/vector.tcc:601;LEA	0xc(%R9,%R13,1),%R12;      (38) 
+0x7411;/usr/include/c++/15/bits/stl_vector.h:1882;MOV	-0x40(%RBP),%R13;      (38) 
+0x7415;/usr/include/c++/15/bits/stl_vector.h:1882;TEST	%R13,%R13;      (38) 
+0x7418;:0;JE	7452 <_ZN10Simulation19build_neighbor_listEv+0x792>;      (38) 
+0x741a;/usr/include/c++/15/bits/vector.tcc:639;MOV	%R11,%RSI;      (38) 
+0x741d;/usr/include/c++/15/bits/new_allocator.h:172;MOV	%R13,%RDI;      (38) 
+0x7420;:0;MOV	%R9,-0x68(%RBP);      (38) 
+0x7424;/usr/include/c++/15/bits/vector.tcc:639;SUB	%R13,%RSI;      (38) 
+0x7427;/usr/include/c++/15/bits/vector.tcc:639;MOV	%RCX,-0x60(%RBP);      (38) 
+0x742b;:0;MOV	%R8D,-0x40(%RBP);      (38) 
+0x742f;/usr/include/c++/15/bits/new_allocator.h:156;VMOVSD	%XMM6,-0x58(%RBP);      (38) 
+0x7434;/usr/include/c++/15/bits/new_allocator.h:172;CALL	24b0 <.plt.sec@start+0x170>;      (38) 
+0x7439;/usr/include/c++/15/bits/new_allocator.h:172;MOV	-0x68(%RBP),%R9;      (38) 
+0x743d;:0;MOV	-0x60(%RBP),%RCX;      (38) 
+0x7441;:0;VMOVSD	0x543f(%RIP),%XMM4;      (38) 
+0x7449;:0;VMOVSD	-0x58(%RBP),%XMM6;      (38) 
+0x744e;:0;MOV	-0x40(%RBP),%R8D;      (38) 
+0x7452;/usr/include/c++/15/bits/vector.tcc:644;MOV	%R9,0xa0(%RCX);      (38) 
+0x7459;/usr/include/c++/15/bits/vector.tcc:646;ADD	-0x50(%RBP),%R9;      (38) 
+0x745d;/usr/include/c++/15/bits/vector.tcc:645;MOV	%R12,0xa8(%RCX);      (38) 
+0x7464;/usr/include/c++/15/bits/vector.tcc:646;MOV	%R9,0xb0(%RCX);      (38) 
+0x746b;/usr/include/c++/15/bits/vector.tcc:647;JMP	721a <_ZN10Simulation19build_neighbor_listEv+0x55a>;      (38) 
+0x7470;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;ADDQ	$0x4,-0x88(%RBP);  (36) 
+0x7478;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;MOV	-0x90(%RBP),%R14;  (36) 
+0x747f;:0;CMP	%R14,-0x88(%RBP);  (36) 
+0x7486;:0;JE	7494 <_ZN10Simulation19build_neighbor_listEv+0x7d4>;  (36) 
+0x7488;:0;MOV	0x128(%RCX),%RDX;  (36) 
+0x748f;:0;JMP	70f0 <_ZN10Simulation19build_neighbor_listEv+0x430>;  (36) 
+0x7494;:0;MOV	0xb8(%RCX),%R14D;(34) 
+0x749b;:0;MOV	0xbc(%RCX),%ESI;(34) 
+0x74a1;:0;MOV	0xc0(%RCX),%EDI;(34) 
+0x74a7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;MOV	%R14D,%EBX;(34) 
+0x74aa;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;INCQ	-0xa8(%RBP);(34) 
+0x74b1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;IMUL	%ESI,%EBX;(34) 
+0x74b4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;IMUL	%EDI,%EBX;(34) 
+0x74b7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:227;CMP	-0xa8(%RBP),%EBX;(34) 
+0x74bd;:0;JG	7068 <_ZN10Simulation19build_neighbor_listEv+0x3a8>;(34) 
+0x74c3;/usr/include/c++/15/bits/stl_vector.h:395;CMPQ	$0,-0xa0(%RBP);
+0x74cb;:0;JE	7678 <_ZN10Simulation19build_neighbor_listEv+0x9b8>;
+0x74d1;/usr/include/c++/15/bits/new_allocator.h:172;MOV	-0xb0(%RBP),%RSI;
+0x74d8;:0;MOV	-0xa0(%RBP),%RDI;
+0x74df;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:268;ADD	$0x88,%RSP;
+0x74e6;:0;POP	%RBX;
+0x74e7;:0;POP	%R12;
+0x74e9;:0;POP	%R13;
+0x74eb;:0;POP	%R14;
+0x74ed;:0;POP	%R15;
+0x74ef;:0;POP	%RBP;
+0x74f0;/usr/include/c++/15/bits/new_allocator.h:172;JMP	24b0 <.plt.sec@start+0x170>;
+0x74f5;/usr/include/c++/15/bits/new_allocator.h:172;SUB	%RBX,%RAX;(34) 
+0x74f8;:0;SUB	$0x4,%RAX;(34) 
+0x74fc;:0;SHR	$0x3,%RAX;(34) 
+0x7500;:0;AND	$0x7,%EAX;(34) 
+0x7503;:0;JE	76aa <_ZN10Simulation19build_neighbor_listEv+0x9ea>;(34) 
+0x7509;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;ADDQ	$0x8,-0x88(%RBP);(34) 
+0x7511;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;MOV	-0x90(%RBP),%R13;(34) 
+0x7518;:0;MOV	-0x88(%RBP),%RDX;(34) 
+0x751f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;CMP	%R13,%RDX;(34) 
+0x7522;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;(34) 
+0x7524;:0;CMP	$0x1,%RAX;(34) 
+0x7528;:0;JE	76c6 <_ZN10Simulation19build_neighbor_listEv+0xa06>;(34) 
+0x752e;:0;CMP	$0x2,%RAX;(34) 
+0x7532;:0;JE	75d4 <_ZN10Simulation19build_neighbor_listEv+0x914>;(34) 
+0x7538;:0;CMP	$0x3,%RAX;(34) 
+0x753c;:0;JE	75b8 <_ZN10Simulation19build_neighbor_listEv+0x8f8>;(34) 
+0x753e;:0;CMP	$0x4,%RAX;(34) 
+0x7542;:0;JE	759c <_ZN10Simulation19build_neighbor_listEv+0x8dc>;(34) 
+0x7544;:0;CMP	$0x5,%RAX;(34) 
+0x7548;:0;JE	7580 <_ZN10Simulation19build_neighbor_listEv+0x8c0>;(34) 
+0x754a;:0;CMP	$0x6,%RAX;(34) 
+0x754e;:0;JE	7564 <_ZN10Simulation19build_neighbor_listEv+0x8a4>;(34) 
+0x7550;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;ADD	$0x8,%RDX;(34) 
+0x7554;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;MOV	%RDX,-0x88(%RBP);(34) 
+0x755b;:0;CMP	%R13,%RDX;(34) 
+0x755e;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;(34) 
+0x7564;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;ADDQ	$0x8,-0x88(%RBP);(34) 
+0x756c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;MOV	-0x90(%RBP),%R10;(34) 
+0x7573;:0;CMP	%R10,-0x88(%RBP);(34) 
+0x757a;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;(34) 
+0x7580;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;ADDQ	$0x8,-0x88(%RBP);(34) 
+0x7588;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;MOV	-0x90(%RBP),%R11;(34) 
+0x758f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;CMP	%R11,-0x88(%RBP);(34) 
+0x7596;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;(34) 
+0x759c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;ADDQ	$0x8,-0x88(%RBP);(34) 
+0x75a4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;MOV	-0x90(%RBP),%R15;(34) 
+0x75ab;:0;CMP	%R15,-0x88(%RBP);(34) 
+0x75b2;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;(34) 
+0x75b8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;ADDQ	$0x8,-0x88(%RBP);(34) 
+0x75c0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;MOV	-0x90(%RBP),%RAX;(34) 
+0x75c7;:0;CMP	%RAX,-0x88(%RBP);(34) 
+0x75ce;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;(34) 
+0x75d4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;ADDQ	$0x8,-0x88(%RBP);(34) 
+0x75dc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;MOV	-0x90(%RBP),%R8;(34) 
+0x75e3;:0;MOV	-0x88(%RBP),%R12;(34) 
+0x75ea;:0;CMP	%R8,-0x88(%RBP);(34) 
+0x75f1;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;(34) 
+0x75f7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;LEA	0x4(%R12),%R9;  (35) 
+0x75fc;:0;CMP	%R8,%R9;  (35) 
+0x75ff;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;  (35) 
+0x7605;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;LEA	0x8(%R12),%RBX;  (35) 
+0x760a;:0;CMP	%R8,%RBX;  (35) 
+0x760d;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;  (35) 
+0x7613;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;LEA	0x10(%R12),%RDX;  (35) 
+0x7618;:0;CMP	%R8,%RDX;  (35) 
+0x761b;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;  (35) 
+0x7621;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;LEA	0x18(%R12),%R13;  (35) 
+0x7626;:0;CMP	%R8,%R13;  (35) 
+0x7629;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;  (35) 
+0x762f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;LEA	0x20(%R12),%R10;  (35) 
+0x7634;:0;CMP	%R8,%R10;  (35) 
+0x7637;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;  (35) 
+0x763d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;LEA	0x28(%R12),%R11;  (35) 
+0x7642;:0;CMP	%R8,%R11;  (35) 
+0x7645;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;  (35) 
+0x764b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;LEA	0x30(%R12),%R15;  (35) 
+0x7650;:0;CMP	%R8,%R15;  (35) 
+0x7653;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;  (35) 
+0x7659;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;LEA	0x38(%R12),%RAX;  (35) 
+0x765e;:0;CMP	%R8,%RAX;  (35) 
+0x7661;:0;JE	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;  (35) 
+0x7667;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:231;ADD	$0x40,%R12;  (35) 
+0x766b;:0;CMP	%R8,%R12;  (35) 
+0x766e;:0;JNE	75f7 <_ZN10Simulation19build_neighbor_listEv+0x937>;  (35) 
+0x7670;:0;JMP	74a7 <_ZN10Simulation19build_neighbor_listEv+0x7e7>;(34) 
+0x7675;:0;NOPL	(%RAX);
+0x7678;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:268;ADD	$0x88,%RSP;
+0x767f;:0;POP	%RBX;
+0x7680;:0;POP	%R12;
+0x7682;:0;POP	%R13;
+0x7684;:0;POP	%R14;
+0x7686;:0;POP	%R15;
+0x7688;:0;POP	%RBP;
+0x7689;:0;RET;
+0x768a;/usr/include/c++/15/bits/stl_uninitialized.h:1343;MOV	%R12,%RDX;
+0x768d;:0;MOV	%R14,%RSI;
+0x7690;:0;MOV	%RAX,%RDI;
+0x7693;:0;CALL	2490 <.plt.sec@start+0x150>;
+0x7698;/usr/include/c++/15/bits/stl_uninitialized.h:1343;MOV	-0x48(%RBP),%RCX;
+0x769c;/usr/include/c++/15/bits/stl_vector.h:395;TEST	%R14,%R14;
+0x769f;:0;JNE	6ff9 <_ZN10Simulation19build_neighbor_listEv+0x339>;
+0x76a5;:0;JMP	700c <_ZN10Simulation19build_neighbor_listEv+0x34c>;
+0x76aa;/usr/include/c++/15/bits/stl_vector.h:395;MOV	-0x90(%RBP),%R8;(34) 
+0x76b1;:0;MOV	%RBX,%R12;(34) 
+0x76b4;/usr/include/c++/15/bits/stl_vector.h:395;JMP	75f7 <_ZN10Simulation19build_neighbor_listEv+0x937>;(34) 
+0x76b9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:213;TEST	%EAX,%EAX;
+0x76bb;:0;JG	6ddc <_ZN10Simulation19build_neighbor_listEv+0x11c>;
+0x76c1;:0;JMP	6edf <_ZN10Simulation19build_neighbor_listEv+0x21f>;
+0x76c6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp:213;MOV	-0x90(%RBP),%R8;(34) 
+0x76cd;:0;MOV	%RDX,%R12;(34) 
+0x76d0;:0;JMP	75f7 <_ZN10Simulation19build_neighbor_listEv+0x937>;(34) 
+0x76d5;/usr/include/c++/15/bits/stl_iterator.h:1059;MOV	0x130(%RCX),%R12;
+0x76dc;/usr/include/c++/15/bits/stl_iterator.h:1059;MOV	0x128(%RCX),%RBX;
+0x76e3;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%R12,%RBX;
+0x76e6;:0;JNE	6db6 <_ZN10Simulation19build_neighbor_listEv+0xf6>;
+0x76ec;:0;JMP	6edf <_ZN10Simulation19build_neighbor_listEv+0x21f>;
+0x76f1;/usr/include/c++/15/bits/stl_algobase.h:924;JMP	3934 <_ZN10Simulation19build_neighbor_listEv.cold>;
+0x76f6;/usr/include/c++/15/bits/stl_algobase.h:924;ENDBR64;
+0x76fa;:0;JMP	3944 <_ZN10Simulation19build_neighbor_listEv.cold+0x10>;
+0x76ff;/usr/include/c++/15/bits/stl_algobase.h:924;NOP;

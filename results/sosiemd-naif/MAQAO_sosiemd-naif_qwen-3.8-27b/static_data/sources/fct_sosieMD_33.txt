@@ -1,0 +1,20 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 185 - 197
+--------------------------------------------------------------------------------
+
+185: void Simulation::wrap_positions() {
+186:     for (Atom& at : atoms) {
+187:         double t = std::fmod(at.x, Lx);
+188:         if (t < 0.0) t += Lx;
+189:         at.x = t;
+190:         t = std::fmod(at.y, Ly);
+191:         if (t < 0.0) t += Ly;
+192:         at.y = t;
+193:         t = std::fmod(at.z, Lz);
+194:         if (t < 0.0) t += Lz;
+195:         at.z = t;
+196:     }
+197: }
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1059
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }

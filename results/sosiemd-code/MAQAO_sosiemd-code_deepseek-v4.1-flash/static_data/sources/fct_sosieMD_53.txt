@@ -1,0 +1,92 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 2245
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+1149:       }
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1059
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 498 - 570
+--------------------------------------------------------------------------------
+
+498: void Simulation::build_neighbors() {
+499:   int nall = nlocal_ + nghost_;
+500:   if (nall > nmax_) {
+501:     nmax_ = nall;
+502:     numneigh_.resize(nmax_);
+503:     neighbors_.resize(static_cast<size_t>(nmax_) * maxneighs_);
+504:   }
+505: 
+506:   double cutneighsq = cutneigh_ * cutneigh_;
+507: 
+508:   while (true) {
+509:     bin_atoms(nall);
+510:     bool grow = false;
+511: 
+512:     for (int i = 0; i < nlocal_ && !grow; ++i) {
+513:       size_t row = static_cast<size_t>(i) * maxneighs_;
+514:       int n = 0;
+515:       double xt = x_[i], yt = y_[i], zt = z_[i];
+516:       int ibin = coord2bin(xt, yt, zt);
+517: 
+518:       for (int st : stencil_) {
+519:         int jbin = ibin + st;
+520:         int start = jbin * atoms_per_bin_;
+521:         int cnt = bincount_[jbin];
+522:         bool same = (ibin == jbin);
+523: 
+524:         for (int m = 0; m < cnt; ++m) {
+525:           int j = bins_[start + m];
+526:           if (same) {
+527:             if (j == i)
+528:               continue;
+529:             if (j < i)
+530:               continue;
+531:             if (j >= nlocal_) {
+532:               if (z_[j] < zt)
+533:                 continue;
+534:               if (z_[j] == zt && y_[j] < yt)
+535:                 continue;
+536:               if (z_[j] == zt && y_[j] == yt && x_[j] < xt)
+537:                 continue;
+538:             }
+539:           }
+540: 
+541:           double dx = xt - x_[j];
+542:           double dy = yt - y_[j];
+543:           double dz = zt - z_[j];
+544:           double rsq = dx * dx + dy * dy + dz * dz;
+545:           if (rsq <= cutneighsq) {
+546:             if (n == maxneighs_) {
+547:               grow = true;
+548:               break;
+549:             }
+550:             neighbors_[row + n] = j;
+551:             ++n;
+[...]
+559:         numneigh_[i] = n;
+[...]
+565:     maxneighs_ = std::max(maxneighs_ + 1, static_cast<int>(maxneighs_ * 1.2));
+566:     size_t need = static_cast<size_t>(nmax_) * maxneighs_;
+567:     if (neighbors_.size() < need)
+568:       neighbors_.resize(need);
+569:   }
+570: }

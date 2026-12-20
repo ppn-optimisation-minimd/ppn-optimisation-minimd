@@ -1,0 +1,276 @@
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h: 477 - 1054
+--------------------------------------------------------------------------------
+
+477:   return (__m256i) __builtin_ia32_pmovsxdq256 ((__v4si)__X);
+[...]
+1054:   return (__m256d) __builtin_ia32_permdf256 ((__v4df)__X, __M);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/xmmintrin.h: 56 - 56
+--------------------------------------------------------------------------------
+
+56:   __builtin_ia32_prefetch (__P, (__I & 0xC) >> 2,
+/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h: 252 - 965
+--------------------------------------------------------------------------------
+
+252:   return (__m128d) ((__v2df)__A + (__v2df)__B);
+[...]
+258:   return (__m128d)__builtin_ia32_addsd ((__v2df)__A, (__v2df)__B);
+[...]
+608:   return __extension__ (__m128i)(__v4si){ __q0, __q1, __q2, __q3 };
+[...]
+965:   return (__m128d)__builtin_ia32_unpckhpd ((__v2df)__A, (__v2df)__B);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h: 49 - 145
+--------------------------------------------------------------------------------
+
+49:   return (__m256d)__builtin_ia32_vfmaddpd256 ((__v4df)__A, (__v4df)__B,
+[...]
+145:   return (__m256d)__builtin_ia32_vfnmaddpd256 ((__v4df)__A, (__v4df)__B,
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h: 127 - 1266
+--------------------------------------------------------------------------------
+
+127:   return (__m256d) ((__v4df)__A + (__v4df)__B);
+[...]
+152:   return (__m256d) __builtin_ia32_andpd256 ((__v4df)__A, (__v4df)__B);
+[...]
+205:   return (__m256d) __builtin_ia32_blendvpd256 ((__v4df)__X,
+[...]
+221:   return (__m256d) ((__v4df)__A / (__v4df)__B);
+[...]
+298:   return (__m256d) ((__v4df)__A * (__v4df)__B);
+[...]
+346:   return (__m256d) ((__v4df)__A - (__v4df)__B);
+[...]
+371:   return (__m256d) __builtin_ia32_cmppd256 ((__v4df)__X, (__v4df)__Y,
+[...]
+464:   return (__m128d) __builtin_ia32_vextractf128_pd256 ((__v4df)__X, __N);
+[...]
+634:   return (__m256d) __builtin_ia32_vperm2f128_pd256 ((__v4df)__X,
+[...]
+813:   return *(__m256d *)__P;
+[...]
+819:   *(__m256d *)__P = __A;
+[...]
+1028:   return (__m256d) __builtin_ia32_unpckhpd256 ((__v4df)__A, (__v4df)__B);
+[...]
+1034:   return (__m256d) __builtin_ia32_unpcklpd256 ((__v4df)__A, (__v4df)__B);
+[...]
+1266:   return __extension__ (__m256d){ __A, __A, __A, __A };
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp: 100 - 558
+--------------------------------------------------------------------------------
+
+100: {
+101:   eng_vdwl = 0;
+102:   virial = 0;
+103: 
+104:   if(use_oldcompute) {
+105:     if(evflag) return compute_original<1>(atom, neighbor, me);
+106:     else       return compute_original<0>(atom, neighbor, me);
+107:   }
+108: 
+109:   const bool uniform = uniform_parameters();
+110: 
+111:   if(neighbor.halfneigh) {
+112:     if(threads->omp_num_threads > 1) {
+113:       if(evflag) {
+114:         if(neighbor.ghost_newton) return compute_halfneigh_threaded<1, 1>(atom, neighbor, me);
+115:         else                      return compute_halfneigh_threaded<1, 0>(atom, neighbor, me);
+116:       } else {
+117:         if(neighbor.ghost_newton) return compute_halfneigh_threaded<0, 1>(atom, neighbor, me);
+[...]
+123:     if(uniform) {
+124:       switch((evflag ? 2 : 0) + (neighbor.ghost_newton ? 1 : 0)) {
+125:         case 0: return compute_halfneigh_avx2<0, 0>(atom, neighbor, me);
+126:         case 1: return compute_halfneigh_avx2<0, 1>(atom, neighbor, me);
+127:         case 2: return compute_halfneigh_avx2<1, 0>(atom, neighbor, me);
+128:         default: return compute_halfneigh_avx2<1, 1>(atom, neighbor, me);
+[...]
+135:     switch((evflag ? 4 : 0) + (neighbor.ghost_newton ? 2 : 0) + (uniform ? 1 : 0)) {
+136:       case 0: return compute_halfneigh<0, 0, 0>(atom, neighbor, me);
+137:       case 1: return compute_halfneigh<0, 0, 1>(atom, neighbor, me);
+138:       case 2: return compute_halfneigh<0, 1, 0>(atom, neighbor, me);
+139:       case 3: return compute_halfneigh<0, 1, 1>(atom, neighbor, me);
+140:       case 4: return compute_halfneigh<1, 0, 0>(atom, neighbor, me);
+141:       case 5: return compute_halfneigh<1, 0, 1>(atom, neighbor, me);
+142:       case 6: return compute_halfneigh<1, 1, 0>(atom, neighbor, me);
+143:       default: return compute_halfneigh<1, 1, 1>(atom, neighbor, me);
+144:     }
+145:   } else {
+146:     switch((evflag ? 2 : 0) + (uniform ? 1 : 0)) {
+147:       case 0: return compute_fullneigh<0, 0>(atom, neighbor, me);
+148:       case 1: return compute_fullneigh<0, 1>(atom, neighbor, me);
+149:       case 2: return compute_fullneigh<1, 0>(atom, neighbor, me);
+150:       default: return compute_fullneigh<1, 1>(atom, neighbor, me);
+151:     }
+152:   }
+153: }
+[...]
+161:   int nlocal = atom.nlocal;
+162:   int nall = atom.nlocal + atom.nghost;
+163:   MMD_float* x = atom.x;
+164:   MMD_float* f = atom.f;
+165:   int* type = atom.type;
+[...]
+171:   for(int i = 0; i < nall; i++) {
+172:     f[i * PAD + 0] = 0.0;
+173:     f[i * PAD + 1] = 0.0;
+174:     f[i * PAD + 2] = 0.0;
+[...]
+180:   for(int i = 0; i < nlocal; i++) {
+181:     const int* const neighs = &neighbor.neighbors[neighbor.neighstart[i]];
+182:     const int numneigh = neighbor.numneigh[i];
+183:     const MMD_float xtmp = x[i * PAD + 0];
+184:     const MMD_float ytmp = x[i * PAD + 1];
+185:     const MMD_float ztmp = x[i * PAD + 2];
+186:     const int type_i = type[i];
+187: 
+188:     for(int k = 0; k < numneigh; k++) {
+189:       const int j = neighs[k];
+190:       const MMD_float delx = xtmp - x[j * PAD + 0];
+191:       const MMD_float dely = ytmp - x[j * PAD + 1];
+192:       const MMD_float delz = ztmp - x[j * PAD + 2];
+193:       int type_j = type[j];
+194:       const MMD_float rsq = delx * delx + dely * dely + delz * delz;
+195: 
+196:       const int type_ij = type_i*ntypes+type_j;
+197: 
+198:       if(rsq < cutforcesq[type_ij]) {
+199:         const MMD_float sr2 = 1.0 / rsq;
+200:         const MMD_float sr6 = sr2 * sr2 * sr2 * sigma6[type_ij];
+201:         const MMD_float force = 48.0 * sr6 * (sr6 - 0.5) * sr2 * epsilon[type_ij];
+202:         f[i * PAD + 0] += delx * force;
+203:         f[i * PAD + 1] += dely * force;
+204:         f[i * PAD + 2] += delz * force;
+205:         f[j * PAD + 0] -= delx * force;
+206:         f[j * PAD + 1] -= dely * force;
+207:         f[j * PAD + 2] -= delz * force;
+208: 
+209:         if(EVFLAG) {
+210:           eng_vdwl += (4.0 * sr6 * (sr6 - 1.0)) * epsilon[type_ij];
+211:           virial += (delx * delx + dely * dely + delz * delz) * force;
+[...]
+347:   const int nall = atom.nlocal + atom.nghost;
+348:   const double* const x = atom.x;
+349:   double* const f = atom.f;
+350: 
+351:   // clear force on own and ghost atoms, and on the dummy atom (index nall)
+352:   for(int i = 0; i < (nall + 1) * PAD; i++) f[i] = 0.0;
+353: 
+354:   const __m256d cutsq = _mm256_set1_pd(cutforcesq[0]);
+355:   const __m256d sig6 = _mm256_set1_pd(sigma6[0]);
+356:   const __m256d eps48 = _mm256_set1_pd(48.0 * epsilon[0]);
+357:   const __m256d eps4 = _mm256_set1_pd(4.0 * epsilon[0]);
+358:   const __m256d one = _mm256_set1_pd(1.0);
+359:   const __m256d half = _mm256_set1_pd(0.5);
+360:   const __m128i vnlocal = _mm_set1_epi32(nlocal);
+361: 
+362:   __m256d v_energy = _mm256_setzero_pd();
+363:   __m256d v_virial = _mm256_setzero_pd();
+364: 
+365:   for(int i = 0; i < nlocal; i++) {
+366:     const int* const neighs = &neighbor.neighbors[neighbor.neighstart[i]];
+367:     const int numneighs = neighbor.numneigh[i];
+368:     const __m256d xi = _mm256_load_pd(x + i * PAD);
+369: 
+370:     __m256d fxi = _mm256_setzero_pd();
+371:     __m256d fyi = _mm256_setzero_pd();
+372:     __m256d fzi = _mm256_setzero_pd();
+373: 
+374:     for(int k = 0; k < numneighs; k += 4) {
+[...]
+383:       _mm_prefetch((const char*)(x + (long) neighs[k + NEIGH_PREFETCH] * PAD), _MM_HINT_T0);
+384:       _mm_prefetch((const char*)(f + (long) neighs[k + NEIGH_PREFETCH] * PAD), _MM_HINT_T0);
+385:       _mm_prefetch((const char*)(x + (long) neighs[k + NEIGH_PREFETCH + 2] * PAD), _MM_HINT_T0);
+386:       _mm_prefetch((const char*)(f + (long) neighs[k + NEIGH_PREFETCH + 2] * PAD), _MM_HINT_T0);
+387: 
+388:       // vecteurs i -> j : un registre (delx, dely, delz, 0) par voisin
+389:       const __m256d d0 = _mm256_sub_pd(xi, _mm256_load_pd(x + j0 * PAD));
+390:       const __m256d d1 = _mm256_sub_pd(xi, _mm256_load_pd(x + j1 * PAD));
+391:       const __m256d d2 = _mm256_sub_pd(xi, _mm256_load_pd(x + j2 * PAD));
+392:       const __m256d d3 = _mm256_sub_pd(xi, _mm256_load_pd(x + j3 * PAD));
+[...]
+457:     f[i * PAD + 0] += hsum256(fxi);
+458:     f[i * PAD + 1] += hsum256(fyi);
+459:     f[i * PAD + 2] += hsum256(fzi);
+460:   }
+461: 
+462:   eng_vdwl += hsum256(v_energy);
+463:   virial += hsum256(v_virial);
+[...]
+474: void ForceLJ::compute_halfneigh_threaded(Atom &atom, Neighbor &neighbor, int me)
+475: {
+476:   MMD_float t_eng_vdwl = 0;
+477:   MMD_float t_virial = 0;
+478: 
+479:   const int nlocal = atom.nlocal;
+480:   const int nall = atom.nlocal + atom.nghost;
+481:   const MMD_float* const x = atom.x;
+482:   MMD_float* const f = atom.f;
+483:   const int* const type = atom.type;
+484: 
+485:   #pragma omp barrier
+486:   // clear force on own and ghost atoms
+487: 
+488:   OMPFORSCHEDULE
+489:   for(int i = 0; i < nall; i++) {
+490:     f[i * PAD + 0] = 0.0;
+491:     f[i * PAD + 1] = 0.0;
+492:     f[i * PAD + 2] = 0.0;
+[...]
+500:     const int* const neighs = &neighbor.neighbors[neighbor.neighstart[i]];
+501:     const int numneighs = neighbor.numneigh[i];
+502:     const MMD_float xtmp = x[i * PAD + 0];
+503:     const MMD_float ytmp = x[i * PAD + 1];
+504:     const MMD_float ztmp = x[i * PAD + 2];
+505:     const int type_i = type[i];
+506:     MMD_float fix = 0.0;
+507:     MMD_float fiy = 0.0;
+508:     MMD_float fiz = 0.0;
+509: 
+510:     for(int k = 0; k < numneighs; k++) {
+511:       const int j = neighs[k];
+512:       const MMD_float delx = xtmp - x[j * PAD + 0];
+513:       const MMD_float dely = ytmp - x[j * PAD + 1];
+514:       const MMD_float delz = ztmp - x[j * PAD + 2];
+515:       const int type_j = type[j];
+516:       const MMD_float rsq = delx * delx + dely * dely + delz * delz;
+517:       const int type_ij = type_i*ntypes+type_j;
+518: 
+519:       if(rsq < cutforcesq[type_ij]) {
+520:         const MMD_float sr2 = 1.0 / rsq;
+521:         const MMD_float sr6 = sr2 * sr2 * sr2 * sigma6[type_ij];
+522:         const MMD_float force = 48.0 * sr6 * (sr6 - 0.5) * sr2 * epsilon[type_ij];
+523: 
+524:         fix += delx * force;
+525:         fiy += dely * force;
+526:         fiz += delz * force;
+527: 
+528:         if(GHOST_NEWTON || j < nlocal) {
+529:           #pragma omp atomic
+530:           f[j * PAD + 0] -= delx * force;
+531:           #pragma omp atomic
+532:           f[j * PAD + 1] -= dely * force;
+533:           #pragma omp atomic
+534:           f[j * PAD + 2] -= delz * force;
+535:         }
+536: 
+537:         if(EVFLAG) {
+538:           const MMD_float scale = (GHOST_NEWTON || j < nlocal) ? 1.0 : 0.5;
+539:           t_eng_vdwl += scale * (4.0 * sr6 * (sr6 - 1.0)) * epsilon[type_ij];
+540:           t_virial += scale * (delx * delx + dely * dely + delz * delz) * force;
+541:         }
+542:       }
+543:     }
+544: 
+545:     #pragma omp atomic
+546:     f[i * PAD + 0] += fix;
+547:     #pragma omp atomic
+548:     f[i * PAD + 1] += fiy;
+549:     #pragma omp atomic
+550:     f[i * PAD + 2] += fiz;
+551:   }
+552: 
+553:   #pragma omp atomic
+554:   eng_vdwl += t_eng_vdwl;
+555:   #pragma omp atomic
+556:   virial += t_virial;
+557: 
+558:   #pragma omp barrier

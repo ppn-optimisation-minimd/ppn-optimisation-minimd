@@ -1,0 +1,109 @@
+/usr/include/c++/15/cmath: 1084 - 1084
+--------------------------------------------------------------------------------
+
+1084:       return pow(__type(__x), __type(__y));
+/usr/include/c++/15/bits/stl_vector.h: 106 - 1264
+--------------------------------------------------------------------------------
+
+106: 	: _M_start(), _M_finish(), _M_end_of_storage()
+[...]
+1117:       size() const _GLIBCXX_NOEXCEPT
+1118:       {
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.hpp: 37 - 37
+--------------------------------------------------------------------------------
+
+37:     explicit NeighborList(double cutoffWithSkin) : cutoff(cutoffWithSkin) {}
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp: 15 - 15
+--------------------------------------------------------------------------------
+
+15:     Vec3& operator+=(const Vec3& b) { x += b.x; y += b.y; z += b.z; unused += b.unused; return *this; }
+/usr/include/x86_64-linux-gnu/bits/stdio2.h: 118 - 118
+--------------------------------------------------------------------------------
+
+118:   return __printf_chk (__USE_FORTIFY_LEVEL - 1, __fmt, __va_arg_pack ());
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.hpp: 13 - 13
+--------------------------------------------------------------------------------
+
+13:         : epsilon(eps), sigma2(sigma * sigma), sigma6(std::pow(sigma, 6)), cutoffSquared(cutoff * cutoff) {}
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp: 16 - 127
+--------------------------------------------------------------------------------
+
+16:     return duration<double>(steady_clock::now().time_since_epoch()).count();
+[...]
+37:     for (int i = 0; i < system.size(); ++i) system.v[i] += (0.5 * dt) * system.f[i];
+[...]
+50:     const double other = t.total - t.force - t.neighbor;
+51:     const double performance = t.total > 0 ? static_cast<double>(atoms) * steps / t.total : 0.0;
+[...]
+60:     return step == p.steps || (p.printInterval > 0 && step % p.printInterval == 0);
+61: }
+62: 
+63: Timings simulate(System& system, NeighborList& list, const LennardJones& potential, const Parameters& p) {
+64:     Timings timings;
+65:     const double start = now();
+66:     for (int step = 1; step <= p.steps; ++step) {
+67:         // Aux pas suivants, la première moitié est faite à la fin du pas précédent.
+68:         if (step == 1) advancePositions(system, p.dt);
+69: 
+70:         if (step % p.rebuildInterval == 0) {
+71:             const double before = now();
+72:             list.build(system);
+73:             timings.neighbor += now() - before;
+[...]
+80:         PairSums sums;
+81:         const double before = now();
+82:         if (print)
+83:             sums = computeForcesAndSums(system, list, potential);
+84:         else
+85:             computeForcesAndAdvance(system, list, potential, p.dt);
+86:         timings.force += now() - before;
+87: 
+88:         if (print) {
+89:             advanceVelocities(system, p.dt);
+90:             printState(step, system, sums, now() - start);
+91:             if (step < p.steps) advancePositions(system, p.dt);
+92:         }
+93:     }
+94:     timings.total = now() - start;
+95:     return timings;
+96: }
+97: 
+98: void run(const Parameters& p) {
+99:     System system = createSystem(p);
+100:     NeighborList list(p.cutoff + p.skin);
+101:     const LennardJones potential(p.epsilon, p.sigma, p.cutoff);
+102: 
+103:     std::printf("# sosieMD : %i atomes, boite %g x %g x %g, %i pas\n", system.size(), system.box.x, system.box.y,
+104:                 system.box.z, p.steps);
+105:     list.build(system);
+106:     const PairSums sums = computeForcesAndSums(system, list, potential);
+107: 
+108:     std::printf("# Timestep T U P Time\n");
+109:     printState(0, system, sums, 0.0);
+110:     const Timings timings = simulate(system, list, potential, p);
+111:     printSummary(p.steps, system.size(), timings);
+112: }
+113: 
+114: }  // namespace
+115: 
+116: int main(int argc, char** argv) {
+117:     try {
+118:         Parameters params;
+119:         if (readParameters(argc, argv, params)) run(params);
+120:         return 0;
+121:     } catch (const std::bad_alloc&) {
+[...]
+127: }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/system.hpp: 15 - 15
+--------------------------------------------------------------------------------
+
+15:     int size() const { return static_cast<int>(x.size()); }
+/usr/include/c++/15/bits/chrono.h: 218 - 593
+--------------------------------------------------------------------------------
+
+218: 	      static_cast<_CR>(__d.count()) / static_cast<_CR>(_CF::den)));
+[...]
+593: 	count() const

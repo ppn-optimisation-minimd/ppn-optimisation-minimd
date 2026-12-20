@@ -1,0 +1,18 @@
+address;source_location;insn;indent
+0x89d0;/usr/include/c++/15/bits/random.h:295;MOV	%RBX,%RDI;
+0x89d3;/usr/include/c++/15/bits/random.h:295;CALL	b990 <_ZSt18generate_canonicalIdLm53ESt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEET_RT1_>;
+0x89d8;/usr/include/c++/15/bits/random.tcc:1830;VMOVSD	0x3fe8(%RIP),%XMM2;
+0x89e0;/usr/include/c++/15/bits/random.h:295;MOV	%RBX,%RDI;
+0x89e3;/usr/include/c++/15/bits/random.tcc:1830;VFMADD213SD	0x4014(%RIP),%XMM0,%XMM2;
+0x89ec;/usr/include/c++/15/bits/random.tcc:1830;VMOVSD	%XMM2,-0x28(%RBP);
+0x89f1;/usr/include/c++/15/bits/random.h:295;CALL	b990 <_ZSt18generate_canonicalIdLm53ESt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEET_RT1_>;
+0x89f6;/usr/include/c++/15/bits/random.tcc:1831;VMOVSD	0x3fca(%RIP),%XMM1;
+0x89fe;/usr/include/c++/15/bits/random.tcc:1831;VFMADD213SD	0x3ff9(%RIP),%XMM0,%XMM1;
+0x8a07;/usr/include/c++/15/bits/random.tcc:1832;VMOVSD	-0x28(%RBP),%XMM0;
+0x8a0c;/usr/include/c++/15/bits/random.tcc:1832;VMULSD	%XMM1,%XMM1,%XMM3;
+0x8a10;/usr/include/c++/15/bits/random.tcc:1832;VFMADD231SD	%XMM0,%XMM0,%XMM3;
+0x8a15;/usr/include/c++/15/bits/random.tcc:1834;VCOMISD	0x3f4b(%RIP),%XMM3;
+0x8a1d;/usr/include/c++/15/bits/random.tcc:1834;JA	89d0 <_ZNSt19normal_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_RKNS0_10param_typeE.isra.0+0x50>;
+0x8a1f;/usr/include/c++/15/bits/random.tcc:1834;VXORPD	%XMM4,%XMM4,%XMM4;
+0x8a23;/usr/include/c++/15/bits/random.tcc:1834;VCOMISD	%XMM4,%XMM3;
+0x8a27;/usr/include/c++/15/bits/random.tcc:1834;JE	89d0 <_ZNSt19normal_distributionIdEclISt23mersenne_twister_engineImLm64ELm312ELm156ELm31ELm13043109905998158313ELm29ELm6148914691236517205ELm17ELm8202884508482404352ELm37ELm18444473444759240704ELm43ELm6364136223846793005EEEEdRT_RKNS0_10param_typeE.isra.0+0x50>;

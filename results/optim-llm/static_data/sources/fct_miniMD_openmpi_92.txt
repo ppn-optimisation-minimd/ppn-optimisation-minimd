@@ -1,0 +1,55 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/types.h: 115 - 118
+--------------------------------------------------------------------------------
+
+115:   const size_t first = ((size_t) array + page - 1) & ~(page - 1);   // première page entière
+116:   const size_t last = ((size_t) array + bytes) & ~(page - 1);       // fin de la dernière page entière
+117: 
+118:   if(last > first) madvise((void*) first, last - first, MADV_HUGEPAGE);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/neighbor.cpp: 211 - 255
+--------------------------------------------------------------------------------
+
+211: {
+212:   const int nall = atom.nlocal + atom.nghost;
+213:   const MMD_float* const x = atom.x;
+214: 
+215:   if(nall > bin_nmax) {
+216:     bin_nmax = nall;
+217:     free(bin_atom);
+218:     free(bin_x);
+219:     free(bin_y);
+220:     free(bin_z);
+221:     // 4 emplacements de marge : append_range lit par paquets de 4
+222:     bin_atom = (int*) malloc((bin_nmax + 4) * sizeof(int));
+223:     bin_x = (MMD_float*) malloc((bin_nmax + 4) * sizeof(MMD_float));
+224:     bin_y = (MMD_float*) malloc((bin_nmax + 4) * sizeof(MMD_float));
+225:     bin_z = (MMD_float*) malloc((bin_nmax + 4) * sizeof(MMD_float));
+226:     advise_huge_pages(bin_atom, (bin_nmax + 4) * sizeof(int));
+227:     advise_huge_pages(bin_x, (bin_nmax + 4) * sizeof(MMD_float));
+228:     advise_huge_pages(bin_y, (bin_nmax + 4) * sizeof(MMD_float));
+229:     advise_huge_pages(bin_z, (bin_nmax + 4) * sizeof(MMD_float));
+230:   }
+231: 
+232:   int s = 0;
+233: 
+234:   for(int b = 0; b < mbins; b++) {
+235:     const int* const loc_bin = &bins[b * atoms_per_bin];
+236:     bin_start[b] = s;
+237: 
+238:     for(int m = 0; m < bincount[b]; m++) {
+239:       const int j = loc_bin[m];
+240:       bin_atom[s] = j;
+241:       bin_x[s] = x[j * PAD + 0];
+242:       bin_y[s] = x[j * PAD + 1];
+243:       bin_z[s] = x[j * PAD + 2];
+244:       s++;
+245:     }
+246:   }
+247: 
+248:   bin_start[mbins] = s;
+249: 
+250:   // marge : valeurs définies, jamais retenues (bits "valid" à 0)
+251:   for(int m = s; m < s + 4; m++) {
+252:     bin_atom[m] = 0;
+253:     bin_x[m] = bin_y[m] = bin_z[m] = 0.0;
+254:   }
+255: }

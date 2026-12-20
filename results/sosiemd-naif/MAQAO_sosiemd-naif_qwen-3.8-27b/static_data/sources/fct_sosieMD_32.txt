@@ -1,0 +1,65 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 21 - 183
+--------------------------------------------------------------------------------
+
+21:     s = (16807LL * s) % 2147483647LL;
+22:     return static_cast<double>(s) / 2147483647.0;
+[...]
+131: void Simulation::init_velocities() {
+132:     const int nx2 = 2 * p.nx, ny2 = 2 * p.ny, nz2 = 2 * p.nz;
+133:     int idx = 0;
+134:     for (int k = 0; k < nz2; ++k)
+135:         for (int j = 0; j < ny2; ++j)
+136:             for (int i = 0; i < nx2; ++i) {
+137:                 if ((i + j + k) & 1)
+138:                     continue;
+139:                 // État initial du générateur de cet atome.
+140:                 long long s =
+141:                     static_cast<long long>(k) * ny2 * nx2 + static_cast<long long>(j) * nx2 + i + 1;
+142:                 Atom& at = atoms[idx];
+[...]
+148:                         at.vx = v;
+149:                     else if (c == 1)
+150:                         at.vy = v;
+151:                     else
+152:                         at.vz = v;
+153:                 }
+154:                 ++idx;
+155:             }
+156: 
+157:     // Retire la vitesse moyenne (composante par composante).
+158:     double mx = 0.0, my = 0.0, mz = 0.0;
+159:     for (const Atom& at : atoms) {
+160:         mx += at.vx;
+161:         my += at.vy;
+162:         mz += at.vz;
+163:     }
+164:     const double inv_n = 1.0 / N;
+165:     mx *= inv_n;
+166:     my *= inv_n;
+167:     mz *= inv_n;
+168:     double v2 = 0.0;
+169:     for (Atom& at : atoms) {
+170:         at.vx -= mx;
+171:         at.vy -= my;
+172:         at.vz -= mz;
+173:         v2 += at.vx * at.vx + at.vy * at.vy + at.vz * at.vz;
+174:     }
+175: 
+176:     // Facteur unique pour atteindre T = T0, avec T = somme(v^2) / (3N - 3).
+177:     const double scale = (v2 > 0.0) ? std::sqrt(p.T0 * (3.0 * N - 3.0) / v2) : 0.0;
+178:     for (Atom& at : atoms) {
+179:         at.vx *= scale;
+180:         at.vy *= scale;
+181:         at.vz *= scale;
+182:     }
+183: }
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1103
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+[...]
+1103: 	++_M_current;

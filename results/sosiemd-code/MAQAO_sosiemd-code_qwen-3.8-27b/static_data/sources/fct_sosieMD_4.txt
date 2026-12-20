@@ -1,0 +1,344 @@
+/usr/include/stdlib.h: 487 - 487
+--------------------------------------------------------------------------------
+
+487:   return (int) strtol (__nptr, (char **) NULL, 10);
+/usr/include/c++/15/bits/stl_vector.h: 106 - 2245
+--------------------------------------------------------------------------------
+
+106: 	: _M_start(), _M_finish(), _M_end_of_storage()
+[...]
+876:       { _M_fill_assign(__n, __val); }
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1434:       { emplace_back(std::move(__x)); }
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 172 - 172
+--------------------------------------------------------------------------------
+
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+/usr/include/c++/15/bits/char_traits.h: 383 - 393
+--------------------------------------------------------------------------------
+
+383: 	return __builtin_memcmp(__s1, __s2, __n);
+[...]
+393: 	return __builtin_strlen(__s);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h: 111 - 313
+--------------------------------------------------------------------------------
+
+111:   return __fprintf_chk (__stream, __USE_FORTIFY_LEVEL - 1, __fmt,
+112: 			__va_arg_pack ());
+[...]
+118:   return __printf_chk (__USE_FORTIFY_LEVEL - 1, __fmt, __va_arg_pack ());
+[...]
+313:     return __fgets_alias (__s, __n, __stream);
+/usr/include/c++/15/bits/chrono.h: 218 - 720
+--------------------------------------------------------------------------------
+
+218: 	      static_cast<_CR>(__d.count()) / static_cast<_CR>(_CF::den)));
+[...]
+720: 	return __cd(__cd(__lhs).count() - __cd(__rhs).count());
+/usr/include/c++/15/bits/basic_string.h: 205 - 4150
+--------------------------------------------------------------------------------
+
+205: 	: allocator_type(__a), _M_p(__dat) { }
+[...]
+239:       { return _M_dataplus._M_p; }
+[...]
+280: 	if (_M_data() == _M_local_data())
+[...]
+305:       { _Alloc_traits::deallocate(_M_get_allocator(), _M_data(), __size + 1); }
+[...]
+710: 	if (__s == 0)
+711: 	  std::__throw_logic_error(__N("basic_string: "
+712: 				       "construction from null is not valid"));
+713: 	const _CharT* __end = __s + traits_type::length(__s);
+714: 	_M_construct(__s, __end, forward_iterator_tag());
+[...]
+896:       { _M_dispose(); }
+[...]
+1165: 	size_type __sz = _M_string_length;
+[...]
+4064: 	       && !_Traits::compare(__lhs.data(), __rhs, __lhs.size());
+[...]
+4150:     { return !(__lhs == __rhs); }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/qwen-3.8-27b/sosieMD.cpp: 57 - 647
+--------------------------------------------------------------------------------
+
+57:   FILE* fp = fopen(filename, "r");
+58:   if (!fp) {
+59:     fprintf(stderr, "Erreur : impossible d'ouvrir le fichier d'entrée '%s'\n", filename);
+60:     return 1;
+61:   }
+62: 
+63:   // les deux premières lignes sont ignorées
+64:   char line[512];
+65:   for (int i = 0; i < 2; i++)
+66:     if (!fgets(line, sizeof line, fp)) { fclose(fp); return 1; }
+[...]
+86:   };
+87: 
+88:   if (!get(1) || tok[0] != "lj") {
+89:     fprintf(stderr, "Erreur : unités inconnues (seul 'lj' est géré)\n");
+90:     fclose(fp); return 1;
+91:   }
+92:   if (!get(1) || tok[0] != "none") {
+93:     fprintf(stderr, "Erreur : fichier de données (seul 'none' est géré)\n");
+94:     fclose(fp); return 1;
+95:   }
+96:   if (!get(1) || tok[0] != "lj") {
+97:     fprintf(stderr, "Erreur : type de force (seul 'lj' est géré)\n");
+98:     fclose(fp); return 1;
+99:   }
+100:   // epsilon sigma
+101:   if (!get(2) || std::sscanf(tok[0].c_str(), "%le", &p.epsilon) != 1 ||
+102:       std::sscanf(tok[1].c_str(), "%le", &p.sigma) != 1) {
+103:     fprintf(stderr, "Erreur : paramètres epsilon sigma illisibles\n");
+104:     fclose(fp); return 1;
+105:   }
+106:   // nx ny nz
+107:   if (!get(3) || std::sscanf(tok[0].c_str(), "%d", &p.nx) != 1 ||
+108:       std::sscanf(tok[1].c_str(), "%d", &p.ny) != 1 ||
+109:       std::sscanf(tok[2].c_str(), "%d", &p.nz) != 1) {
+110:     fprintf(stderr, "Erreur : nx ny nz illisibles\n");
+111:     fclose(fp); return 1;
+112:   }
+113:   // nsteps
+114:   if (!get(1) || std::sscanf(tok[0].c_str(), "%d", &p.nsteps) != 1) {
+115:     fprintf(stderr, "Erreur : nombre de pas illisible\n");
+116:     fclose(fp); return 1;
+117:   }
+118:   // dt
+119:   if (!get(1) || std::sscanf(tok[0].c_str(), "%le", &p.dt) != 1) {
+120:     fprintf(stderr, "Erreur : pas de temps illisible\n");
+121:     fclose(fp); return 1;
+122:   }
+123:   // t_request
+124:   if (!get(1) || std::sscanf(tok[0].c_str(), "%le", &p.t_request) != 1) {
+125:     fprintf(stderr, "Erreur : température initiale illisible\n");
+126:     fclose(fp); return 1;
+127:   }
+128:   // rho
+129:   if (!get(1) || std::sscanf(tok[0].c_str(), "%le", &p.rho) != 1) {
+130:     fprintf(stderr, "Erreur : densité illisible\n");
+131:     fclose(fp); return 1;
+132:   }
+133:   // reneigh
+134:   if (!get(1) || std::sscanf(tok[0].c_str(), "%d", &p.reneigh) != 1) {
+135:     fprintf(stderr, "Erreur : fréquence de reconvoisinage illisible\n");
+136:     fclose(fp); return 1;
+137:   }
+138:   // rcut skin
+139:   if (!get(2) || std::sscanf(tok[0].c_str(), "%le", &p.rcut) != 1 ||
+140:       std::sscanf(tok[1].c_str(), "%le", &p.skin) != 1) {
+141:     fprintf(stderr, "Erreur : rayon de coupure / peau illisibles\n");
+142:     fclose(fp); return 1;
+143:   }
+144:   // nstat
+145:   if (!get(1) || std::sscanf(tok[0].c_str(), "%d", &p.nstat) != 1) {
+146:     fprintf(stderr, "Erreur : fréquence d'affichage illisible\n");
+147:     fclose(fp); return 1;
+148:   }
+149: 
+150:   fclose(fp);
+151:   return 0;
+152: }
+[...]
+167: struct Sim
+[...]
+212:     nx = p.nx; ny = p.ny; nz = p.nz;
+213:     eps = p.epsilon; sigma = p.sigma;
+214:     sigma6 = sigma * sigma * sigma * sigma * sigma * sigma;
+215:     dt = p.dt; dtforce = 0.5 * dt;
+216:     reneigh = p.reneigh; nstat = p.nstat; nsteps = p.nsteps;
+217:     double rcut = p.rcut, cutneigh = p.rcut + p.skin;
+218:     cutforcesq = rcut * rcut;
+219:     cutneighsq = cutneigh * cutneigh;
+220: 
+221:     // boîte : natoms = 4*nx*ny*nz, densité rho = natoms / volume
+222:     alat = std::pow(4.0 / p.rho, 1.0 / 3.0);
+223:     xprd = nx * alat; yprd = ny * alat; zprd = nz * alat;
+224:     halfxprd = 0.5 * xprd; halfyprd = 0.5 * yprd; halfzprd = 0.5 * zprd;
+225: 
+226:     natoms = 4 * nx * ny * nz;
+227:     dof = natoms * 3 - 3;
+228:     t_scale = 1.0 / dof;
+229:     p_scale = 1.0 / 3.0 / xprd / yprd / zprd;
+230: 
+231:     x.resize(natoms * 3);
+232:     v.resize(natoms * 3);
+233:     f.resize(natoms * 3);
+234: 
+235:     // grille de cellules, comme miniMD : (5/6)*n mailles par direction
+236:     nbinx = static_cast<int>(5.0 / 6.0 * nx); if (nbinx == 0) nbinx = 1;
+237:     nbiny = static_cast<int>(5.0 / 6.0 * ny); if (nbiny == 0) nbiny = 1;
+238:     nbinz = static_cast<int>(5.0 / 6.0 * nz); if (nbinz == 0) nbinz = 1;
+239:     bininvx = 1.0 / (xprd / nbinx);
+240:     bininvy = 1.0 / (yprd / nbiny);
+241:     bininvz = 1.0 / (zprd / nbinz);
+242: 
+243:     // portée de l'empreinte, comme miniMD (FACTOR 0.999)
+244:     double binsizex = xprd / nbinx, binsizey = yprd / nbiny, binsizez = zprd / nbinz;
+245:     nextx = static_cast<int>(cutneigh * bininvx);
+246:     if (nextx * binsizex < 0.999 * cutneigh) nextx++;
+247:     nexty = static_cast<int>(cutneigh * bininvy);
+248:     if (nexty * binsizey < 0.999 * cutneigh) nexty++;
+249:     nextz = static_cast<int>(cutneigh * bininvz);
+250:     if (nextz * binsizez < 0.999 * cutneigh) nextz++;
+251: 
+252:     // empreinte : toutes les cellules dont le coin le plus proche est
+253:     // à distance < cutneigh de la cellule centrale
+254:     auto bindist = [&](int i, int j, int k) {
+255:       double dx = (i > 0) ? (i - 1) * binsizex : (i < 0 ? (i + 1) * binsizex : 0.0);
+256:       double dy = (j > 0) ? (j - 1) * binsizey : (j < 0 ? (j + 1) * binsizey : 0.0);
+257:       double dz = (k > 0) ? (k - 1) * binsizez : (k < 0 ? (k + 1) * binsizez : 0.0);
+258:       return dx * dx + dy * dy + dz * dz;
+[...]
+264:     stencil.push_back({0, 0, 0});
+265:     for (int k = 0; k <= nextz; k++)
+266:       for (int j = -nexty; j <= nexty; j++)
+267:         for (int i = -nextx; i <= nextx; i++)
+268:           if ((k > 0 || j > 0 || (j == 0 && i > 0)) && bindist(i, j, k) < cutneighsq)
+269:             stencil.push_back({i, j, k});
+270: 
+271:     // empreinte complète (les deux sens), pour le chemin robuste
+272:     for (int k = -nextz; k <= nextz; k++)
+273:       for (int j = -nexty; j <= nexty; j++)
+274:         for (int i = -nextx; i <= nextx; i++)
+275:           if (bindist(i, j, k) < cutneighsq)
+276:             stencil_full.push_back({i, j, k});
+277: 
+278:     // le chemin rapide n'est valide que si l'empreinte ne se replie pas sur
+279:     // elle-même par périodicité (sinon une cellule serait visitée deux fois)
+280:     neigh_robust = (2 * nextx + 1 > nbinx) || (2 * nexty + 1 > nbiny) || (2 * nextz + 1 > nbinz);
+281: 
+282:     nbins = nbinx * nbiny * nbinz;
+283:     bincount.assign(nbins, 0);
+284:     binpos.assign(nbins + 1, 0);
+285:     cellatoms.assign(natoms, 0);
+286:     cellmark.assign(nbins, 0);
+287:     abin.assign(natoms, 0);
+288:     aibx.assign(natoms, 0);
+289:     aiby.assign(natoms, 0);
+290:     aibz.assign(natoms, 0);
+[...]
+355:     for (int i = 0; i < natoms; i++) {
+356:       if (x[i * 3 + 0] < 0.0) x[i * 3 + 0] += xprd;
+357:       if (x[i * 3 + 0] >= xprd) x[i * 3 + 0] -= xprd;
+358:       if (x[i * 3 + 1] < 0.0) x[i * 3 + 1] += yprd;
+359:       if (x[i * 3 + 1] >= yprd) x[i * 3 + 1] -= yprd;
+360:       if (x[i * 3 + 2] < 0.0) x[i * 3 + 2] += zprd;
+361:       if (x[i * 3 + 2] >= zprd) x[i * 3 + 2] -= zprd;
+[...]
+510:     for (int i = 0; i < natoms; i++) {
+511:       v[i * 3 + 0] += dtforce * f[i * 3 + 0];
+512:       v[i * 3 + 1] += dtforce * f[i * 3 + 1];
+513:       v[i * 3 + 2] += dtforce * f[i * 3 + 2];
+514:       x[i * 3 + 0] += dt * v[i * 3 + 0];
+515:       x[i * 3 + 1] += dt * v[i * 3 + 1];
+516:       x[i * 3 + 2] += dt * v[i * 3 + 2];
+[...]
+522:     for (int i = 0; i < natoms; i++) {
+523:       v[i * 3 + 0] += dtforce * f[i * 3 + 0];
+524:       v[i * 3 + 1] += dtforce * f[i * 3 + 1];
+525:       v[i * 3 + 2] += dtforce * f[i * 3 + 2];
+[...]
+542:     return (t * dof + virial) * p_scale;
+[...]
+548: {
+549:   const char* input_file = "in.param_analyse";
+550:   int nsteps = -1, size = -1, nx = -1, ny = -1, nz = -1;
+551: 
+552:   for (int i = 1; i < argc; i++) {
+553:     std::string a = argv[i];
+554:     if (a == "-h" || a == "--help") { usage(); return 0; }
+555:     else if (a == "-i") { if (i + 1 >= argc) { fprintf(stderr, "Erreur : -i sans argument\n"); return 1; } input_file = argv[++i]; }
+556:     else if (a == "-n") { if (i + 1 >= argc) { fprintf(stderr, "Erreur : -n sans argument\n"); return 1; } nsteps = std::atoi(argv[++i]); }
+557:     else if (a == "-s") { if (i + 1 >= argc) { fprintf(stderr, "Erreur : -s sans argument\n"); return 1; } size = std::atoi(argv[++i]); }
+558:     else if (a == "-nx") { if (i + 1 >= argc) { fprintf(stderr, "Erreur : -nx sans argument\n"); return 1; } nx = std::atoi(argv[++i]); }
+559:     else if (a == "-ny") { if (i + 1 >= argc) { fprintf(stderr, "Erreur : -ny sans argument\n"); return 1; } ny = std::atoi(argv[++i]); }
+560:     else if (a == "-nz") { if (i + 1 >= argc) { fprintf(stderr, "Erreur : -nz sans argument\n"); return 1; } nz = std::atoi(argv[++i]); }
+[...]
+569:   if (parse_input(input_file, p)) return 1;
+570: 
+571:   // les options de la ligne de commande remplacent celles du fichier
+572:   if (nsteps > 0) p.nsteps = nsteps;
+573:   if (size > 0) { p.nx = p.ny = p.nz = size; }
+574:   if (nx > 0) {
+575:     p.nx = nx;
+576:     if (ny > 0) p.ny = ny;
+577:     else if (size < 0) p.ny = nx;
+578:     if (nz > 0) p.nz = nz;
+579:     else if (size < 0) p.nz = nx;
+580:   }
+581: 
+582:   Sim sim;
+583:   sim.setup(p);
+584:   sim.create_atoms(p.t_request);
+585: 
+586:   // état initial : forces, puis affichage du pas 0
+587:   sim.build_neigh();
+588:   double eng = 0, virial = 0;
+589:   sim.compute_force(true, eng, virial);
+590: 
+591:   printf("# Timestep T U P Time\n");
+592:   const double t0 = sim.temperature();
+593:   printf("%i %e %e %e %6.3lf\n", 0, t0, eng / sim.natoms, sim.pressure(t0, virial), 0.0);
+594: 
+595:   // boucle de simulation
+596:   using clock = std::chrono::steady_clock;
+597:   const auto t_start = clock::now();
+598: 
+599:   for (int n = 0; n < sim.nsteps; n++) {
+600:     sim.initial_integrate();
+601:     sim.pbc();
+602:     const bool reneigh_step = (sim.reneigh > 0) && ((n + 1) % sim.reneigh == 0);
+603:     if (reneigh_step) {
+604:       const auto tb = clock::now();
+605:       sim.build_neigh();
+606:       sim.t_neigh += std::chrono::duration<double>(clock::now() - tb).count();
+607:     }
+608:     const bool evflag = (sim.nstat > 0) && ((n + 1) % sim.nstat == 0);
+609:     {
+610:       const auto tb = clock::now();
+611:       sim.compute_force(evflag, eng, virial);
+612:       sim.t_force += std::chrono::duration<double>(clock::now() - tb).count();
+613:     }
+614:     sim.final_integrate();
+615: 
+616:     if (evflag) {
+617:       const double t = sim.temperature();
+618:       const double time = std::chrono::duration<double>(clock::now() - t_start).count();
+619:       printf("%i %e %e %e %6.3lf\n", n + 1, t, eng / sim.natoms, sim.pressure(t, virial), time);
+620:     }
+621:   }
+622: 
+623:   const auto t_end = clock::now();
+624:   const double t_total = std::chrono::duration<double>(t_end - t_start).count();
+625: 
+626:   // dernier pas (si non encore affiché) : recalcul des forces avec énergie
+627:   sim.compute_force(true, eng, virial);
+628:   const bool last_print = (sim.nstat == 0) || (sim.nsteps % sim.nstat != 0);
+629:   if (last_print) {
+630:     const double t = sim.temperature();
+631:     const double time = std::chrono::duration<double>(t_end - t_start).count();
+632:     printf("%i %e %e %e %6.3lf\n", sim.nsteps, t, eng / sim.natoms, sim.pressure(t, virial), time);
+633:   }
+634: 
+635:   sim.t_other = t_total - sim.t_force - sim.t_neigh;
+636:   const double perf = 1.0 * sim.natoms * sim.nsteps / t_total;
+[...]
+646:   return 0;
+647: }

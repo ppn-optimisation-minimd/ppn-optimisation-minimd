@@ -1,0 +1,25 @@
+/usr/include/c++/15/bits/random.tcc: 458 - 3381
+--------------------------------------------------------------------------------
+
+458:       if (_M_p >= state_size)
+459: 	_M_gen_rand();
+460: 
+461:       // Calculate o(x(i)).
+462:       result_type __z = _M_x[_M_p++];
+463:       __z ^= (__z >> __u) & __d;
+464:       __z ^= (__z << __s) & __b;
+465:       __z ^= (__z << __t) & __c;
+466:       __z ^= (__z >> __l);
+[...]
+3349:     generate_canonical(_UniformRandomNumberGenerator& __urng)
+[...]
+3367: 	  __sum += _RealType(__urng() - __urng.min()) * __tmp;
+3368: 	  __tmp *= __r;
+3369: 	}
+3370:       __ret = __sum / __tmp;
+3371:       if (__builtin_expect(__ret >= _RealType(1), 0))
+3372: 	{
+3373: #if _GLIBCXX_USE_C99_MATH_FUNCS
+3374: 	  __ret = std::nextafter(_RealType(1), _RealType(0));
+[...]
+3381:     }

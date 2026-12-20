@@ -1,0 +1,16 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp: 21 - 21
+--------------------------------------------------------------------------------
+
+21: inline double dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1059
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/system.cpp: 78 - 82
+--------------------------------------------------------------------------------
+
+78: double sumVelocitySquared(const System& system) {
+79:     double sum = 0;
+80:     for (const Vec3& v : system.v) sum += dot(v, v);
+81:     return sum;
+82: }

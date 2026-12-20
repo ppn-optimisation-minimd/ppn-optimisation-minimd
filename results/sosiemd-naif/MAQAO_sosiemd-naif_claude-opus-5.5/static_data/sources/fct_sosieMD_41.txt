@@ -1,0 +1,101 @@
+/usr/include/c++/15/bits/stl_vector.h: 106 - 2245
+--------------------------------------------------------------------------------
+
+106: 	: _M_start(), _M_finish(), _M_end_of_storage()
+[...]
+376: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 191 - 191
+--------------------------------------------------------------------------------
+
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 123
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+120: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+121: 	  }
+122: 	else
+123: 	  _M_realloc_append(std::forward<_Args>(__args)...);
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1059
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/vec3.hpp: 7 - 13
+--------------------------------------------------------------------------------
+
+7:     Vec3& operator+=(const Vec3& b) { x += b.x; y += b.y; z += b.z; return *this; }
+8:     Vec3& operator-=(const Vec3& b) { x -= b.x; y -= b.y; z -= b.z; return *this; }
+9: };
+10: 
+11: inline Vec3 operator-(const Vec3& a, const Vec3& b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
+12: inline Vec3 operator*(double s, const Vec3& a) { return {s * a.x, s * a.y, s * a.z}; }
+13: inline double dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/system.hpp: 17 - 17
+--------------------------------------------------------------------------------
+
+17:     double degreesOfFreedom() const { return 3.0 * size() - 3.0; }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/system.cpp: 14 - 80
+--------------------------------------------------------------------------------
+
+14:         state_ = (multiplier * state_) % modulus;
+15:         return static_cast<double>(state_) / modulus;
+[...]
+40:     const std::size_t count = std::size_t(4) * p.nx * p.ny * p.nz;
+41:     system.x.reserve(count);
+42:     system.v.reserve(count);
+43:     const std::int64_t sitesX = 2 * p.nx, sitesY = 2 * p.ny, sitesZ = 2 * p.nz;
+44:     for (std::int64_t k = 0; k < sitesZ; ++k)
+45:         for (std::int64_t j = 0; j < sitesY; ++j)
+46:             for (std::int64_t i = (j + k) % 2; i < sitesX; i += 2) {  // i + j + k pair
+47:                 system.x.push_back({i * halfCell, j * halfCell, k * halfCell});
+48:                 system.v.push_back(randomVelocity((k * sitesY + j) * sitesX + i + 1));
+49:             }
+50:     system.f.resize(count);
+51: }
+52: 
+53: void removeMeanVelocity(System& system) {
+54:     Vec3 sum;
+55:     for (const Vec3& v : system.v) sum += v;
+56:     const Vec3 mean = (1.0 / system.size()) * sum;
+57:     for (Vec3& v : system.v) v -= mean;
+58: }
+59: 
+60: void scaleToTemperature(System& system, double target) {
+61:     const double current = sumVelocitySquared(system) / system.degreesOfFreedom();
+62:     const double factor = std::sqrt(target / current);
+63:     for (Vec3& v : system.v) v = factor * v;
+64: }
+65: 
+66: }  // namespace
+67: 
+68: System createSystem(const Parameters& p) {
+69:     const double cell = std::cbrt(4.0 / p.density);
+70:     System system;
+71:     system.box = {p.nx * cell, p.ny * cell, p.nz * cell};
+72:     createAtoms(system, p, 0.5 * cell);
+73:     removeMeanVelocity(system);
+74:     scaleToTemperature(system, p.temperature);
+75:     return system;
+76: }
+77: 
+78: double sumVelocitySquared(const System& system) {
+79:     double sum = 0;
+80:     for (const Vec3& v : system.v) sum += dot(v, v);

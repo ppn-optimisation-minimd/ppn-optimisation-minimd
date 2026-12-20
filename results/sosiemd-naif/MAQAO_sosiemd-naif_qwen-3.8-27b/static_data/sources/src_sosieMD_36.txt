@@ -1,0 +1,86 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 2208
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+152:       }
+153: 
+154:       // __p is not permitted to be a null pointer.
+155:       void
+156:       deallocate(_Tp* __p, size_type __n __attribute__ ((__unused__)))
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 601 - 647
+--------------------------------------------------------------------------------
+
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+647:     }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 231 - 255
+--------------------------------------------------------------------------------
+
+231:         for (int b = b0; b < b1; ++b) {
+232:             const Atom& ai = atoms[cell_atoms[b]];
+233:             const int i = cell_atoms[b];
+234:             for (int t = 0; t < nn; ++t) {
+235:                 const int nc = neigh[t];
+236:                 const int c0 = cell_start[nc], c1 = cell_start[nc + 1];
+237:                 for (int b2 = c0; b2 < c1; ++b2) {
+238:                     const int j = cell_atoms[b2];
+239:                     if (j <= i)
+240:                         continue;  // une seule image par paire {i, j}
+241:                     const Atom& aj = atoms[j];
+242:                     // Image périodique la plus proche, figée pour cette paire.
+243:                     // ox ∈ {-1,0,1} : dx_force = x[i] - x[j] - ox*Lx.
+244:                     int ox = 0, oy = 0, oz = 0;
+245:                     double dx = ai.x - aj.x;
+246:                     if (dx > 0.5 * Lx) { dx -= Lx; ox = 1; }
+247:                     else if (dx < -0.5 * Lx) { dx += Lx; ox = -1; }
+248:                     double dy = ai.y - aj.y;
+249:                     if (dy > 0.5 * Ly) { dy -= Ly; oy = 1; }
+250:                     else if (dy < -0.5 * Ly) { dy += Ly; oy = -1; }
+251:                     double dz = ai.z - aj.z;
+252:                     if (dz > 0.5 * Lz) { dz -= Lz; oz = 1; }
+253:                     else if (dz < -0.5 * Lz) { dz += Lz; oz = -1; }
+254:                     const double r2 = dx * dx + dy * dy + dz * dz;
+255:                     if (r2 <= c2) {
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/usr/include/c++/15/bits/stl_uninitialized.h: 1331 - 1343
+--------------------------------------------------------------------------------
+
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

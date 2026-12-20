@@ -1,0 +1,353 @@
+address;source_location;insn;indent
+0xe9a0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;ENDBR64;
+0xe9a4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;PUSH	%RBP;
+0xe9a5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;MOV	%RSP,%RBP;
+0xe9a8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;PUSH	%R15;
+0xe9aa;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;PUSH	%R14;
+0xe9ac;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;PUSH	%R13;
+0xe9ae;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;PUSH	%R12;
+0xe9b0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;PUSH	%RBX;
+0xe9b1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;MOV	%RDI,%RBX;
+0xe9b4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:655;SUB	$0x18,%RSP;
+0xe9b8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:656;CALL	5e50 <_ZN10Simulation8make_boxEv>;
+0xe9bd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:657;MOV	%RBX,%RDI;
+0xe9c0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:657;CALL	9930 <_ZN10Simulation14setup_neighborEv>;
+0xe9c5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:658;MOV	%RBX,%RDI;
+0xe9c8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:658;CALL	8ff0 <_ZN10Simulation12create_atomsEv>;
+0xe9cd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:661;VMOVSD	0x50(%RBX),%XMM4;
+0xe9d2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:659;MOV	0x170(%RBX),%EAX;
+0xe9d8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:659;VXORPS	%XMM0,%XMM0,%XMM0;
+0xe9dc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:660;VMOVSD	0x2e24(%RIP),%XMM11;
+0xe9e4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:661;VMOVSD	0x2de4(%RIP),%XMM7;
+0xe9ec;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:662;MOV	%RBX,%RDI;
+0xe9ef;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:661;VMULSD	0x58(%RBX),%XMM4,%XMM5;
+0xe9f4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:659;LEA	-0x3(%RAX,%RAX,2),%EDX;
+0xe9f8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:659;VCVTSI2SD	%EDX,%XMM0,%XMM2;
+0xe9fc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:660;VDIVSD	%XMM2,%XMM11,%XMM1;
+0xea00;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:661;VMULSD	0x60(%RBX),%XMM5,%XMM6;
+0xea05;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:661;VDIVSD	%XMM6,%XMM7,%XMM8;
+0xea09;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:659;VUNPCKLPD	%XMM1,%XMM2,%XMM3;
+0xea0d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:659;VMOVUPD	%XMM3,0x80(%RBX);
+0xea15;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:661;VMOVSD	%XMM8,0x90(%RBX);
+0xea1d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:662;CALL	6330 <_ZN10Simulation15create_velocityEv>;
+0xea22;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:664;MOV	%RBX,%RDI;
+0xea25;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:664;CALL	7000 <_ZN10Simulation3pbcEv>;
+0xea2a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:665;MOV	%RBX,%RDI;
+0xea2d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:665;CALL	b710 <_ZN10Simulation7bordersEv>;
+0xea32;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:666;MOV	%RBX,%RDI;
+0xea35;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:666;CALL	df30 <_ZN10Simulation15build_neighborsEv>;
+0xea3a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:574;MOV	0x170(%RBX),%R12D;
+0xea41;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:574;MOV	0x174(%RBX),%ECX;
+0xea47;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:573;VMOVSD	0x18(%RBX),%XMM14;
+0xea4c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;VMOVSD	0x2db4(%RIP),%XMM11;
+0xea54;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:574;ADD	%R12D,%ECX;
+0xea57;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;TEST	%ECX,%ECX;
+0xea59;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;JLE	eafc <_ZN10Simulation5setupEv+0x15c>;
+0xea5f;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x158(%RBX),%R14;
+0xea66;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	%ECX,%R13D;
+0xea69;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x128(%RBX),%RDI;
+0xea70;/usr/include/c++/15/bits/stl_vector.h:1264;SAL	$0x3,%R13;
+0xea74;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x140(%RBX),%R15;
+0xea7b;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(%R14,%R13,1),%R9;
+0xea7f;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(%RDI,%R13,1),%RSI;
+0xea83;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	%R9,%RDI;
+0xea86;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(%R15,%R13,1),%R8;
+0xea8a;/usr/include/c++/15/bits/stl_vector.h:1264;SETAE	%R10B;
+0xea8e;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	%RSI,%R14;
+0xea91;/usr/include/c++/15/bits/stl_vector.h:1264;SETAE	%R11B;
+0xea95;/usr/include/c++/15/bits/stl_vector.h:1264;OR	%R11D,%R10D;
+0xea98;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	%R8,%RDI;
+0xea9b;/usr/include/c++/15/bits/stl_vector.h:1264;SETAE	%AL;
+0xea9e;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	%RSI,%R15;
+0xeaa1;/usr/include/c++/15/bits/stl_vector.h:1264;SETAE	%DL;
+0xeaa4;/usr/include/c++/15/bits/stl_vector.h:1264;OR	%EDX,%EAX;
+0xeaa6;/usr/include/c++/15/bits/stl_vector.h:1264;TEST	%AL,%R10B;
+0xeaa9;/usr/include/c++/15/bits/stl_vector.h:1264;JE	eec6 <_ZN10Simulation5setupEv+0x526>;
+0xeaaf;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	%R9,%R15;
+0xeab2;/usr/include/c++/15/bits/stl_vector.h:1264;SETAE	%SIL;
+0xeab6;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	%R8,%R14;
+0xeab9;/usr/include/c++/15/bits/stl_vector.h:1264;SETAE	%R8B;
+0xeabd;/usr/include/c++/15/bits/stl_vector.h:1264;OR	%R8B,%SIL;
+0xeac0;/usr/include/c++/15/bits/stl_vector.h:1264;JE	eec6 <_ZN10Simulation5setupEv+0x526>;
+0xeac6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOV	%R13,%RDX;
+0xeac9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;XOR	%ESI,%ESI;
+0xeacb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;VMOVSD	%XMM14,-0x38(%RBP);
+0xead0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;CALL	2390 <.plt.sec@start+0xd0>;
+0xead5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOV	%R13,%RDX;
+0xead8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;XOR	%ESI,%ESI;
+0xeada;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOV	%R15,%RDI;
+0xeadd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;CALL	2390 <.plt.sec@start+0xd0>;
+0xeae2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOV	%R13,%RDX;
+0xeae5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;XOR	%ESI,%ESI;
+0xeae7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOV	%R14,%RDI;
+0xeaea;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;CALL	2390 <.plt.sec@start+0xd0>;
+0xeaef;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;VMOVSD	-0x38(%RBP),%XMM14;
+0xeaf4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;VMOVSD	0x2d0c(%RIP),%XMM11;
+0xeafc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:585;VXORPD	%XMM12,%XMM12,%XMM12;
+0xeb01;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:585;TEST	%R12D,%R12D;
+0xeb04;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:585;JLE	ee94 <_ZN10Simulation5setupEv+0x4f4>;
+0xeb0a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:585;VMULSD	0x2c7e(%RIP),%XMM14,%XMM13;
+0xeb12;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x240(%RBX),%RDI;
+0xeb19;/usr/include/c++/15/bits/stl_vector.h:1264;MOVSXD	%R12D,%R12;
+0xeb1c;/usr/include/c++/15/bits/stl_vector.h:1264;XOR	%R13D,%R13D;
+0xeb1f;/usr/include/c++/15/bits/stl_vector.h:1264;VMULSD	0x2c61(%RIP),%XMM14,%XMM14;
+0xeb27;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	%R12,-0x40(%RBP);
+0xeb2b;/usr/include/c++/15/bits/stl_vector.h:1264;XOR	%ECX,%ECX;
+0xeb2d;/usr/include/c++/15/bits/stl_vector.h:1264;VXORPD	%XMM12,%XMM12,%XMM12;
+0xeb32;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:586;MOVSXD	0x23c(%RBX),%R14;
+0xeb39;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x98(%RBX),%R8;
+0xeb40;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	%RDI,-0x38(%RBP);
+0xeb44;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0xc8(%RBX),%RSI;
+0xeb4b;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0xb0(%RBX),%RDI;
+0xeb52;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x128(%RBX),%R11;
+0xeb59;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x140(%RBX),%R10;
+0xeb60;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x158(%RBX),%R9;
+0xeb67;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMOVSD	0x2c29(%RIP),%XMM15;
+0xeb6f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;NOP;
+0xeb70;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:587;MOV	-0x38(%RBP),%R15;(72) 
+0xeb74;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:587;MOVSXD	(%R15,%RCX,4),%RDX;(72) 
+0xeb78;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;TEST	%EDX,%EDX;(72) 
+0xeb7a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;JLE	eeb8 <_ZN10Simulation5setupEv+0x518>;(72) 
+0xeb80;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;MOV	0x258(%RBX),%R12;(72) 
+0xeb87;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;ADD	%R13,%RDX;(72) 
+0xeb8a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;VXORPD	%XMM5,%XMM5,%XMM5;(72) 
+0xeb8e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:588;VMOVSD	(%R8,%RCX,8),%XMM7;(72) 
+0xeb94;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:588;VMOVSD	(%RDI,%RCX,8),%XMM8;(72) 
+0xeb99;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:588;VMOVSD	(%RSI,%RCX,8),%XMM9;(72) 
+0xeb9e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;VMOVAPD	%XMM5,%XMM10;(72) 
+0xeba2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;VMOVAPD	%XMM5,%XMM6;(72) 
+0xeba6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;LEA	(%R12,%R13,4),%RAX;(72) 
+0xebaa;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;LEA	(%R12,%RDX,4),%R12;(72) 
+0xebae;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;MOV	%R12,%R15;(72) 
+0xebb1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;SUB	%RAX,%R15;(72) 
+0xebb4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;AND	$0x4,%R15D;(72) 
+0xebb8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;JE	eca8 <_ZN10Simulation5setupEv+0x308>;(72) 
+0xebbe;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:593;MOVSXD	(%RAX),%RDX;(72) 
+0xebc1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:594;VSUBSD	(%RDI,%RDX,8),%XMM8,%XMM4;(72) 
+0xebc6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:593;VSUBSD	(%R8,%RDX,8),%XMM7,%XMM16;(72) 
+0xebcd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:595;VSUBSD	(%RSI,%RDX,8),%XMM9,%XMM17;(72) 
+0xebd4;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(,%RDX,8),%R15;(72) 
+0xebdc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:596;VMULSD	%XMM4,%XMM4,%XMM2;(72) 
+0xebe0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:596;VFMADD231SD	%XMM16,%XMM16,%XMM2;(72) 
+0xebe6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:596;VFMADD231SD	%XMM17,%XMM17,%XMM2;(72) 
+0xebec;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:598;VCOMISD	0x70(%RBX),%XMM2;(72) 
+0xebf1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:598;JAE	ec96 <_ZN10Simulation5setupEv+0x2f6>;(72) 
+0xebf7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:599;VDIVSD	%XMM2,%XMM11,%XMM10;(72) 
+0xebfb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMOVSD	0x78(%RBX),%XMM0;(72) 
+0xec00;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULSD	%XMM10,%XMM10,%XMM1;(72) 
+0xec05;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMOVDDUP	%XMM10,%XMM18;(72) 
+0xec0b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULSD	%XMM10,%XMM0,%XMM3;(72) 
+0xec10;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULSD	%XMM10,%XMM13,%XMM10;(72) 
+0xec15;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VUNPCKLPD	%XMM13,%XMM1,%XMM6;(72) 
+0xec1a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULSD	%XMM1,%XMM3,%XMM3;(72) 
+0xec1e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULPD	%XMM6,%XMM18,%XMM19;(72) 
+0xec24;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VSUBSD	%XMM15,%XMM3,%XMM6;(72) 
+0xec29;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VUNPCKLPD	%XMM3,%XMM0,%XMM0;(72) 
+0xec2d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULPD	%XMM0,%XMM19,%XMM20;(72) 
+0xec33;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULSD	%XMM3,%XMM6,%XMM1;(72) 
+0xec37;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VUNPCKLPD	%XMM6,%XMM14,%XMM21;(72) 
+0xec3d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULSD	%XMM1,%XMM10,%XMM0;(72) 
+0xec41;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:603;VMOVAPD	%XMM0,%XMM6;(72) 
+0xec45;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:604;VMOVAPD	%XMM0,%XMM10;(72) 
+0xec49;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:603;VFMADD132SD	%XMM16,%XMM5,%XMM6;(72) 
+0xec4f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:607;VFNMADD213SD	(%R11,%R15,1),%XMM0,%XMM16;(72) 
+0xec56;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:604;VFMADD132SD	%XMM4,%XMM5,%XMM10;(72) 
+0xec5b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:605;VFMADD231SD	%XMM17,%XMM0,%XMM5;(72) 
+0xec61;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:607;VMOVSD	%XMM16,(%R11,%R15,1);(72) 
+0xec68;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:608;VFNMADD213SD	(%R10,%R15,1),%XMM0,%XMM4;(72) 
+0xec6e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:608;VMOVSD	%XMM4,(%R10,%R15,1);(72) 
+0xec74;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VSUBSD	%XMM11,%XMM3,%XMM4;(72) 
+0xec79;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:609;VFNMADD213SD	(%R9,%R15,1),%XMM17,%XMM0;(72) 
+0xec80;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VUNPCKLPD	%XMM2,%XMM4,%XMM2;(72) 
+0xec84;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VMULPD	%XMM21,%XMM2,%XMM3;(72) 
+0xec8a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:609;VMOVSD	%XMM0,(%R9,%R15,1);(72) 
+0xec90;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VFMADD231PD	%XMM20,%XMM3,%XMM12;(72) 
+0xec96;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;ADD	$0x4,%RAX;(72) 
+0xec9a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;CMP	%RAX,%R12;(72) 
+0xec9d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;JE	ee60 <_ZN10Simulation5setupEv+0x4c0>;(72) 
+0xeca3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;NOPL	(%RAX,%RAX,1);(72) 
+0xeca8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:593;MOVSXD	(%RAX),%R15;  (73) 
+0xecab;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:594;VSUBSD	(%RDI,%R15,8),%XMM8,%XMM4;  (73) 
+0xecb1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:593;VSUBSD	(%R8,%R15,8),%XMM7,%XMM22;  (73) 
+0xecb8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:595;VSUBSD	(%RSI,%R15,8),%XMM9,%XMM23;  (73) 
+0xecbf;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(,%R15,8),%RDX;  (73) 
+0xecc7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:596;VMULSD	%XMM4,%XMM4,%XMM2;  (73) 
+0xeccb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:596;VFMADD231SD	%XMM22,%XMM22,%XMM2;  (73) 
+0xecd1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:596;VFMADD231SD	%XMM23,%XMM23,%XMM2;  (73) 
+0xecd7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:598;VCOMISD	0x70(%RBX),%XMM2;  (73) 
+0xecdc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:598;JAE	ed7b <_ZN10Simulation5setupEv+0x3db>;  (73) 
+0xece2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:599;VDIVSD	%XMM2,%XMM11,%XMM1;  (73) 
+0xece6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMOVSD	0x78(%RBX),%XMM0;  (73) 
+0xeceb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULSD	%XMM1,%XMM1,%XMM24;  (73) 
+0xecf1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMOVDDUP	%XMM1,%XMM25;  (73) 
+0xecf7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULSD	%XMM1,%XMM0,%XMM3;  (73) 
+0xecfb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULSD	%XMM1,%XMM13,%XMM1;  (73) 
+0xecff;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VUNPCKLPD	%XMM13,%XMM24,%XMM26;  (73) 
+0xed05;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULSD	%XMM24,%XMM3,%XMM3;  (73) 
+0xed0b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULPD	%XMM26,%XMM25,%XMM27;  (73) 
+0xed11;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VUNPCKLPD	%XMM3,%XMM0,%XMM0;  (73) 
+0xed15;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULPD	%XMM0,%XMM27,%XMM28;  (73) 
+0xed1b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VSUBSD	%XMM15,%XMM3,%XMM0;  (73) 
+0xed20;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VUNPCKLPD	%XMM0,%XMM14,%XMM29;  (73) 
+0xed26;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULSD	%XMM3,%XMM0,%XMM0;  (73) 
+0xed2a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULSD	%XMM0,%XMM1,%XMM1;  (73) 
+0xed2e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:603;VFMADD231SD	%XMM22,%XMM1,%XMM6;  (73) 
+0xed34;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:607;VFNMADD213SD	(%R11,%RDX,1),%XMM1,%XMM22;  (73) 
+0xed3b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:604;VFMADD231SD	%XMM4,%XMM1,%XMM10;  (73) 
+0xed40;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:605;VFMADD231SD	%XMM23,%XMM1,%XMM5;  (73) 
+0xed46;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:607;VMOVSD	%XMM22,(%R11,%RDX,1);  (73) 
+0xed4d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:608;VFNMADD213SD	(%R10,%RDX,1),%XMM1,%XMM4;  (73) 
+0xed53;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:608;VMOVSD	%XMM4,(%R10,%RDX,1);  (73) 
+0xed59;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VSUBSD	%XMM11,%XMM3,%XMM4;  (73) 
+0xed5e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:609;VFNMADD213SD	(%R9,%RDX,1),%XMM23,%XMM1;  (73) 
+0xed65;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VUNPCKLPD	%XMM2,%XMM4,%XMM2;  (73) 
+0xed69;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VMULPD	%XMM29,%XMM2,%XMM3;  (73) 
+0xed6f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:609;VMOVSD	%XMM1,(%R9,%RDX,1);  (73) 
+0xed75;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VFMADD231PD	%XMM28,%XMM3,%XMM12;  (73) 
+0xed7b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:593;MOVSXD	0x4(%RAX),%R15;  (73) 
+0xed7f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;LEA	0x4(%RAX),%RDX;  (73) 
+0xed83;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:594;VSUBSD	(%RDI,%R15,8),%XMM8,%XMM4;  (73) 
+0xed89;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:593;VSUBSD	(%R8,%R15,8),%XMM7,%XMM30;  (73) 
+0xed90;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:595;VSUBSD	(%RSI,%R15,8),%XMM9,%XMM31;  (73) 
+0xed97;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	(,%R15,8),%RAX;  (73) 
+0xed9f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:596;VMULSD	%XMM4,%XMM4,%XMM2;  (73) 
+0xeda3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:596;VFMADD231SD	%XMM30,%XMM30,%XMM2;  (73) 
+0xeda9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:596;VFMADD231SD	%XMM31,%XMM31,%XMM2;  (73) 
+0xedaf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:598;VCOMISD	0x70(%RBX),%XMM2;  (73) 
+0xedb4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:598;JAE	ee53 <_ZN10Simulation5setupEv+0x4b3>;  (73) 
+0xedba;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:599;VDIVSD	%XMM2,%XMM11,%XMM1;  (73) 
+0xedbe;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMOVSD	0x78(%RBX),%XMM0;  (73) 
+0xedc3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULSD	%XMM1,%XMM1,%XMM16;  (73) 
+0xedc9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMOVDDUP	%XMM1,%XMM17;  (73) 
+0xedcf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULSD	%XMM1,%XMM0,%XMM3;  (73) 
+0xedd3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULSD	%XMM1,%XMM13,%XMM1;  (73) 
+0xedd7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VUNPCKLPD	%XMM13,%XMM16,%XMM18;  (73) 
+0xeddd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULSD	%XMM16,%XMM3,%XMM3;  (73) 
+0xede3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULPD	%XMM18,%XMM17,%XMM19;  (73) 
+0xede9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VUNPCKLPD	%XMM3,%XMM0,%XMM0;  (73) 
+0xeded;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:600;VMULPD	%XMM0,%XMM19,%XMM21;  (73) 
+0xedf3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VSUBSD	%XMM15,%XMM3,%XMM0;  (73) 
+0xedf8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VUNPCKLPD	%XMM0,%XMM14,%XMM20;  (73) 
+0xedfe;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULSD	%XMM3,%XMM0,%XMM0;  (73) 
+0xee02;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:601;VMULSD	%XMM0,%XMM1,%XMM1;  (73) 
+0xee06;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:603;VFMADD231SD	%XMM30,%XMM1,%XMM6;  (73) 
+0xee0c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:607;VFNMADD213SD	(%R11,%RAX,1),%XMM1,%XMM30;  (73) 
+0xee13;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:604;VFMADD231SD	%XMM4,%XMM1,%XMM10;  (73) 
+0xee18;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:605;VFMADD231SD	%XMM31,%XMM1,%XMM5;  (73) 
+0xee1e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:607;VMOVSD	%XMM30,(%R11,%RAX,1);  (73) 
+0xee25;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:608;VFNMADD213SD	(%R10,%RAX,1),%XMM1,%XMM4;  (73) 
+0xee2b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:608;VMOVSD	%XMM4,(%R10,%RAX,1);  (73) 
+0xee31;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VSUBSD	%XMM11,%XMM3,%XMM4;  (73) 
+0xee36;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:609;VFNMADD213SD	(%R9,%RAX,1),%XMM31,%XMM1;  (73) 
+0xee3d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VUNPCKLPD	%XMM2,%XMM4,%XMM2;  (73) 
+0xee41;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VMULPD	%XMM20,%XMM2,%XMM3;  (73) 
+0xee47;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:609;VMOVSD	%XMM1,(%R9,%RAX,1);  (73) 
+0xee4d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:612;VFMADD231PD	%XMM21,%XMM3,%XMM12;  (73) 
+0xee53;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;LEA	0x4(%RDX),%RAX;  (73) 
+0xee57;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;CMP	%RAX,%R12;  (73) 
+0xee5a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:591;JNE	eca8 <_ZN10Simulation5setupEv+0x308>;  (73) 
+0xee60;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:618;VADDSD	(%R11,%RCX,8),%XMM6,%XMM7;(72) 
+0xee66;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:585;ADD	%R14,%R13;(72) 
+0xee69;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:618;VMOVSD	%XMM7,(%R11,%RCX,8);(72) 
+0xee6f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:619;VADDSD	(%R10,%RCX,8),%XMM10,%XMM8;(72) 
+0xee75;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:619;VMOVSD	%XMM8,(%R10,%RCX,8);(72) 
+0xee7b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:620;VADDSD	(%R9,%RCX,8),%XMM5,%XMM9;(72) 
+0xee81;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:620;VMOVSD	%XMM9,(%R9,%RCX,8);(72) 
+0xee87;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:585;INC	%RCX;(72) 
+0xee8a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:585;CMP	-0x40(%RBP),%RCX;(72) 
+0xee8e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:585;JNE	eb70 <_ZN10Simulation5setupEv+0x1d0>;(72) 
+0xee94;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:623;VMOVUPD	%XMM12,0x180(%RBX);
+0xee9c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:669;ADD	$0x18,%RSP;
+0xeea0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:668;MOV	%RBX,%RDI;
+0xeea3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:669;POP	%RBX;
+0xeea4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:669;POP	%R12;
+0xeea6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:669;POP	%R13;
+0xeea8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:669;POP	%R14;
+0xeeaa;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:669;POP	%R15;
+0xeeac;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:669;POP	%RBP;
+0xeead;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:668;JMP	7ab0 <_ZN10Simulation19reverse_communicateEv>;
+0xeeb2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:668;NOPW	(%RAX,%RAX,1);
+0xeeb8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;VXORPD	%XMM5,%XMM5,%XMM5;(72) 
+0xeebc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;VMOVAPD	%XMM5,%XMM10;(72) 
+0xeec0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;VMOVAPD	%XMM5,%XMM6;(72) 
+0xeec4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;JMP	ee60 <_ZN10Simulation5setupEv+0x4c0>;(72) 
+0xeec6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:589;MOVSXD	%ECX,%R13;
+0xeec9;/usr/include/c++/15/bits/stl_vector.h:1264;XOR	%R9D,%R9D;
+0xeecc;/usr/include/c++/15/bits/stl_vector.h:1264;SAL	$0x3,%R13;
+0xeed0;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	-0x8(%R13),%RCX;
+0xeed4;/usr/include/c++/15/bits/stl_vector.h:1264;SHR	$0x3,%RCX;
+0xeed8;/usr/include/c++/15/bits/stl_vector.h:1264;INC	%RCX;
+0xeedb;/usr/include/c++/15/bits/stl_vector.h:1264;AND	$0x7,%ECX;
+0xeede;/usr/include/c++/15/bits/stl_vector.h:1264;JE	efe0 <_ZN10Simulation5setupEv+0x640>;
+0xeee4;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	$0x1,%RCX;
+0xeee8;/usr/include/c++/15/bits/stl_vector.h:1264;JE	efbb <_ZN10Simulation5setupEv+0x61b>;
+0xeeee;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	$0x2,%RCX;
+0xeef2;/usr/include/c++/15/bits/stl_vector.h:1264;JE	ef9f <_ZN10Simulation5setupEv+0x5ff>;
+0xeef8;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	$0x3,%RCX;
+0xeefc;/usr/include/c++/15/bits/stl_vector.h:1264;JE	ef83 <_ZN10Simulation5setupEv+0x5e3>;
+0xef02;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	$0x4,%RCX;
+0xef06;/usr/include/c++/15/bits/stl_vector.h:1264;JE	ef67 <_ZN10Simulation5setupEv+0x5c7>;
+0xef08;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	$0x5,%RCX;
+0xef0c;/usr/include/c++/15/bits/stl_vector.h:1264;JE	ef4b <_ZN10Simulation5setupEv+0x5ab>;
+0xef0e;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	$0x6,%RCX;
+0xef12;/usr/include/c++/15/bits/stl_vector.h:1264;JE	ef2f <_ZN10Simulation5setupEv+0x58f>;
+0xef14;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,(%RDI);
+0xef1b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;MOV	$0x8,%R9D;
+0xef21;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,(%R15);
+0xef28;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,(%R14);
+0xef2f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,(%RDI,%R9,1);
+0xef37;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,(%R15,%R9,1);
+0xef3f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,(%R14,%R9,1);
+0xef47;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;ADD	$0x8,%R9;
+0xef4b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,(%RDI,%R9,1);
+0xef53;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,(%R15,%R9,1);
+0xef5b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,(%R14,%R9,1);
+0xef63;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;ADD	$0x8,%R9;
+0xef67;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,(%RDI,%R9,1);
+0xef6f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,(%R15,%R9,1);
+0xef77;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,(%R14,%R9,1);
+0xef7f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;ADD	$0x8,%R9;
+0xef83;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,(%RDI,%R9,1);
+0xef8b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,(%R15,%R9,1);
+0xef93;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,(%R14,%R9,1);
+0xef9b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;ADD	$0x8,%R9;
+0xef9f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,(%RDI,%R9,1);
+0xefa7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,(%R15,%R9,1);
+0xefaf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,(%R14,%R9,1);
+0xefb7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;ADD	$0x8,%R9;
+0xefbb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,(%RDI,%R9,1);
+0xefc3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,(%R15,%R9,1);
+0xefcb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,(%R14,%R9,1);
+0xefd3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;ADD	$0x8,%R9;
+0xefd7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;CMP	%R13,%R9;
+0xefda;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;JE	eafc <_ZN10Simulation5setupEv+0x15c>;
+0xefe0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,(%RDI,%R9,1);(74) 
+0xefe8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,(%R15,%R9,1);(74) 
+0xeff0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,(%R14,%R9,1);(74) 
+0xeff8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,0x8(%RDI,%R9,1);(74) 
+0xf001;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,0x8(%R15,%R9,1);(74) 
+0xf00a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,0x8(%R14,%R9,1);(74) 
+0xf013;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,0x10(%RDI,%R9,1);(74) 
+0xf01c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,0x10(%R15,%R9,1);(74) 
+0xf025;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,0x10(%R14,%R9,1);(74) 
+0xf02e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,0x18(%RDI,%R9,1);(74) 
+0xf037;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,0x18(%R15,%R9,1);(74) 
+0xf040;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,0x18(%R14,%R9,1);(74) 
+0xf049;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,0x20(%RDI,%R9,1);(74) 
+0xf052;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,0x20(%R15,%R9,1);(74) 
+0xf05b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,0x20(%R14,%R9,1);(74) 
+0xf064;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,0x28(%RDI,%R9,1);(74) 
+0xf06d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,0x28(%R15,%R9,1);(74) 
+0xf076;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,0x28(%R14,%R9,1);(74) 
+0xf07f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,0x30(%RDI,%R9,1);(74) 
+0xf088;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,0x30(%R15,%R9,1);(74) 
+0xf091;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,0x30(%R14,%R9,1);(74) 
+0xf09a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:577;MOVQ	$0,0x38(%RDI,%R9,1);(74) 
+0xf0a3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:578;MOVQ	$0,0x38(%R15,%R9,1);(74) 
+0xf0ac;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:579;MOVQ	$0,0x38(%R14,%R9,1);(74) 
+0xf0b5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;ADD	$0x40,%R9;(74) 
+0xf0b9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;CMP	%R13,%R9;(74) 
+0xf0bc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;JNE	efe0 <_ZN10Simulation5setupEv+0x640>;(74) 
+0xf0c2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp:576;JMP	eafc <_ZN10Simulation5setupEv+0x15c>;
+0xf0c7;:0;NOP;
+0xf0c8;:0;NOPL	(%RAX,%RAX,1);

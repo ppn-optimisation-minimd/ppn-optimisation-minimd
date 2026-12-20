@@ -1,0 +1,29 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 591 - 612
+--------------------------------------------------------------------------------
+
+591:     for (int k = 0; k < nn; ++k) {
+592:       int j = neighbors_[row + k];
+593:       double dx = xt - x_[j];
+594:       double dy = yt - y_[j];
+595:       double dz = zt - z_[j];
+596:       double rsq = dx * dx + dy * dy + dz * dz;
+597: 
+598:       if (rsq < cutforcesq_) {
+599:         double sr2 = 1.0 / rsq;
+600:         double sr6 = sr2 * sr2 * sr2 * sigma6_;
+601:         double force = 48.0 * sr6 * (sr6 - 0.5) * sr2 * epsilon;
+602: 
+603:         fix += dx * force;
+604:         fiy += dy * force;
+605:         fiz += dz * force;
+606: 
+607:         fx_[j] -= dx * force;
+608:         fy_[j] -= dy * force;
+609:         fz_[j] -= dz * force;
+610: 
+611:         if (need_energy) {
+612:           eng += (4.0 * sr6 * (sr6 - 1.0)) * epsilon;

@@ -1,0 +1,32 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/deepseek-v4.1-flash/src/simulation.cpp: 304 - 328
+--------------------------------------------------------------------------------
+
+304:         for (int position = begin; position < end; ++position) {
+305:             const Neighbor& neighbor = neighbors_[position];
+306:             const int j = neighbor.atom;
+307:             const double dx = x_[i] - x_[j] + static_cast<double>(neighbor.sx) * box_x_;
+308:             const double dy = y_[i] - y_[j] + static_cast<double>(neighbor.sy) * box_y_;
+309:             const double dz = z_[i] - z_[j] + static_cast<double>(neighbor.sz) * box_z_;
+310:             const double r2 = dx * dx + dy * dy + dz * dz;
+311:             if (r2 >= cutoff2_) {
+312:                 continue;
+313:             }
+314: 
+315:             const double r6 = r2 * r2 * r2;
+316:             const double q = sigma6_ / r6;
+317:             const double virial_pair = 48.0 * epsilon * q * (q - 0.5);
+318:             const double force_factor = virial_pair / r2;
+319: 
+320:             fx_i += force_factor * dx;
+321:             fy_i += force_factor * dy;
+322:             fz_i += force_factor * dz;
+323:             fx_[j] -= force_factor * dx;
+324:             fy_[j] -= force_factor * dy;
+325:             fz_[j] -= force_factor * dz;
+326: 
+327:             potential_total += 4.0 * epsilon * q * (q - 1.0);
+328:             virial_total += virial_pair;

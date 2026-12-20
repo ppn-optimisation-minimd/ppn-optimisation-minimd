@@ -1,0 +1,13 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/atom.cpp: 164 - 173
+--------------------------------------------------------------------------------
+
+164: {
+165:   int i;
+166: 
+167:   #pragma omp for schedule(static)
+168:   for(i = 0; i < n; i++) {
+169:     x[(first + i) * PAD + 0] = buf[3 * i];
+170:     x[(first + i) * PAD + 1] = buf[3 * i + 1];
+171:     x[(first + i) * PAD + 2] = buf[3 * i + 2];
+172:   }
+173: }

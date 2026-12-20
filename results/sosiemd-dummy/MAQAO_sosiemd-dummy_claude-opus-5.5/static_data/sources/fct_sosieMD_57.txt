@@ -1,0 +1,171 @@
+/usr/include/c++/15/bits/stl_vector.h: 387 - 2245
+--------------------------------------------------------------------------------
+
+387: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+[...]
+395: 	if (__p)
+[...]
+405: 	this->_M_impl._M_start = this->_M_allocate(__n);
+406: 	this->_M_impl._M_finish = this->_M_impl._M_start;
+407: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1210: 	ptrdiff_t __dif = this->_M_impl._M_end_of_storage
+1211: 			  - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1396:       { return _M_data_ptr(this->_M_impl._M_start); }
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+1424: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+1425: 	  }
+1426: 	else
+1427: 	  _M_realloc_append(__x);
+[...]
+2010: 	this->_M_impl._M_finish =
+[...]
+2215: 	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 70 - 98
+--------------------------------------------------------------------------------
+
+70:       if (__n > this->max_size())
+71: 	__throw_length_error(__N("vector::reserve"));
+72:       if (this->capacity() < __n)
+[...]
+96: 	  this->_M_impl._M_start = __tmp;
+97: 	  this->_M_impl._M_finish = __tmp + __old_size;
+98: 	  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/neighbor.cpp: 17 - 165
+--------------------------------------------------------------------------------
+
+17:   return (bits & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL;
+[...]
+93: void NeighborList::build(Atoms& atoms) {
+94:   const int n = atoms.nlocal;
+95: 
+96:   // 1. Repliement dans [0, L[ et comptage des atomes par case (bin_end_ sert de compteur).
+97:   //    Une position non finie ou hors boîte après repliement signale une simulation instable :
+98:   //    on s'arrête proprement plutôt que d'indexer une case inexistante.
+99:   std::vector<int> atom_bin(n);
+100:   std::fill(bin_end_.begin(), bin_end_.end(), 0);
+101:   for (int i = 0; i < n; ++i) {
+102:     Vec3& x = atoms.x[i];
+103:     for (int d = 0; d < 3; ++d) {
+104:       const double length = box_.length[d];
+105:       x[d] -= length * std::floor(x[d] / length);
+106:       if (!is_finite(x[d]) || x[d] < 0.0 || x[d] > length)
+107:         throw std::runtime_error("position non finie ou hors boîte : simulation instable (pas de temps trop grand ?)");
+108:     }
+109:     atom_bin[i] = bin_of(x);
+110:     ++bin_end_[atom_bin[i]];
+111:   }
+112: 
+113:   // 2. Tri par dénombrement des atomes réels selon leur case.
+114:   int start = 0;
+115:   for (std::size_t b = 0; b < bin_begin_.size(); ++b) {
+116:     bin_begin_[b] = start;
+117:     start += bin_end_[b];
+118:     bin_end_[b] = bin_begin_[b];  // devient le curseur de remplissage
+119:   }
+120:   std::vector<int> order(n);  // order[nouvel indice] = ancien indice
+121:   for (int i = 0; i < n; ++i) order[bin_end_[atom_bin[i]]++] = i;
+122:   permute(atoms.x, order);
+123:   permute(atoms.v, order);
+124: 
+125:   // 3. Fantômes : chaque case du halo reçoit une copie de sa case source.
+126:   long long total = n;
+127:   for (const HaloBin& h : halo_bins_) total += bin_end_[h.source] - bin_begin_[h.source];
+128:   if (total > INT_MAX) throw std::runtime_error("trop d'atomes fantômes (boîte trop mince ?)");
+129:   int nall = n;
+130:   for (const HaloBin& h : halo_bins_) {
+131:     bin_begin_[h.bin] = nall;
+132:     nall += bin_end_[h.source] - bin_begin_[h.source];
+133:     bin_end_[h.bin] = nall;
+134:   }
+135:   atoms.x.resize(nall);
+136:   atoms.f.resize(nall);
+137:   update_ghosts(atoms);
+138: 
+139:   // 4. Listes de voisins (format CSR). La réservation, environ 1,3 fois le nombre attendu
+140:   //    dans un fluide homogène, évite les réallocations ; les pages non utilisées ne
+141:   //    consomment pas de mémoire physique.
+142:   const double expected = n * (2.0 / 3.0) * kPi * (n / box_.volume()) * cutneigh2_ * std::sqrt(cutneigh2_);
+143:   if (neighbors.capacity() < 1.3 * expected) neighbors.reserve(static_cast<std::size_t>(1.3 * expected));
+144:   neighbors.clear();
+145:   offsets.resize(n + 1);
+146:   offsets[0] = 0;
+147: 
+148:   const Vec3* x = atoms.x.data();
+149:   const double cut2 = cutneigh2_;
+150:   for (const int bin : inner_bins_) {  // ordre croissant : les i se suivent de 0 à n-1
+151:     const int last_in_bin = bin_end_[bin];
+152:     for (int i = bin_begin_[bin]; i < last_in_bin; ++i) {
+153:       const Vec3 xi = x[i];
+154:       auto add_close = [&](int first, int last) {  // candidats j dans [first, last[
+155:         for (int j = first; j < last; ++j) {
+156:           const double dx = xi[0] - x[j][0], dy = xi[1] - x[j][1], dz = xi[2] - x[j][2];
+157:           if (dx * dx + dy * dy + dz * dz < cut2) neighbors.push_back(j);
+158:         }
+159:       };
+160:       add_close(i + 1, last_in_bin);
+161:       for (const int offset : stencil_) add_close(bin_begin_[bin + offset], bin_end_[bin + offset]);
+162:       offsets[i + 1] = neighbors.size();
+163:     }
+164:   }
+165: }
+/usr/include/c++/15/bits/stl_algobase.h: 924 - 1144
+--------------------------------------------------------------------------------
+
+924:       for (; __first != __last; ++__first)
+925: 	*__first = __val;
+[...]
+1143:       if (__n <= 0)
+1144: 	return __first;
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1103
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+[...]
+1103: 	++_M_current;
+/usr/include/c++/15/bits/stl_construct.h: 133 - 133
+--------------------------------------------------------------------------------
+
+133:       ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/atoms.hpp: 17 - 17
+--------------------------------------------------------------------------------
+
+17:   double volume() const { return length[0] * length[1] * length[2]; }
+/usr/include/c++/15/bits/stl_uninitialized.h: 895 - 1343
+--------------------------------------------------------------------------------
+
+895: 	      ++__first;
+[...]
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

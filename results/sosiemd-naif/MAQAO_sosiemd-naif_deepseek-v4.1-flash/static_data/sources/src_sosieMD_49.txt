@@ -1,0 +1,23 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/deepseek-v4.1-flash/src/simulation.cpp: 25 - 157
+--------------------------------------------------------------------------------
+
+25:     state = (16807LL * state) % 2147483647LL;
+[...]
+135:             for (int i = 0; i < twice_nx; ++i) {
+136:                 if (((i + j + k) & 1) != 0) {
+137:                     continue;
+138:                 }
+139:                 x_[index] = 0.5 * i * lattice;
+140:                 y_[index] = 0.5 * j * lattice;
+141:                 z_[index] = 0.5 * k * lattice;
+[...]
+148:                 vx_[index] = static_cast<double>(nextRandom(state)) / RNG_MODULUS;
+149:                 for (int ignored = 0; ignored < 5; ++ignored) {
+150:                     nextRandom(state);
+151:                 }
+152:                 vy_[index] = static_cast<double>(nextRandom(state)) / RNG_MODULUS;
+153:                 for (int ignored = 0; ignored < 5; ++ignored) {
+154:                     nextRandom(state);
+155:                 }
+156:                 vz_[index] = static_cast<double>(nextRandom(state)) / RNG_MODULUS;
+157:                 ++index;

@@ -1,0 +1,79 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 2245
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+1424: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+1425: 	  }
+1426: 	else
+1427: 	  _M_realloc_append(__x);
+[...]
+1864:       { _M_erase_at_end(this->_M_impl._M_start); }
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 191 - 191
+--------------------------------------------------------------------------------
+
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/stl_algobase.h: 239 - 263
+--------------------------------------------------------------------------------
+
+239:       if (__b < __a)
+[...]
+263:       if (__a < __b)
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/claude-opus-5.5/src/system.cpp: 98 - 125
+--------------------------------------------------------------------------------
+
+98: void System::build_images(double cutneigh) {
+99:   x.resize(nlocal);
+100:   image_src.clear();
+101:   image_shift.clear();
+102:   auto copy_slab = [&](int first, int last, int d, double lo, double hi, double shift) {
+103:     for (int i = first; i < last; ++i)
+104:       if (x[i][d] >= lo && x[i][d] <= hi) {
+105:         Vec3 r = x[i], s{};
+106:         r[d] += shift;
+107:         s[d] = shift;
+108:         x.push_back(r);
+109:         image_src.push_back(i);
+110:         image_shift.push_back(s);
+111:       }
+112:   };
+113:   for (int d = 0; d < 3; ++d) {
+114:     const double L = box[d];
+115:     const int repeat = static_cast<int>(cutneigh / L + 1);
+116:     for (int n = 0, last = 0; n < repeat; ++n) {
+117:       const int first = last;
+118:       last = static_cast<int>(x.size());
+119:       copy_slab(first, last, d, n * L, std::min(cutneigh, (n + 1) * L), +L);
+120:       copy_slab(first, last, d, std::max(L - cutneigh, -n * L), (1 - n) * L, -L);
+121:     }
+122:   }
+123:   if (x.size() > INT_MAX) fail("trop d'atomes et d'images");
+124:   f.resize(x.size());
+125: }
+/usr/include/c++/15/bits/basic_string.h: 205 - 896
+--------------------------------------------------------------------------------
+
+205: 	: allocator_type(__a), _M_p(__dat) { }
+[...]
+714: 	_M_construct(__s, __end, forward_iterator_tag());
+[...]
+896:       { _M_dispose(); }

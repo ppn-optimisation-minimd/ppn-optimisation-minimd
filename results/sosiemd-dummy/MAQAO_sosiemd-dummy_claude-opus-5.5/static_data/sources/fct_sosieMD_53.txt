@@ -1,0 +1,13 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/neighbor.cpp: 86 - 91
+--------------------------------------------------------------------------------
+
+86: int NeighborList::bin_of(const Vec3& x) const {
+87:   int c[3];
+88:   for (int d = 0; d < 3; ++d)  // x[d] >= 0 ; le min protège du cas x[d] == L dû aux arrondis
+89:     c[d] = std::min(static_cast<int>(x[d] * inv_binsize_[d]), ninner_[d] - 1) + nhalo_[d];
+90:   return (c[2] * nall_[1] + c[1]) * nall_[0] + c[0];
+91: }
+/usr/include/c++/15/bits/stl_algobase.h: 239 - 239
+--------------------------------------------------------------------------------
+
+239:       if (__b < __a)

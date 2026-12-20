@@ -1,0 +1,102 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/params.hpp: 22 - 22
+--------------------------------------------------------------------------------
+
+22:   long long natoms() const { return 4LL * nx * ny * nz; }
+/usr/include/c++/15/bits/stl_vector.h: 395 - 2245
+--------------------------------------------------------------------------------
+
+395: 	if (__p)
+[...]
+876:       { _M_fill_assign(__n, __val); }
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1210: 	ptrdiff_t __dif = this->_M_impl._M_end_of_storage
+1211: 			  - this->_M_impl._M_start;
+[...]
+1864:       { _M_erase_at_end(this->_M_impl._M_start); }
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 70 - 647
+--------------------------------------------------------------------------------
+
+70:       if (__n > this->max_size())
+71: 	__throw_length_error(__N("vector::reserve"));
+72:       if (this->capacity() < __n)
+[...]
+96: 	  this->_M_impl._M_start = __tmp;
+97: 	  this->_M_impl._M_finish = __tmp + __old_size;
+98: 	  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+[...]
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+[...]
+586: 	_Alloc_traits::construct(this->_M_impl,
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+647:     }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/atoms.cpp: 38 - 61
+--------------------------------------------------------------------------------
+
+38: double lattice_constant(double density) { return std::cbrt(4.0 / density); }
+[...]
+45: void create_fcc_lattice(const Params& p, Atoms& atoms) {
+46:   const double a = lattice_constant(p.density);
+47:   // Positions des 4 atomes de la maille, en unités de a.
+48:   const double basis[4][3] = {{0.0, 0.0, 0.0}, {0.5, 0.5, 0.0}, {0.5, 0.0, 0.5}, {0.0, 0.5, 0.5}};
+49: 
+50:   atoms.nlocal = static_cast<int>(p.natoms());
+51:   atoms.x.clear();
+52:   atoms.x.reserve(atoms.nlocal);
+53:   for (int k = 0; k < p.nz; ++k)
+54:     for (int j = 0; j < p.ny; ++j)
+55:       for (int i = 0; i < p.nx; ++i)
+56:         for (const auto& b : basis)
+57:           atoms.x.push_back({(i + b[0]) * a, (j + b[1]) * a, (k + b[2]) * a});
+58: 
+59:   atoms.v.assign(atoms.nlocal, Vec3{});
+60:   atoms.f.assign(atoms.nlocal, Vec3{});
+61: }
+/usr/include/c++/15/bits/stl_uninitialized.h: 1331 - 1343
+--------------------------------------------------------------------------------
+
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

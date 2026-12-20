@@ -1,0 +1,44 @@
+/usr/include/c++/15/bits/stl_vector.h: 1418 - 1427
+--------------------------------------------------------------------------------
+
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+1424: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+1425: 	  }
+1426: 	else
+1427: 	  _M_realloc_append(__x);
+/usr/include/c++/15/bits/new_allocator.h: 191 - 191
+--------------------------------------------------------------------------------
+
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 123 - 123
+--------------------------------------------------------------------------------
+
+123: 	  _M_realloc_append(std::forward<_Args>(__args)...);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h: 121 - 121
+--------------------------------------------------------------------------------
+
+121:   return (__m256i) ((__v8su)__A + (__v8su)__B);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp: 284 - 325
+--------------------------------------------------------------------------------
+
+284:         for (const AtomRange& range : ranges) {
+285:             if (range.image != noImage) {
+286:                 images.push_back(range);
+287:                 continue;
+288:             }
+289:             out = writeRange(out, range.begin, range.end);
+[...]
+317:         for (int k = 0; k < end - begin; k += 8) {
+[...]
+325:         return out + (end - begin);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h: 879 - 1281
+--------------------------------------------------------------------------------
+
+879:   *__P = __A;
+[...]
+1281:   return __extension__ (__m256i)(__v8si){ __A, __A, __A, __A,

@@ -1,0 +1,13 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 95 - 104
+--------------------------------------------------------------------------------
+
+95:                         for (int dx = -1; dx <= 1; ++dx) {
+96:                             const int xx = (cx + dx + sim.ncx) % sim.ncx;
+97:                             const int yy = (cy + dy + sim.ncy) % sim.ncy;
+98:                             const int zz = (cz + dz + sim.ncz) % sim.ncz;
+99:                             const int nc = xx + sim.ncx * (yy + sim.ncy * zz);
+100:                             bool dup = false;  // une même cellule peut être touchée 2 fois
+101:                             for (int u = 0; u < t; ++u)
+102:                                 if (dst[u] == nc) { dup = true; break; }
+103:                             if (!dup)
+104:                                 dst[t++] = nc;

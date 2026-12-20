@@ -1,0 +1,12 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 512 - 559
+--------------------------------------------------------------------------------
+
+512:     for (int i = 0; i < nlocal_ && !grow; ++i) {
+513:       size_t row = static_cast<size_t>(i) * maxneighs_;
+514:       int n = 0;
+515:       double xt = x_[i], yt = y_[i], zt = z_[i];
+516:       int ibin = coord2bin(xt, yt, zt);
+517: 
+518:       for (int st : stencil_) {
+[...]
+559:         numneigh_[i] = n;

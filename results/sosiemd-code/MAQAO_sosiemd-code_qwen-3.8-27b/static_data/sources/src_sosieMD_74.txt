@@ -1,0 +1,36 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/usr/include/c++/15/bits/new_allocator.h: 191 - 191
+--------------------------------------------------------------------------------
+
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 123
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+120: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+121: 	  }
+122: 	else
+123: 	  _M_realloc_append(std::forward<_Args>(__args)...);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/qwen-3.8-27b/sosieMD.cpp: 401 - 412
+--------------------------------------------------------------------------------
+
+401:           for (int m = binpos[jb]; m < binpos[jb + 1]; m++) {
+402:             const int j = cellatoms[m];
+403:             if (same && j <= i) continue;
+404:             double dx = xi - x[j * 3 + 0];
+405:             if (dx > halfxprd) dx -= xprd; else if (dx < -halfxprd) dx += xprd;
+406:             double dy = yi - x[j * 3 + 1];
+407:             if (dy > halfyprd) dy -= yprd; else if (dy < -halfyprd) dy += yprd;
+408:             double dz = zi - x[j * 3 + 2];
+409:             if (dz > halfzprd) dz -= zprd; else if (dz < -halfzprd) dz += zprd;
+410:             if (dx * dx + dy * dy + dz * dz <= cutneighsq) {
+411:               pairs.push_back({i, j});
+412:               cnt[i]++;

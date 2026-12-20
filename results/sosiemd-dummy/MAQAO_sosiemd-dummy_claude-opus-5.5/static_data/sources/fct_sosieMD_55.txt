@@ -1,0 +1,25 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1283
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1283: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/neighbor.cpp: 176 - 183
+--------------------------------------------------------------------------------
+
+176: void NeighborList::reverse_ghost_forces(Atoms& atoms) const {
+177:   for (const HaloBin& h : halo_bins_) {
+178:     const int src = bin_begin_[h.source], dst = bin_begin_[h.bin];
+179:     const int count = bin_end_[h.bin] - dst;
+180:     for (int k = 0; k < count; ++k)
+181:       for (int d = 0; d < 3; ++d) atoms.f[src + k][d] += atoms.f[dst + k][d];
+182:   }
+183: }
+/usr/include/c++/15/array: 210 - 210
+--------------------------------------------------------------------------------
+
+210: 	__glibcxx_requires_subscript(__n);
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1059
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }

@@ -1,0 +1,77 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 2208
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 172
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+/usr/include/c++/15/bits/vector.tcc: 813 - 900
+--------------------------------------------------------------------------------
+
+813:     vector<_Tp, _Alloc>::
+814:     _M_default_append(size_type __n)
+815:     {
+816:       if (__n != 0)
+817: 	{
+818: 	  const size_type __size = size();
+819: 	  size_type __navail = size_type(this->_M_impl._M_end_of_storage
+820: 					 - this->_M_impl._M_finish);
+821: 
+822: 	  if (__size > max_size() || __navail > max_size() - __size)
+823: 	    __builtin_unreachable();
+824: 
+825: 	  if (__navail >= __n)
+[...]
+831: 	      this->_M_impl._M_finish =
+[...]
+850: 		std::__uninitialized_default_n_a(__new_start + __size, __n,
+[...]
+890: 		__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+891: 	      }
+892: 	      // deallocate should be called before assignments to _M_impl,
+893: 	      // to avoid call-clobbering
+894: 
+895: 	      this->_M_impl._M_start = __new_start;
+896: 	      this->_M_impl._M_finish = __new_start + __size + __n;
+897: 	      this->_M_impl._M_end_of_storage = __new_start + __len;
+898: 	    }
+899: 	}
+900:     }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 1149
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+[...]
+924:       for (; __first != __last; ++__first)
+925: 	*__first = __val;
+[...]
+1143:       if (__n <= 0)
+1144: 	return __first;
+1145: 
+1146:       __glibcxx_requires_can_increment(__first, __n);
+1147: 
+1148:       std::__fill_a(__first, __first + __n, __value);
+1149:       return __first + __n;
+/usr/include/c++/15/bits/stl_construct.h: 133 - 133
+--------------------------------------------------------------------------------
+
+133:       ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...);
+/usr/include/c++/15/bits/stl_uninitialized.h: 895 - 1343
+--------------------------------------------------------------------------------
+
+895: 	      ++__first;
+[...]
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

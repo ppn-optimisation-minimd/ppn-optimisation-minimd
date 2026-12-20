@@ -1,0 +1,47 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/claude-opus-5.5/src/neighbor.cpp: 44 - 58
+--------------------------------------------------------------------------------
+
+44: int Neighbor::bin_of(const Vec3& r) const {
+45:   int idx[3];
+46:   for (int d = 0; d < 3; ++d) {
+47:     int c;
+48:     if (r[d] >= box[d])
+49:       c = static_cast<int>((r[d] - box[d]) * inv_size[d]) + nbin[d];
+50:     else if (r[d] >= 0.0)
+51:       c = static_cast<int>(r[d] * inv_size[d]);
+52:     else
+53:       c = static_cast<int>(r[d] * inv_size[d]) - 1;
+54:     idx[d] = c - lo[d];
+55:     if (idx[d] < 0 || idx[d] >= dim[d]) fail("atome hors de la grille de cases (simulation instable ?)");
+56:   }
+57:   return (idx[2] * dim[1] + idx[1]) * dim[0] + idx[0];
+58: }
+/usr/include/c++/15/bits/char_traits.h: 352 - 429
+--------------------------------------------------------------------------------
+
+352: 	__c1 = __c2;
+[...]
+429: 	return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+/usr/include/c++/15/bits/basic_string.tcc: 231 - 235
+--------------------------------------------------------------------------------
+
+231: 	size_type __dnew = static_cast<size_type>(std::distance(__beg, __end));
+232: 
+233: 	if (__dnew > size_type(_S_local_capacity))
+234: 	  {
+235: 	    _M_data(_M_create(__dnew, size_type(0)));
+/usr/include/c++/15/bits/basic_string.h: 205 - 896
+--------------------------------------------------------------------------------
+
+205: 	: allocator_type(__a), _M_p(__dat) { }
+[...]
+229:       { _M_dataplus._M_p = __p; }
+230: 
+231:       _GLIBCXX20_CONSTEXPR
+232:       void
+233:       _M_length(size_type __length)
+234:       { _M_string_length = __length; }
+[...]
+266:       { _M_allocated_capacity = __capacity; }
+[...]
+896:       { _M_dispose(); }

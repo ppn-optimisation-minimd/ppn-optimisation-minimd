@@ -1,0 +1,14 @@
+/usr/include/c++/15/bits/std_abs.h: 78 - 78
+--------------------------------------------------------------------------------
+
+78:   { return __builtin_fabs(__x); }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp: 23 - 29
+--------------------------------------------------------------------------------
+
+23: double wrapCoordinate(double x, double length) {
+24:     const double boxes = std::floor(x / length);
+25:     if (!isFinite(x) || std::abs(boxes) > 1e9)
+26:         throw std::runtime_error("la simulation a divergé : position infinie ou très loin de la boîte");
+27:     x -= length * boxes;
+28:     return x >= 0 && x < length ? x : 0.0;  // l'arrondi peut sortir de [0, length)
+29: }

@@ -1,0 +1,18 @@
+/usr/include/c++/15/bits/stl_algobase.h: 239 - 263
+--------------------------------------------------------------------------------
+
+239:       if (__b < __a)
+[...]
+263:       if (__a < __b)
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/deepseek-v4.1-flash/src/simulation.cpp: 202 - 210
+--------------------------------------------------------------------------------
+
+202: int Simulation::cellIndex(std::size_t atom) const {
+203:     int cx = static_cast<int>(x_[atom] * inverse_cell_x_);
+204:     int cy = static_cast<int>(y_[atom] * inverse_cell_y_);
+205:     int cz = static_cast<int>(z_[atom] * inverse_cell_z_);
+206:     cx = std::min(std::max(cx, 0), cells_x_ - 1);
+207:     cy = std::min(std::max(cy, 0), cells_y_ - 1);
+208:     cz = std::min(std::max(cz, 0), cells_z_ - 1);
+209:     return (cz * cells_y_ + cy) * cells_x_ + cx;
+210: }

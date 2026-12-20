@@ -1,0 +1,162 @@
+/usr/include/c++/15/bits/stl_vector.h: 106 - 2216
+--------------------------------------------------------------------------------
+
+106: 	: _M_start(), _M_finish(), _M_end_of_storage()
+[...]
+376: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+[...]
+387: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+[...]
+395: 	if (__p)
+[...]
+407: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+[...]
+876:       { _M_fill_assign(__n, __val); }
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+2215: 	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+2216: 	  __throw_length_error(
+/usr/include/c++/15/bits/new_allocator.h: 104 - 191
+--------------------------------------------------------------------------------
+
+104:       ~__new_allocator() _GLIBCXX_USE_NOEXCEPT { }
+[...]
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 70 - 123
+--------------------------------------------------------------------------------
+
+70:       if (__n > this->max_size())
+71: 	__throw_length_error(__N("vector::reserve"));
+72:       if (this->capacity() < __n)
+[...]
+96: 	  this->_M_impl._M_start = __tmp;
+97: 	  this->_M_impl._M_finish = __tmp + __old_size;
+98: 	  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+[...]
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+120: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+121: 	  }
+122: 	else
+123: 	  _M_realloc_append(std::forward<_Args>(__args)...);
+/usr/include/c++/15/bits/stl_algobase.h: 924 - 925
+--------------------------------------------------------------------------------
+
+924:       for (; __first != __last; ++__first)
+925: 	*__first = __val;
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1148
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+[...]
+1148:       { return __normal_iterator(_M_current + __n); }
+/usr/include/c++/15/bits/stl_construct.h: 133 - 133
+--------------------------------------------------------------------------------
+
+133:       ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...);
+/usr/include/c++/15/bits/alloc_traits.h: 649 - 649
+--------------------------------------------------------------------------------
+
+649:       { __a.deallocate(__p, __n); }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/qwen-3.8-27b/sosieMD.cpp: 366 - 463
+--------------------------------------------------------------------------------
+
+366:   void build_neigh()
+367:   {
+368:     // 1. binage des atomes (coordonnées de cellule précalculées, sans division)
+369:     std::fill(bincount.begin(), bincount.end(), 0);
+370:     for (int i = 0; i < natoms; i++) {
+371:       int ix = static_cast<int>(x[i * 3 + 0] * bininvx); if (ix >= nbinx) ix = nbinx - 1;
+372:       int iy = static_cast<int>(x[i * 3 + 1] * bininvy); if (iy >= nbiny) iy = nbiny - 1;
+373:       int iz = static_cast<int>(x[i * 3 + 2] * bininvz); if (iz >= nbinz) iz = nbinz - 1;
+374:       aibx[i] = ix; aiby[i] = iy; aibz[i] = iz;
+375:       const int b = iz * (nbiny * nbinx) + iy * nbinx + ix;
+376:       abin[i] = b;
+377:       bincount[b]++;
+378:     }
+379:     binpos[0] = 0;
+380:     for (int b = 0; b < nbins; b++) binpos[b + 1] = binpos[b] + bincount[b];
+381:     std::vector<int> cursor(binpos.begin(), binpos.begin() + nbins);
+382:     for (int i = 0; i < natoms; i++) cellatoms[cursor[abin[i]]++] = i;
+383: 
+384:     // 2. recherche : chaque paire à portée est notée une fois
+385:     struct Pair { int i, j; };
+386:     std::vector<Pair> pairs;
+387:     pairs.reserve(natoms * 12);
+388:     std::vector<int> cnt(natoms, 0);
+389:     if (!neigh_robust) {
+390:       // chemin rapide : empreinte « avant », chaque paire de cellules est
+391:       // visitée exactement une fois ; même cellule : j > i seulement
+392:       for (int i = 0; i < natoms; i++) {
+393:         const int ix = aibx[i], iy = aiby[i], iz = aibz[i];
+394:         const double xi = x[i * 3 + 0], yi = x[i * 3 + 1], zi = x[i * 3 + 2];
+395:         for (const Offset& o : stencil) {
+396:           int jx = ix + o.di; if (jx < 0) jx += nbinx; else if (jx >= nbinx) jx -= nbinx;
+397:           int jy = iy + o.dj; if (jy < 0) jy += nbiny; else if (jy >= nbiny) jy -= nbiny;
+398:           int jz = iz + o.dk; if (jz < 0) jz += nbinz; else if (jz >= nbinz) jz -= nbinz;
+399:           const int jb = jz * (nbiny * nbinx) + jy * nbinx + jx;
+400:           const bool same = (jb == abin[i]);
+401:           for (int m = binpos[jb]; m < binpos[jb + 1]; m++) {
+402:             const int j = cellatoms[m];
+403:             if (same && j <= i) continue;
+404:             double dx = xi - x[j * 3 + 0];
+405:             if (dx > halfxprd) dx -= xprd; else if (dx < -halfxprd) dx += xprd;
+406:             double dy = yi - x[j * 3 + 1];
+407:             if (dy > halfyprd) dy -= yprd; else if (dy < -halfyprd) dy += yprd;
+408:             double dz = zi - x[j * 3 + 2];
+409:             if (dz > halfzprd) dz -= zprd; else if (dz < -halfzprd) dz += zprd;
+410:             if (dx * dx + dy * dy + dz * dz <= cutneighsq) {
+411:               pairs.push_back({i, j});
+412:               cnt[i]++;
+[...]
+422:       for (int i = 0; i < natoms; i++) {
+423:         const int ix = aibx[i], iy = aiby[i], iz = aibz[i];
+424:         const double xi = x[i * 3 + 0], yi = x[i * 3 + 1], zi = x[i * 3 + 2];
+425:         const int tag = i + 1;
+426:         for (const Offset& o : stencil_full) {
+427:           int jx = ix + o.di;
+428:           while (jx < 0) jx += nbinx;
+429:           while (jx >= nbinx) jx -= nbinx;
+430:           int jy = iy + o.dj;
+431:           while (jy < 0) jy += nbiny;
+432:           while (jy >= nbiny) jy -= nbiny;
+433:           int jz = iz + o.dk;
+434:           while (jz < 0) jz += nbinz;
+435:           while (jz >= nbinz) jz -= nbinz;
+436:           const int jb = jz * (nbiny * nbinx) + jy * nbinx + jx;
+437:           if (cellmark[jb] == tag) continue;
+438:           cellmark[jb] = tag;
+439:           for (int m = binpos[jb]; m < binpos[jb + 1]; m++) {
+440:             const int j = cellatoms[m];
+441:             if (j <= i) continue;
+442:             double dx = xi - x[j * 3 + 0];
+443:             if (dx > halfxprd) dx -= xprd; else if (dx < -halfxprd) dx += xprd;
+444:             double dy = yi - x[j * 3 + 1];
+445:             if (dy > halfyprd) dy -= yprd; else if (dy < -halfyprd) dy += yprd;
+446:             double dz = zi - x[j * 3 + 2];
+447:             if (dz > halfzprd) dz -= zprd; else if (dz < -halfzprd) dz += zprd;
+448:             if (dx * dx + dy * dy + dz * dz <= cutneighsq) {
+449:               pairs.push_back({i, j});
+450:               cnt[i]++;
+[...]
+458:     neighpos.assign(natoms + 1, 0);
+459:     for (int i = 0; i < natoms; i++) neighpos[i + 1] = neighpos[i] + cnt[i];
+460:     neighbors.assign(neighpos[natoms], 0);
+461:     std::vector<int> write = neighpos;
+462:     for (const Pair& pr : pairs) neighbors[write[pr.i]++] = pr.j;
+463:   }
+/usr/include/c++/15/bits/stl_uninitialized.h: 273 - 273
+--------------------------------------------------------------------------------
+
+273: 	      __builtin_memcpy(std::__niter_base(__result),

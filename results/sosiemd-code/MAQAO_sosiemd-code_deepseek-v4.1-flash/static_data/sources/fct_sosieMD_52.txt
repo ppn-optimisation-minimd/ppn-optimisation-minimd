@@ -1,0 +1,170 @@
+/usr/include/c++/15/bits/stl_vector.h: 106 - 2245
+--------------------------------------------------------------------------------
+
+106: 	: _M_start(), _M_finish(), _M_end_of_storage()
+[...]
+112: 	: _M_start(__x._M_start), _M_finish(__x._M_finish),
+113: 	  _M_end_of_storage(__x._M_end_of_storage)
+[...]
+376: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+[...]
+392:       _M_deallocate(pointer __p, size_t __n)
+393:       {
+394: 	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
+395: 	if (__p)
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+[...]
+1864:       { _M_erase_at_end(this->_M_impl._M_start); }
+[...]
+1880: 	~_Guard_alloc()
+1881: 	{
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 647
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+[...]
+586: 	_Alloc_traits::construct(this->_M_impl,
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+647:     }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.hpp: 38 - 38
+--------------------------------------------------------------------------------
+
+38:   struct Swap {
+/usr/include/c++/15/bits/stl_algobase.h: 239 - 263
+--------------------------------------------------------------------------------
+
+239:       if (__b < __a)
+[...]
+263:       if (__a < __b)
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 372 - 436
+--------------------------------------------------------------------------------
+
+372: void Simulation::borders() {
+373:   nghost_ = 0;
+374:   nall_ = nlocal_;
+375:   swaps_.clear();
+376: 
+377:   for (int dim = 0; dim < 3; ++dim) {
+378:     double length = dim == 0 ? lx_ : (dim == 1 ? ly_ : lz_);
+379:     int need = static_cast<int>(cutneigh_ / length) + 1;
+380:     int nlast = 0;
+381:     int nfirst = 0;
+382: 
+383:     for (int ineed = 0; ineed < 2 * need; ++ineed) {
+384:       double lo, hi;
+385:       int shift;
+386:       int m = ineed / 2;
+387:       if (ineed % 2 == 0) {
+388:         int nbox = m;
+389:         lo = nbox * length;
+390:         hi = std::min(cutneigh_, (nbox + 1) * length);
+391:         shift = 1;
+392:         nfirst = nlast;
+393:         nlast = nlocal_ + nghost_;
+394:       } else {
+395:         int nbox = -m;
+396:         hi = (nbox + 1) * length;
+397:         lo = std::max(length - cutneigh_, nbox * length);
+398:         shift = -1;
+399:       }
+400: 
+401:       std::vector<int> sel;
+402:       for (int i = nfirst; i < nlast; ++i) {
+403:         double c = dim == 0 ? x_[i] : (dim == 1 ? y_[i] : z_[i]);
+404:         if (c >= lo && c <= hi)
+405:           sel.push_back(i);
+406:       }
+407: 
+408:       int nsrc = static_cast<int>(sel.size());
+409:       int firstrecv = nlocal_ + nghost_;
+410:       int newall = firstrecv + nsrc;
+411:       if (static_cast<int>(x_.size()) < newall) {
+412:         x_.resize(newall);
+413:         y_.resize(newall);
+414:         z_.resize(newall);
+415:         vx_.resize(newall);
+416:         vy_.resize(newall);
+417:         vz_.resize(newall);
+418:         fx_.resize(newall);
+419:         fy_.resize(newall);
+420:         fz_.resize(newall);
+421:       }
+422: 
+423:       for (int k = 0; k < nsrc; ++k) {
+424:         int s = sel[k];
+425:         int g = firstrecv + k;
+426:         x_[g] = x_[s] + (dim == 0 ? shift * lx_ : 0.0);
+427:         y_[g] = y_[s] + (dim == 1 ? shift * ly_ : 0.0);
+428:         z_[g] = z_[s] + (dim == 2 ? shift * lz_ : 0.0);
+429:       }
+430: 
+431:       swaps_.push_back(Swap{firstrecv, dim, shift, std::move(sel)});
+432:       nghost_ += nsrc;
+433:       nall_ = nlocal_ + nghost_;
+434:     }
+435:   }
+436: }
+/usr/include/c++/15/bits/stl_construct.h: 225 - 225
+--------------------------------------------------------------------------------
+
+225: 	for (; __first != __last; ++__first)
+/usr/include/c++/15/bits/stl_uninitialized.h: 1315 - 1343
+--------------------------------------------------------------------------------
+
+1315:       _ForwardIterator __cur = __result;
+1316:       for (; __first != __last; ++__first, (void)++__cur)
+[...]
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

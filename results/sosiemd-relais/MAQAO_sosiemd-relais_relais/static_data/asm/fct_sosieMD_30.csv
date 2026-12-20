@@ -1,0 +1,23 @@
+address;source_location;insn;indent
+0x7770;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:23;VMOVAPD	%XMM0,%XMM2;
+0x7774;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:25;MOV	$0x7ff0000000000000,%RAX;
+0x777e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:24;VDIVSD	%XMM1,%XMM0,%XMM0;
+0x7782;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:25;VMOVQ	%XMM2,%RCX;
+0x7787;:0;ANDN	%RAX,%RCX,%RAX;
+0x778c;:0;JE	389c <_ZN12_GLOBAL__N_1L14wrapCoordinateEdd.cold>;
+0x7792;:0;VRNDSCALESD	$0x9,%XMM0,%XMM0,%XMM0;
+0x7799;/usr/include/c++/15/bits/std_abs.h:78;VANDPD	0xb1df(%RIP),%XMM0,%XMM3;
+0x77a1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:25;VCOMISD	0xa8b7(%RIP),%XMM3;
+0x77a9;:0;JA	389c <_ZN12_GLOBAL__N_1L14wrapCoordinateEdd.cold>;
+0x77af;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:27;VFNMADD132SD	%XMM1,%XMM2,%XMM0;
+0x77b4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:28;VXORPD	%XMM4,%XMM4,%XMM4;
+0x77b8;:0;VCOMISD	%XMM4,%XMM0;
+0x77bc;:0;JB	77c8 <_ZN12_GLOBAL__N_1L14wrapCoordinateEdd+0x58>;
+0x77be;:0;VCOMISD	%XMM0,%XMM1;
+0x77c2;:0;JBE	77c8 <_ZN12_GLOBAL__N_1L14wrapCoordinateEdd+0x58>;
+0x77c4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:29;RET;
+0x77c5;:0;NOPL	(%RAX);
+0x77c8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:28;VXORPD	%XMM0,%XMM0,%XMM0;
+0x77cc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:28;RET;
+0x77cd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:28;NOP;
+0x77ce;:0;XCHG	%AX,%AX;

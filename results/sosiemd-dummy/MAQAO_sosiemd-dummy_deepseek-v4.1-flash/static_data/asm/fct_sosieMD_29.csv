@@ -1,0 +1,473 @@
+address;source_location;insn;indent
+0xaa30;/usr/include/c++/15/bits/vector.tcc:270;ENDBR64;
+0xaa34;/usr/include/c++/15/bits/vector.tcc:270;PUSH	%RBP;
+0xaa35;/usr/include/c++/15/bits/vector.tcc:270;MOV	%RDX,%R10;
+0xaa38;/usr/include/c++/15/bits/vector.tcc:270;MOV	%RSP,%RBP;
+0xaa3b;/usr/include/c++/15/bits/vector.tcc:270;PUSH	%R12;
+0xaa3d;/usr/include/c++/15/bits/vector.tcc:270;PUSH	%RBX;
+0xaa3e;/usr/include/c++/15/bits/vector.tcc:270;AND	$-0x20,%RSP;
+0xaa42;/usr/include/c++/15/bits/vector.tcc:270;SUB	$0x20,%RSP;
+0xaa46;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	(%RDI),%R8;
+0xaa49;/usr/include/c++/15/bits/stl_vector.h:1211;MOV	0x10(%RDI),%R9;
+0xaa4d;/usr/include/c++/15/bits/stl_vector.h:1211;SUB	%R8,%R9;
+0xaa50;/usr/include/c++/15/bits/stl_vector.h:1210;MOV	%R9,%RAX;
+0xaa53;/usr/include/c++/15/bits/stl_vector.h:1210;SAR	$0x3,%RAX;
+0xaa57;/usr/include/c++/15/bits/vector.tcc:274;CMP	%RSI,%RAX;
+0xaa5a;/usr/include/c++/15/bits/vector.tcc:274;JAE	abe0 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x1b0>;
+0xaa60;/usr/include/c++/15/bits/stl_vector.h:2215;MOV	%RSI,%RBX;
+0xaa63;/usr/include/c++/15/bits/stl_vector.h:2215;MOV	%RDX,%R12;
+0xaa66;/usr/include/c++/15/bits/stl_vector.h:2215;SHR	$0x3c,%RBX;
+0xaa6a;/usr/include/c++/15/bits/stl_vector.h:2215;JNE	b14d <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x71d>;
+0xaa70;/usr/include/c++/15/bits/new_allocator.h:151;LEA	(,%RSI,8),%RBX;
+0xaa78;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%RDI,(%RSP);
+0xaa7c;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%RBX,%RDI;
+0xaa7f;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%R9,0x8(%RSP);
+0xaa84;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%R8,0x10(%RSP);
+0xaa89;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%RSI,0x18(%RSP);
+0xaa8e;/usr/include/c++/15/bits/new_allocator.h:151;CALL	2510 <.plt.sec@start+0x1a0>;
+0xaa93;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	0x18(%RSP),%RDX;
+0xaa98;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	0x10(%RSP),%R8;
+0xaa9d;/usr/include/c++/15/bits/stl_vector.h:407;LEA	(%RAX,%RBX,1),%R10;
+0xaaa1;/usr/include/c++/15/bits/stl_vector.h:407;MOV	0x8(%RSP),%R9;
+0xaaa6;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R12),%RBX;
+0xaaaa;/usr/include/c++/15/bits/new_allocator.h:151;MOV	%RAX,%RDI;
+0xaaad;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	-0x1(%RDX),%R11;
+0xaab1;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	(%RSP),%RSI;
+0xaab5;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x2,%R11;
+0xaab9;/usr/include/c++/15/bits/stl_uninitialized.h:469;JBE	b030 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x600>;
+0xaabf;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	%RDX,%RCX;
+0xaac2;/usr/include/c++/15/bits/stl_uninitialized.h:469;VPBROADCASTQ	%RBX,%YMM4;
+0xaac8;/usr/include/c++/15/bits/stl_uninitialized.h:469;SHR	$0x2,%RCX;
+0xaacc;/usr/include/c++/15/bits/stl_uninitialized.h:469;SAL	$0x5,%RCX;
+0xaad0;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	(%RAX,%RCX,1),%R12;
+0xaad4;/usr/include/c++/15/bits/stl_uninitialized.h:469;SUB	$0x20,%RCX;
+0xaad8;/usr/include/c++/15/bits/stl_uninitialized.h:469;SHR	$0x5,%RCX;
+0xaadc;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RCX;
+0xaadf;/usr/include/c++/15/bits/stl_uninitialized.h:469;AND	$0x7,%ECX;
+0xaae2;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ab45 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x115>;
+0xaae4;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x1,%RCX;
+0xaae8;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ab38 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x108>;
+0xaaea;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x2,%RCX;
+0xaaee;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ab30 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x100>;
+0xaaf0;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x3,%RCX;
+0xaaf4;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ab28 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0xf8>;
+0xaaf6;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x4,%RCX;
+0xaafa;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ab20 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0xf0>;
+0xaafc;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x5,%RCX;
+0xab00;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ab18 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0xe8>;
+0xab02;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x6,%RCX;
+0xab06;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ab10 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0xe0>;
+0xab08;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,(%RAX);
+0xab0c;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	0x20(%RAX),%RAX;
+0xab10;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,(%RAX);
+0xab14;/usr/include/c++/15/bits/stl_uninitialized.h:469;ADD	$0x20,%RAX;
+0xab18;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,(%RAX);
+0xab1c;/usr/include/c++/15/bits/stl_uninitialized.h:469;ADD	$0x20,%RAX;
+0xab20;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,(%RAX);
+0xab24;/usr/include/c++/15/bits/stl_uninitialized.h:469;ADD	$0x20,%RAX;
+0xab28;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,(%RAX);
+0xab2c;/usr/include/c++/15/bits/stl_uninitialized.h:469;ADD	$0x20,%RAX;
+0xab30;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,(%RAX);
+0xab34;/usr/include/c++/15/bits/stl_uninitialized.h:469;ADD	$0x20,%RAX;
+0xab38;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,(%RAX);
+0xab3c;/usr/include/c++/15/bits/stl_uninitialized.h:469;ADD	$0x20,%RAX;
+0xab40;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	%R12,%RAX;
+0xab43;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ab80 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x150>;
+0xab45;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,(%RAX);(49) 
+0xab49;/usr/include/c++/15/bits/stl_construct.h:123;ADD	$0x100,%RAX;(49) 
+0xab4f;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,-0xe0(%RAX);(49) 
+0xab57;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,-0xc0(%RAX);(49) 
+0xab5f;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,-0xa0(%RAX);(49) 
+0xab67;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,-0x80(%RAX);(49) 
+0xab6c;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,-0x60(%RAX);(49) 
+0xab71;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,-0x40(%RAX);(49) 
+0xab76;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM4,-0x20(%RAX);(49) 
+0xab7b;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	%R12,%RAX;(49) 
+0xab7e;/usr/include/c++/15/bits/stl_uninitialized.h:469;JNE	ab45 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x115>;(49) 
+0xab80;/usr/include/c++/15/bits/stl_uninitialized.h:469;TEST	$0x3,%DL;
+0xab83;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b040 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x610>;
+0xab89;/usr/include/c++/15/bits/stl_uninitialized.h:469;AND	$-0x4,%RDX;
+0xab8d;/usr/include/c++/15/bits/stl_uninitialized.h:469;SUB	%RDX,%R11;
+0xab90;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	(%RDI,%RDX,8),%RCX;
+0xab94;/usr/include/c++/15/bits/stl_uninitialized.h:469;VZEROUPPER;
+0xab97;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RBX,(%RCX);
+0xab9a;/usr/include/c++/15/bits/stl_uninitialized.h:469;TEST	%R11,%R11;
+0xab9d;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	abad <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x17d>;
+0xab9f;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RBX,0x8(%RCX);
+0xaba3;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x1,%R11;
+0xaba7;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	abad <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x17d>;
+0xaba9;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RBX,0x10(%RCX);
+0xabad;/usr/include/c++/15/bits/stl_vector.h:121;VMOVQ	%RDI,%XMM5;
+0xabb2;/usr/include/c++/15/bits/stl_vector.h:123;MOV	%R10,0x10(%RSI);
+0xabb6;/usr/include/c++/15/bits/stl_vector.h:121;VPINSRQ	$0x1,%R10,%XMM5,%XMM6;
+0xabbc;/usr/include/c++/15/bits/stl_vector.h:121;VMOVDQU	%XMM6,(%RSI);
+0xabc0;/usr/include/c++/15/bits/stl_vector.h:395;TEST	%R8,%R8;
+0xabc3;/usr/include/c++/15/bits/stl_vector.h:395;JE	aed3 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x4a3>;
+0xabc9;/usr/include/c++/15/bits/vector.tcc:293;LEA	-0x10(%RBP),%RSP;
+0xabcd;/usr/include/c++/15/bits/new_allocator.h:172;MOV	%R9,%RSI;
+0xabd0;/usr/include/c++/15/bits/new_allocator.h:172;MOV	%R8,%RDI;
+0xabd3;/usr/include/c++/15/bits/vector.tcc:293;POP	%RBX;
+0xabd4;/usr/include/c++/15/bits/vector.tcc:293;POP	%R12;
+0xabd6;/usr/include/c++/15/bits/vector.tcc:293;POP	%RBP;
+0xabd7;/usr/include/c++/15/bits/new_allocator.h:172;JMP	2520 <.plt.sec@start+0x1b0>;
+0xabdc;/usr/include/c++/15/bits/new_allocator.h:172;NOPL	(%RAX);
+0xabe0;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	0x8(%RDI),%RAX;
+0xabe4;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	%RAX,%R11;
+0xabe7;/usr/include/c++/15/bits/stl_vector.h:1119;SUB	%R8,%R11;
+0xabea;/usr/include/c++/15/bits/stl_vector.h:1119;SAR	$0x3,%R11;
+0xabee;/usr/include/c++/15/bits/vector.tcc:281;CMP	%RSI,%R11;
+0xabf1;/usr/include/c++/15/bits/vector.tcc:281;JAE	aee0 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x4b0>;
+0xabf7;/usr/include/c++/15/bits/stl_algobase.h:923;MOV	(%RDX),%RBX;
+0xabfa;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%R8,%RAX;
+0xabfd;/usr/include/c++/15/bits/stl_algobase.h:924;JE	ad0a <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x2da>;
+0xac03;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	-0x8(%RAX),%R9;
+0xac07;/usr/include/c++/15/bits/stl_algobase.h:924;MOV	%R8,%RDX;
+0xac0a;/usr/include/c++/15/bits/stl_algobase.h:924;SUB	%R8,%R9;
+0xac0d;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	$0x10,%R9;
+0xac11;/usr/include/c++/15/bits/stl_algobase.h:924;JBE	acea <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x2ba>;
+0xac17;/usr/include/c++/15/bits/stl_algobase.h:924;SHR	$0x3,%R9;
+0xac1b;/usr/include/c++/15/bits/stl_algobase.h:924;VPBROADCASTQ	%RBX,%YMM1;
+0xac21;/usr/include/c++/15/bits/stl_algobase.h:924;INC	%R9;
+0xac24;/usr/include/c++/15/bits/stl_algobase.h:924;MOV	%R9,%RCX;
+0xac27;/usr/include/c++/15/bits/stl_algobase.h:924;SHR	$0x2,%RCX;
+0xac2b;/usr/include/c++/15/bits/stl_algobase.h:924;SAL	$0x5,%RCX;
+0xac2f;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	(%RCX,%R8,1),%R12;
+0xac33;/usr/include/c++/15/bits/stl_algobase.h:924;SUB	$0x20,%RCX;
+0xac37;/usr/include/c++/15/bits/stl_algobase.h:924;SHR	$0x5,%RCX;
+0xac3b;/usr/include/c++/15/bits/stl_algobase.h:924;INC	%RCX;
+0xac3e;/usr/include/c++/15/bits/stl_algobase.h:924;AND	$0x7,%ECX;
+0xac41;/usr/include/c++/15/bits/stl_algobase.h:924;JE	aca0 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x270>;
+0xac43;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	$0x1,%RCX;
+0xac47;/usr/include/c++/15/bits/stl_algobase.h:924;JE	ac93 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x263>;
+0xac49;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	$0x2,%RCX;
+0xac4d;/usr/include/c++/15/bits/stl_algobase.h:924;JE	ac8b <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x25b>;
+0xac4f;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	$0x3,%RCX;
+0xac53;/usr/include/c++/15/bits/stl_algobase.h:924;JE	ac83 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x253>;
+0xac55;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	$0x4,%RCX;
+0xac59;/usr/include/c++/15/bits/stl_algobase.h:924;JE	ac7b <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x24b>;
+0xac5b;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	$0x5,%RCX;
+0xac5f;/usr/include/c++/15/bits/stl_algobase.h:924;JE	ac73 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x243>;
+0xac61;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	$0x6,%RCX;
+0xac65;/usr/include/c++/15/bits/stl_algobase.h:924;JNE	b124 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x6f4>;
+0xac6b;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,(%RDX);
+0xac6f;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RDX;
+0xac73;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,(%RDX);
+0xac77;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RDX;
+0xac7b;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,(%RDX);
+0xac7f;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RDX;
+0xac83;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,(%RDX);
+0xac87;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RDX;
+0xac8b;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,(%RDX);
+0xac8f;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RDX;
+0xac93;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,(%RDX);
+0xac97;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RDX;
+0xac9b;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%R12,%RDX;
+0xac9e;/usr/include/c++/15/bits/stl_algobase.h:924;JE	acdc <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x2ac>;
+0xaca0;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,(%RDX);(48) 
+0xaca4;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x100,%RDX;(48) 
+0xacab;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,-0xe0(%RDX);(48) 
+0xacb3;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,-0xc0(%RDX);(48) 
+0xacbb;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,-0xa0(%RDX);(48) 
+0xacc3;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,-0x80(%RDX);(48) 
+0xacc8;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,-0x60(%RDX);(48) 
+0xaccd;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,-0x40(%RDX);(48) 
+0xacd2;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,-0x20(%RDX);(48) 
+0xacd7;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%R12,%RDX;(48) 
+0xacda;/usr/include/c++/15/bits/stl_algobase.h:924;JNE	aca0 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x270>;(48) 
+0xacdc;/usr/include/c++/15/bits/stl_algobase.h:924;TEST	$0x3,%R9B;
+0xace0;/usr/include/c++/15/bits/stl_algobase.h:924;JE	ad07 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x2d7>;
+0xace2;/usr/include/c++/15/bits/stl_algobase.h:924;AND	$-0x4,%R9;
+0xace6;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	(%R8,%R9,8),%R8;
+0xacea;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	0x8(%R8),%R9;
+0xacee;/usr/include/c++/15/bits/stl_algobase.h:925;MOV	%RBX,(%R8);
+0xacf1;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%R9,%RAX;
+0xacf4;/usr/include/c++/15/bits/stl_algobase.h:924;JE	ad07 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x2d7>;
+0xacf6;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	0x10(%R8),%RCX;
+0xacfa;/usr/include/c++/15/bits/stl_algobase.h:925;MOV	%RBX,0x8(%R8);
+0xacfe;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%RCX,%RAX;
+0xad01;/usr/include/c++/15/bits/stl_algobase.h:924;JE	ad07 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x2d7>;
+0xad03;/usr/include/c++/15/bits/stl_algobase.h:925;MOV	%RBX,0x10(%R8);
+0xad07;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%RBX;
+0xad0a;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	-0x1(%RSI),%R12;
+0xad0e;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RBX,(%RAX);
+0xad11;/usr/include/c++/15/bits/stl_uninitialized.h:469;SUB	%R11,%R12;
+0xad14;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b11b <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x6eb>;
+0xad1a;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x1,%R12;
+0xad1e;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b050 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x620>;
+0xad24;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	0x8(%RAX,%R12,8),%RSI;
+0xad29;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	%RSI,%R10;
+0xad2c;/usr/include/c++/15/bits/stl_uninitialized.h:469;JAE	ad37 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x307>;
+0xad2e;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	%R10,%RAX;
+0xad31;/usr/include/c++/15/bits/stl_uninitialized.h:469;JB	b050 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x620>;
+0xad37;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	0x8(%RAX),%RDX;
+0xad3b;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	-0x1(%R12),%RSI;
+0xad40;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	%RDX,%RBX;
+0xad43;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x2,%RSI;
+0xad47;/usr/include/c++/15/bits/stl_uninitialized.h:469;JBE	b13a <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x70a>;
+0xad4d;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	%R12,%RBX;
+0xad50;/usr/include/c++/15/bits/stl_uninitialized.h:469;VPBROADCASTQ	(%R10),%YMM2;
+0xad55;/usr/include/c++/15/bits/stl_uninitialized.h:469;XOR	%ECX,%ECX;
+0xad57;/usr/include/c++/15/bits/stl_uninitialized.h:469;SHR	$0x2,%RBX;
+0xad5b;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	%RBX,%R9;
+0xad5e;/usr/include/c++/15/bits/stl_uninitialized.h:469;AND	$0x7,%R9D;
+0xad62;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ae04 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x3d4>;
+0xad68;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x1,%R9;
+0xad6c;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	adea <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x3ba>;
+0xad6e;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x2,%R9;
+0xad72;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	adda <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x3aa>;
+0xad74;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x3,%R9;
+0xad78;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	adc9 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x399>;
+0xad7a;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x4,%R9;
+0xad7e;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	adb8 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x388>;
+0xad80;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x5,%R9;
+0xad84;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ada7 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x377>;
+0xad86;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x6,%R9;
+0xad8a;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ad97 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x367>;
+0xad8c;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x8(%RAX,%RCX,1);
+0xad92;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	$0x1,%ECX;
+0xad97;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%RSI;
+0xad9a;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RCX;
+0xad9d;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%RSI;
+0xada1;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x8(%RAX,%RSI,1);
+0xada7;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R11;
+0xadaa;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RCX;
+0xadad;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R11;
+0xadb1;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x8(%RAX,%R11,1);
+0xadb8;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R8;
+0xadbb;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RCX;
+0xadbe;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R8;
+0xadc2;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x8(%RAX,%R8,1);
+0xadc9;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R9;
+0xadcc;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RCX;
+0xadcf;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R9;
+0xadd3;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x8(%RAX,%R9,1);
+0xadda;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%RSI;
+0xaddd;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RCX;
+0xade0;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%RSI;
+0xade4;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x8(%RAX,%RSI,1);
+0xadea;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R11;
+0xaded;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RCX;
+0xadf0;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R11;
+0xadf4;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x8(%RAX,%R11,1);
+0xadfb;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	%RCX,%RBX;
+0xadfe;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	ae8b <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x45b>;
+0xae04;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R8;(47) 
+0xae07;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R9;(47) 
+0xae0a;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%RSI;(47) 
+0xae0d;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R11;(47) 
+0xae10;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R8;(47) 
+0xae14;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R9;(47) 
+0xae18;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%RSI;(47) 
+0xae1c;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R11;(47) 
+0xae20;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x8(%RAX,%R8,1);(47) 
+0xae27;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R8;(47) 
+0xae2a;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x28(%R9,%RAX,1);(47) 
+0xae31;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R9;(47) 
+0xae34;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R8;(47) 
+0xae38;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x48(%RSI,%RAX,1);(47) 
+0xae3e;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%RSI;(47) 
+0xae41;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R9;(47) 
+0xae45;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x68(%R11,%RAX,1);(47) 
+0xae4c;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,%R11;(47) 
+0xae4f;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%RSI;(47) 
+0xae53;/usr/include/c++/15/bits/stl_uninitialized.h:469;ADD	$0x8,%RCX;(47) 
+0xae57;/usr/include/c++/15/bits/stl_construct.h:133;SAL	$0x5,%R11;(47) 
+0xae5b;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0x88(%R8,%RAX,1);(47) 
+0xae65;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0xa8(%R9,%RAX,1);(47) 
+0xae6f;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0xc8(%RSI,%RAX,1);(47) 
+0xae78;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%YMM2,0xe8(%R11,%RAX,1);(47) 
+0xae82;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	%RCX,%RBX;(47) 
+0xae85;/usr/include/c++/15/bits/stl_uninitialized.h:469;JNE	ae04 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x3d4>;(47) 
+0xae8b;/usr/include/c++/15/bits/stl_uninitialized.h:469;TEST	$0x3,%R12B;
+0xae8f;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	aec8 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x498>;
+0xae91;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	%R12,%R8;
+0xae94;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	%R12,%R11;
+0xae97;/usr/include/c++/15/bits/stl_uninitialized.h:469;AND	$-0x4,%R8;
+0xae9b;/usr/include/c++/15/bits/stl_uninitialized.h:469;SUB	%R8,%R11;
+0xae9e;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	(%RDX,%R8,8),%RBX;
+0xaea2;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x1,%R11;
+0xaea6;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	aec2 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x492>;
+0xaea8;/usr/include/c++/15/bits/stl_construct.h:133;VPBROADCASTQ	(%R10),%XMM3;
+0xaead;/usr/include/c++/15/bits/stl_construct.h:133;VMOVDQU	%XMM3,0x8(%RAX,%R8,8);
+0xaeb4;/usr/include/c++/15/bits/stl_uninitialized.h:469;TEST	$0x1,%R11B;
+0xaeb8;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	aec8 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x498>;
+0xaeba;/usr/include/c++/15/bits/stl_uninitialized.h:469;AND	$-0x2,%R11;
+0xaebe;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	(%RBX,%R11,8),%RBX;
+0xaec2;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%RAX;
+0xaec5;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RAX,(%RBX);
+0xaec8;/usr/include/c++/15/bits/vector.tcc:286;LEA	(%RDX,%R12,8),%R10;
+0xaecc;/usr/include/c++/15/bits/vector.tcc:286;MOV	%R10,0x8(%RDI);
+0xaed0;/usr/include/c++/15/bits/vector.tcc:286;VZEROUPPER;
+0xaed3;/usr/include/c++/15/bits/vector.tcc:293;LEA	-0x10(%RBP),%RSP;
+0xaed7;/usr/include/c++/15/bits/vector.tcc:293;POP	%RBX;
+0xaed8;/usr/include/c++/15/bits/vector.tcc:293;POP	%R12;
+0xaeda;/usr/include/c++/15/bits/vector.tcc:293;POP	%RBP;
+0xaedb;/usr/include/c++/15/bits/vector.tcc:293;RET;
+0xaedc;/usr/include/c++/15/bits/vector.tcc:293;NOPL	(%RAX);
+0xaee0;/usr/include/c++/15/bits/stl_algobase.h:1143;TEST	%RSI,%RSI;
+0xaee3;/usr/include/c++/15/bits/stl_algobase.h:1143;JE	b019 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x5e9>;
+0xaee9;/usr/include/c++/15/bits/stl_algobase.h:1148;LEA	(,%RSI,8),%RDX;
+0xaef1;/usr/include/c++/15/bits/stl_algobase.h:923;MOV	(%R10),%RSI;
+0xaef4;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	-0x8(%RDX),%RCX;
+0xaef8;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	$0x10,%RCX;
+0xaefc;/usr/include/c++/15/bits/stl_algobase.h:924;JBE	b145 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x715>;
+0xaf02;/usr/include/c++/15/bits/stl_algobase.h:924;MOV	%RDX,%R9;
+0xaf05;/usr/include/c++/15/bits/stl_algobase.h:924;MOV	%RDX,%R12;
+0xaf08;/usr/include/c++/15/bits/stl_algobase.h:924;MOV	%RDX,%R10;
+0xaf0b;/usr/include/c++/15/bits/stl_algobase.h:923;MOV	%R8,%RCX;
+0xaf0e;/usr/include/c++/15/bits/stl_algobase.h:923;SHR	$0x3,%R12;
+0xaf12;/usr/include/c++/15/bits/stl_algobase.h:923;AND	$-0x20,%R9;
+0xaf16;/usr/include/c++/15/bits/stl_algobase.h:923;SHR	$0x5,%R10;
+0xaf1a;/usr/include/c++/15/bits/stl_algobase.h:923;VPBROADCASTQ	%RSI,%YMM0;
+0xaf20;/usr/include/c++/15/bits/stl_algobase.h:923;LEA	(%R9,%R8,1),%R11;
+0xaf24;/usr/include/c++/15/bits/stl_algobase.h:923;SUB	$0x20,%R9;
+0xaf28;/usr/include/c++/15/bits/stl_algobase.h:923;SHR	$0x5,%R9;
+0xaf2c;/usr/include/c++/15/bits/stl_algobase.h:923;INC	%R9;
+0xaf2f;/usr/include/c++/15/bits/stl_algobase.h:923;AND	$0x7,%R9D;
+0xaf33;/usr/include/c++/15/bits/stl_algobase.h:923;JE	af97 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x567>;
+0xaf35;/usr/include/c++/15/bits/stl_algobase.h:923;CMP	$0x1,%R9;
+0xaf39;/usr/include/c++/15/bits/stl_algobase.h:923;JE	af8a <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x55a>;
+0xaf3b;/usr/include/c++/15/bits/stl_algobase.h:923;CMP	$0x2,%R9;
+0xaf3f;/usr/include/c++/15/bits/stl_algobase.h:923;JE	af82 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x552>;
+0xaf41;/usr/include/c++/15/bits/stl_algobase.h:923;CMP	$0x3,%R9;
+0xaf45;/usr/include/c++/15/bits/stl_algobase.h:923;JE	af7a <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x54a>;
+0xaf47;/usr/include/c++/15/bits/stl_algobase.h:923;CMP	$0x4,%R9;
+0xaf4b;/usr/include/c++/15/bits/stl_algobase.h:923;JE	af72 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x542>;
+0xaf4d;/usr/include/c++/15/bits/stl_algobase.h:923;CMP	$0x5,%R9;
+0xaf51;/usr/include/c++/15/bits/stl_algobase.h:923;JE	af6a <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x53a>;
+0xaf53;/usr/include/c++/15/bits/stl_algobase.h:923;CMP	$0x6,%R9;
+0xaf57;/usr/include/c++/15/bits/stl_algobase.h:923;JE	af62 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x532>;
+0xaf59;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,(%R8);
+0xaf5e;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	0x20(%R8),%RCX;
+0xaf62;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,(%RCX);
+0xaf66;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RCX;
+0xaf6a;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,(%RCX);
+0xaf6e;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RCX;
+0xaf72;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,(%RCX);
+0xaf76;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RCX;
+0xaf7a;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,(%RCX);
+0xaf7e;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RCX;
+0xaf82;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,(%RCX);
+0xaf86;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RCX;
+0xaf8a;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,(%RCX);
+0xaf8e;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x20,%RCX;
+0xaf92;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%RCX,%R11;
+0xaf95;/usr/include/c++/15/bits/stl_algobase.h:924;JE	afd3 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x5a3>;
+0xaf97;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,(%RCX);(45) 
+0xaf9b;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	$0x100,%RCX;(45) 
+0xafa2;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,-0xe0(%RCX);(45) 
+0xafaa;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,-0xc0(%RCX);(45) 
+0xafb2;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,-0xa0(%RCX);(45) 
+0xafba;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,-0x80(%RCX);(45) 
+0xafbf;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,-0x60(%RCX);(45) 
+0xafc4;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,-0x40(%RCX);(45) 
+0xafc9;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM0,-0x20(%RCX);(45) 
+0xafce;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%RCX,%R11;(45) 
+0xafd1;/usr/include/c++/15/bits/stl_algobase.h:924;JNE	af97 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x567>;(45) 
+0xafd3;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	(,%R10,4),%RBX;
+0xafdb;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	(%R8,%RDX,1),%R9;
+0xafdf;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%RBX,%R12;
+0xafe2;/usr/include/c++/15/bits/stl_algobase.h:924;JE	b132 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x702>;
+0xafe8;/usr/include/c++/15/bits/stl_algobase.h:924;MOV	%R10,%RBX;
+0xafeb;/usr/include/c++/15/bits/stl_algobase.h:924;SAL	$0x5,%RBX;
+0xafef;/usr/include/c++/15/bits/stl_algobase.h:924;ADD	%R8,%RBX;
+0xaff2;/usr/include/c++/15/bits/stl_algobase.h:924;VZEROUPPER;
+0xaff5;/usr/include/c++/15/bits/stl_algobase.h:1148;LEA	(%R8,%RDX,1),%R9;
+0xaff9;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	0x8(%RBX),%R8;
+0xaffd;/usr/include/c++/15/bits/stl_algobase.h:925;MOV	%RSI,(%RBX);
+0xb000;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%R8,%R9;
+0xb003;/usr/include/c++/15/bits/stl_algobase.h:924;JE	b016 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x5e6>;
+0xb005;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	0x10(%RBX),%RDX;
+0xb009;/usr/include/c++/15/bits/stl_algobase.h:925;MOV	%RSI,0x8(%RBX);
+0xb00d;/usr/include/c++/15/bits/stl_algobase.h:924;CMP	%RDX,%R9;
+0xb010;/usr/include/c++/15/bits/stl_algobase.h:924;JE	b016 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x5e6>;
+0xb012;/usr/include/c++/15/bits/stl_algobase.h:925;MOV	%RSI,0x10(%RBX);
+0xb016;/usr/include/c++/15/bits/stl_algobase.h:924;MOV	%R9,%R8;
+0xb019;/usr/include/c++/15/bits/stl_vector.h:2241;CMP	%RAX,%R8;
+0xb01c;/usr/include/c++/15/bits/stl_vector.h:2241;JE	aed3 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x4a3>;
+0xb022;/usr/include/c++/15/bits/stl_vector.h:2245;MOV	%R8,0x8(%RDI);
+0xb026;/usr/include/c++/15/bits/vector.tcc:293;LEA	-0x10(%RBP),%RSP;
+0xb02a;/usr/include/c++/15/bits/vector.tcc:293;POP	%RBX;
+0xb02b;/usr/include/c++/15/bits/vector.tcc:293;POP	%R12;
+0xb02d;/usr/include/c++/15/bits/vector.tcc:293;POP	%RBP;
+0xb02e;/usr/include/c++/15/bits/vector.tcc:293;RET;
+0xb02f;/usr/include/c++/15/bits/vector.tcc:293;NOP;
+0xb030;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RAX,%RCX;
+0xb033;/usr/include/c++/15/bits/stl_construct.h:133;JMP	ab97 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x167>;
+0xb038;/usr/include/c++/15/bits/stl_construct.h:133;NOPL	(%RAX,%RAX,1);
+0xb040;/usr/include/c++/15/bits/stl_construct.h:133;VZEROUPPER;
+0xb043;/usr/include/c++/15/bits/stl_construct.h:133;JMP	abad <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x17d>;
+0xb048;/usr/include/c++/15/bits/stl_construct.h:133;NOPL	(%RAX,%RAX,1);
+0xb050;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%R12,%R11;
+0xb053;/usr/include/c++/15/bits/stl_uninitialized.h:469;XOR	%EDX,%EDX;
+0xb055;/usr/include/c++/15/bits/stl_uninitialized.h:469;AND	$0x7,%R11D;
+0xb059;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b0d2 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x6a2>;
+0xb05b;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x1,%R11;
+0xb05f;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b0c2 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x692>;
+0xb061;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x2,%R11;
+0xb065;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b0b7 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x687>;
+0xb067;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x3,%R11;
+0xb06b;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b0ac <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x67c>;
+0xb06d;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x4,%R11;
+0xb071;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b0a1 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x671>;
+0xb073;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x5,%R11;
+0xb077;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b096 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x666>;
+0xb079;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	$0x6,%R11;
+0xb07d;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b08b <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x65b>;
+0xb07f;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%R8;
+0xb082;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	$0x1,%EDX;
+0xb087;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%R8,0x8(%RAX);
+0xb08b;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%R9;
+0xb08e;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%R9,0x8(%RAX,%RDX,8);
+0xb093;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RDX;
+0xb096;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%RCX;
+0xb099;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,0x8(%RAX,%RDX,8);
+0xb09e;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RDX;
+0xb0a1;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%RBX;
+0xb0a4;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RBX,0x8(%RAX,%RDX,8);
+0xb0a9;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RDX;
+0xb0ac;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%RSI;
+0xb0af;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RSI,0x8(%RAX,%RDX,8);
+0xb0b4;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RDX;
+0xb0b7;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%R11;
+0xb0ba;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%R11,0x8(%RAX,%RDX,8);
+0xb0bf;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RDX;
+0xb0c2;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%R8;
+0xb0c5;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%R8,0x8(%RAX,%RDX,8);
+0xb0ca;/usr/include/c++/15/bits/stl_uninitialized.h:469;INC	%RDX;
+0xb0cd;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	%R12,%RDX;
+0xb0d0;/usr/include/c++/15/bits/stl_uninitialized.h:469;JE	b11b <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x6eb>;
+0xb0d2;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%R9;(46) 
+0xb0d5;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%R9,0x8(%RAX,%RDX,8);(46) 
+0xb0da;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%RCX;(46) 
+0xb0dd;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,0x10(%RAX,%RDX,8);(46) 
+0xb0e2;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%RBX;(46) 
+0xb0e5;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RBX,0x18(%RAX,%RDX,8);(46) 
+0xb0ea;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%RSI;(46) 
+0xb0ed;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RSI,0x20(%RAX,%RDX,8);(46) 
+0xb0f2;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%R11;(46) 
+0xb0f5;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%R11,0x28(%RAX,%RDX,8);(46) 
+0xb0fa;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%R8;(46) 
+0xb0fd;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%R8,0x30(%RAX,%RDX,8);(46) 
+0xb102;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%R9;(46) 
+0xb105;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%R9,0x38(%RAX,%RDX,8);(46) 
+0xb10a;/usr/include/c++/15/bits/stl_construct.h:133;MOV	(%R10),%RCX;(46) 
+0xb10d;/usr/include/c++/15/bits/stl_construct.h:133;MOV	%RCX,0x40(%RAX,%RDX,8);(46) 
+0xb112;/usr/include/c++/15/bits/stl_uninitialized.h:469;ADD	$0x8,%RDX;(46) 
+0xb116;/usr/include/c++/15/bits/stl_uninitialized.h:469;CMP	%R12,%RDX;(46) 
+0xb119;/usr/include/c++/15/bits/stl_uninitialized.h:469;JNE	b0d2 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x6a2>;(46) 
+0xb11b;/usr/include/c++/15/bits/stl_uninitialized.h:469;LEA	0x8(%RAX),%RDX;
+0xb11f;/usr/include/c++/15/bits/stl_uninitialized.h:469;JMP	aec8 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x498>;
+0xb124;/usr/include/c++/15/bits/stl_algobase.h:925;VMOVDQU	%YMM1,(%R8);
+0xb129;/usr/include/c++/15/bits/stl_algobase.h:924;LEA	0x20(%R8),%RDX;
+0xb12d;/usr/include/c++/15/bits/stl_algobase.h:924;JMP	ac6b <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x23b>;
+0xb132;/usr/include/c++/15/bits/stl_algobase.h:924;VZEROUPPER;
+0xb135;/usr/include/c++/15/bits/stl_algobase.h:924;JMP	b016 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x5e6>;
+0xb13a;/usr/include/c++/15/bits/stl_uninitialized.h:469;MOV	%R12,%R11;
+0xb13d;/usr/include/c++/15/bits/stl_uninitialized.h:469;XOR	%R8D,%R8D;
+0xb140;/usr/include/c++/15/bits/stl_uninitialized.h:469;JMP	aea8 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x478>;
+0xb145;/usr/include/c++/15/bits/stl_algobase.h:923;MOV	%R8,%RBX;
+0xb148;/usr/include/c++/15/bits/stl_algobase.h:923;JMP	aff5 <_ZNSt6vectorImSaImEE14_M_fill_assignEmRKm+0x5c5>;
+0xb14d;/usr/include/c++/15/bits/stl_vector.h:2216;LEA	0x1394(%RIP),%RDI;
+0xb154;/usr/include/c++/15/bits/stl_vector.h:2216;CALL	2440 <.plt.sec@start+0xd0>;
+0xb159;:0;NOPL	(%RAX);

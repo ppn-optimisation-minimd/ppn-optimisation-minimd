@@ -1,0 +1,11 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/qwen-3.8-27b/sosieMD.cpp: 370 - 377
+--------------------------------------------------------------------------------
+
+370:     for (int i = 0; i < natoms; i++) {
+371:       int ix = static_cast<int>(x[i * 3 + 0] * bininvx); if (ix >= nbinx) ix = nbinx - 1;
+372:       int iy = static_cast<int>(x[i * 3 + 1] * bininvy); if (iy >= nbiny) iy = nbiny - 1;
+373:       int iz = static_cast<int>(x[i * 3 + 2] * bininvz); if (iz >= nbinz) iz = nbinz - 1;
+374:       aibx[i] = ix; aiby[i] = iy; aibz[i] = iz;
+375:       const int b = iz * (nbiny * nbinx) + iy * nbinx + ix;
+376:       abin[i] = b;
+377:       bincount[b]++;

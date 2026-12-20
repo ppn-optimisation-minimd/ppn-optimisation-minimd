@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html translate="no" lang="en-US"><head><title>OV - Expert Summary</title>
+<meta charset="utf-8" />
+<meta name="google" content="notranslate" />
+<link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/themes/redmond_custom/jquery.jqplot.min.css" />
+<link rel="stylesheet" type="text/css" href="css/MAQAO_theme.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_modal.css" />
+<link rel="stylesheet" type="text/css" href="css/global.css" />
+<link rel="stylesheet" type="text/css" href="css/maqao_menu.css" />
+<script src="js/jquery-1.9.0.min.js" ></script>
+<script src="js/jquery-ui-1.10.3.custom.min.js" ></script>
+<script src="js/grid.locale-en.js" ></script>
+<script src="js/jquery.jqGrid.min.js" ></script>
+<script src="js/d3.min.js" ></script>
+<script class="include" src="js/chart.min.js"></script>
+<script class="include" src="js/maqao_utils.js"></script>
+<script src="js/flamegraph.js" ></script>
+<script class="include" src="js/maqao_menu.js"></script>
+<script>
+addLoadEvent(function(){
+  var theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    loadCSS("css/"+theme+".css");
+  }
+  else {
+    localStorage.setItem("__MAQAO_OV_theme__", "MAQAO_theme");
+    loadCSS("css/MAQAO_theme.css");
+  }
+});
+</script>
+</head><body>
+<div id="__chartJS_tooltip" class="tt_chartJS"></div>
+<div id="page_title"><img alt="MAQAO" id="maqao_logo" src="images/MAQAO_small_logo.png"/><ul id="maqao_menu"><li ><a  href="index.html">Global</a><ul><li ><a  href="config.html">Configurations</a></li><li ><a  href="env.html">Environment Variables</a></li><li ><a  href="outputs.html">Outputs</a></li><li ><a  href="log.html">Logs</a></li><li ><a  href="tools_status.html">Tools Status</a></li></ul></li><li ><a  href="summary.html">Summary</a></li><li ><a  href="application.html">Application</a></li><li ><a  href="fcts_and_loops.html">Functions</a></li><li ><a  href="loops_index.html">Loops</a></li><li ><a  href="topology.html">Topology</a><ul><li ><a  href="lstopo.html">lstopo</a></li><li ><a  href="lstopo_PU.html">lstopo_PU</a></li><li ><a  href="lstopo_threads.html">lstopo_threads</a></li></ul></li></ul>
+<span><img alt="options" id="menu_options_icon" src="images/gear_20.png" onclick="__open_options ()"/></span>
+</div>
+<script>
+function __change_theme () {
+  var new_theme = document.getElementById("select_theme").value;
+  localStorage.setItem("__MAQAO_OV_theme__", new_theme);
+    loadCSS("css/"+new_theme+".css");
+}
+function __open_options () {
+  var elem = document.getElementById ("options_configuration");
+  if (elem.dataset.open == "false") {
+    elem.dataset.open = "true";
+    elem.style.display = "block";
+  }
+  else {
+    elem.dataset.open = "false";
+    elem.style.display = "none";
+  }
+}
+</script>
+<div id="anchor_file_start"></div>
+<div id="maqao_content">
+<div>
+  <div id="spacer_page_title" ></div>
+  <div id="options_configuration" data-open="false" style="display:none;">
+    <h3 id="options_configuration_header">Report Configuration</h3>
+    <span style="margin-left:10px;"><label for="select_theme">Theme: </label>    <select name="theme" id="select_theme" onchange="__change_theme ()">  <option value="MAQAO_theme">MAQAO_theme</option>  <option value="darkgrey">darkgrey</option>  <option value="cyan">cyan</option></select></span>    <span style="margin-left:10px;"><label for="select_chart_theme">Chart Theme: </label>    <select name="theme" id="select_chart_theme" onchange="__change_chart_theme ()">  <option value="Default_Chart_Theme">Default_Chart_Theme</option>  <option value="grey">grey</option></select></span></div>
+</div>
+<script>
+  let theme = localStorage.getItem("__MAQAO_OV_theme__");
+  if (theme) {
+    document.getElementById("select_theme").value = theme;
+  }
+  theme = localStorage.getItem("__MAQAO_OV_chart_theme__");
+  if (theme) {
+    document.getElementById("select_chart_theme").value = theme;
+  }
+document.getElementById("spacer_page_title").style.height = (document.getElementById("page_title").clientHeight + 25)+"px";
+var obj = document.getElementById("page_title");
+if (obj) {
+  var elems = document.getElementsByClassName ("_first_menu_level")
+  if (obj.clientHeight < 90) {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "";
+      elems.item(i).style.borderBottomRightRadius = "";
+    }
+  }
+  else {
+    for (var i = 0; i < elems.length; i++) {
+      elems.item(i).style.borderBottomLeftRadius = "10px";
+      elems.item(i).style.borderBottomRightRadius = "10px";
+    }
+  }
+}
+</script>
+<button id="button_toggle_loop_index" onclick="toggle_loop_index();" type="button" style="margin-bottom: 10px;margin-right: 10px;cursor:pointer;">Show Innermost Profile</button><div class="_fixed_box" ><h3 class="_header">Expert Summary</h3>
+<div class="_content"><div class="_div_table" ><div class="_accordion_box" ><h3 id="_accordion_header_1" class="_header" onclick="_click_accordion_header(this)" ><span class="_accordion_box_button">&#x25BC;</span>Columns Filter<span class="tooltip-maqao-button help-maqao" title="" tooltip_id="0" ></span></h3><div id="_accordion_content_1" class="_content"><div style="max-height:165px;"><form>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt3" onclick="click_table_menu('_table229_opt3', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="1" >Source Location</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt4" onclick="click_table_menu('_table229_opt4', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="2" >Source Function</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt5" onclick="click_table_menu('_table229_opt5', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="3" >Level</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt6" onclick="click_table_menu('_table229_opt6', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="4" >Max Time Over Threads (s)</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt7" onclick="click_table_menu('_table229_opt7', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="5" >Time w.r.t. Wall Time (s)</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt8" onclick="click_table_menu('_table229_opt8', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="6" >Coverage (% app. time)</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt9" onclick="click_table_menu('_table229_opt9', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="7" >Speedup if no scalar integer</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt10" onclick="click_table_menu('_table229_opt10', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="8" >Speedup if FP arith vectorized</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt11" onclick="click_table_menu('_table229_opt11', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="9" >Speedup if fully vectorized</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt12" onclick="click_table_menu('_table229_opt12', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="10" >Speedup if FP only</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt13" onclick="click_table_menu('_table229_opt13', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="11" >Number of paths</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt14" onclick="click_table_menu('_table229_opt14', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="12" >Vectorization Ratio (%)</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt15" onclick="click_table_menu('_table229_opt15', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="13" >Vector Length Use (%)</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt16" onclick="click_table_menu('_table229_opt16', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="14" >CQA cycles</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt17" onclick="click_table_menu('_table229_opt17', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="15" >CQA cycles if no scalar integer</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt18" onclick="click_table_menu('_table229_opt18', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="16" >CQA cycles if FP arith vectorized</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt19" onclick="click_table_menu('_table229_opt19', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="17" >CQA cycles if fully vectorized</span></span>
+<span style="white-space:nowrap;"><input class="input_check_table_menu" type="checkbox" id="_table229_opt20" onclick="click_table_menu('_table229_opt20', '_table229_opt_all', 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" checked ><span class="tooltip-maqao" title="" tooltip_id="18" >CQA cycles if FP only</span></span>
+<span style='white-space:nowrap;'><input class="input_check_table_menu" type="button" id="_table229_opt_all" onclick="set_all_table_menu(this, 'list_opts_table229')" style="margin-left: 30px;vertical-align: middle;cursor:pointer;" value="Select all"></span>
+</form></div>
+</div></div><div style="overflow:auto;">
+<input class='downloadCSVButton' id='save_button_229' type='button' value='Download table as CSV' onclick='downloadFileAsCSV(_tree_table_229)' />
+<table id="_tree_table_229" class="_tree_table"><tr><th class="_freezed_row  _left  tooltip-maqao" title="" tooltip_id="19"><span></span>ID</th><th class="_freezed_row  tooltip-maqao" title="" tooltip_id="20"><span></span>Module</th><th class="_freezed_row  _table229_opt3 tooltip-maqao" title="" tooltip_id="21"><span></span>Source Location</th><th class="_freezed_row  _table229_opt4 tooltip-maqao" title="" tooltip_id="22"><span></span>Source Function</th><th class="_freezed_row  _table229_opt5 tooltip-maqao" title="" tooltip_id="23"><span></span>Level</th><th class="_freezed_row  _table229_opt6 tooltip-maqao" title="" tooltip_id="24"><span></span>Max Time Over Threads (s)</th><th class="_freezed_row  _table229_opt7 tooltip-maqao" title="" tooltip_id="25"><span></span>Time w.r.t. Wall Time (s)</th><th class="_freezed_row  _table229_opt8 tooltip-maqao" title="" tooltip_id="26"><span></span>Coverage (% app. time)</th><th class="_freezed_row  _table229_opt9 tooltip-maqao" title="" tooltip_id="27"><span></span>Speedup if no scalar integer</th><th class="_freezed_row  _table229_opt10 tooltip-maqao" title="" tooltip_id="28"><span></span>Speedup if FP arith vectorized</th><th class="_freezed_row  _table229_opt11 tooltip-maqao" title="" tooltip_id="29"><span></span>Speedup if fully vectorized</th><th class="_freezed_row  _table229_opt12 tooltip-maqao" title="" tooltip_id="30"><span></span>Speedup if FP only</th><th class="_freezed_row  _table229_opt13 tooltip-maqao" title="" tooltip_id="31"><span></span>Number of paths</th><th class="_freezed_row  _table229_opt14 tooltip-maqao" title="" tooltip_id="32"><span></span>Vectorization Ratio (%)</th><th class="_freezed_row  _table229_opt15 tooltip-maqao" title="" tooltip_id="33"><span></span>Vector Length Use (%)</th><th class="_freezed_row  _table229_opt16 tooltip-maqao" title="" tooltip_id="34"><span></span>CQA cycles</th><th class="_freezed_row  _table229_opt17 tooltip-maqao" title="" tooltip_id="35"><span></span>CQA cycles if no scalar integer</th><th class="_freezed_row  _table229_opt18 tooltip-maqao" title="" tooltip_id="36"><span></span>CQA cycles if FP arith vectorized</th><th class="_freezed_row  _table229_opt19 tooltip-maqao" title="" tooltip_id="37"><span></span>CQA cycles if fully vectorized</th><th class="_freezed_row  _table229_opt20 tooltip-maqao" title="" tooltip_id="38"><span></span>CQA cycles if FP only</th></tr>
+<tr class=" _outer_row"  id="_tr_229_1"  ondblclick="_action_188(this,1,-1, 'loops/sosieMD_35.html');"  style="cursor:pointer;"><td id="_tr_229_1-1"  data-_i="1" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 35</td><td id="_tr_229_1-2"  data-_i="1" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_1-3"  data-_i="1" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1264-1264,sosieMD.cpp:474-492</td><td id="_tr_229_1-4"  data-_i="1" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::compute_force(bool, double&, double&)</td><td id="_tr_229_1-5"  data-_i="1" data-_j="5"  class=" _centered _table229_opt5" >Innermost</td><td id="_tr_229_1-6"  data-_i="1" data-_j="6"  class=" _centered _table229_opt6" >16.91</td><td id="_tr_229_1-7"  data-_i="1" data-_j="7"  class=" _centered _table229_opt7" >16.91</td><td id="_tr_229_1-8"  data-_i="1" data-_j="8"  class=" _centered _table229_opt8" >49.85</td><td id="_tr_229_1-9"  data-_i="1" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_1-10"  data-_i="1" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_acceptable);" >1.88</td><td id="_tr_229_1-11"  data-_i="1" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >7.58</td><td id="_tr_229_1-12"  data-_i="1" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_acceptable);" >1.24</td><td id="_tr_229_1-13"  data-_i="1" data-_j="13"  class=" _centered _table229_opt13" >54</td><td id="_tr_229_1-14"  data-_i="1" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >14.29</td><td id="_tr_229_1-15"  data-_i="1" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >14.29</td><td id="_tr_229_1-16"  data-_i="1" data-_j="16"  class=" _centered _table229_opt16" >18.00</td><td id="_tr_229_1-17"  data-_i="1" data-_j="17"  class=" _centered _table229_opt17" >18.00</td><td id="_tr_229_1-18"  data-_i="1" data-_j="18"  class=" _centered _table229_opt18" >9.56</td><td id="_tr_229_1-19"  data-_i="1" data-_j="19"  class=" _centered _table229_opt19" >2.38</td><td id="_tr_229_1-20"  data-_i="1" data-_j="20"  class=" _centered _table229_opt20" >14.50</td></tr>
+<tr class=" _outer_row"  id="_tr_229_2"  ondblclick="_action_188(this,2,-1, 'loops/sosieMD_74.html');"  style="cursor:pointer;"><td id="_tr_229_2-1"  data-_i="2" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 74</td><td id="_tr_229_2-2"  data-_i="2" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_2-3"  data-_i="2" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1264-1264,new_allocator.h:191-191,vector.tcc:114-123,sosieMD.cpp:401-412</td><td id="_tr_229_2-4"  data-_i="2" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::build_neigh()</td><td id="_tr_229_2-5"  data-_i="2" data-_j="5"  class=" _centered _table229_opt5" >Innermost</td><td id="_tr_229_2-6"  data-_i="2" data-_j="6"  class=" _centered _table229_opt6" >9.52</td><td id="_tr_229_2-7"  data-_i="2" data-_j="7"  class=" _centered _table229_opt7" >9.53</td><td id="_tr_229_2-8"  data-_i="2" data-_j="8"  class=" _centered _table229_opt8" >28.08</td><td id="_tr_229_2-9"  data-_i="2" data-_j="9"  class=" _centered _table229_opt9"  style="background:var(--score_color_acceptable);" >1.72</td><td id="_tr_229_2-10"  data-_i="2" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_acceptable);" >1.52</td><td id="_tr_229_2-11"  data-_i="2" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >11.64</td><td id="_tr_229_2-12"  data-_i="2" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >2.35</td><td id="_tr_229_2-13"  data-_i="2" data-_j="13"  class=" _centered _table229_opt13" >163</td><td id="_tr_229_2-14"  data-_i="2" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >5.88</td><td id="_tr_229_2-15"  data-_i="2" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >12.29</td><td id="_tr_229_2-16"  data-_i="2" data-_j="16"  class=" _centered _table229_opt16" >20.00</td><td id="_tr_229_2-17"  data-_i="2" data-_j="17"  class=" _centered _table229_opt17" >11.60</td><td id="_tr_229_2-18"  data-_i="2" data-_j="18"  class=" _centered _table229_opt18" >13.19</td><td id="_tr_229_2-19"  data-_i="2" data-_j="19"  class=" _centered _table229_opt19" >1.72</td><td id="_tr_229_2-20"  data-_i="2" data-_j="20"  class=" _centered _table229_opt20" >8.50</td></tr>
+<tr class=" _outer_row"  id="_tr_229_3"  ondblclick="_action_188(this,3,-1, 'loops/sosieMD_33.html');"  style="cursor:pointer;"><td id="_tr_229_3-1"  data-_i="3" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 33</td><td id="_tr_229_3-2"  data-_i="3" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_3-3"  data-_i="3" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1264-1264,sosieMD.cpp:474-495</td><td id="_tr_229_3-4"  data-_i="3" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::compute_force(bool, double&, double&)</td><td id="_tr_229_3-5"  data-_i="3" data-_j="5"  class=" _centered _table229_opt5" >Innermost</td><td id="_tr_229_3-6"  data-_i="3" data-_j="6"  class=" _centered _table229_opt6" >1.87</td><td id="_tr_229_3-7"  data-_i="3" data-_j="7"  class=" _centered _table229_opt7" >1.87</td><td id="_tr_229_3-8"  data-_i="3" data-_j="8"  class=" _centered _table229_opt8" >5.53</td><td id="_tr_229_3-9"  data-_i="3" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_3-10"  data-_i="3" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_medium);" >2.04</td><td id="_tr_229_3-11"  data-_i="3" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >7.63</td><td id="_tr_229_3-12"  data-_i="3" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_acceptable);" >1.24</td><td id="_tr_229_3-13"  data-_i="3" data-_j="13"  class=" _centered _table229_opt13" >54</td><td id="_tr_229_3-14"  data-_i="3" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >12.96</td><td id="_tr_229_3-15"  data-_i="3" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >14.12</td><td id="_tr_229_3-16"  data-_i="3" data-_j="16"  class=" _centered _table229_opt16" >20.50</td><td id="_tr_229_3-17"  data-_i="3" data-_j="17"  class=" _centered _table229_opt17" >20.50</td><td id="_tr_229_3-18"  data-_i="3" data-_j="18"  class=" _centered _table229_opt18" >10.06</td><td id="_tr_229_3-19"  data-_i="3" data-_j="19"  class=" _centered _table229_opt19" >2.69</td><td id="_tr_229_3-20"  data-_i="3" data-_j="20"  class=" _centered _table229_opt20" >16.50</td></tr>
+<tr class=" _outer_row"  id="_tr_229_4"  ondblclick="_action_188(this,4,-1, 'loops/sosieMD_72.html');"  style="cursor:pointer;"><td id="_tr_229_4-1"  data-_i="4" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 72</td><td id="_tr_229_4-2"  data-_i="4" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_4-3"  data-_i="4" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >sosieMD.cpp:395-401</td><td id="_tr_229_4-4"  data-_i="4" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::build_neigh()</td><td id="_tr_229_4-5"  data-_i="4" data-_j="5"  class=" _centered _table229_opt5" >InBetween</td><td id="_tr_229_4-6"  data-_i="4" data-_j="6"  class=" _centered _table229_opt6" >1.46</td><td id="_tr_229_4-7"  data-_i="4" data-_j="7"  class=" _centered _table229_opt7" >1.46</td><td id="_tr_229_4-8"  data-_i="4" data-_j="8"  class=" _centered _table229_opt8" >4.32</td><td id="_tr_229_4-9"  data-_i="4" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_4-10"  data-_i="4" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_4-11"  data-_i="4" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >15.70</td><td id="_tr_229_4-12"  data-_i="4" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >3.47</td><td id="_tr_229_4-13"  data-_i="4" data-_j="13"  class=" _centered _table229_opt13" >1312</td><td id="_tr_229_4-14"  data-_i="4" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >0.00</td><td id="_tr_229_4-15"  data-_i="4" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >6.70</td><td id="_tr_229_4-16"  data-_i="4" data-_j="16"  class=" _centered _table229_opt16" >10.40</td><td id="_tr_229_4-17"  data-_i="4" data-_j="17"  class=" _centered _table229_opt17" >10.40</td><td id="_tr_229_4-18"  data-_i="4" data-_j="18"  class=" _centered _table229_opt18" >10.40</td><td id="_tr_229_4-19"  data-_i="4" data-_j="19"  class=" _centered _table229_opt19" >0.66</td><td id="_tr_229_4-20"  data-_i="4" data-_j="20"  class=" _centered _table229_opt20" >3.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_5"  ondblclick="_action_188(this,5,-1, 'loops/sosieMD_7.html');"  style="cursor:pointer;"><td id="_tr_229_5-1"  data-_i="5" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 7</td><td id="_tr_229_5-2"  data-_i="5" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_5-3"  data-_i="5" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >sosieMD.cpp:510-514</td><td id="_tr_229_5-4"  data-_i="5" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >main</td><td id="_tr_229_5-5"  data-_i="5" data-_j="5"  class=" _centered _table229_opt5" >Innermost</td><td id="_tr_229_5-6"  data-_i="5" data-_j="6"  class=" _centered _table229_opt6" >0.65</td><td id="_tr_229_5-7"  data-_i="5" data-_j="7"  class=" _centered _table229_opt7" >0.65</td><td id="_tr_229_5-8"  data-_i="5" data-_j="8"  class=" _centered _table229_opt8" >1.92</td><td id="_tr_229_5-9"  data-_i="5" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_5-10"  data-_i="5" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_5-11"  data-_i="5" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_acceptable);" >1.50</td><td id="_tr_229_5-12"  data-_i="5" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_acceptable);" >1.50</td><td id="_tr_229_5-13"  data-_i="5" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_5-14"  data-_i="5" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_5-15"  data-_i="5" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_5-16"  data-_i="5" data-_j="16"  class=" _centered _table229_opt16" >9.00</td><td id="_tr_229_5-17"  data-_i="5" data-_j="17"  class=" _centered _table229_opt17" >9.00</td><td id="_tr_229_5-18"  data-_i="5" data-_j="18"  class=" _centered _table229_opt18" >9.00</td><td id="_tr_229_5-19"  data-_i="5" data-_j="19"  class=" _centered _table229_opt19" >6.00</td><td id="_tr_229_5-20"  data-_i="5" data-_j="20"  class=" _centered _table229_opt20" >6.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_6"  ondblclick="_action_188(this,6,-1, 'loops/sosieMD_60.html');"  style="cursor:pointer;"><td id="_tr_229_6-1"  data-_i="6" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 60</td><td id="_tr_229_6-2"  data-_i="6" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_6-3"  data-_i="6" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1264-1264,sosieMD.cpp:462-462</td><td id="_tr_229_6-4"  data-_i="6" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::build_neigh()</td><td id="_tr_229_6-5"  data-_i="6" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_6-6"  data-_i="6" data-_j="6"  class=" _centered _table229_opt6" >0.47</td><td id="_tr_229_6-7"  data-_i="6" data-_j="7"  class=" _centered _table229_opt7" >0.47</td><td id="_tr_229_6-8"  data-_i="6" data-_j="8"  class=" _centered _table229_opt8" >1.39</td><td id="_tr_229_6-9"  data-_i="6" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_6-10"  data-_i="6" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_6-11"  data-_i="6" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >12.00</td><td id="_tr_229_6-12"  data-_i="6" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >6.00</td><td id="_tr_229_6-13"  data-_i="6" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_6-14"  data-_i="6" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >0.00</td><td id="_tr_229_6-15"  data-_i="6" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >6.25</td><td id="_tr_229_6-16"  data-_i="6" data-_j="16"  class=" _centered _table229_opt16" >6.00</td><td id="_tr_229_6-17"  data-_i="6" data-_j="17"  class=" _centered _table229_opt17" >6.00</td><td id="_tr_229_6-18"  data-_i="6" data-_j="18"  class=" _centered _table229_opt18" >6.00</td><td id="_tr_229_6-19"  data-_i="6" data-_j="19"  class=" _centered _table229_opt19" >0.50</td><td id="_tr_229_6-20"  data-_i="6" data-_j="20"  class=" _centered _table229_opt20" >1.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_7"  ondblclick="_action_188(this,7,-1, 'loops/sosieMD_8.html');"  style="cursor:pointer;"><td id="_tr_229_7-1"  data-_i="7" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 8</td><td id="_tr_229_7-2"  data-_i="7" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_7-3"  data-_i="7" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >sosieMD.cpp:522-523</td><td id="_tr_229_7-4"  data-_i="7" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >main</td><td id="_tr_229_7-5"  data-_i="7" data-_j="5"  class=" _centered _table229_opt5" >Innermost</td><td id="_tr_229_7-6"  data-_i="7" data-_j="6"  class=" _centered _table229_opt6" >0.34</td><td id="_tr_229_7-7"  data-_i="7" data-_j="7"  class=" _centered _table229_opt7" >0.34</td><td id="_tr_229_7-8"  data-_i="7" data-_j="8"  class=" _centered _table229_opt8" >0.99</td><td id="_tr_229_7-9"  data-_i="7" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_7-10"  data-_i="7" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_7-11"  data-_i="7" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >2.00</td><td id="_tr_229_7-12"  data-_i="7" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >2.00</td><td id="_tr_229_7-13"  data-_i="7" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_7-14"  data-_i="7" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_7-15"  data-_i="7" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_7-16"  data-_i="7" data-_j="16"  class=" _centered _table229_opt16" >12.00</td><td id="_tr_229_7-17"  data-_i="7" data-_j="17"  class=" _centered _table229_opt17" >12.00</td><td id="_tr_229_7-18"  data-_i="7" data-_j="18"  class=" _centered _table229_opt18" >12.00</td><td id="_tr_229_7-19"  data-_i="7" data-_j="19"  class=" _centered _table229_opt19" >6.00</td><td id="_tr_229_7-20"  data-_i="7" data-_j="20"  class=" _centered _table229_opt20" >6.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_8"  ondblclick="_action_188(this,8,-1, 'loops/sosieMD_55.html');"  style="cursor:pointer;"><td id="_tr_229_8-1"  data-_i="8" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 55</td><td id="_tr_229_8-2"  data-_i="8" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_8-3"  data-_i="8" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1264-1264,sosieMD.cpp:160-163,sosieMD.cpp:301-307,sosieMD.cpp:314-316</td><td id="_tr_229_8-4"  data-_i="8" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::create_atoms(double)</td><td id="_tr_229_8-5"  data-_i="8" data-_j="5"  class=" _centered _table229_opt5" >Innermost</td><td id="_tr_229_8-6"  data-_i="8" data-_j="6"  class=" _centered _table229_opt6" >0.27</td><td id="_tr_229_8-7"  data-_i="8" data-_j="7"  class=" _centered _table229_opt7" >0.26</td><td id="_tr_229_8-8"  data-_i="8" data-_j="8"  class=" _centered _table229_opt8" >0.78</td><td id="_tr_229_8-9"  data-_i="8" data-_j="9"  class=" _centered _table229_opt9"  style="background:var(--score_color_medium);" >9.70</td><td id="_tr_229_8-10"  data-_i="8" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_medium);" >4.00</td><td id="_tr_229_8-11"  data-_i="8" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >15.56</td><td id="_tr_229_8-12"  data-_i="8" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >26.69</td><td id="_tr_229_8-13"  data-_i="8" data-_j="13"  class=" _centered _table229_opt13" >2</td><td id="_tr_229_8-14"  data-_i="8" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >5.56</td><td id="_tr_229_8-15"  data-_i="8" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >7.81</td><td id="_tr_229_8-16"  data-_i="8" data-_j="16"  class=" _centered _table229_opt16" >53.38</td><td id="_tr_229_8-17"  data-_i="8" data-_j="17"  class=" _centered _table229_opt17" >5.50</td><td id="_tr_229_8-18"  data-_i="8" data-_j="18"  class=" _centered _table229_opt18" >13.34</td><td id="_tr_229_8-19"  data-_i="8" data-_j="19"  class=" _centered _table229_opt19" >3.43</td><td id="_tr_229_8-20"  data-_i="8" data-_j="20"  class=" _centered _table229_opt20" >2.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_9"  ondblclick="_action_188(this,9,-1, 'loops/sosieMD_6.html');"  style="cursor:pointer;"><td id="_tr_229_9-1"  data-_i="9" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 6</td><td id="_tr_229_9-2"  data-_i="9" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_9-3"  data-_i="9" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >sosieMD.cpp:355-361</td><td id="_tr_229_9-4"  data-_i="9" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >main</td><td id="_tr_229_9-5"  data-_i="9" data-_j="5"  class=" _centered _table229_opt5" >Innermost</td><td id="_tr_229_9-6"  data-_i="9" data-_j="6"  class=" _centered _table229_opt6" >0.16</td><td id="_tr_229_9-7"  data-_i="9" data-_j="7"  class=" _centered _table229_opt7" >0.16</td><td id="_tr_229_9-8"  data-_i="9" data-_j="8"  class=" _centered _table229_opt8" >0.46</td><td id="_tr_229_9-9"  data-_i="9" data-_j="9"  class=" _centered _table229_opt9" >1.04</td><td id="_tr_229_9-10"  data-_i="9" data-_j="10"  class=" _centered _table229_opt10" >1.08</td><td id="_tr_229_9-11"  data-_i="9" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >8.00</td><td id="_tr_229_9-12"  data-_i="9" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_acceptable);" >1.53</td><td id="_tr_229_9-13"  data-_i="9" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_9-14"  data-_i="9" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >0.00</td><td id="_tr_229_9-15"  data-_i="9" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >12.50</td><td id="_tr_229_9-16"  data-_i="9" data-_j="16"  class=" _centered _table229_opt16" >13.00</td><td id="_tr_229_9-17"  data-_i="9" data-_j="17"  class=" _centered _table229_opt17" >12.50</td><td id="_tr_229_9-18"  data-_i="9" data-_j="18"  class=" _centered _table229_opt18" >12.00</td><td id="_tr_229_9-19"  data-_i="9" data-_j="19"  class=" _centered _table229_opt19" >1.63</td><td id="_tr_229_9-20"  data-_i="9" data-_j="20"  class=" _centered _table229_opt20" >8.50</td></tr>
+<tr class=" _outer_row"  id="_tr_229_10"  ondblclick="_action_188(this,10,-1, 'loops/sosieMD_34.html');"  style="cursor:pointer;"><td id="_tr_229_10-1"  data-_i="10" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 34</td><td id="_tr_229_10-2"  data-_i="10" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_10-3"  data-_i="10" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1264-1264,sosieMD.cpp:471-474,sosieMD.cpp:486-486,sosieMD.cpp:499-501</td><td id="_tr_229_10-4"  data-_i="10" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::compute_force(bool, double&, double&)</td><td id="_tr_229_10-5"  data-_i="10" data-_j="5"  class=" _centered _table229_opt5" >Outermost</td><td id="_tr_229_10-6"  data-_i="10" data-_j="6"  class=" _centered _table229_opt6" >0.13</td><td id="_tr_229_10-7"  data-_i="10" data-_j="7"  class=" _centered _table229_opt7" >0.14</td><td id="_tr_229_10-8"  data-_i="10" data-_j="8"  class=" _centered _table229_opt8" >0.40</td><td id="_tr_229_10-9"  data-_i="10" data-_j="9"  class=" _centered _table229_opt9"  style="background:var(--score_color_acceptable);" >1.75</td><td id="_tr_229_10-10"  data-_i="10" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_acceptable);" >1.54</td><td id="_tr_229_10-11"  data-_i="10" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >10.54</td><td id="_tr_229_10-12"  data-_i="10" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >3.73</td><td id="_tr_229_10-13"  data-_i="10" data-_j="13"  class=" _centered _table229_opt13" >55</td><td id="_tr_229_10-14"  data-_i="10" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >42.86</td><td id="_tr_229_10-15"  data-_i="10" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >16.96</td><td id="_tr_229_10-16"  data-_i="10" data-_j="16"  class=" _centered _table229_opt16" >5.60</td><td id="_tr_229_10-17"  data-_i="10" data-_j="17"  class=" _centered _table229_opt17" >3.20</td><td id="_tr_229_10-18"  data-_i="10" data-_j="18"  class=" _centered _table229_opt18" >3.63</td><td id="_tr_229_10-19"  data-_i="10" data-_j="19"  class=" _centered _table229_opt19" >0.53</td><td id="_tr_229_10-20"  data-_i="10" data-_j="20"  class=" _centered _table229_opt20" >1.50</td></tr>
+<tr class=" _outer_row"  id="_tr_229_11"  ondblclick="_action_188(this,11,-1, 'loops/sosieMD_38.html');"  style="cursor:pointer;"><td id="_tr_229_11-1"  data-_i="11" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 38</td><td id="_tr_229_11-2"  data-_i="11" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_11-3"  data-_i="11" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_algobase.h:924-925</td><td id="_tr_229_11-4"  data-_i="11" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >std::vector<int, std::allocator<int> >::_M_fill_assign(unsigned long, int const&)</td><td id="_tr_229_11-5"  data-_i="11" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_11-6"  data-_i="11" data-_j="6"  class=" _centered _table229_opt6" >0.07</td><td id="_tr_229_11-7"  data-_i="11" data-_j="7"  class=" _centered _table229_opt7" >0.07</td><td id="_tr_229_11-8"  data-_i="11" data-_j="8"  class=" _centered _table229_opt8" >0.21</td><td id="_tr_229_11-9"  data-_i="11" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_11-10"  data-_i="11" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_11-11"  data-_i="11" data-_j="11"  class=" _centered _table229_opt11" >1.00</td><td id="_tr_229_11-12"  data-_i="11" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >4.00</td><td id="_tr_229_11-13"  data-_i="11" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_11-14"  data-_i="11" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_11-15"  data-_i="11" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_11-16"  data-_i="11" data-_j="16"  class=" _centered _table229_opt16" >4.00</td><td id="_tr_229_11-17"  data-_i="11" data-_j="17"  class=" _centered _table229_opt17" >4.00</td><td id="_tr_229_11-18"  data-_i="11" data-_j="18"  class=" _centered _table229_opt18" >4.00</td><td id="_tr_229_11-19"  data-_i="11" data-_j="19"  class=" _centered _table229_opt19" >4.00</td><td id="_tr_229_11-20"  data-_i="11" data-_j="20"  class=" _centered _table229_opt20" >1.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_12"  ondblclick="_action_188(this,12,-1, 'loops/sosieMD_76.html');"  style="cursor:pointer;"><td id="_tr_229_12-1"  data-_i="12" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 76</td><td id="_tr_229_12-2"  data-_i="12" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_12-3"  data-_i="12" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >sosieMD.cpp:370-377</td><td id="_tr_229_12-4"  data-_i="12" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::build_neigh()</td><td id="_tr_229_12-5"  data-_i="12" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_12-6"  data-_i="12" data-_j="6"  class=" _centered _table229_opt6" >0.05</td><td id="_tr_229_12-7"  data-_i="12" data-_j="7"  class=" _centered _table229_opt7" >0.04</td><td id="_tr_229_12-8"  data-_i="12" data-_j="8"  class=" _centered _table229_opt8" >0.13</td><td id="_tr_229_12-9"  data-_i="12" data-_j="9"  class=" _centered _table229_opt9"  style="background:var(--score_color_acceptable);" >1.73</td><td id="_tr_229_12-10"  data-_i="12" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_medium);" >2.16</td><td id="_tr_229_12-11"  data-_i="12" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >11.35</td><td id="_tr_229_12-12"  data-_i="12" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >5.20</td><td id="_tr_229_12-13"  data-_i="12" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_12-14"  data-_i="12" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >0.00</td><td id="_tr_229_12-15"  data-_i="12" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >8.98</td><td id="_tr_229_12-16"  data-_i="12" data-_j="16"  class=" _centered _table229_opt16" >7.80</td><td id="_tr_229_12-17"  data-_i="12" data-_j="17"  class=" _centered _table229_opt17" >4.50</td><td id="_tr_229_12-18"  data-_i="12" data-_j="18"  class=" _centered _table229_opt18" >3.61</td><td id="_tr_229_12-19"  data-_i="12" data-_j="19"  class=" _centered _table229_opt19" >0.69</td><td id="_tr_229_12-20"  data-_i="12" data-_j="20"  class=" _centered _table229_opt20" >1.50</td></tr>
+<tr class=" _outer_row"  id="_tr_229_13"  ondblclick="_action_188(this,13,-1, 'loops/sosieMD_73.html');"  style="cursor:pointer;"><td id="_tr_229_13-1"  data-_i="13" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 73</td><td id="_tr_229_13-2"  data-_i="13" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_13-3"  data-_i="13" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1264-1264,stl_iterator.h:1059-1059,sosieMD.cpp:392-395</td><td id="_tr_229_13-4"  data-_i="13" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::build_neigh()</td><td id="_tr_229_13-5"  data-_i="13" data-_j="5"  class=" _centered _table229_opt5" >Outermost</td><td id="_tr_229_13-6"  data-_i="13" data-_j="6"  class=" _centered _table229_opt6" >0.05</td><td id="_tr_229_13-7"  data-_i="13" data-_j="7"  class=" _centered _table229_opt7" >0.04</td><td id="_tr_229_13-8"  data-_i="13" data-_j="8"  class=" _centered _table229_opt8" >0.13</td><td id="_tr_229_13-9"  data-_i="13" data-_j="9"  class=" _centered _table229_opt9"  style="background:var(--score_color_medium);" >5.00</td><td id="_tr_229_13-10"  data-_i="13" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_13-11"  data-_i="13" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >12.63</td><td id="_tr_229_13-12"  data-_i="13" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >7.50</td><td id="_tr_229_13-13"  data-_i="13" data-_j="13"  class=" _centered _table229_opt13" >1312</td><td id="_tr_229_13-14"  data-_i="13" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >0.00</td><td id="_tr_229_13-15"  data-_i="13" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >9.03</td><td id="_tr_229_13-16"  data-_i="13" data-_j="16"  class=" _centered _table229_opt16" >7.50</td><td id="_tr_229_13-17"  data-_i="13" data-_j="17"  class=" _centered _table229_opt17" >1.50</td><td id="_tr_229_13-18"  data-_i="13" data-_j="18"  class=" _centered _table229_opt18" >7.50</td><td id="_tr_229_13-19"  data-_i="13" data-_j="19"  class=" _centered _table229_opt19" >0.59</td><td id="_tr_229_13-20"  data-_i="13" data-_j="20"  class=" _centered _table229_opt20" >1.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_14"  ondblclick="_action_188(this,14,-1, 'loops/sosieMD_43.html');"  style="cursor:pointer;"><td id="_tr_229_14-1"  data-_i="14" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 43</td><td id="_tr_229_14-2"  data-_i="14" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_14-3"  data-_i="14" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_algobase.h:924-925</td><td id="_tr_229_14-4"  data-_i="14" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >std::vector<double, std::allocator<double> >::_M_fill_assign(unsigned long, double const&)</td><td id="_tr_229_14-5"  data-_i="14" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_14-6"  data-_i="14" data-_j="6"  class=" _centered _table229_opt6" >0.02</td><td id="_tr_229_14-7"  data-_i="14" data-_j="7"  class=" _centered _table229_opt7" >0.03</td><td id="_tr_229_14-8"  data-_i="14" data-_j="8"  class=" _centered _table229_opt8" >0.07</td><td id="_tr_229_14-9"  data-_i="14" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_14-10"  data-_i="14" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_14-11"  data-_i="14" data-_j="11"  class=" _centered _table229_opt11" >1.00</td><td id="_tr_229_14-12"  data-_i="14" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >4.00</td><td id="_tr_229_14-13"  data-_i="14" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_14-14"  data-_i="14" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_14-15"  data-_i="14" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_14-16"  data-_i="14" data-_j="16"  class=" _centered _table229_opt16" >4.00</td><td id="_tr_229_14-17"  data-_i="14" data-_j="17"  class=" _centered _table229_opt17" >4.00</td><td id="_tr_229_14-18"  data-_i="14" data-_j="18"  class=" _centered _table229_opt18" >4.00</td><td id="_tr_229_14-19"  data-_i="14" data-_j="19"  class=" _centered _table229_opt19" >4.00</td><td id="_tr_229_14-20"  data-_i="14" data-_j="20"  class=" _centered _table229_opt20" >1.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_15"  ondblclick="_action_188(this,15,-1, 'loops/sosieMD_32.html');"  style="cursor:pointer;"><td id="_tr_229_15-1"  data-_i="15" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 32</td><td id="_tr_229_15-2"  data-_i="15" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_15-3"  data-_i="15" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1264-1264,sosieMD.cpp:471-474,sosieMD.cpp:486-486,sosieMD.cpp:494-494,sosieMD.cpp:499-501</td><td id="_tr_229_15-4"  data-_i="15" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::compute_force(bool, double&, double&)</td><td id="_tr_229_15-5"  data-_i="15" data-_j="5"  class=" _centered _table229_opt5" >Outermost</td><td id="_tr_229_15-6"  data-_i="15" data-_j="6"  class=" _centered _table229_opt6" >0.02</td><td id="_tr_229_15-7"  data-_i="15" data-_j="7"  class=" _centered _table229_opt7" >0.03</td><td id="_tr_229_15-8"  data-_i="15" data-_j="8"  class=" _centered _table229_opt8" >0.07</td><td id="_tr_229_15-9"  data-_i="15" data-_j="9"  class=" _centered _table229_opt9"  style="background:var(--score_color_acceptable);" >1.66</td><td id="_tr_229_15-10"  data-_i="15" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_acceptable);" >1.41</td><td id="_tr_229_15-11"  data-_i="15" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >9.77</td><td id="_tr_229_15-12"  data-_i="15" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >3.87</td><td id="_tr_229_15-13"  data-_i="15" data-_j="13"  class=" _centered _table229_opt13" >55</td><td id="_tr_229_15-14"  data-_i="15" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >40.00</td><td id="_tr_229_15-15"  data-_i="15" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >16.67</td><td id="_tr_229_15-16"  data-_i="15" data-_j="16"  class=" _centered _table229_opt16" >5.80</td><td id="_tr_229_15-17"  data-_i="15" data-_j="17"  class=" _centered _table229_opt17" >3.50</td><td id="_tr_229_15-18"  data-_i="15" data-_j="18"  class=" _centered _table229_opt18" >4.13</td><td id="_tr_229_15-19"  data-_i="15" data-_j="19"  class=" _centered _table229_opt19" >0.59</td><td id="_tr_229_15-20"  data-_i="15" data-_j="20"  class=" _centered _table229_opt20" >1.50</td></tr>
+<tr class=" _outer_row"  id="_tr_229_16"  ondblclick="_action_188(this,16,-1, 'loops/sosieMD_42.html');"  style="cursor:pointer;"><td id="_tr_229_16-1"  data-_i="16" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 42</td><td id="_tr_229_16-2"  data-_i="16" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_16-3"  data-_i="16" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_construct.h:123-123,stl_construct.h:133-133,stl_uninitialized.h:469-469</td><td id="_tr_229_16-4"  data-_i="16" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >std::vector<int, std::allocator<int> >::_M_fill_assign(unsigned long, int const&)</td><td id="_tr_229_16-5"  data-_i="16" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_16-6"  data-_i="16" data-_j="6"  class=" _centered _table229_opt6" >0.02</td><td id="_tr_229_16-7"  data-_i="16" data-_j="7"  class=" _centered _table229_opt7" >0.02</td><td id="_tr_229_16-8"  data-_i="16" data-_j="8"  class=" _centered _table229_opt8" >0.06</td><td id="_tr_229_16-9"  data-_i="16" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_16-10"  data-_i="16" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_16-11"  data-_i="16" data-_j="11"  class=" _centered _table229_opt11" >1.00</td><td id="_tr_229_16-12"  data-_i="16" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_medium);" >4.00</td><td id="_tr_229_16-13"  data-_i="16" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_16-14"  data-_i="16" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_16-15"  data-_i="16" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_16-16"  data-_i="16" data-_j="16"  class=" _centered _table229_opt16" >4.00</td><td id="_tr_229_16-17"  data-_i="16" data-_j="17"  class=" _centered _table229_opt17" >4.00</td><td id="_tr_229_16-18"  data-_i="16" data-_j="18"  class=" _centered _table229_opt18" >4.00</td><td id="_tr_229_16-19"  data-_i="16" data-_j="19"  class=" _centered _table229_opt19" >4.00</td><td id="_tr_229_16-20"  data-_i="16" data-_j="20"  class=" _centered _table229_opt20" >1.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_17"  ondblclick="_action_188(this,17,-1, 'loops/sosieMD_50.html');"  style="cursor:pointer;"><td id="_tr_229_17-1"  data-_i="17" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 50</td><td id="_tr_229_17-2"  data-_i="17" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_17-3"  data-_i="17" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >sosieMD.cpp:332-332</td><td id="_tr_229_17-4"  data-_i="17" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::create_atoms(double)</td><td id="_tr_229_17-5"  data-_i="17" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_17-6"  data-_i="17" data-_j="6"  class=" _centered _table229_opt6" >0.02</td><td id="_tr_229_17-7"  data-_i="17" data-_j="7"  class=" _centered _table229_opt7" >0.02</td><td id="_tr_229_17-8"  data-_i="17" data-_j="8"  class=" _centered _table229_opt8" >0.06</td><td id="_tr_229_17-9"  data-_i="17" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_17-10"  data-_i="17" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_acceptable);" >1.24</td><td id="_tr_229_17-11"  data-_i="17" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_acceptable);" >1.27</td><td id="_tr_229_17-12"  data-_i="17" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_acceptable);" >1.27</td><td id="_tr_229_17-13"  data-_i="17" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_17-14"  data-_i="17" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_17-15"  data-_i="17" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_17-16"  data-_i="17" data-_j="16"  class=" _centered _table229_opt16" >7.60</td><td id="_tr_229_17-17"  data-_i="17" data-_j="17"  class=" _centered _table229_opt17" >7.60</td><td id="_tr_229_17-18"  data-_i="17" data-_j="18"  class=" _centered _table229_opt18" >6.14</td><td id="_tr_229_17-19"  data-_i="17" data-_j="19"  class=" _centered _table229_opt19" >6.00</td><td id="_tr_229_17-20"  data-_i="17" data-_j="20"  class=" _centered _table229_opt20" >6.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_18"  ondblclick="_action_188(this,18,-1, 'loops/sosieMD_48.html');"  style="cursor:pointer;"><td id="_tr_229_18-1"  data-_i="18" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 48</td><td id="_tr_229_18-2"  data-_i="18" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_18-3"  data-_i="18" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >sosieMD.cpp:346-346</td><td id="_tr_229_18-4"  data-_i="18" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::create_atoms(double)</td><td id="_tr_229_18-5"  data-_i="18" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_18-6"  data-_i="18" data-_j="6"  class=" _centered _table229_opt6" >0.02</td><td id="_tr_229_18-7"  data-_i="18" data-_j="7"  class=" _centered _table229_opt7" >0.02</td><td id="_tr_229_18-8"  data-_i="18" data-_j="8"  class=" _centered _table229_opt8" >0.06</td><td id="_tr_229_18-9"  data-_i="18" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_18-10"  data-_i="18" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_18-11"  data-_i="18" data-_j="11"  class=" _centered _table229_opt11" >1.00</td><td id="_tr_229_18-12"  data-_i="18" data-_j="12"  class=" _centered _table229_opt12" >1.00</td><td id="_tr_229_18-13"  data-_i="18" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_18-14"  data-_i="18" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_18-15"  data-_i="18" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_18-16"  data-_i="18" data-_j="16"  class=" _centered _table229_opt16" >6.00</td><td id="_tr_229_18-17"  data-_i="18" data-_j="17"  class=" _centered _table229_opt17" >6.00</td><td id="_tr_229_18-18"  data-_i="18" data-_j="18"  class=" _centered _table229_opt18" >6.00</td><td id="_tr_229_18-19"  data-_i="18" data-_j="19"  class=" _centered _table229_opt19" >6.00</td><td id="_tr_229_18-20"  data-_i="18" data-_j="20"  class=" _centered _table229_opt20" >6.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_19"  ondblclick="_action_188(this,19,-1, 'loops/sosieMD_71.html');"  style="cursor:pointer;"><td id="_tr_229_19-1"  data-_i="19" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 71</td><td id="_tr_229_19-2"  data-_i="19" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_19-3"  data-_i="19" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1264-1264,sosieMD.cpp:382-382</td><td id="_tr_229_19-4"  data-_i="19" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::build_neigh()</td><td id="_tr_229_19-5"  data-_i="19" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_19-6"  data-_i="19" data-_j="6"  class=" _centered _table229_opt6" >0.01</td><td id="_tr_229_19-7"  data-_i="19" data-_j="7"  class=" _centered _table229_opt7" >0.01</td><td id="_tr_229_19-8"  data-_i="19" data-_j="8"  class=" _centered _table229_opt8" >0.03</td><td id="_tr_229_19-9"  data-_i="19" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_19-10"  data-_i="19" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_19-11"  data-_i="19" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >14.40</td><td id="_tr_229_19-12"  data-_i="19" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_acceptable);" >1.80</td><td id="_tr_229_19-13"  data-_i="19" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_19-14"  data-_i="19" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >0.00</td><td id="_tr_229_19-15"  data-_i="19" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >6.25</td><td id="_tr_229_19-16"  data-_i="19" data-_j="16"  class=" _centered _table229_opt16" >1.80</td><td id="_tr_229_19-17"  data-_i="19" data-_j="17"  class=" _centered _table229_opt17" >1.80</td><td id="_tr_229_19-18"  data-_i="19" data-_j="18"  class=" _centered _table229_opt18" >1.80</td><td id="_tr_229_19-19"  data-_i="19" data-_j="19"  class=" _centered _table229_opt19" >0.13</td><td id="_tr_229_19-20"  data-_i="19" data-_j="20"  class=" _centered _table229_opt20" >1.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_20"  ondblclick="_action_188(this,20,-1, 'loops/sosieMD_51.html');"  style="cursor:pointer;"><td id="_tr_229_20-1"  data-_i="20" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 51</td><td id="_tr_229_20-2"  data-_i="20" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_20-3"  data-_i="20" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >sosieMD.cpp:325-328</td><td id="_tr_229_20-4"  data-_i="20" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::create_atoms(double)</td><td id="_tr_229_20-5"  data-_i="20" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_20-6"  data-_i="20" data-_j="6"  class=" _centered _table229_opt6" >0.01</td><td id="_tr_229_20-7"  data-_i="20" data-_j="7"  class=" _centered _table229_opt7" >0.01</td><td id="_tr_229_20-8"  data-_i="20" data-_j="8"  class=" _centered _table229_opt8" >0.03</td><td id="_tr_229_20-9"  data-_i="20" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_20-10"  data-_i="20" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_20-11"  data-_i="20" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >2.00</td><td id="_tr_229_20-12"  data-_i="20" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_acceptable);" >1.75</td><td id="_tr_229_20-13"  data-_i="20" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_20-14"  data-_i="20" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_20-15"  data-_i="20" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_20-16"  data-_i="20" data-_j="16"  class=" _centered _table229_opt16" >28.00</td><td id="_tr_229_20-17"  data-_i="20" data-_j="17"  class=" _centered _table229_opt17" >28.00</td><td id="_tr_229_20-18"  data-_i="20" data-_j="18"  class=" _centered _table229_opt18" >28.00</td><td id="_tr_229_20-19"  data-_i="20" data-_j="19"  class=" _centered _table229_opt19" >14.00</td><td id="_tr_229_20-20"  data-_i="20" data-_j="20"  class=" _centered _table229_opt20" >16.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_21"  ondblclick="_action_188(this,21,-1, 'loops/sosieMD_49.html');"  style="cursor:pointer;"><td id="_tr_229_21-1"  data-_i="21" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 49</td><td id="_tr_229_21-2"  data-_i="21" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_21-3"  data-_i="21" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1263-1263,sosieMD.cpp:339-340</td><td id="_tr_229_21-4"  data-_i="21" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::create_atoms(double)</td><td id="_tr_229_21-5"  data-_i="21" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_21-6"  data-_i="21" data-_j="6"  class=" _centered _table229_opt6" >0.01</td><td id="_tr_229_21-7"  data-_i="21" data-_j="7"  class=" _centered _table229_opt7" >0.01</td><td id="_tr_229_21-8"  data-_i="21" data-_j="8"  class=" _centered _table229_opt8" >0.03</td><td id="_tr_229_21-9"  data-_i="21" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_21-10"  data-_i="21" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_acceptable);" >1.39</td><td id="_tr_229_21-11"  data-_i="21" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >2.00</td><td id="_tr_229_21-12"  data-_i="21" data-_j="12"  class=" _centered _table229_opt12" >1.00</td><td id="_tr_229_21-13"  data-_i="21" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_21-14"  data-_i="21" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_21-15"  data-_i="21" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_21-16"  data-_i="21" data-_j="16"  class=" _centered _table229_opt16" >32.00</td><td id="_tr_229_21-17"  data-_i="21" data-_j="17"  class=" _centered _table229_opt17" >32.00</td><td id="_tr_229_21-18"  data-_i="21" data-_j="18"  class=" _centered _table229_opt18" >22.98</td><td id="_tr_229_21-19"  data-_i="21" data-_j="19"  class=" _centered _table229_opt19" >16.00</td><td id="_tr_229_21-20"  data-_i="21" data-_j="20"  class=" _centered _table229_opt20" >32.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_22"  ondblclick="_action_188(this,22,-1, 'loops/sosieMD_36.html');"  style="cursor:pointer;"><td id="_tr_229_22-1"  data-_i="22" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 36</td><td id="_tr_229_22-2"  data-_i="22" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_22-3"  data-_i="22" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >stl_vector.h:1282-1282,sosieMD.cpp:533-534</td><td id="_tr_229_22-4"  data-_i="22" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::temperature() const</td><td id="_tr_229_22-5"  data-_i="22" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_22-6"  data-_i="22" data-_j="6"  class=" _centered _table229_opt6" >0.01</td><td id="_tr_229_22-7"  data-_i="22" data-_j="7"  class=" _centered _table229_opt7" >0.01</td><td id="_tr_229_22-8"  data-_i="22" data-_j="8"  class=" _centered _table229_opt8" >0.03</td><td id="_tr_229_22-9"  data-_i="22" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_22-10"  data-_i="22" data-_j="10"  class=" _centered _table229_opt10"  style="background:var(--score_color_acceptable);" >1.36</td><td id="_tr_229_22-11"  data-_i="22" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >2.00</td><td id="_tr_229_22-12"  data-_i="22" data-_j="12"  class=" _centered _table229_opt12" >1.00</td><td id="_tr_229_22-13"  data-_i="22" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_22-14"  data-_i="22" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_good);" >100.00</td><td id="_tr_229_22-15"  data-_i="22" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >50.00</td><td id="_tr_229_22-16"  data-_i="22" data-_j="16"  class=" _centered _table229_opt16" >32.00</td><td id="_tr_229_22-17"  data-_i="22" data-_j="17"  class=" _centered _table229_opt17" >32.00</td><td id="_tr_229_22-18"  data-_i="22" data-_j="18"  class=" _centered _table229_opt18" >23.53</td><td id="_tr_229_22-19"  data-_i="22" data-_j="19"  class=" _centered _table229_opt19" >16.00</td><td id="_tr_229_22-20"  data-_i="22" data-_j="20"  class=" _centered _table229_opt20" >32.00</td></tr>
+<tr class=" _outer_row"  id="_tr_229_23"  ondblclick="_action_188(this,23,-1, 'loops/sosieMD_61.html');"  style="cursor:pointer;"><td id="_tr_229_23-1"  data-_i="23" data-_j="1"  class=" _left"  style="white-space: nowrap;" ><span style="margin-right:10px;margin-left:3px;" >&#x25CB;</span>Loop 61</td><td id="_tr_229_23-2"  data-_i="23" data-_j="2"  class=" _centered" >sosieMD</td><td id="_tr_229_23-3"  data-_i="23" data-_j="3"  class=" _table229_opt3"  style="word-break:break-all;" >sosieMD.cpp:459-459</td><td id="_tr_229_23-4"  data-_i="23" data-_j="4"  class=" _table229_opt4"  style="word-break:break-all;" >Sim::build_neigh()</td><td id="_tr_229_23-5"  data-_i="23" data-_j="5"  class=" _centered _table229_opt5" >Single</td><td id="_tr_229_23-6"  data-_i="23" data-_j="6"  class=" _centered _table229_opt6" >0.01</td><td id="_tr_229_23-7"  data-_i="23" data-_j="7"  class=" _centered _table229_opt7" >0.00</td><td id="_tr_229_23-8"  data-_i="23" data-_j="8"  class=" _centered _table229_opt8" >0.01</td><td id="_tr_229_23-9"  data-_i="23" data-_j="9"  class=" _centered _table229_opt9" >1.00</td><td id="_tr_229_23-10"  data-_i="23" data-_j="10"  class=" _centered _table229_opt10" >1.00</td><td id="_tr_229_23-11"  data-_i="23" data-_j="11"  class=" _centered _table229_opt11"  style="background:var(--score_color_medium);" >16.00</td><td id="_tr_229_23-12"  data-_i="23" data-_j="12"  class=" _centered _table229_opt12"  style="background:var(--score_color_acceptable);" >1.20</td><td id="_tr_229_23-13"  data-_i="23" data-_j="13"  class=" _centered _table229_opt13" >1</td><td id="_tr_229_23-14"  data-_i="23" data-_j="14"  class=" _centered _table229_opt14"  style="background:var(--score_color_bad);" >0.00</td><td id="_tr_229_23-15"  data-_i="23" data-_j="15"  class=" _centered _table229_opt15"  style="background:var(--score_color_bad);" >6.25</td><td id="_tr_229_23-16"  data-_i="23" data-_j="16"  class=" _centered _table229_opt16" >1.20</td><td id="_tr_229_23-17"  data-_i="23" data-_j="17"  class=" _centered _table229_opt17" >1.20</td><td id="_tr_229_23-18"  data-_i="23" data-_j="18"  class=" _centered _table229_opt18" >1.20</td><td id="_tr_229_23-19"  data-_i="23" data-_j="19"  class=" _centered _table229_opt19" >0.07</td><td id="_tr_229_23-20"  data-_i="23" data-_j="20"  class=" _centered _table229_opt20" >1.00</td></tr>
+</table></div>
+</div>
+<script>
+function _action_188 (obj, i, j, p){open(""+p+"");}
+</script>
+<script>
+var list_opts_table229 = ['_table229_opt3','_table229_opt4','_table229_opt5','_table229_opt6','_table229_opt7','_table229_opt8','_table229_opt9','_table229_opt10','_table229_opt11','_table229_opt12','_table229_opt13','_table229_opt14','_table229_opt15','_table229_opt16','_table229_opt17','_table229_opt18','_table229_opt19','_table229_opt20',];
+function __reset_checkboxes_table229 () {
+  var displayed_columns = [{id:"_table229_opt1", value:true}, {id:"_table229_opt2", value:true}, {id:"_table229_opt3", value:true}, {id:"_table229_opt4", value:true}, {id:"_table229_opt5", value:true}, {id:"_table229_opt6", value:true}, {id:"_table229_opt7", value:true}, {id:"_table229_opt8", value:true}, {id:"_table229_opt9", value:true}, {id:"_table229_opt10", value:true}, {id:"_table229_opt11", value:true}, {id:"_table229_opt12", value:true}, {id:"_table229_opt13", value:true}, {id:"_table229_opt14", value:true}, {id:"_table229_opt15", value:true}, {id:"_table229_opt16", value:true}, {id:"_table229_opt17", value:true}, {id:"_table229_opt18", value:true}, {id:"_table229_opt19", value:true}, {id:"_table229_opt20", value:true}];
+  // Update initial state using localStorage
+  for (var i = 0; i < displayed_columns.length; i++) {
+    var dcol = displayed_columns[i];
+    var val = localStorage.getItem (dcol.id);
+    if (val) {
+      dcol.value = (val === "true");
+    }
+    var obj = document.getElementById(dcol.id);
+    if (obj) {
+      if (dcol.value == true) {
+        obj.checked = true;
+      }
+      else {
+        obj.checked = false;
+      }
+    }
+  }
+  // Update table
+  var table = document.getElementById("_tree_table_229");
+  for (let i in table.rows) {
+    let row = table.rows[i]
+    for (let j in row.cells) {
+      let col = row.cells[j]
+      if (col.classList) {
+        if (displayed_columns[j].value == true) {
+          col.classList.remove("_tcol_hidden");
+        }
+        else {
+          col.classList.add("_tcol_hidden");
+        }
+      }
+    }
+  }
+  {
+    var value = localStorage.getItem("_table229_opt_all");
+    if (value) {
+      var obj = document.getElementById ("_table229_opt_all");
+      if (obj) {
+        obj.value = value;
+      }
+    }
+  }
+  _check_all_checkbox_ ("_table229_opt_all", "list_opts_table229");
+};
+addLoadEvent(function(){
+  __reset_checkboxes_table229 ();
+});
+</script>
+<style>
+._filter_hidden {display: none;}
+</style>
+<script>
+addLoadEvent(function(){
+  var id = "_tree_table_229";
+  var table_asm = document.getElementById(id);
+  var tab = [];
+  for (var i = 0, row; row = table_asm.rows[i]; i++) {
+    if (i > 0 && row.classList.contains ("_tree_hidden") == false) {
+        tab.push (row.firstChild.firstChild);
+    }
+  }
+  tab.forEach(function(item, index, array) {
+    _click_tree (item);
+  });
+  var qs = getQueryStringArray();
+  if (false) {}
+  else if (qs.view && qs.view !== "undefined" && qs.view == "paths") {
+    for (var i = 0, cell; cell = table_asm.rows[0].cells[i]; i++) {
+      var found = false;
+      if (false) {}
+      else if (cell.textContent == "ID") {
+        found = true;
+      }
+      else if (cell.textContent == "Module") {
+        found = true;
+      }
+      else if (cell.textContent == "Coverage (% app. time)") {
+        found = true;
+      }
+      else if (cell.textContent == "Number of paths") {
+        found = true;
+      }
+      else if (cell.textContent == "Function") {
+        found = true;
+      }
+      else if (cell.textContent == "Source") {
+        found = true;
+      }
+      var e = document.getElementById("_table229_opt" + (i + 1));
+      if (e != null) {
+          e.checked = found;
+          click_table_menu("_table229_opt" + (i + 1), "_table229_opt_all", "list_opts_table229");
+      }
+    }
+  }
+  else if (qs.view && qs.view !== "undefined" && qs.view == "iterations") {
+    for (var i = 0, cell; cell = table_asm.rows[0].cells[i]; i++) {
+      var found = false;
+      if (false) {}
+      else if (cell.textContent == "ID") {
+        found = true;
+      }
+      else if (cell.textContent == "Module") {
+        found = true;
+      }
+      else if (cell.textContent == "Coverage (% app. time)") {
+        found = true;
+      }
+      else if (cell.textContent == "min (Iteration count)") {
+        found = true;
+      }
+      else if (cell.textContent == "avg (Iteration count)") {
+        found = true;
+      }
+      else if (cell.textContent == "max (Iteration count)") {
+        found = true;
+      }
+      else if (cell.textContent == "Function") {
+        found = true;
+      }
+      else if (cell.textContent == "Source") {
+        found = true;
+      }
+      var e = document.getElementById("_table229_opt" + (i + 1));
+      if (e != null) {
+          e.checked = found;
+          click_table_menu("_table229_opt" + (i + 1), "_table229_opt_all", "list_opts_table229");
+      }
+    }
+  }
+  __disable_CSV_generator_buttons (["save_button_229"]);
+});
+function toggle_loop_index() {
+  var table = document.getElementById("_tree_table_229");
+  var last_level;
+  var button = document.getElementById("button_toggle_loop_index");
+  if (button.innerHTML.localeCompare ("Show Full Profile") == 0) {
+    button.innerHTML = "Show Innermost Profile";
+    for (var i = 1, row; row = table.rows[i]; i++) {
+      row.classList.remove ("_filter_hidden");
+    }
+  }
+  else {
+    button.innerHTML = "Show Full Profile";
+    for (var i = 1, row; row = table.rows[i]; i++) {
+      var level = row.cells[4].innerHTML;
+      if (level != "") {
+        last_level = level;
+      }
+      if (last_level.localeCompare("Single") != 0
+      &&  last_level.localeCompare("Innermost") != 0) {
+        row.classList.add ("_filter_hidden");
+      }
+    }
+  }
+}
+function _onresize () {
+  __maqao_legacy_onresize ();
+  var d = document.getElementById ("_tree_table_229").parentNode;
+  d.style.maxHeight = (window.innerHeight - getPos (d).y - 20)+"px";
+}
+window.onresize = _onresize;
+addLoadEvent(function(){
+  _onresize ();
+});
+</script>
+</div></div>
+  <div id="MaqaoModal" class="maqao_modal">
+    <div class="maqao_modal-content">
+      <div class="maqao_modal-header">
+        <span class="maqao_close">&times;</span>
+      </div>
+      <div id="maqao_modal-body" class="maqao_modal-body">
+      </div>
+    </div>
+  </div>
+</div><script>
+var tooltips_texts = ['A set of filters to display / hide some columns',
+'Source file and source lines where the loop is defined',
+'Source function where the loop is defined',
+'Level in the loop hierarchy',
+'Maximal execution time over all threads spent in the loop.',
+'Time of the loop with regard to the global wall time.',
+'Percentage of time spent in the loop.',
+'Potential speedup if all data are in L1 cache and if instructions performing address computation are removed.',
+'Potential speedup if all data are in L1 cache and if floating point computation is vectorized.',
+'Potential speedup if all data are in L1 cache and if both floating point computation and memory accesses are vectorized.',
+'Potential speedup if only floating point computation is kept.',
+'Number of paths in the loop.',
+'Percentage of the loop that have been vectorized. The color is red when the value is lower than 70%, orange when the value is between 70% and 90% and green when it is greater than 90%',
+'Average width (percentage) of vector registers used by the loop. The color is red when the value is lower than 70%, orange when the value is between 70% and 90% and green when it is greater than 90%',
+'Number of cycles needed to run one iteration of the loop if all data are in L1.',
+'Number of cycles needed to run one iteration of the loop if all data are in L1 cache and if instructions performing address computation are removed.',
+'Number of cycles needed to run one iteration of the loop if all data are in L1 and if floating point computation is vectorized.',
+'Number of cycles needed to run one iteration of the loop if all data are in L1 and if both floating point computation and memory accesses are vectorized.',
+'Number of cycles needed to run one iteration of the loop if only floating point computation is kept.',
+'Internal uniq loop identifier. It is recognize by all MAQAO tools.',
+'Assembly file (binary or dynamic librarie) containing the loop.',
+'Source file and source lines where the loop is defined',
+'Source function where the loop is defined',
+'Level in the loop hierarchy',
+'Maximal execution time over all threads spent in the loop.',
+'Time of the loop with regard to the global wall time.',
+'Percentage of time spent in the loop.',
+'Potential speedup if all data are in L1 cache and if instructions performing address computation are removed.',
+'Potential speedup if all data are in L1 cache and if floating point computation is vectorized.',
+'Potential speedup if all data are in L1 cache and if both floating point computation and memory accesses are vectorized.',
+'Potential speedup if only floating point computation is kept.',
+'Number of paths in the loop.',
+'Percentage of the loop that have been vectorized. The color is red when the value is lower than 70%, orange when the value is between 70% and 90% and green when it is greater than 90%',
+'Average width (percentage) of vector registers used by the loop. The color is red when the value is lower than 70%, orange when the value is between 70% and 90% and green when it is greater than 90%',
+'Number of cycles needed to run one iteration of the loop if all data are in L1.',
+'Number of cycles needed to run one iteration of the loop if all data are in L1 cache and if instructions performing address computation are removed.',
+'Number of cycles needed to run one iteration of the loop if all data are in L1 and if floating point computation is vectorized.',
+'Number of cycles needed to run one iteration of the loop if all data are in L1 and if both floating point computation and memory accesses are vectorized.',
+'Number of cycles needed to run one iteration of the loop if only floating point computation is kept.'];
+var modal = document.getElementById('MaqaoModal');
+var span = document.getElementsByClassName("maqao_close")[0];
+span.onclick = function() {
+    modal.style.display = "none";
+}
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+const getCellValue = (tr, idx) => tr.children[idx].innerText || tr.children[idx].textContent;
+const comparer = (idx, asc) => (a, b) => ((v1, v2) => 
+    v1 !== '' && v2 !== '' && !isNaN(v1) && !isNaN(v2) ? v2 - v1 : v1.toString().localeCompare(v2)
+    )(getCellValue(asc ? a : b, idx) === '' ? -1: (getCellValue(asc ? a : b, idx).replace(/\s/g,'')), 
+      getCellValue(asc ? b : a, idx) === '' ? -1: (getCellValue(asc ? b : a, idx).replace(/\s/g,'')));
+addLoadEvent(function(){
+  document.querySelectorAll('._fixed_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    Array.from(table.querySelectorAll('tr:nth-child(n+2)'))
+        .sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc))
+        .forEach(tr => table.appendChild(tr) );
+  })));
+});
+addLoadEvent(function(){
+  document.querySelectorAll('._tree_table:not(._no_auto_sorting) th').forEach(th => th.addEventListener('click', (() => {
+    const table = th.closest('table');
+    // Remove all symbols in header
+    table.querySelectorAll('th').forEach(function (e) {
+      e.firstChild.textContent = "";
+    });
+    // Change the symbol on the clicked header
+    if (this.asc != true) {
+      th.firstChild.textContent = "\u25BC";
+    }
+    else {
+      th.firstChild.textContent = "\u25B2";
+    }
+    let last_id = "";
+    const t_outermost = new Array ();
+    const t_children  = new Map ();
+    for (let i = 1, row; row = table.rows[i]; i++) {
+      if (row.classList.contains ("_outer_row")) {
+        t_outermost.push (row);
+        last_id = row.id;
+        t_children [last_id] = new Array ();
+      }
+      else {
+        t_children [last_id].push (row);
+      }
+    }
+    t_outermost.sort(comparer(Array.from(th.parentNode.children).indexOf(th), this.asc = !this.asc));
+    for (let i = 0, row; row = t_outermost[i]; i++) {
+      table.appendChild(row)
+      for (let j = 0, child; child = t_children[row.id][j]; j++) {
+        table.appendChild(child)
+      }
+    }
+  })));
+});
+// Hide unselected tabs
+addLoadEvent(function(){
+  var x = document.getElementsByClassName("_tab_header_li");
+  for (var i = 0; i < x.length; i++) {
+    if (x[i].classList.contains("selected_tab") == false) {
+      var e = document.getElementById (x[i].dataset.tab);
+      e.style.display = "none";
+    }
+  }
+});
+</script>
+</body>
+</html>

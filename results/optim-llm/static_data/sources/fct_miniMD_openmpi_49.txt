@@ -1,0 +1,84 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/atom.cpp: 311 - 427
+--------------------------------------------------------------------------------
+
+311:   if(array != NULL) free(((void**) array)[-1]);
+[...]
+337:   if(n1 == 0) return NULL;
+338: 
+339:   #ifdef ALIGNMALLOC
+340:     data = (int*) _mm_malloc((n1 + 1024 + 1) * sizeof(int), ALIGNMALLOC);
+341:   #else
+342:     data = (int*) malloc((n1) * sizeof(int));
+[...]
+352:   if(array != NULL) {
+353:   #ifdef ALIGNMALLOC
+354:     _mm_free(array);
+355:   #else
+356:     free(array);
+[...]
+362: {
+363: 
+364:   neighbor.binatoms(*this,nlocal);
+365:   #pragma omp barrier
+366: 
+367:   binpos = neighbor.bincount;
+368:   bins = neighbor.bins;
+369: 
+370:   const int mbins = neighbor.mbins;
+371:   const int atoms_per_bin = neighbor.atoms_per_bin;
+372: 
+373:   #pragma omp master
+374:   {
+375:     for(int i=1; i<mbins; i++)
+376: 	  binpos[i] += binpos[i-1];
+377:     if(copy_size<nmax) {
+378: 	    destroy_2d_MMD_float_array(x_copy);
+379: 	    destroy_2d_MMD_float_array(v_copy);
+380: 	    destroy_1d_int_array(type_copy);
+381:       x_copy = (MMD_float*) create_2d_MMD_float_array(nmax, PAD);
+382:       v_copy = (MMD_float*) create_2d_MMD_float_array(nmax, PAD);
+383:       type_copy = create_1d_int_array(nmax);
+384:       copy_size = nmax;
+385:     }
+386:   }
+387: 
+388:   #pragma omp barrier
+389:   MMD_float* new_x = x_copy;
+390:   MMD_float* new_v = v_copy;
+391:   int* new_type = type_copy;
+392:   MMD_float* old_x = x;
+393:   MMD_float* old_v = v;
+394:   int* old_type = type;
+395: 
+396:   #pragma omp for
+397:   for(int mybin = 0; mybin<mbins; mybin++) {
+398:     const int start = mybin>0?binpos[mybin-1]:0;
+399:     const int count = binpos[mybin] - start;
+400:     for(int k=0; k<count; k++) {
+401: 	  const int new_i = start+k;
+402: 	  const int old_i = bins[mybin*atoms_per_bin+k];
+403: 	  new_x[new_i*PAD+0] = old_x[old_i*PAD+0];
+404: 	  new_x[new_i*PAD+1] = old_x[old_i*PAD+1];
+405: 	  new_x[new_i*PAD+2] = old_x[old_i*PAD+2];
+406: 	  new_v[new_i*PAD+0] = old_v[old_i*PAD+0];
+407: 	  new_v[new_i*PAD+1] = old_v[old_i*PAD+1];
+408: 	  new_v[new_i*PAD+2] = old_v[old_i*PAD+2];
+409: 	  new_type[new_i] = old_type[old_i];
+410:     }
+411:   }
+412: 
+413:   #pragma omp master
+414:   {
+415:     MMD_float* x_tmp = x;
+416:     MMD_float* v_tmp = v;
+417:     int* type_tmp = type;
+418: 
+419:     x = x_copy;
+420:     v = v_copy;
+421:     type = type_copy;
+422:     x_copy = x_tmp;
+423:     v_copy = v_tmp;
+424:     type_copy = type_tmp;
+425:   }
+426:   #pragma omp barrier
+427: }

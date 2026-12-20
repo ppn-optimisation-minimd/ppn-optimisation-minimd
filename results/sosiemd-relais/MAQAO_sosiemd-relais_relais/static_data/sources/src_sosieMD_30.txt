@@ -1,0 +1,11 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp: 15 - 15
+--------------------------------------------------------------------------------
+
+15:     Vec3& operator+=(const Vec3& b) { x += b.x; y += b.y; z += b.z; unused += b.unused; return *this; }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp: 28 - 31
+--------------------------------------------------------------------------------
+
+28:     for (int i = 0; i < system.size(); ++i) {
+29:         system.v[i] += (0.5 * dt) * system.f[i];
+30:         system.x[i] += dt * system.v[i];
+31:         system.f[i] = Vec3{};

@@ -1,0 +1,125 @@
+address;source_location;insn;indent
+0xb990;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:205;MOVSXD	%R8D,%RBX;
+0xb993;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:205;VMOVSD	(%RSI),%XMM3;
+0xb997;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:207;VMOVUPD	(%RSI),%XMM8;
+0xb99b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:209;VXORPD	%XMM14,%XMM14,%XMM14;
+0xb9a0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:209;ADD	%RBX,%RDX;
+0xb9a3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:209;LEA	(%R9,%RBX,4),%R13;
+0xb9a7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:213;VXORPD	%XMM4,%XMM4,%XMM4;
+0xb9ab;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:213;LEA	(%R9,%RDX,4),%R15;
+0xb9af;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:213;VMOVHPD	0x10(%RSI),%XMM3,%XMM6;
+0xb9b4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:213;MOV	%R15,%R12;
+0xb9b7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:213;SUB	%R13,%R12;
+0xb9ba;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:213;AND	$0x4,%R12D;
+0xb9be;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:213;JE	ba60 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1c00>;
+0xb9c4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:220;MOV	(%R13),%EDX;
+0xb9c8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:220;LEA	(%RDX,%RDX,2),%EBX;
+0xb9cb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;MOVSXD	%EBX,%RDX;
+0xb9ce;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;SAL	$0x3,%RDX;
+0xb9d2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;LEA	(%RCX,%RDX,1),%R12;
+0xb9d6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VMOVSD	(%R12),%XMM2;
+0xb9dc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VSUBPD	(%R12),%XMM8,%XMM12;
+0xb9e2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VMOVHPD	0x10(%RCX,%RDX,1),%XMM2,%XMM0;
+0xb9e8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VSUBPD	%XMM0,%XMM6,%XMM5;
+0xb9ec;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VUNPCKHPD	%XMM12,%XMM12,%XMM1;
+0xb9f1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VMULPD	%XMM5,%XMM5,%XMM11;
+0xb9f5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VUNPCKHPD	%XMM11,%XMM11,%XMM7;
+0xb9fa;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VADDPD	%XMM11,%XMM7,%XMM3;
+0xb9ff;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VFMADD132SD	%XMM1,%XMM3,%XMM1;
+0xba04;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:227;VCOMISD	%XMM1,%XMM15;
+0xba08;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:227;JBE	ba4f <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1bef>;
+0xba0a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:228;VDIVSD	%XMM1,%XMM10,%XMM1;
+0xba0e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:228;VUNPCKHPD	%XMM5,%XMM5,%XMM0;
+0xba12;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:229;VMULSD	%XMM1,%XMM1,%XMM2;
+0xba16;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMULSD	%XMM1,%XMM9,%XMM5;
+0xba1a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMULSD	%XMM2,%XMM2,%XMM11;
+0xba1e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VFMSUB132SD	%XMM2,%XMM13,%XMM5;
+0xba23;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMULSD	%XMM5,%XMM11,%XMM7;
+0xba27;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMOVDDUP	%XMM7,%XMM3;
+0xba2b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:236;VFMADD231SD	%XMM7,%XMM0,%XMM4;
+0xba30;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:234;VFMADD231PD	%XMM3,%XMM12,%XMM14;
+0xba35;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:241;VFNMADD213SD	0x10(%R10,%RDX,1),%XMM7,%XMM0;
+0xba3c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:239;VFNMADD213PD	(%R10,%RDX,1),%XMM3,%XMM12;
+0xba42;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:241;VMOVSD	%XMM0,0x10(%R10,%RDX,1);
+0xba49;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:239;VMOVUPD	%XMM12,(%R10,%RDX,1);
+0xba4f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;ADD	$0x4,%R13;
+0xba53;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;CMP	%R13,%R15;
+0xba56;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;JE	bb8a <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1d2a>;
+0xba5c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;NOPL	(%RAX);
+0xba60;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:220;MOV	(%R13),%EBX;  (46) 
+0xba64;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:220;LEA	(%RBX,%RBX,2),%EDX;  (46) 
+0xba67;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;MOVSXD	%EDX,%RBX;  (46) 
+0xba6a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;SAL	$0x3,%RBX;  (46) 
+0xba6e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;LEA	(%RCX,%RBX,1),%R12;  (46) 
+0xba72;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VMOVSD	(%R12),%XMM12;  (46) 
+0xba78;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VSUBPD	(%R12),%XMM8,%XMM5;  (46) 
+0xba7e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VMOVHPD	0x10(%RCX,%RBX,1),%XMM12,%XMM0;  (46) 
+0xba84;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VSUBPD	%XMM0,%XMM6,%XMM11;  (46) 
+0xba88;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VUNPCKHPD	%XMM5,%XMM5,%XMM1;  (46) 
+0xba8c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VMULPD	%XMM11,%XMM11,%XMM7;  (46) 
+0xba91;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VUNPCKHPD	%XMM7,%XMM7,%XMM2;  (46) 
+0xba95;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VADDPD	%XMM7,%XMM2,%XMM3;  (46) 
+0xba99;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VFMADD132SD	%XMM1,%XMM3,%XMM1;  (46) 
+0xba9e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:227;VCOMISD	%XMM1,%XMM15;  (46) 
+0xbaa2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:227;JBE	baeb <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1c8b>;  (46) 
+0xbaa4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:228;VDIVSD	%XMM1,%XMM10,%XMM1;  (46) 
+0xbaa8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:228;VUNPCKHPD	%XMM11,%XMM11,%XMM12;  (46) 
+0xbaad;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:229;VMULSD	%XMM1,%XMM1,%XMM0;  (46) 
+0xbab1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMULSD	%XMM1,%XMM9,%XMM11;  (46) 
+0xbab5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMULSD	%XMM0,%XMM0,%XMM7;  (46) 
+0xbab9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VFMSUB132SD	%XMM0,%XMM13,%XMM11;  (46) 
+0xbabe;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMULSD	%XMM11,%XMM7,%XMM2;  (46) 
+0xbac3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMOVDDUP	%XMM2,%XMM3;  (46) 
+0xbac7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:236;VFMADD231SD	%XMM2,%XMM12,%XMM4;  (46) 
+0xbacc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:234;VFMADD231PD	%XMM3,%XMM5,%XMM14;  (46) 
+0xbad1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:241;VFNMADD213SD	0x10(%R10,%RBX,1),%XMM2,%XMM12;  (46) 
+0xbad8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:239;VFNMADD213PD	(%R10,%RBX,1),%XMM3,%XMM5;  (46) 
+0xbade;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:241;VMOVSD	%XMM12,0x10(%R10,%RBX,1);  (46) 
+0xbae5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:239;VMOVUPD	%XMM5,(%R10,%RBX,1);  (46) 
+0xbaeb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;LEA	0x4(%R13),%RBX;  (46) 
+0xbaef;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:220;MOV	0x4(%R13),%R13D;  (46) 
+0xbaf3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:220;LEA	(%R13,%R13,2),%EDX;  (46) 
+0xbaf8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;MOVSXD	%EDX,%R12;  (46) 
+0xbafb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;SAL	$0x3,%R12;  (46) 
+0xbaff;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;LEA	(%RCX,%R12,1),%R13;  (46) 
+0xbb03;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VMOVSD	(%R13),%XMM12;  (46) 
+0xbb09;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VSUBPD	(%R13),%XMM8,%XMM5;  (46) 
+0xbb0f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VMOVHPD	0x10(%RCX,%R12,1),%XMM12,%XMM0;  (46) 
+0xbb16;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VSUBPD	%XMM0,%XMM6,%XMM11;  (46) 
+0xbb1a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:221;VUNPCKHPD	%XMM5,%XMM5,%XMM1;  (46) 
+0xbb1e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VMULPD	%XMM11,%XMM11,%XMM7;  (46) 
+0xbb23;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VUNPCKHPD	%XMM7,%XMM7,%XMM2;  (46) 
+0xbb27;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VADDPD	%XMM7,%XMM2,%XMM3;  (46) 
+0xbb2b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:224;VFMADD132SD	%XMM1,%XMM3,%XMM1;  (46) 
+0xbb30;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:227;VCOMISD	%XMM1,%XMM15;  (46) 
+0xbb34;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:227;JBE	bb7d <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1d1d>;  (46) 
+0xbb36;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:228;VDIVSD	%XMM1,%XMM10,%XMM1;  (46) 
+0xbb3a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:228;VUNPCKHPD	%XMM11,%XMM11,%XMM12;  (46) 
+0xbb3f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:229;VMULSD	%XMM1,%XMM1,%XMM0;  (46) 
+0xbb43;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMULSD	%XMM1,%XMM9,%XMM11;  (46) 
+0xbb47;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMULSD	%XMM0,%XMM0,%XMM7;  (46) 
+0xbb4b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VFMSUB132SD	%XMM0,%XMM13,%XMM11;  (46) 
+0xbb50;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMULSD	%XMM11,%XMM7,%XMM2;  (46) 
+0xbb55;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:232;VMOVDDUP	%XMM2,%XMM3;  (46) 
+0xbb59;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:236;VFMADD231SD	%XMM2,%XMM12,%XMM4;  (46) 
+0xbb5e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:234;VFMADD231PD	%XMM3,%XMM5,%XMM14;  (46) 
+0xbb63;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:241;VFNMADD213SD	0x10(%R10,%R12,1),%XMM2,%XMM12;  (46) 
+0xbb6a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:239;VFNMADD213PD	(%R10,%R12,1),%XMM3,%XMM5;  (46) 
+0xbb70;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:241;VMOVSD	%XMM12,0x10(%R10,%R12,1);  (46) 
+0xbb77;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:239;VMOVUPD	%XMM5,(%R10,%R12,1);  (46) 
+0xbb7d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;LEA	0x4(%RBX),%R13;  (46) 
+0xbb81;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;CMP	%R13,%R15;  (46) 
+0xbb84;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;JNE	ba60 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1c00>;  (46) 
+0xbb8a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:253;VADDPD	(%RAX),%XMM14,%XMM8;
+0xbb8e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:255;VADDSD	0x10(%RAX),%XMM4,%XMM6;
+0xbb93;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:204;ADD	$0x4,%RDI;
+0xbb97;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:204;ADD	$0x18,%RAX;
+0xbb9b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:204;ADD	%R14D,%R8D;
+0xbb9e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:204;ADD	$0x18,%RSI;
+0xbba2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:253;VMOVUPD	%XMM8,-0x18(%RAX);
+0xbba7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:255;VMOVSD	%XMM6,-0x8(%RAX);
+0xbbac;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:204;CMP	%RDI,%R11;
+0xbbaf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:204;JE	b328 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x14c8>;
+0xbbb5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:206;MOVSXD	(%RDI),%RDX;
+0xbbb8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;TEST	%EDX,%EDX;
+0xbbba;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp:218;JG	b990 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1b30>;

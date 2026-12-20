@@ -1,0 +1,60 @@
+address;source_location;insn;indent
+0x7400;/usr/include/c++/15/bits/random.tcc:1812;PUSH	%RBP;
+0x7401;/usr/include/c++/15/bits/random.tcc:1812;MOV	%RSP,%RBP;
+0x7404;/usr/include/c++/15/bits/random.tcc:1812;PUSH	%R15;
+0x7406;/usr/include/c++/15/bits/random.tcc:1812;VMOVQ	%XMM1,%R15;
+0x740b;/usr/include/c++/15/bits/random.tcc:1812;PUSH	%R14;
+0x740d;/usr/include/c++/15/bits/random.tcc:1812;VMOVQ	%XMM0,%R14;
+0x7412;/usr/include/c++/15/bits/random.tcc:1812;PUSH	%R12;
+0x7414;/usr/include/c++/15/bits/random.tcc:1812;MOV	%RDI,%R12;
+0x7417;/usr/include/c++/15/bits/random.tcc:1812;PUSH	%RBX;
+0x7418;/usr/include/c++/15/bits/random.tcc:1812;MOV	%RSI,%RBX;
+0x741b;/usr/include/c++/15/bits/random.tcc:1812;SUB	$0x20,%RSP;
+0x741f;/usr/include/c++/15/bits/random.tcc:1820;CMPB	$0,0x18(%RDI);
+0x7423;/usr/include/c++/15/bits/random.tcc:1820;JE	7450 <_ZNSt19normal_distributionIdEclISt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEEEdRT_RKNS0_10param_typeE.isra.0+0x50>;
+0x7425;/usr/include/c++/15/bits/random.tcc:1822;MOVB	$0,0x18(%RDI);
+0x7429;/usr/include/c++/15/bits/random.tcc:1823;VMOVSD	0x10(%RDI),%XMM0;
+0x742e;/usr/include/c++/15/bits/random.tcc:1844;ADD	$0x20,%RSP;
+0x7432;/usr/include/c++/15/bits/random.tcc:1842;VMOVQ	%R14,%XMM11;
+0x7437;/usr/include/c++/15/bits/random.tcc:1842;VMOVQ	%R15,%XMM10;
+0x743c;/usr/include/c++/15/bits/random.tcc:1844;POP	%RBX;
+0x743d;/usr/include/c++/15/bits/random.tcc:1842;VFMADD132SD	%XMM10,%XMM11,%XMM0;
+0x7442;/usr/include/c++/15/bits/random.tcc:1844;POP	%R12;
+0x7444;/usr/include/c++/15/bits/random.tcc:1844;POP	%R14;
+0x7446;/usr/include/c++/15/bits/random.tcc:1844;POP	%R15;
+0x7448;/usr/include/c++/15/bits/random.tcc:1844;POP	%RBP;
+0x7449;/usr/include/c++/15/bits/random.tcc:1844;RET;
+0x744a;/usr/include/c++/15/bits/random.tcc:1844;NOPW	(%RAX,%RAX,1);
+0x7450;/usr/include/c++/15/bits/random.h:295;MOV	%RBX,%RDI;(32) 
+0x7453;/usr/include/c++/15/bits/random.h:295;CALL	9cb0 <_ZSt18generate_canonicalIdLm53ESt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEET_RT1_>;(32) 
+0x7458;/usr/include/c++/15/bits/random.tcc:1830;VMOVSD	0x3150(%RIP),%XMM2;(32) 
+0x7460;/usr/include/c++/15/bits/random.h:295;MOV	%RBX,%RDI;(32) 
+0x7463;/usr/include/c++/15/bits/random.tcc:1830;VFMADD213SD	0x318c(%RIP),%XMM0,%XMM2;(32) 
+0x746c;/usr/include/c++/15/bits/random.tcc:1830;VMOVSD	%XMM2,-0x28(%RBP);(32) 
+0x7471;/usr/include/c++/15/bits/random.h:295;CALL	9cb0 <_ZSt18generate_canonicalIdLm53ESt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEET_RT1_>;(32) 
+0x7476;/usr/include/c++/15/bits/random.tcc:1831;VMOVSD	0x3132(%RIP),%XMM1;(32) 
+0x747e;/usr/include/c++/15/bits/random.tcc:1831;VFMADD213SD	0x3171(%RIP),%XMM0,%XMM1;(32) 
+0x7487;/usr/include/c++/15/bits/random.tcc:1832;VMOVSD	-0x28(%RBP),%XMM0;(32) 
+0x748c;/usr/include/c++/15/bits/random.tcc:1832;VMULSD	%XMM1,%XMM1,%XMM3;(32) 
+0x7490;/usr/include/c++/15/bits/random.tcc:1832;VFMADD231SD	%XMM0,%XMM0,%XMM3;(32) 
+0x7495;/usr/include/c++/15/bits/random.tcc:1834;VCOMISD	0x30e3(%RIP),%XMM3;(32) 
+0x749d;/usr/include/c++/15/bits/random.tcc:1834;JA	7450 <_ZNSt19normal_distributionIdEclISt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEEEdRT_RKNS0_10param_typeE.isra.0+0x50>;(32) 
+0x749f;/usr/include/c++/15/bits/random.tcc:1834;VXORPD	%XMM4,%XMM4,%XMM4;(32) 
+0x74a3;/usr/include/c++/15/bits/random.tcc:1834;VCOMISD	%XMM4,%XMM3;(32) 
+0x74a7;/usr/include/c++/15/bits/random.tcc:1834;JE	7450 <_ZNSt19normal_distributionIdEclISt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEEEdRT_RKNS0_10param_typeE.isra.0+0x50>;(32) 
+0x74a9;/usr/include/c++/15/bits/random.tcc:1834;VMOVSD	%XMM0,-0x30(%RBP);
+0x74ae;/usr/include/c++/15/bits/random.tcc:1836;VMOVAPD	%XMM3,%XMM0;
+0x74b2;/usr/include/c++/15/bits/random.tcc:1836;VMOVSD	%XMM1,-0x38(%RBP);
+0x74b7;/usr/include/c++/15/bits/random.tcc:1836;VMOVSD	%XMM3,-0x28(%RBP);
+0x74bc;/usr/include/c++/15/bits/random.tcc:1836;CALL	2360 <.plt.sec@start+0xe0>;
+0x74c1;/usr/include/c++/15/bits/random.tcc:1837;VMOVSD	-0x30(%RBP),%XMM7;
+0x74c6;/usr/include/c++/15/bits/random.tcc:1839;VMOVSD	-0x38(%RBP),%XMM9;
+0x74cb;/usr/include/c++/15/bits/random.tcc:1838;MOVB	$0x1,0x18(%R12);
+0x74d1;/usr/include/c++/15/bits/random.tcc:1836;VMULSD	0x3127(%RIP),%XMM0,%XMM5;
+0x74d9;/usr/include/c++/15/bits/random.tcc:1836;VDIVSD	-0x28(%RBP),%XMM5,%XMM6;
+0x74de;/usr/include/c++/15/bits/random.tcc:1836;VSQRTSD	%XMM6,%XMM6,%XMM6;
+0x74e2;/usr/include/c++/15/bits/random.tcc:1837;VMULSD	%XMM6,%XMM7,%XMM8;
+0x74e6;/usr/include/c++/15/bits/random.tcc:1839;VMULSD	%XMM6,%XMM9,%XMM0;
+0x74ea;/usr/include/c++/15/bits/random.tcc:1837;VMOVSD	%XMM8,0x10(%R12);
+0x74f1;/usr/include/c++/15/bits/random.tcc:1837;JMP	742e <_ZNSt19normal_distributionIdEclISt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EEEEdRT_RKNS0_10param_typeE.isra.0+0x2e>;
+0x74f6;:0;NOPW	%CS:(%RAX,%RAX,1);

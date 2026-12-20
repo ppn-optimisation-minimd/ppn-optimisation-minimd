@@ -1,0 +1,34 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/neighbor.cpp: 451 - 511
+--------------------------------------------------------------------------------
+
+451:       const int ibin = coord2bin(x[i * PAD + 0], x[i * PAD + 1], x[i * PAD + 2]);
+452: 
+453:       if(bincount[ibin] < atoms_per_bin) {
+[...]
+459:         ac = __sync_fetch_and_add(bincount + ibin, 1);
+460: #endif
+461:         bins[ibin * atoms_per_bin + ac] = i;
+462:       } else resize = 1;
+[...]
+490:   if(x >= xprd)
+491:     ix = (int)((x - xprd) * bininvx) + nbinx - mbinxlo;
+492:   else if(x >= 0.0)
+493:     ix = (int)(x * bininvx) - mbinxlo;
+494:   else
+495:     ix = (int)(x * bininvx) - mbinxlo - 1;
+496: 
+497:   if(y >= yprd)
+498:     iy = (int)((y - yprd) * bininvy) + nbiny - mbinylo;
+499:   else if(y >= 0.0)
+500:     iy = (int)(y * bininvy) - mbinylo;
+501:   else
+502:     iy = (int)(y * bininvy) - mbinylo - 1;
+503: 
+504:   if(z >= zprd)
+505:     iz = (int)((z - zprd) * bininvz) + nbinz - mbinzlo;
+506:   else if(z >= 0.0)
+507:     iz = (int)(z * bininvz) - mbinzlo;
+508:   else
+509:     iz = (int)(z * bininvz) - mbinzlo - 1;
+510: 
+511:   return (iz * mbiny * mbinx + iy * mbinx + ix + 1);

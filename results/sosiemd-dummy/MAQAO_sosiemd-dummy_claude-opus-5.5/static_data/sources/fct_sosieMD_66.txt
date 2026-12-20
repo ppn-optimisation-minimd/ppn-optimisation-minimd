@@ -1,0 +1,224 @@
+/usr/include/c++/15/bits/std_abs.h: 78 - 78
+--------------------------------------------------------------------------------
+
+78:   { return __builtin_fabs(__x); }
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/usr/include/c++/15/bits/new_allocator.h: 104 - 172
+--------------------------------------------------------------------------------
+
+104:       ~__new_allocator() _GLIBCXX_USE_NOEXCEPT { }
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+/usr/include/c++/15/bits/char_traits.h: 352 - 429
+--------------------------------------------------------------------------------
+
+352: 	__c1 = __c2;
+353:       }
+[...]
+423: 	if (__n == 0)
+[...]
+429: 	return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+/usr/include/c++/15/istream: 108 - 703
+--------------------------------------------------------------------------------
+
+108:       { _M_gcount = streamsize(0); }
+[...]
+702:       : _M_gcount(streamsize(0))
+703:       { this->init(0); }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/usr/include/c++/15/fstream: 261 - 711
+--------------------------------------------------------------------------------
+
+261: 	  { this->close(); }
+262: 	__catch(...)
+263: 	  { }
+264:       }
+[...]
+573:       : __istream_type(), _M_filebuf()
+574:       {
+575: 	this->init(&_M_filebuf);
+576: 	this->open(__s, __mode);
+577:       }
+[...]
+643:       { }
+[...]
+706: 	if (!_M_filebuf.open(__s, __mode | ios_base::in))
+707: 	  this->setstate(ios_base::failbit);
+708: 	else
+709: 	  // _GLIBCXX_RESOLVE_LIB_DEFECTS
+710: 	  // 409. Closing an fstream should clear error state
+711: 	  this->clear();
+/usr/include/x86_64-linux-gnu/bits/stdio2.h: 111 - 111
+--------------------------------------------------------------------------------
+
+111:   return __fprintf_chk (__stream, __USE_FORTIFY_LEVEL - 1, __fmt,
+/usr/include/c++/15/bits/basic_ios.h: 51 - 477
+--------------------------------------------------------------------------------
+
+51:       if (!__f)
+[...]
+147:       { return _M_streambuf_state; }
+[...]
+167:       { this->clear(this->rdstate() | __state); }
+[...]
+296:       ~basic_ios() { }
+[...]
+476:       : ios_base(), _M_tie(0), _M_fill(char_type()), _M_fill_init(false),
+477: 	_M_streambuf(0), _M_ctype(0), _M_num_put(0), _M_num_get(0)
+/usr/include/c++/15/bits/basic_string.tcc: 231 - 257
+--------------------------------------------------------------------------------
+
+231: 	size_type __dnew = static_cast<size_type>(std::distance(__beg, __end));
+232: 
+233: 	if (__dnew > size_type(_S_local_capacity))
+234: 	  {
+235: 	    _M_data(_M_create(__dnew, size_type(0)));
+[...]
+257: 	_M_set_length(__dnew);
+/usr/include/c++/15/streambuf: 207 - 207
+--------------------------------------------------------------------------------
+
+207:       { }
+/usr/include/c++/15/bits/chrono.h: 218 - 720
+--------------------------------------------------------------------------------
+
+218: 	      static_cast<_CR>(__d.count()) / static_cast<_CR>(_CF::den)));
+[...]
+720: 	return __cd(__cd(__lhs).count() - __cd(__rhs).count());
+/usr/include/c++/15/bits/basic_string.h: 209 - 4407
+--------------------------------------------------------------------------------
+
+209: 	: allocator_type(std::move(__a)), _M_p(__dat) { }
+[...]
+229:       { _M_dataplus._M_p = __p; }
+230: 
+231:       _GLIBCXX20_CONSTEXPR
+232:       void
+233:       _M_length(size_type __length)
+234:       { _M_string_length = __length; }
+235: 
+236:       _GLIBCXX20_CONSTEXPR
+237:       pointer
+238:       _M_data() const
+239:       { return _M_dataplus._M_p; }
+[...]
+266:       { _M_allocated_capacity = __capacity; }
+[...]
+280: 	if (_M_data() == _M_local_data())
+[...]
+305:       { _Alloc_traits::deallocate(_M_get_allocator(), _M_data(), __size + 1); }
+[...]
+411: 	if (__pos > this->size())
+[...]
+450: 	if (__n == 1)
+[...]
+594:       }
+[...]
+650: 	const _CharT* __start = __str._M_data()
+[...]
+1165: 	size_type __sz = _M_string_length;
+[...]
+3059: 	return this->rfind(__s, __pos, traits_type::length(__s));
+[...]
+4407:     { return std::getline(__is, __str, __is.widen('\n')); }
+/usr/include/c++/15/bits/locale_facets.h: 884 - 887
+--------------------------------------------------------------------------------
+
+884: 	if (_M_widen_ok)
+885: 	  return _M_widen[static_cast<unsigned char>(__c)];
+886: 	this->_M_widen_init();
+887: 	return this->do_widen(__c);
+/usr/include/c++/15/ext/string_conversions.h: 67 - 89
+--------------------------------------------------------------------------------
+
+67: 	_Save_errno() : _M_errno(errno) { errno = 0; }
+68: 	~_Save_errno() { if (errno == 0) errno = _M_errno; }
+[...]
+84:       const _TRet __tmp = __convf(__str, &__endptr, __base...);
+85: 
+86:       if (__endptr == __str)
+87: 	std::__throw_invalid_argument(__name);
+88:       else if (errno == ERANGE
+89: 	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
+/usr/include/c++/15/bits/ios_base.h: 198 - 198
+--------------------------------------------------------------------------------
+
+198:   { return _Ios_Iostate(static_cast<int>(__a) | static_cast<int>(__b)); }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/simulation.cpp: 16 - 159
+--------------------------------------------------------------------------------
+
+16:   return std::chrono::duration<double>(Clock::now() - start).count();
+[...]
+22:   void start() { begin_ = Clock::now(); }
+23:   void stop() { total_ += seconds_since(begin_); }
+[...]
+39:   while (std::getline(status, line))
+40:     if (line.rfind("VmHWM:", 0) == 0) return std::stod(line.substr(6)) / 1024.0;
+41:   return -1.0;
+[...]
+84: void Simulation::run(std::FILE* out) {
+85:   const int n = atoms_.nlocal;
+[...]
+93:   const Thermo first = thermo();
+94:   print_thermo(out, 0, first, 0.0);
+95:   double max_drift = 0.0, last_conserved = first.conserved;
+96:   const double order_start = order_parameter();
+97: 
+98:   Stopwatch force_time, neigh_time;
+99:   const double dt = p_.dt, half_dt = 0.5 * p_.dt;
+100:   const Clock::time_point loop_start = Clock::now();
+101: 
+102:   for (int step = 1; step <= p_.nsteps; ++step) {
+103:     const bool output = (p_.thermo_every > 0 && step % p_.thermo_every == 0) || step == p_.nsteps;
+104: 
+105:     // Verlet vitesse (masse 1), première moitié : v(t + dt/2) puis x(t + dt).
+106:     for (int i = 0; i < n; ++i)
+107:       for (int d = 0; d < 3; ++d) {
+108:         atoms_.v[i][d] += half_dt * atoms_.f[i][d];
+109:         atoms_.x[i][d] += dt * atoms_.v[i][d];
+110:       }
+111: 
+112:     if (step % p_.neigh_every == 0) {
+113:       neigh_time.start();
+114:       neighbor_.build(atoms_);
+115:       neigh_time.stop();
+116:     } else {
+117:       neighbor_.update_ghosts(atoms_);
+118:     }
+119: 
+120:     force_time.start();
+121:     sums_ = compute_forces(atoms_, neighbor_, lj_, output);
+122:     force_time.stop();
+123: 
+124:     // Seconde moitié : v(t + dt) avec les forces F(t + dt).
+125:     for (int i = 0; i < n; ++i)
+126:       for (int d = 0; d < 3; ++d) atoms_.v[i][d] += half_dt * atoms_.f[i][d];
+127: 
+128:     if (output) {
+129:       const Thermo th = thermo();
+130:       max_drift = std::max(max_drift, std::abs(th.conserved - first.conserved));
+[...]
+138:   Vec3 momentum{};
+139:   for (int i = 0; i < n; ++i)
+140:     for (int d = 0; d < 3; ++d) momentum[d] += atoms_.v[i][d];
+141:   std::fprintf(out, "# Energie conservee par atome (cinetique + LJ decale en r_c) : debut %.9f fin %.9f "
+142:                     "ecart max %.3e\n", first.conserved, last_conserved, max_drift);
+143:   std::fprintf(out, "# Quantite de mouvement totale / N : %.3e %.3e %.3e\n", momentum[0] / n, momentum[1] / n,
+144:                momentum[2] / n);
+145:   std::fprintf(out, "# Parametre d'ordre CFC (1 cristal, ~0 liquide) : debut %.4f fin %.4f\n", order_start,
+146:                order_parameter());
+147:   const double peak = peak_memory_mib();
+148:   if (peak >= 0.0) std::fprintf(out, "# Memoire maximale (VmHWM) : %.1f Mio\n", peak);
+149: 
+150:   // Bilan de performance (format imposé).
+151:   const double t_force = force_time.total(), t_neigh = neigh_time.total(), t_comm = 0.0;
+152:   const double t_other = t_total - t_force - t_neigh - t_comm;
+153:   const double performance = t_total > 0.0 ? static_cast<double>(n) * p_.nsteps / t_total : 0.0;
+[...]
+159: }

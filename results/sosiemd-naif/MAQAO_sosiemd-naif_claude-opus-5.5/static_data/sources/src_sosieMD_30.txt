@@ -1,0 +1,13 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/vec3.hpp: 11 - 13
+--------------------------------------------------------------------------------
+
+11: inline Vec3 operator-(const Vec3& a, const Vec3& b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
+12: inline Vec3 operator*(double s, const Vec3& a) { return {s * a.x, s * a.y, s * a.z}; }
+13: inline double dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp: 136 - 139
+--------------------------------------------------------------------------------
+
+136:     for (int j = begin; j < end; ++j) {
+137:         const Vec3 d = position - x[j];
+138:         found[count] = j;
+139:         count += dot(d, d) <= cutoffSquared;

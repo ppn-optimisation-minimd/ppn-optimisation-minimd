@@ -1,0 +1,111 @@
+/usr/include/c++/15/bits/stl_vector.h: 876 - 876
+--------------------------------------------------------------------------------
+
+876:       { _M_fill_assign(__n, __val); }
+/usr/include/c++/15/bits/stl_algobase.h: 239 - 239
+--------------------------------------------------------------------------------
+
+239:       if (__b < __a)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h: 111 - 111
+--------------------------------------------------------------------------------
+
+111:   return __fprintf_chk (__stream, __USE_FORTIFY_LEVEL - 1, __fmt,
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 26 - 146
+--------------------------------------------------------------------------------
+
+26:   int k = idum / iq;
+27:   idum = ia * (idum - k * iq) - ir * k;
+28:   if (idum < 0)
+29:     idum += im;
+30:   return (1.0 / im) * idum;
+[...]
+48: void Simulation::create_atoms() {
+49:   double lattice = std::pow(4.0 / cfg_.rho, 1.0 / 3.0);
+50:   double alat = lattice;
+51:   int natoms = 4 * cfg_.nx * cfg_.ny * cfg_.nz;
+52: 
+53:   x_.assign(natoms, 0.0);
+54:   y_.assign(natoms, 0.0);
+55:   z_.assign(natoms, 0.0);
+56:   vx_.assign(natoms, 0.0);
+57:   vy_.assign(natoms, 0.0);
+58:   vz_.assign(natoms, 0.0);
+59:   fx_.assign(natoms, 0.0);
+60:   fy_.assign(natoms, 0.0);
+61:   fz_.assign(natoms, 0.0);
+62:   nlocal_ = 0;
+63:   nghost_ = 0;
+64:   nall_ = 0;
+65: 
+66:   int ilo = static_cast<int>(0.0 / (0.5 * alat) - 1);
+67:   int ihi = static_cast<int>(lx_ / (0.5 * alat) + 1);
+68:   int jlo = static_cast<int>(0.0 / (0.5 * alat) - 1);
+69:   int jhi = static_cast<int>(ly_ / (0.5 * alat) + 1);
+70:   int klo = static_cast<int>(0.0 / (0.5 * alat) - 1);
+71:   int khi = static_cast<int>(lz_ / (0.5 * alat) + 1);
+72: 
+73:   ilo = std::max(ilo, 0);
+74:   ihi = std::min(ihi, 2 * cfg_.nx - 1);
+75:   jlo = std::max(jlo, 0);
+76:   jhi = std::min(jhi, 2 * cfg_.ny - 1);
+77:   klo = std::max(klo, 0);
+78:   khi = std::min(khi, 2 * cfg_.nz - 1);
+79: 
+80:   int sx = 0, sy = 0, sz = 0;
+81:   int ox = 0, oy = 0, oz = 0;
+82: 
+83:   while (oz * kSubboxDim <= khi) {
+84:     int k = oz * kSubboxDim + sz;
+85:     int j = oy * kSubboxDim + sy;
+86:     int i = ox * kSubboxDim + sx;
+87: 
+88:     if (((i + j + k) % 2 == 0) && (i >= ilo) && (i <= ihi) &&
+89:         (j >= jlo) && (j <= jhi) && (k >= klo) && (k <= khi)) {
+90:       double xt = 0.5 * alat * i;
+91:       double yt = 0.5 * alat * j;
+92:       double zt = 0.5 * alat * k;
+93: 
+94:       if (xt >= 0.0 && xt < lx_ && yt >= 0.0 && yt < ly_ && zt >= 0.0 &&
+95:           zt < lz_) {
+96:         int n = k * (2 * cfg_.ny) * (2 * cfg_.nx) + j * (2 * cfg_.nx) + i + 1;
+[...]
+107:         int a = nlocal_++;
+108:         x_[a] = xt;
+109:         y_[a] = yt;
+110:         z_[a] = zt;
+111:         vx_[a] = vxt;
+112:         vy_[a] = vyt;
+113:         vz_[a] = vzt;
+114:       }
+115:     }
+116: 
+117:     ++sx;
+118:     if (sx == kSubboxDim) {
+119:       sx = 0;
+120:       ++sy;
+121:     }
+122:     if (sy == kSubboxDim) {
+123:       sy = 0;
+124:       ++sz;
+125:     }
+126:     if (sz == kSubboxDim) {
+127:       sz = 0;
+128:       ++ox;
+129:     }
+130:     if (ox * kSubboxDim > ihi) {
+131:       ox = 0;
+132:       ++oy;
+133:     }
+134:     if (oy * kSubboxDim > jhi) {
+135:       oy = 0;
+136:       ++oz;
+137:     }
+138:   }
+139: 
+140:   if (nlocal_ != natoms) {
+141:     std::fprintf(stderr, "sosieMD: internal error creating atoms (%d/%d)\n",
+142:                  nlocal_, natoms);
+143:     std::exit(1);
+144:   }
+145:   nall_ = nlocal_;
+146: }

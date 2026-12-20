@@ -1,0 +1,35 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/deepseek-v4.1-flash/simulation.cpp: 29 - 207
+--------------------------------------------------------------------------------
+
+29:     if (d > halfL) {
+30:         d -= L;
+31:     } else if (d < -halfL) {
+32:         d += L;
+[...]
+180:         if (cx >= s.ncx) cx = s.ncx - 1;
+181:         if (cy >= s.ncy) cy = s.ncy - 1;
+[...]
+188:             for (int oy = -1; oy <= 1; ++oy) {
+189:                 int ccy = cy + oy;
+190:                 if (ccy < 0) ccy += s.ncy;
+191:                 else if (ccy >= s.ncy) ccy -= s.ncy;
+192:                 for (int ox = -1; ox <= 1; ++ox) {
+193:                     int ccx = cx + ox;
+194:                     if (ccx < 0) ccx += s.ncx;
+195:                     else if (ccx >= s.ncx) ccx -= s.ncx;
+196: 
+197:                     const int cell = (ccz * s.ncy + ccy) * s.ncx + ccx;
+198:                     for (int j = s.cellHead[cell]; j != -1; j = s.cellNext[j]) {
+199:                         if (static_cast<std::size_t>(j) <= i) {
+200:                             continue;
+201:                         }
+202:                         double dx = minimumImage(s.x[j] - xi, s.Lx, halfLx);
+203:                         double dy = minimumImage(s.y[j] - yi, s.Ly, halfLy);
+204:                         double dz = minimumImage(s.z[j] - zi, s.Lz, halfLz);
+205:                         const double r2 = dx * dx + dy * dy + dz * dz;
+206:                         if (r2 < rlist2) {
+207:                             s.neighbors[cursor[i]++] = j;

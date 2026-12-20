@@ -1,0 +1,23 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/qwen-3.8-27b/sosieMD.cpp: 160 - 316
+--------------------------------------------------------------------------------
+
+160:   int k = (*idum) / IQ;
+161:   *idum = IA * (*idum - k * IQ) - IR * k;
+162:   if (*idum < 0) *idum += IM;
+163:   return AM * (*idum);
+[...]
+301:         for (int i = 0; i < 2 * nx; i++) {
+302:           if ((i + j + k) % 2 != 0) continue;
+303:           double xx = 0.5 * alat * i;
+304:           double yy = 0.5 * alat * j;
+305:           double zz = 0.5 * alat * k;
+306:           // graine unique par atome, comme miniMD
+307:           int n = k * (2 * ny) * (2 * nx) + j * (2 * nx) + i + 1;
+[...]
+314:           x[a * 3 + 0] = xx; x[a * 3 + 1] = yy; x[a * 3 + 2] = zz;
+315:           v[a * 3 + 0] = vx; v[a * 3 + 1] = vy; v[a * 3 + 2] = vz;
+316:           a++;

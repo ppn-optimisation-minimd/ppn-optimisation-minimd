@@ -1,0 +1,29 @@
+/usr/include/c++/15/bits/random.h: 295 - 295
+--------------------------------------------------------------------------------
+
+295: 	                            _Engine>(_M_g);
+/usr/include/c++/15/bits/random.tcc: 1812 - 1844
+--------------------------------------------------------------------------------
+
+1812:       normal_distribution<_RealType>::
+[...]
+1820: 	if (_M_saved_available)
+1821: 	  {
+1822: 	    _M_saved_available = false;
+1823: 	    __ret = _M_saved;
+[...]
+1830: 		__x = result_type(2.0) * __aurng() - 1.0;
+1831: 		__y = result_type(2.0) * __aurng() - 1.0;
+1832: 		__r2 = __x * __x + __y * __y;
+1833: 	      }
+1834: 	    while (__r2 > 1.0 || __r2 == 0.0);
+1835: 
+1836: 	    const result_type __mult = std::sqrt(-2 * std::log(__r2) / __r2);
+1837: 	    _M_saved = __x * __mult;
+1838: 	    _M_saved_available = true;
+1839: 	    __ret = __y * __mult;
+1840: 	  }
+1841: 
+1842: 	__ret = __ret * __param.stddev() + __param.mean();
+1843: 	return __ret;
+1844:       }

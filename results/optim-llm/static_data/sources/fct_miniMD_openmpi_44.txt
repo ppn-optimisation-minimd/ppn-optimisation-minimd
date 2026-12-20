@@ -1,0 +1,16 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/atom.cpp: 91 - 103
+--------------------------------------------------------------------------------
+
+91: {
+92:   if(nlocal == nmax) growarray();
+93: 
+94:   x[nlocal*PAD + 0] = x_in;
+95:   x[nlocal*PAD + 1] = y_in;
+96:   x[nlocal*PAD + 2] = z_in;
+97:   v[nlocal*PAD + 0] = vx_in;
+98:   v[nlocal*PAD + 1] = vy_in;
+99:   v[nlocal*PAD + 2] = vz_in;
+100:   type[nlocal] = rand()%ntypes;
+101: 
+102:   nlocal++;
+103: }

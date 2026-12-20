@@ -1,0 +1,84 @@
+address;source_location;insn;indent
+0x74e0;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	0x20(%RDI),%RAX;
+0x74e4;/usr/include/c++/15/bits/stl_vector.h:1119;MOV	0x28(%RDI),%RDX;
+0x74e8;/usr/include/c++/15/bits/stl_vector.h:1119;SUB	%RAX,%RDX;
+0x74eb;/usr/include/c++/15/bits/stl_vector.h:1119;SAR	$0x5,%RDX;
+0x74ef;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;TEST	%EDX,%EDX;
+0x74f1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;JLE	7674 <_ZN12_GLOBAL__N_1L16advancePositionsER6Systemd+0x194>;
+0x74f7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;LEA	-0x1(%RDX),%R8D;
+0x74fb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;VBROADCASTSD	%XMM0,%YMM2;
+0x7500;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x50(%RDI),%RSI;
+0x7504;/usr/include/c++/15/bits/stl_vector.h:1264;MOV	0x38(%RDI),%RCX;
+0x7508;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:29;VMULSD	0xab28(%RIP),%XMM0,%XMM0;
+0x7510;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:29;INC	%R8;
+0x7513;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:31;VXORPD	%XMM1,%XMM1,%XMM1;
+0x7517;/usr/include/c++/15/bits/stl_vector.h:1264;XOR	%R9D,%R9D;
+0x751a;/usr/include/c++/15/bits/stl_vector.h:1264;SAL	$0x5,%R8;
+0x751e;/usr/include/c++/15/bits/stl_vector.h:1264;LEA	-0x20(%R8),%RDI;
+0x7522;/usr/include/c++/15/bits/stl_vector.h:1264;SHR	$0x5,%RDI;
+0x7526;/usr/include/c++/15/bits/stl_vector.h:1264;INC	%RDI;
+0x7529;/usr/include/c++/15/bits/stl_vector.h:1264;VBROADCASTSD	%XMM0,%YMM4;
+0x752e;/usr/include/c++/15/bits/stl_vector.h:1264;AND	$0x3,%EDI;
+0x7531;/usr/include/c++/15/bits/stl_vector.h:1264;JE	75c8 <_ZN12_GLOBAL__N_1L16advancePositionsER6Systemd+0xe8>;
+0x7537;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	$0x1,%RDI;
+0x753b;/usr/include/c++/15/bits/stl_vector.h:1264;JE	7594 <_ZN12_GLOBAL__N_1L16advancePositionsER6Systemd+0xb4>;
+0x753d;/usr/include/c++/15/bits/stl_vector.h:1264;CMP	$0x2,%RDI;
+0x7541;/usr/include/c++/15/bits/stl_vector.h:1264;JE	7569 <_ZN12_GLOBAL__N_1L16advancePositionsER6Systemd+0x89>;
+0x7543;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	(%RSI),%YMM3;
+0x7547;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;MOV	$0x20,%R9D;
+0x754d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;ADD	$0x20,%RAX;
+0x7551;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	(%RCX),%YMM4,%YMM3;
+0x7556;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM3,(%RCX);
+0x755a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	-0x20(%RAX),%YMM2,%YMM3;
+0x7560;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM3,-0x20(%RAX);
+0x7565;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:31;VMOVAPD	%YMM1,(%RSI);
+0x7569;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	(%RSI,%R9,1),%YMM5;
+0x756f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;ADD	$0x20,%RAX;
+0x7573;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	(%RCX,%R9,1),%YMM4,%YMM5;
+0x7579;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM5,(%RCX,%R9,1);
+0x757f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	-0x20(%RAX),%YMM2,%YMM5;
+0x7585;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM5,-0x20(%RAX);
+0x758a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:31;VMOVAPD	%YMM1,(%RSI,%R9,1);
+0x7590;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;ADD	$0x20,%R9;
+0x7594;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	(%RSI,%R9,1),%YMM6;
+0x759a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;ADD	$0x20,%RAX;
+0x759e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	(%RCX,%R9,1),%YMM4,%YMM6;
+0x75a4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM6,(%RCX,%R9,1);
+0x75aa;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	-0x20(%RAX),%YMM2,%YMM6;
+0x75b0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM6,-0x20(%RAX);
+0x75b5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:31;VMOVAPD	%YMM1,(%RSI,%R9,1);
+0x75bb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;ADD	$0x20,%R9;
+0x75bf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;CMP	%R9,%R8;
+0x75c2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;JE	7671 <_ZN12_GLOBAL__N_1L16advancePositionsER6Systemd+0x191>;
+0x75c8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	(%RSI,%R9,1),%YMM7;(30) 
+0x75ce;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;SUB	$-0x80,%RAX;(30) 
+0x75d2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	(%RCX,%R9,1),%YMM4,%YMM7;(30) 
+0x75d8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM7,(%RCX,%R9,1);(30) 
+0x75de;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	-0x80(%RAX),%YMM2,%YMM7;(30) 
+0x75e4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM7,-0x80(%RAX);(30) 
+0x75e9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	0x20(%RSI,%R9,1),%YMM8;(30) 
+0x75f0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:31;VMOVAPD	%YMM1,(%RSI,%R9,1);(30) 
+0x75f6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	0x20(%RCX,%R9,1),%YMM4,%YMM8;(30) 
+0x75fd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM8,0x20(%RCX,%R9,1);(30) 
+0x7604;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	-0x60(%RAX),%YMM2,%YMM8;(30) 
+0x760a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM8,-0x60(%RAX);(30) 
+0x760f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	0x40(%RSI,%R9,1),%YMM9;(30) 
+0x7616;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:31;VMOVAPD	%YMM1,0x20(%RSI,%R9,1);(30) 
+0x761d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	0x40(%RCX,%R9,1),%YMM4,%YMM9;(30) 
+0x7624;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM9,0x40(%RCX,%R9,1);(30) 
+0x762b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	-0x40(%RAX),%YMM2,%YMM9;(30) 
+0x7631;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM9,-0x40(%RAX);(30) 
+0x7636;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	0x60(%RSI,%R9,1),%YMM10;(30) 
+0x763d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:31;VMOVAPD	%YMM1,0x40(%RSI,%R9,1);(30) 
+0x7644;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	0x60(%RCX,%R9,1),%YMM4,%YMM10;(30) 
+0x764b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM10,0x60(%RCX,%R9,1);(30) 
+0x7652;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VFMADD213PD	-0x20(%RAX),%YMM2,%YMM10;(30) 
+0x7658;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp:15;VMOVAPD	%YMM10,-0x20(%RAX);(30) 
+0x765d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:31;VMOVAPD	%YMM1,0x60(%RSI,%R9,1);(30) 
+0x7664;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;SUB	$-0x80,%R9;(30) 
+0x7668;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;CMP	%R9,%R8;(30) 
+0x766b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;JNE	75c8 <_ZN12_GLOBAL__N_1L16advancePositionsER6Systemd+0xe8>;(30) 
+0x7671;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:28;VZEROUPPER;
+0x7674;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp:33;RET;
+0x7675;:0;NOPW	%CS:(%RAX,%RAX,1);
+0x767f;:0;NOP;

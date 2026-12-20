@@ -1,0 +1,13 @@
+group_size;pattern;opcodes;offsets;addresses;stride_status;stride;memory_status;accessed_memory;accessed_memory_nooverlap;accessed_memory_overlap;span;head;unroll_factor;
+1;L;VMOVSD,;0,;0xa7c1,;Indirect;0;Success;8;8;0;8;0;1;
+1;L;VMOVHPD,;0,;0xa7d7,;Indirect;0;Success;8;8;0;8;0;1;
+2;LS;VFNMADD213SD,VMOVSD,;0,0,;0xa866,0xa876,;Indirect;0;Success;16;8;8;8;0;1;
+1;L;VSUBSD,;0,;0xa7dd,;Indirect;0;Success;8;8;0;8;0;1;
+2;LS;VFNMADD213SD,VMOVSD,;0,0,;0xa88b,0xa891,;Indirect;0;Success;16;8;8;8;0;1;
+2;LS;VFNMADD213SD,VMOVSD,;0,0,;0xa880,0xa886,;Indirect;0;Success;16;8;8;8;0;1;
+1;L;MOV,;-56,;0xa82a,;Not found;0;Success;8;8;0;8;0;1;
+1;L;VMOVSD,;0,;0xa7f7,;Success;0;Success;8;8;0;8;0;1;
+1;L;VMOVHPD,;0,;0xa7fd,;Success;0;Success;8;8;0;8;0;1;
+1;L;VMOVSD,;0,;0xa7a0,;Success;0;Success;8;8;0;8;0;1;
+4;LLLL;MOVSX,MOVSXD,MOVZX,MOV,;4,0,6,5,;0xa7a5,0xa7a9,0xa7e3,0xa7e7,;Success;8;Success;7;7;0;7;0;1;
+5;LLLLL;VMOVUPD,VFMADD132SD,VMOVLPD,VCOMISD,VMOVSD,;136,136,152,176,168,;0xa7ac,0xa7b8,0xa7cf,0xa81c,0xa836,;Success;0;Success;48;40;8;48;0;1;

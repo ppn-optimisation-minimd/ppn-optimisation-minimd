@@ -1,0 +1,35 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 2245
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 115 - 129
+--------------------------------------------------------------------------------
+
+115: void Simulation::init_positions() {
+116:     atoms.resize(N);
+117:     const double ha = 0.5 * a;
+118:     int idx = 0;
+119:     for (int k = 0; k < 2 * p.nz; ++k)
+120:         for (int j = 0; j < 2 * p.ny; ++j)
+121:             for (int i = 0; i < 2 * p.nx; ++i) {
+122:                 if ((i + j + k) & 1)
+123:                     continue;
+124:                 atoms[idx].x = i * ha;
+125:                 atoms[idx].y = j * ha;
+126:                 atoms[idx].z = k * ha;
+127:                 ++idx;
+128:             }
+129: }

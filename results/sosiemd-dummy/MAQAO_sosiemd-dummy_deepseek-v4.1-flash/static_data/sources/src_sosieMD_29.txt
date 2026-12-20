@@ -1,0 +1,20 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/deepseek-v4.1-flash/simulation.cpp: 223 - 239
+--------------------------------------------------------------------------------
+
+223:     for (std::size_t i = 0; i < s.N; ++i) {
+224:         double vxi = s.vx[i] + halfDt * s.fx[i];
+225:         double vyi = s.vy[i] + halfDt * s.fy[i];
+226:         double vzi = s.vz[i] + halfDt * s.fz[i];
+227:         s.vx[i] = vxi;
+228:         s.vy[i] = vyi;
+229:         s.vz[i] = vzi;
+230: 
+231:         double xi = s.x[i] + dt * vxi;
+232:         double yi = s.y[i] + dt * vyi;
+233:         double zi = s.z[i] + dt * vzi;
+234:         xi -= s.Lx * std::floor(xi * invLx);
+235:         yi -= s.Ly * std::floor(yi * invLy);
+236:         zi -= s.Lz * std::floor(zi * invLz);
+237:         s.x[i] = xi;
+238:         s.y[i] = yi;
+239:         s.z[i] = zi;

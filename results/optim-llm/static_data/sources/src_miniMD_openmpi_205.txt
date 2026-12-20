@@ -1,0 +1,14 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/neighbor.cpp: 352 - 362
+--------------------------------------------------------------------------------
+
+352:         for(int s = bin_start[ibin]; s < bin_start[ibin + 1]; s++) {
+353:           const int j = bin_atom[s];
+354:           const MMD_float xj = bin_x[s], yj = bin_y[s], zj = bin_z[s];
+355:           const int skip = (j <= i) | ((j >= nlocal) &
+356:                            ((zj < ztmp) | ((zj == ztmp) & (yj < ytmp)) | ((zj == ztmp) & (yj == ytmp) & (xj < xtmp))));
+357:           const MMD_float delx = xtmp - xj;
+358:           const MMD_float dely = ytmp - yj;
+359:           const MMD_float delz = ztmp - zj;
+360:           const MMD_float rsq = delx * delx + dely * dely + delz * delz;
+361:           neighptr[n] = j;
+362:           n += (rsq <= cutneighsq[0]) & !skip;
