@@ -1,0 +1,53 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 26 - 135
+--------------------------------------------------------------------------------
+
+26:   int k = idum / iq;
+27:   idum = ia * (idum - k * iq) - ir * k;
+28:   if (idum < 0)
+29:     idum += im;
+30:   return (1.0 / im) * idum;
+[...]
+83:   while (oz * kSubboxDim <= khi) {
+84:     int k = oz * kSubboxDim + sz;
+85:     int j = oy * kSubboxDim + sy;
+86:     int i = ox * kSubboxDim + sx;
+87: 
+88:     if (((i + j + k) % 2 == 0) && (i >= ilo) && (i <= ihi) &&
+89:         (j >= jlo) && (j <= jhi) && (k >= klo) && (k <= khi)) {
+90:       double xt = 0.5 * alat * i;
+91:       double yt = 0.5 * alat * j;
+92:       double zt = 0.5 * alat * k;
+93: 
+94:       if (xt >= 0.0 && xt < lx_ && yt >= 0.0 && yt < ly_ && zt >= 0.0 &&
+95:           zt < lz_) {
+96:         int n = k * (2 * cfg_.ny) * (2 * cfg_.nx) + j * (2 * cfg_.nx) + i + 1;
+[...]
+107:         int a = nlocal_++;
+108:         x_[a] = xt;
+109:         y_[a] = yt;
+110:         z_[a] = zt;
+111:         vx_[a] = vxt;
+112:         vy_[a] = vyt;
+113:         vz_[a] = vzt;
+114:       }
+115:     }
+116: 
+117:     ++sx;
+118:     if (sx == kSubboxDim) {
+119:       sx = 0;
+120:       ++sy;
+121:     }
+122:     if (sy == kSubboxDim) {
+123:       sy = 0;
+124:       ++sz;
+125:     }
+126:     if (sz == kSubboxDim) {
+127:       sz = 0;
+128:       ++ox;
+129:     }
+130:     if (ox * kSubboxDim > ihi) {
+131:       ox = 0;
+132:       ++oy;
+133:     }
+134:     if (oy * kSubboxDim > jhi) {
+135:       oy = 0;

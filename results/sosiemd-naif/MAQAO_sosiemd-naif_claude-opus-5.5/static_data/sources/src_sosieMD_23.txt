@@ -1,0 +1,30 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1283
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1283: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/force.cpp: 11 - 39
+--------------------------------------------------------------------------------
+
+11:     if (r2 >= lj.cutoffSquared) return;
+12:     const double inverseR2 = 1.0 / r2;
+13:     const double q = lj.sigma6 * inverseR2 * inverseR2 * inverseR2;
+14:     const double factor = 48.0 * lj.epsilon * q * (q - 0.5) * inverseR2;
+[...]
+34:     for (int i = 0; i < system.size(); ++i) {
+35:         const Vec3 xi = x[i];
+36:         Vec3 fi;
+37:         for (std::size_t n = list.first[i]; n < list.first[i + 1]; ++n) {
+38:             const int j = list.neighbors[n];
+39:             addPair<withSums>(lj, xi - x[j], fi, f[j], sums);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/vec3.hpp: 7 - 13
+--------------------------------------------------------------------------------
+
+7:     Vec3& operator+=(const Vec3& b) { x += b.x; y += b.y; z += b.z; return *this; }
+8:     Vec3& operator-=(const Vec3& b) { x -= b.x; y -= b.y; z -= b.z; return *this; }
+9: };
+10: 
+11: inline Vec3 operator-(const Vec3& a, const Vec3& b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
+12: inline Vec3 operator*(double s, const Vec3& a) { return {s * a.x, s * a.y, s * a.z}; }
+13: inline double dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }

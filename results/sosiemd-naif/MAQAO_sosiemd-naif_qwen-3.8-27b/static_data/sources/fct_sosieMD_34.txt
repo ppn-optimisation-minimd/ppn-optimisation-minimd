@@ -1,0 +1,166 @@
+/usr/include/c++/15/bits/stl_vector.h: 387 - 2245
+--------------------------------------------------------------------------------
+
+387: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+[...]
+395: 	if (__p)
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1210: 	ptrdiff_t __dif = this->_M_impl._M_end_of_storage
+1211: 			  - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+[...]
+1864:       { _M_erase_at_end(this->_M_impl._M_start); }
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+[...]
+2215: 	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+152:       }
+153: 
+154:       // __p is not permitted to be a null pointer.
+155:       void
+156:       deallocate(_Tp* __p, size_type __n __attribute__ ((__unused__)))
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 70 - 647
+--------------------------------------------------------------------------------
+
+70:       if (__n > this->max_size())
+71: 	__throw_length_error(__N("vector::reserve"));
+72:       if (this->capacity() < __n)
+[...]
+96: 	  this->_M_impl._M_start = __tmp;
+97: 	  this->_M_impl._M_finish = __tmp + __old_size;
+98: 	  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+647:     }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 199 - 268
+--------------------------------------------------------------------------------
+
+199: void Simulation::build_neighbor_list() {
+200:     pairs.clear();
+201: 
+202:     // 1. Répartit les atomes sur la grille (positions supposées dans la boîte).
+203:     for (int k = 0; k < N; ++k) {
+204:         int cx = static_cast<int>(atoms[k].x / cellx);
+205:         int cy = static_cast<int>(atoms[k].y / celly);
+206:         int cz = static_cast<int>(atoms[k].z / cellz);
+207:         if (cx >= ncx) cx = ncx - 1;
+208:         if (cy >= ncy) cy = ncy - 1;
+209:         if (cz >= ncz) cz = ncz - 1;
+210:         atom_cell[k] = cx + ncx * (cy + ncy * cz);
+211:     }
+212:     std::fill(cell_start.begin(), cell_start.end(), 0);
+213:     for (int k = 0; k < N; ++k)
+214:         ++cell_start[atom_cell[k] + 1];
+215:     std::partial_sum(cell_start.begin(), cell_start.end(), cell_start.begin());
+216:     std::vector<int> cursor(cell_start.begin(), cell_start.end() - 1);
+217:     for (int k = 0; k < N; ++k)
+218:         cell_atoms[cursor[atom_cell[k]]++] = k;
+[...]
+225:     const double c2 = (p.rc + p.rs) * (p.rc + p.rs);
+226:     pairs.reserve(static_cast<size_t>(N) * 26);
+227:     for (int c = 0; c < ncx * ncy * ncz; ++c) {
+228:         const int* neigh = &cell_neigh[static_cast<size_t>(c) * 27];
+229:         const int nn = cell_neigh_count[c];
+230:         const int b0 = cell_start[c], b1 = cell_start[c + 1];
+231:         for (int b = b0; b < b1; ++b) {
+232:             const Atom& ai = atoms[cell_atoms[b]];
+233:             const int i = cell_atoms[b];
+234:             for (int t = 0; t < nn; ++t) {
+235:                 const int nc = neigh[t];
+236:                 const int c0 = cell_start[nc], c1 = cell_start[nc + 1];
+237:                 for (int b2 = c0; b2 < c1; ++b2) {
+238:                     const int j = cell_atoms[b2];
+239:                     if (j <= i)
+240:                         continue;  // une seule image par paire {i, j}
+241:                     const Atom& aj = atoms[j];
+242:                     // Image périodique la plus proche, figée pour cette paire.
+243:                     // ox ∈ {-1,0,1} : dx_force = x[i] - x[j] - ox*Lx.
+244:                     int ox = 0, oy = 0, oz = 0;
+245:                     double dx = ai.x - aj.x;
+246:                     if (dx > 0.5 * Lx) { dx -= Lx; ox = 1; }
+247:                     else if (dx < -0.5 * Lx) { dx += Lx; ox = -1; }
+248:                     double dy = ai.y - aj.y;
+249:                     if (dy > 0.5 * Ly) { dy -= Ly; oy = 1; }
+250:                     else if (dy < -0.5 * Ly) { dy += Ly; oy = -1; }
+251:                     double dz = ai.z - aj.z;
+252:                     if (dz > 0.5 * Lz) { dz -= Lz; oz = 1; }
+253:                     else if (dz < -0.5 * Lz) { dz += Lz; oz = -1; }
+254:                     const double r2 = dx * dx + dy * dy + dz * dz;
+255:                     if (r2 <= c2) {
+[...]
+268: }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 925
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+[...]
+924:       for (; __first != __last; ++__first)
+925: 	*__first = __val;
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1340
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+[...]
+1103: 	++_M_current;
+[...]
+1160:       { return __normal_iterator(_M_current - __n); }
+[...]
+1340:     { return __lhs.base() - __rhs.base(); }
+/usr/include/c++/15/bits/stl_numeric.h: 267 - 274
+--------------------------------------------------------------------------------
+
+267:       if (__first == __last)
+268: 	return __result;
+269:       _ValueType __value = *__first;
+270:       *__result = __value;
+271:       while (++__first != __last)
+272: 	{
+273: 	  __value = _GLIBCXX_MOVE_IF_20(__value) + *__first;
+274: 	  *++__result = __value;
+/usr/include/c++/15/bits/stl_uninitialized.h: 273 - 1343
+--------------------------------------------------------------------------------
+
+273: 	      __builtin_memcpy(std::__niter_base(__result),
+[...]
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

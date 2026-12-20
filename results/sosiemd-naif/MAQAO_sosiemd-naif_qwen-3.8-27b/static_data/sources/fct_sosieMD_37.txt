@@ -1,0 +1,146 @@
+/usr/include/c++/15/bits/stl_vector.h: 106 - 2245
+--------------------------------------------------------------------------------
+
+106: 	: _M_start(), _M_finish(), _M_end_of_storage()
+[...]
+376: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+[...]
+876:       { _M_fill_assign(__n, __val); }
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1263: 	__glibcxx_requires_subscript(__n);
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/char_traits.h: 352 - 429
+--------------------------------------------------------------------------------
+
+352: 	__c1 = __c2;
+[...]
+429: 	return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 34 - 113
+--------------------------------------------------------------------------------
+
+34: Simulation Simulation::make(Params p_in) {
+35:     Simulation sim;
+36:     sim.p = std::move(p_in);
+37:     const Params& p = sim.p;
+38: 
+39:     auto bad = [](const std::string& m) { throw std::runtime_error(m); };
+40:     if (p.nx < 1 || p.ny < 1 || p.nz < 1)
+41:         bad("nx, ny, nz doivent être >= 1");
+42:     if (p.nsteps < 0)
+43:         bad("le nombre de pas doit être >= 0");
+44:     if (p.dt <= 0.0)
+45:         bad("dt doit être > 0");
+46:     if (p.T0 < 0.0)
+47:         bad("T0 doit être >= 0");
+48:     if (p.rho <= 0.0)
+49:         bad("rho doit être > 0");
+50:     if (p.K < 1)
+51:         bad("K doit être >= 1");
+52:     if (p.rc <= 0.0)
+53:         bad("rc doit être > 0");
+54:     if (p.rs < 0.0)
+55:         bad("rs doit être >= 0");
+56:     if (p.A < 0)
+57:         bad("A doit être >= 0");
+58:     if (p.sigma <= 0.0)
+59:         bad("sigma doit être > 0");
+60:     if (p.epsilon < 0.0)
+61:         bad("epsilon doit être >= 0");
+62: 
+63:     const long long n_ll = 4LL * p.nx * p.ny * p.nz;
+64:     if (n_ll < 1 || n_ll > 2147483647LL)
+65:         bad("nombre d'atomes invalide (4*nx*ny*nz)");
+66:     sim.N = static_cast<int>(n_ll);
+67: 
+68:     sim.a = std::pow(4.0 / p.rho, 1.0 / 3.0);  // paramètre du réseau FCC
+69:     sim.Lx = p.nx * sim.a;
+70:     sim.Ly = p.ny * sim.a;
+71:     sim.Lz = p.nz * sim.a;
+72:     sim.volume = sim.Lx * sim.Ly * sim.Lz;
+73: 
+74:     // Grille de cellules de côté (rc + rs) : une paire à distance <= rc + rs
+75:     // a ses deux atomes dans des cellules adjacentes (côte >= rc + rs).
+76:     const double c = p.rc + p.rs;
+77:     sim.ncx = std::max(1, static_cast<int>(std::floor(sim.Lx / c)));
+78:     sim.ncy = std::max(1, static_cast<int>(std::floor(sim.Ly / c)));
+79:     sim.ncz = std::max(1, static_cast<int>(std::floor(sim.Lz / c)));
+80:     sim.cellx = sim.Lx / sim.ncx;
+81:     sim.celly = sim.Ly / sim.ncy;
+82:     sim.cellz = sim.Lz / sim.ncz;
+83: 
+84:     const int ncells = sim.ncx * sim.ncy * sim.ncz;
+85:     sim.cell_neigh.assign(static_cast<size_t>(ncells) * 27, 0);
+86:     sim.cell_neigh_count.assign(ncells, 0);
+87:     for (int cz = 0; cz < sim.ncz; ++cz)
+88:         for (int cy = 0; cy < sim.ncy; ++cy)
+89:             for (int cx = 0; cx < sim.ncx; ++cx) {
+90:                 const int cidx = cx + sim.ncx * (cy + sim.ncy * cz);
+91:                 int* dst = &sim.cell_neigh[static_cast<size_t>(cidx) * 27];
+92:                 int t = 0;
+93:                 for (int dz = -1; dz <= 1; ++dz)
+94:                     for (int dy = -1; dy <= 1; ++dy)
+95:                         for (int dx = -1; dx <= 1; ++dx) {
+96:                             const int xx = (cx + dx + sim.ncx) % sim.ncx;
+97:                             const int yy = (cy + dy + sim.ncy) % sim.ncy;
+98:                             const int zz = (cz + dz + sim.ncz) % sim.ncz;
+99:                             const int nc = xx + sim.ncx * (yy + sim.ncy * zz);
+100:                             bool dup = false;  // une même cellule peut être touchée 2 fois
+101:                             for (int u = 0; u < t; ++u)
+102:                                 if (dst[u] == nc) { dup = true; break; }
+103:                             if (!dup)
+104:                                 dst[t++] = nc;
+105:                         }
+106:                 sim.cell_neigh_count[cidx] = t;
+107:             }
+108: 
+109:     sim.atom_cell.resize(sim.N);
+110:     sim.cell_start.assign(static_cast<size_t>(ncells) + 1, 0);
+111:     sim.cell_atoms.resize(sim.N);
+112:     return sim;
+113: }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/usr/include/c++/15/bits/basic_string.tcc: 231 - 257
+--------------------------------------------------------------------------------
+
+231: 	size_type __dnew = static_cast<size_type>(std::distance(__beg, __end));
+232: 
+233: 	if (__dnew > size_type(_S_local_capacity))
+234: 	  {
+235: 	    _M_data(_M_create(__dnew, size_type(0)));
+[...]
+257: 	_M_set_length(__dnew);
+/usr/include/c++/15/bits/basic_string.h: 205 - 896
+--------------------------------------------------------------------------------
+
+205: 	: allocator_type(__a), _M_p(__dat) { }
+[...]
+229:       { _M_dataplus._M_p = __p; }
+230: 
+231:       _GLIBCXX20_CONSTEXPR
+232:       void
+233:       _M_length(size_type __length)
+234:       { _M_string_length = __length; }
+[...]
+266:       { _M_allocated_capacity = __capacity; }
+[...]
+896:       { _M_dispose(); }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.h: 43 - 43
+--------------------------------------------------------------------------------
+
+43:     Simulation() = default;

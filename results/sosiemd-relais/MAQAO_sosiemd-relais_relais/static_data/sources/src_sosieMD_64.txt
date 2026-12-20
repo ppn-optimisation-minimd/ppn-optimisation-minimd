@@ -1,0 +1,16 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/usr/include/c++/15/bits/stl_algobase.h: 239 - 239
+--------------------------------------------------------------------------------
+
+239:       if (__b < __a)
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp: 52 - 151
+--------------------------------------------------------------------------------
+
+52:     int cellOf(double x) const { return std::min(cells - 1, static_cast<int>(x * (cells / length))); }
+[...]
+82:     int cellIndex(int cx, int cy, int cz) const { return (cz * ay.cells + cy) * ax.cells + cx; }
+[...]
+151:     for (int i = count - 1; i >= 0; --i) order[--start[grid.cellOf(system.x[i])]] = i;

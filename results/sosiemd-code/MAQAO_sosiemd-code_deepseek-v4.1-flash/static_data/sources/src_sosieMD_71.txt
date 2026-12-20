@@ -1,0 +1,21 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 524 - 551
+--------------------------------------------------------------------------------
+
+524:         for (int m = 0; m < cnt; ++m) {
+525:           int j = bins_[start + m];
+[...]
+541:           double dx = xt - x_[j];
+542:           double dy = yt - y_[j];
+543:           double dz = zt - z_[j];
+544:           double rsq = dx * dx + dy * dy + dz * dz;
+545:           if (rsq <= cutneighsq) {
+546:             if (n == maxneighs_) {
+547:               grow = true;
+548:               break;
+549:             }
+550:             neighbors_[row + n] = j;
+551:             ++n;

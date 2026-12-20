@@ -1,0 +1,17 @@
+/usr/include/c++/15/bits/stl_vector.h: 1282 - 1283
+--------------------------------------------------------------------------------
+
+1282: 	__glibcxx_requires_subscript(__n);
+1283: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/qwen-3.8-27b/sosieMD.cpp: 530 - 538
+--------------------------------------------------------------------------------
+
+530:   double temperature() const
+531:   {
+532:     double t = 0;
+533:     for (int i = 0; i < natoms; i++) {
+534:       const double vx = v[i * 3 + 0], vy = v[i * 3 + 1], vz = v[i * 3 + 2];
+535:       t += vx * vx + vy * vy + vz * vz;
+536:     }
+537:     return t * t_scale;
+538:   }

@@ -1,0 +1,23 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 192 - 207
+--------------------------------------------------------------------------------
+
+192: void Simulation::pbc() {
+193:   for (int i = 0; i < nlocal_; ++i) {
+194:     if (x_[i] < 0.0)
+195:       x_[i] += lx_;
+196:     if (x_[i] >= lx_)
+197:       x_[i] -= lx_;
+198:     if (y_[i] < 0.0)
+199:       y_[i] += ly_;
+200:     if (y_[i] >= ly_)
+201:       y_[i] -= ly_;
+202:     if (z_[i] < 0.0)
+203:       z_[i] += lz_;
+204:     if (z_[i] >= lz_)
+205:       z_[i] -= lz_;
+206:   }
+207: }

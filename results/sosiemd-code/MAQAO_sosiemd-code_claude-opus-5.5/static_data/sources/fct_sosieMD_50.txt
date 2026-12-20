@@ -1,0 +1,15 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/claude-opus-5.5/src/system.cpp: 64 - 71
+--------------------------------------------------------------------------------
+
+64: void System::first_half_step(double dt) {
+65:   const double half_dt = 0.5 * dt;
+66:   for (int i = 0; i < nlocal; ++i)
+67:     for (int d = 0; d < 3; ++d) {
+68:       v[i][d] += half_dt * f[i][d];
+69:       x[i][d] += dt * v[i][d];
+70:     }
+71: }

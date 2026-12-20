@@ -1,0 +1,79 @@
+/usr/include/c++/15/bits/stl_vector.h: 106 - 2208
+--------------------------------------------------------------------------------
+
+106: 	: _M_start(), _M_finish(), _M_end_of_storage()
+[...]
+121: 	  _M_start = __x._M_start;
+122: 	  _M_finish = __x._M_finish;
+123: 	  _M_end_of_storage = __x._M_end_of_storage;
+[...]
+376: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+[...]
+395: 	if (__p)
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 72 - 647
+--------------------------------------------------------------------------------
+
+72:       if (this->capacity() < __n)
+[...]
+98: 	  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+647:     }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/claude-opus-5.5/src/neighbor.cpp: 75 - 83
+--------------------------------------------------------------------------------
+
+75: void Neighbor::sort_atoms(System& s) {
+76:   bin_atoms(s.x, s.nlocal);
+77:   for (std::vector<Vec3>* a : {&s.x, &s.v}) {  // un tableau à la fois : moins de mémoire
+78:     std::vector<Vec3> sorted;
+79:     sorted.reserve(a->size());  // place pour les images qui suivront dans x
+80:     for (int k = 0; k < s.nlocal; ++k) sorted.push_back((*a)[binned[k]]);
+81:     a->swap(sorted);
+82:   }
+83: }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/usr/include/c++/15/bits/stl_uninitialized.h: 1331 - 1343
+--------------------------------------------------------------------------------
+
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

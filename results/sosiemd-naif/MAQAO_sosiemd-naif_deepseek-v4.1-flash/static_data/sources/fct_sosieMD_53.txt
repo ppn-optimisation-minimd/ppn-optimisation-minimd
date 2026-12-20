@@ -1,0 +1,114 @@
+/usr/include/c++/15/bits/stl_vector.h: 395 - 2245
+--------------------------------------------------------------------------------
+
+395: 	if (__p)
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1210: 	ptrdiff_t __dif = this->_M_impl._M_end_of_storage
+1211: 			  - this->_M_impl._M_start;
+[...]
+1864:       { _M_erase_at_end(this->_M_impl._M_start); }
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 70 - 647
+--------------------------------------------------------------------------------
+
+70:       if (__n > this->max_size())
+71: 	__throw_length_error(__N("vector::reserve"));
+72:       if (this->capacity() < __n)
+[...]
+96: 	  this->_M_impl._M_start = __tmp;
+97: 	  this->_M_impl._M_finish = __tmp + __old_size;
+98: 	  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+[...]
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+647:     }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/usr/include/c++/15/bits/stl_uninitialized.h: 1331 - 1343
+--------------------------------------------------------------------------------
+
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/deepseek-v4.1-flash/src/simulation.cpp: 30 - 113
+--------------------------------------------------------------------------------
+
+30:     return cell_count >= 3 ? -1 : 0;
+31: }
+32: 
+33: int cellRangeHigh(int cell_count) {
+34:     return cell_count >= 3 ? 1 : cell_count - 1;
+[...]
+82: void Simulation::buildCellNeighborTable() {
+83:     cell_neighbor_offset_.resize(static_cast<std::size_t>(cell_count_) + 1);
+84:     cell_neighbors_.clear();
+85:     cell_neighbors_.reserve(static_cast<std::size_t>(cell_count_) * 27);
+86: 
+87:     const int x_low = cellRangeLow(cells_x_);
+88:     const int x_high = cellRangeHigh(cells_x_);
+89:     const int y_low = cellRangeLow(cells_y_);
+90:     const int y_high = cellRangeHigh(cells_y_);
+91:     const int z_low = cellRangeLow(cells_z_);
+92:     const int z_high = cellRangeHigh(cells_z_);
+93: 
+94:     for (int cell = 0; cell < cell_count_; ++cell) {
+95:         cell_neighbor_offset_[cell] = static_cast<int>(cell_neighbors_.size());
+[...]
+101:         for (int dz = z_low; dz <= z_high; ++dz) {
+102:             const int iz = (cz + dz + cells_z_) % cells_z_;
+103:             for (int dy = y_low; dy <= y_high; ++dy) {
+104:                 const int iy = (cy + dy + cells_y_) % cells_y_;
+105:                 for (int dx = x_low; dx <= x_high; ++dx) {
+106:                     const int ix = (cx + dx + cells_x_) % cells_x_;
+107:                     cell_neighbors_.push_back((iz * cells_y_ + iy) * cells_x_ + ix);
+108:                 }
+109:             }
+110:         }
+111:     }
+112:     cell_neighbor_offset_[cell_count_] = static_cast<int>(cell_neighbors_.size());
+113: }

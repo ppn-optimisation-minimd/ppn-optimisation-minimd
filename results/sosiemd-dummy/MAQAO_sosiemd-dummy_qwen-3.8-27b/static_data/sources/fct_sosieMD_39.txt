@@ -1,0 +1,152 @@
+/usr/include/c++/15/bits/stl_vector.h: 387 - 2245
+--------------------------------------------------------------------------------
+
+387: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+[...]
+395: 	if (__p)
+[...]
+876:       { _M_fill_assign(__n, __val); }
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+2215: 	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 172
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1340
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+[...]
+1160:       { return __normal_iterator(_M_current - __n); }
+[...]
+1340:     { return __lhs.base() - __rhs.base(); }
+/usr/include/c++/15/bits/chrono.h: 218 - 218
+--------------------------------------------------------------------------------
+
+218: 	      static_cast<_CR>(__d.count()) / static_cast<_CR>(_CF::den)));
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/qwen-3.8-27b/Simulation.cpp: 13 - 216
+--------------------------------------------------------------------------------
+
+13:     return duration<double>(steady_clock::now().time_since_epoch()).count();
+14: }
+15: 
+16: // Minimum-image displacement component along one periodic direction.
+17: inline double minImage(double d, double L) {
+18:     return d - L * std::round(d / L);
+[...]
+102: void Simulation::buildNeighborList() {
+103:     const double t0 = nowSec();
+104:     const int ncells = ncx * ncy * ncz;
+105:     const int xy = ncx * ncy;
+106: 
+107:     // Cell of each atom (clamped to the last cell for safety).
+108:     auto cellOf = [&](const Particle& pt) {
+109:         int cx = (int)(pt.x / cellSizeX);
+110:         int cy = (int)(pt.y / cellSizeY);
+111:         int cz = (int)(pt.z / cellSizeZ);
+112:         if (cx >= ncx) cx = ncx - 1;
+113:         if (cy >= ncy) cy = ncy - 1;
+114:         if (cz >= ncz) cz = ncz - 1;
+115:         return cz * xy + cy * ncx + cx;
+116:     };
+117: 
+118:     // 1) Cell decomposition (CSR).
+119:     cellOffset.assign(ncells + 1, 0);
+120:     for (int i = 0; i < N; ++i) cellOffset[cellOf(pos[i]) + 1]++;
+121:     for (int c = 0; c < ncells; ++c) cellOffset[c + 1] += cellOffset[c];
+122:     cellAtom.resize(N);
+123:     {
+124:         std::vector<int> cursor(cellOffset.begin(), cellOffset.end() - 1);
+125:         for (int i = 0; i < N; ++i) cellAtom[cursor[cellOf(pos[i])]++] = i;
+[...]
+134:         if (n <= 1) {
+135:             out[0] = c % n;
+136:             return 1;
+137:         }
+138:         if (n == 2) {
+139:             out[0] = c % n;
+140:             out[1] = (c + 1) % n;
+141:             return 2;
+142:         }
+143:         out[0] = (c - 1 + n) % n;
+144:         out[1] = c % n;
+145:         out[2] = (c + 1) % n;
+146:         return 3;
+147:     };
+148: 
+149:     neighOffset.assign(N + 1, 0);
+150:     for (int i = 0; i < N; ++i) {
+151:         const int ci = cellOf(pos[i]);
+152:         const int cx = ci % ncx, cy = (ci / ncx) % ncy, cz = ci / xy;
+153:         int cxx[3], cyy[3], czz[3];
+154:         const int nxx = neighborCells(cx, ncx, cxx);
+155:         const int nyy = neighborCells(cy, ncy, cyy);
+156:         const int nzz = neighborCells(cz, ncz, czz);
+157:         int count = 0;
+158:         for (int az = 0; az < nzz; ++az)
+159:             for (int ay = 0; ay < nyy; ++ay)
+160:                 for (int ax = 0; ax < nxx; ++ax) {
+161:                     const int c2 = czz[az] * xy + cyy[ay] * ncx + cxx[ax];
+162:                     for (int k = cellOffset[c2]; k < cellOffset[c2 + 1]; ++k) {
+163:                         const int j = cellAtom[k];
+164:                         if (j == i) continue;
+165:                         const double ddx = minImage(pos[i].x - pos[j].x, Lx);
+166:                         const double ddy = minImage(pos[i].y - pos[j].y, Ly);
+167:                         const double ddz = minImage(pos[i].z - pos[j].z, Lz);
+168:                         if (ddx * ddx + ddy * ddy + ddz * ddz < rcSkin2) ++count;
+169:                     }
+170:                 }
+171:         neighOffset[i + 1] = count;
+172:     }
+173:     for (int i = 0; i < N; ++i) neighOffset[i + 1] += neighOffset[i];
+174:     neighIdx.resize(neighOffset[N]);
+175:     {
+176:         std::vector<int> cursor(neighOffset.begin(), neighOffset.end() - 1);
+177:         for (int i = 0; i < N; ++i) {
+178:             const int ci = cellOf(pos[i]);
+179:             const int cx = ci % ncx, cy = (ci / ncx) % ncy, cz = ci / xy;
+180:             int cxx[3], cyy[3], czz[3];
+181:             const int nxx = neighborCells(cx, ncx, cxx);
+182:             const int nyy = neighborCells(cy, ncy, cyy);
+183:             const int nzz = neighborCells(cz, ncz, czz);
+184:             int w = cursor[i];
+185:             for (int az = 0; az < nzz; ++az)
+186:                 for (int ay = 0; ay < nyy; ++ay)
+187:                     for (int ax = 0; ax < nxx; ++ax) {
+188:                         const int c2 = czz[az] * xy + cyy[ay] * ncx + cxx[ax];
+189:                         for (int k = cellOffset[c2]; k < cellOffset[c2 + 1]; ++k) {
+190:                             const int j = cellAtom[k];
+191:                             if (j == i) continue;
+192:                             const double ddx = minImage(pos[i].x - pos[j].x, Lx);
+193:                             const double ddy = minImage(pos[i].y - pos[j].y, Ly);
+194:                             const double ddz = minImage(pos[i].z - pos[j].z, Lz);
+195:                             if (ddx * ddx + ddy * ddy + ddz * ddz < rcSkin2)
+196:                                 neighIdx[w++] = j;
+197:                         }
+198:                     }
+199:         }
+200:     }
+201:     t_neigh += nowSec() - t0;
+[...]
+216: }
+/usr/include/c++/15/bits/stl_uninitialized.h: 273 - 273
+--------------------------------------------------------------------------------
+
+273: 	      __builtin_memcpy(std::__niter_base(__result),

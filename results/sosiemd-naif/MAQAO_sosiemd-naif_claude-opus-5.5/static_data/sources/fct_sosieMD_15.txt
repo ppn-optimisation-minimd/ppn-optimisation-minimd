@@ -1,0 +1,113 @@
+/usr/include/c++/15/cmath: 1084 - 1084
+--------------------------------------------------------------------------------
+
+1084:       return pow(__type(__x), __type(__y));
+/usr/include/c++/15/bits/stl_vector.h: 106 - 1264
+--------------------------------------------------------------------------------
+
+106: 	: _M_start(), _M_finish(), _M_end_of_storage()
+[...]
+1117:       size() const _GLIBCXX_NOEXCEPT
+1118:       {
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/force.hpp: 13 - 13
+--------------------------------------------------------------------------------
+
+13:         : epsilon(eps), sigma6(std::pow(sigma, 6)), cutoffSquared(cutoff * cutoff) {}
+/usr/include/x86_64-linux-gnu/bits/stdio2.h: 118 - 118
+--------------------------------------------------------------------------------
+
+118:   return __printf_chk (__USE_FORTIFY_LEVEL - 1, __fmt, __va_arg_pack ());
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/vec3.hpp: 7 - 12
+--------------------------------------------------------------------------------
+
+7:     Vec3& operator+=(const Vec3& b) { x += b.x; y += b.y; z += b.z; return *this; }
+8:     Vec3& operator-=(const Vec3& b) { x -= b.x; y -= b.y; z -= b.z; return *this; }
+9: };
+10: 
+11: inline Vec3 operator-(const Vec3& a, const Vec3& b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
+12: inline Vec3 operator*(double s, const Vec3& a) { return {s * a.x, s * a.y, s * a.z}; }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.hpp: 27 - 27
+--------------------------------------------------------------------------------
+
+27:     explicit NeighborList(double cutoffWithSkin) : cutoff(cutoffWithSkin) {}
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/system.hpp: 15 - 15
+--------------------------------------------------------------------------------
+
+15:     int size() const { return static_cast<int>(x.size()); }
+/usr/include/c++/15/bits/chrono.h: 218 - 218
+--------------------------------------------------------------------------------
+
+218: 	      static_cast<_CR>(__d.count()) / static_cast<_CR>(_CF::den)));
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/main.cpp: 16 - 117
+--------------------------------------------------------------------------------
+
+16:     return duration<double>(steady_clock::now().time_since_epoch()).count();
+[...]
+26:     for (int i = 0; i < system.size(); ++i) {
+27:         system.v[i] += (0.5 * dt) * system.f[i];
+[...]
+34:     for (int i = 0; i < system.size(); ++i) system.v[i] += (0.5 * dt) * system.f[i];
+[...]
+47:     const double other = t.total - t.force - t.neighbor;
+48:     const double performance = t.total > 0 ? static_cast<double>(atoms) * steps / t.total : 0.0;
+[...]
+57:     return step == p.steps || (p.printInterval > 0 && step % p.printInterval == 0);
+58: }
+59: 
+60: Timings simulate(System& system, NeighborList& list, const LennardJones& potential, const Parameters& p) {
+61:     Timings timings;
+62:     const double start = now();
+63:     for (int step = 1; step <= p.steps; ++step) {
+64:         advancePositions(system, p.dt);
+65: 
+66:         if (step % p.rebuildInterval == 0) {
+67:             const double before = now();
+68:             list.build(system);
+69:             timings.neighbor += now() - before;
+70:         }
+71: 
+72:         const bool print = isPrintStep(step, p);
+73:         PairSums sums;
+74:         const double before = now();
+75:         if (print)
+76:             sums = computeForcesAndSums(system, list, potential);
+77:         else
+78:             computeForces(system, list, potential);
+79:         timings.force += now() - before;
+80: 
+81:         advanceVelocities(system, p.dt);
+82:         if (print) printState(step, system, sums, now() - start);
+83:     }
+84:     timings.total = now() - start;
+85:     return timings;
+86: }
+87: 
+88: void run(const Parameters& p) {
+89:     System system = createSystem(p);
+90:     NeighborList list(p.cutoff + p.skin);
+91:     const LennardJones potential(p.epsilon, p.sigma, p.cutoff);
+92: 
+93:     std::printf("# sosieMD : %i atomes, boite %g x %g x %g, %i pas\n", system.size(), system.box.x, system.box.y,
+94:                 system.box.z, p.steps);
+95:     list.build(system);
+96:     const PairSums sums = computeForcesAndSums(system, list, potential);
+97: 
+98:     std::printf("# Timestep T U P Time\n");
+99:     printState(0, system, sums, 0.0);
+100:     const Timings timings = simulate(system, list, potential, p);
+101:     printSummary(p.steps, system.size(), timings);
+102: }
+103: 
+104: }  // namespace
+105: 
+106: int main(int argc, char** argv) {
+107:     try {
+108:         Parameters params;
+109:         if (readParameters(argc, argv, params)) run(params);
+110:         return 0;
+111:     } catch (const std::bad_alloc&) {
+[...]
+117: }

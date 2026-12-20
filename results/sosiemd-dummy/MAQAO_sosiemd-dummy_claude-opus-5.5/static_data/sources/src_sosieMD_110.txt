@@ -1,0 +1,90 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 2208
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+1424: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+1425: 	  }
+1426: 	else
+1427: 	  _M_realloc_append(__x);
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 647
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+[...]
+586: 	_Alloc_traits::construct(this->_M_impl,
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+647:     }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/neighbor.cpp: 21 - 67
+--------------------------------------------------------------------------------
+
+21: int floor_div(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
+[...]
+51:       for (int ex = 0; ex < nall_[0]; ++ex) {
+[...]
+57:           const int unwrapped = e[d] - nhalo_[d];  // dans [-nhalo, ninner + nhalo[
+58:           const int image = floor_div(unwrapped, ninner_[d]);
+59:           source[d] = unwrapped - image * ninner_[d] + nhalo_[d];
+60:           shift[d] = image * box.length[d];
+61:           inner = inner && image == 0;
+62:         }
+63:         const int bin = (ez * nall_[1] + ey) * nall_[0] + ex;
+64:         if (inner)
+65:           inner_bins_.push_back(bin);
+66:         else
+67:           halo_bins_.push_back({bin, (source[2] * nall_[1] + source[1]) * nall_[0] + source[0], shift});
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/usr/include/c++/15/array: 219 - 219
+--------------------------------------------------------------------------------
+
+219: 	__glibcxx_requires_subscript(__n);
+/usr/include/c++/15/bits/stl_iterator.h: 1058 - 1058
+--------------------------------------------------------------------------------
+
+1058:       __normal_iterator(const _Iterator& __i) _GLIBCXX_NOEXCEPT
+/usr/include/c++/15/bits/stl_uninitialized.h: 1331 - 1343
+--------------------------------------------------------------------------------
+
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

@@ -1,0 +1,52 @@
+/usr/lib/gcc/x86_64-linux-gnu/15/include/xmmintrin.h: 864 - 864
+--------------------------------------------------------------------------------
+
+864:   return __builtin_ia32_movmskps ((__v4sf)__A);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/tmmintrin.h: 138 - 138
+--------------------------------------------------------------------------------
+
+138:   return (__m128i) __builtin_ia32_pshufb128 ((__v16qi)__X, (__v16qi)__Y);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h: 701 - 1617
+--------------------------------------------------------------------------------
+
+701:   return *__P;
+[...]
+707:   return *__P;
+[...]
+743:   *__P = __B;
+[...]
+1617:   return (__m128) __A;
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h: 298 - 1266
+--------------------------------------------------------------------------------
+
+298:   return (__m256d) ((__v4df)__A * (__v4df)__B);
+[...]
+346:   return (__m256d) ((__v4df)__A - (__v4df)__B);
+[...]
+371:   return (__m256d) __builtin_ia32_cmppd256 ((__v4df)__X, (__v4df)__Y,
+[...]
+837:   return *(__m256d_u *)__P;
+[...]
+1142:   return __builtin_ia32_movmskpd256 ((__v4df)__A);
+[...]
+1266:   return __extension__ (__m256d){ __A, __A, __A, __A };
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/neighbor.cpp: 164 - 373
+--------------------------------------------------------------------------------
+
+164:   for(int s = first; s < last; s += 4) {
+[...]
+175:     keep &= valid[remaining < 4 ? remaining : 4];
+176: 
+177:     if(RULE == RULE_GREATER) keep &= _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(vj, vi)));
+178: 
+179:     if(RULE == RULE_NOT_SELF) keep &= ~_mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(vj, vi)));
+180: 
+181:     _mm_storeu_si128((__m128i*)(neighptr + n), _mm_shuffle_epi8(vj, _mm_load_si128((const __m128i*) compress[keep])));
+182:     n += __builtin_popcount(keep);
+[...]
+368:       for(int r = 0; r < nrows; r++) {
+369:         const int first = bin_start[ibin + row_first[r]];
+370:         const int last = bin_start[ibin + row_last[r] + 1];
+371: 
+372:         if(self_bin_rule)                 n = append_range<RULE_ALL>(i, n, neighptr, first, last, xtmp, ytmp, ztmp);
+373:         else if(halfneigh)                n = append_range<RULE_GREATER>(i, n, neighptr, first, last, xtmp, ytmp, ztmp);

@@ -1,0 +1,26 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/qwen-3.8-27b/sosieMD.cpp: 474 - 492
+--------------------------------------------------------------------------------
+
+474:       for (int k = neighpos[i]; k < neighpos[i + 1]; k++) {
+475:         const int j = neighbors[k];
+476:         double dx = xi - x[j * 3 + 0];
+477:         double dy = yi - x[j * 3 + 1];
+478:         double dz = zi - x[j * 3 + 2];
+479:         if (dx > halfxprd) dx -= xprd; else if (dx < -halfxprd) dx += xprd;
+480:         if (dy > halfyprd) dy -= yprd; else if (dy < -halfyprd) dy += yprd;
+481:         if (dz > halfzprd) dz -= zprd; else if (dz < -halfzprd) dz += zprd;
+482:         const double rsq = dx * dx + dy * dy + dz * dz;
+483:         if (rsq < cutforcesq) {
+484:           const double sr2 = 1.0 / rsq;
+485:           const double sr6 = sr2 * sr2 * sr2 * sigma6;
+486:           const double force = 48.0 * sr6 * (sr6 - 0.5) * sr2 * eps;
+487:           fix += dx * force;
+488:           fiy += dy * force;
+489:           fiz += dz * force;
+490:           f[j * 3 + 0] -= dx * force;
+491:           f[j * 3 + 1] -= dy * force;
+492:           f[j * 3 + 2] -= dz * force;

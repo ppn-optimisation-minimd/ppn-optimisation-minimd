@@ -1,0 +1,37 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 1427
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+1424: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+1425: 	  }
+1426: 	else
+1427: 	  _M_realloc_append(__x);
+/usr/include/c++/15/bits/new_allocator.h: 191 - 191
+--------------------------------------------------------------------------------
+
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/neighbor.cpp: 152 - 162
+--------------------------------------------------------------------------------
+
+152:     for (int i = bin_begin_[bin]; i < last_in_bin; ++i) {
+153:       const Vec3 xi = x[i];
+154:       auto add_close = [&](int first, int last) {  // candidats j dans [first, last[
+155:         for (int j = first; j < last; ++j) {
+156:           const double dx = xi[0] - x[j][0], dy = xi[1] - x[j][1], dz = xi[2] - x[j][2];
+157:           if (dx * dx + dy * dy + dz * dz < cut2) neighbors.push_back(j);
+158:         }
+159:       };
+160:       add_close(i + 1, last_in_bin);
+161:       for (const int offset : stencil_) add_close(bin_begin_[bin + offset], bin_end_[bin + offset]);
+162:       offsets[i + 1] = neighbors.size();
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1059
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }

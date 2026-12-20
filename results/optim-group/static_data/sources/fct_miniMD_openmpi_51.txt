@@ -1,0 +1,203 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp: 73 - 447
+--------------------------------------------------------------------------------
+
+73: {
+74:   eng_vdwl = 0;
+75:   virial = 0;
+76: 
+77:   if(evflag) {
+78:     if(use_oldcompute)
+79:       return compute_original<1>(atom, neighbor, me);
+80: 
+81:     if(neighbor.halfneigh) {
+82:       if(neighbor.ghost_newton) {
+[...]
+89:     if(use_oldcompute)
+90:       return compute_original<0>(atom, neighbor, me);
+91: 
+92:     if(neighbor.halfneigh) {
+93:       if(neighbor.ghost_newton) {
+[...]
+100: }
+[...]
+108:   int nlocal = atom.nlocal;
+109:   int nall = atom.nlocal + atom.nghost;
+110:   MMD_float* x = atom.x;
+111:   MMD_float* f = atom.f;
+112:   int* type = atom.type;
+[...]
+118:   for(int i = 0; i < nall; i++) {
+119:     f[i * PAD + 0] = 0.0;
+120:     f[i * PAD + 1] = 0.0;
+121:     f[i * PAD + 2] = 0.0;
+[...]
+127:   for(int i = 0; i < nlocal; i++) {
+128:     const int* const neighs = &neighbor.neighbors[i * neighbor.maxneighs];
+129:     const int numneigh = neighbor.numneigh[i];
+130:     const MMD_float xtmp = x[i * PAD + 0];
+131:     const MMD_float ytmp = x[i * PAD + 1];
+132:     const MMD_float ztmp = x[i * PAD + 2];
+133:     const int type_i = type[i];
+134: 
+135:     for(int k = 0; k < numneigh; k++) {
+136:       const int j = neighs[k];
+137:       const MMD_float delx = xtmp - x[j * PAD + 0];
+138:       const MMD_float dely = ytmp - x[j * PAD + 1];
+139:       const MMD_float delz = ztmp - x[j * PAD + 2];
+140:       int type_j = type[j];
+141:       const MMD_float rsq = delx * delx + dely * dely + delz * delz;
+142: 
+143:       const int type_ij = type_i*ntypes+type_j;
+144: 
+145:       if(rsq < cutforcesq[type_ij]) {
+146:         const MMD_float sr2 = 1.0 / rsq;
+147:         const MMD_float sr6 = sr2 * sr2 * sr2 * sigma6[type_ij];
+148:         const MMD_float force = 48.0 * sr6 * (sr6 - 0.5) * sr2 * epsilon[type_ij];
+149:         f[i * PAD + 0] += delx * force;
+150:         f[i * PAD + 1] += dely * force;
+151:         f[i * PAD + 2] += delz * force;
+152:         f[j * PAD + 0] -= delx * force;
+153:         f[j * PAD + 1] -= dely * force;
+154:         f[j * PAD + 2] -= delz * force;
+155: 
+156:         if(EVFLAG) {
+157:           eng_vdwl += (4.0 * sr6 * (sr6 - 1.0)) * epsilon[type_ij];
+158:           virial += (delx * delx + dely * dely + delz * delz) * force;
+[...]
+176:   const int nall = atom.nlocal + atom.nghost;
+[...]
+182:   for(int i = 0; i < nall; i++) {
+183:     f[i * PAD + 0] = 0.0;
+184:     f[i * PAD + 1] = 0.0;
+185:     f[i * PAD + 2] = 0.0;
+186:   }
+187: 
+188:   // loop over all neighbors of my atoms
+189:   // store force on both atoms i and j
+190:   MMD_float t_energy = 0;
+191:   MMD_float t_virial = 0;
+192:   
+193:   //优化：把截断半径的平方 cutforcesq[0] 提到循环外，存成一个常量标量
+194:   const MMD_float cutforcesq0 = cutforcesq[0];
+195:   //Round 7 : sigma6 et epsilon identiques pour tous les types (ljs.cpp l.300-303)
+196:   const MMD_float sigma6_0 = sigma6[0];
+197:   const MMD_float epsilon_0 = epsilon[0];
+198:   const MMD_float fourty_eight_eps0 = 48.0 * epsilon_0;
+199:   const MMD_float c12 = fourty_eight_eps0 * sigma6_0 * sigma6_0;
+200:   const MMD_float c6  = 0.5 * fourty_eight_eps0 * sigma6_0;
+201:   const MMD_float e12 = 4.0 * epsilon_0 * sigma6_0 * sigma6_0;
+202:   const MMD_float e6  = 4.0 * epsilon_0 * sigma6_0;
+203: 
+204:   for(int i = 0; i < nlocal; i++) {
+205:     const int* const neighs = &neighbor.neighbors[i * neighbor.maxneighs];
+206:     const int numneighs = neighbor.numneigh[i];
+207:     const MMD_float xtmp = x[i * PAD + 0];
+208:     const MMD_float ytmp = x[i * PAD + 1];
+209:     const MMD_float ztmp = x[i * PAD + 2];
+210: 
+211:     MMD_float fix = 0.0;
+212:     MMD_float fiy = 0.0;
+213:     MMD_float fiz = 0.0;
+214: 
+215: #ifdef USE_SIMD
+216:     #pragma simd reduction (+: fix,fiy,fiz)
+217: #endif
+218:     for(int k = 0; k < numneighs; k++) {
+219:       const int j = neighs[k];
+220:       const int jp = j * PAD;
+221:       const MMD_float delx = xtmp - x[jp + 0];
+222:       const MMD_float dely = ytmp - x[jp + 1];
+223:       const MMD_float delz = ztmp - x[jp + 2];
+224:       const MMD_float rsq = delx * delx + dely * dely + delz * delz;
+225: 
+226:       //Nouveau Changement
+227:       if(rsq < cutforcesq0) {
+228:         const MMD_float sr2 = 1.0 / rsq;
+229:         const MMD_float sr4 = sr2 * sr2;
+230:         const MMD_float sr6 = sr4 * sr2;
+231:         const MMD_float sr8 = sr4 * sr4;
+232:         const MMD_float force = sr8 * (c12 * sr6 - c6);
+233: 
+234:         fix += delx * force;
+235:         fiy += dely * force;
+236:         fiz += delz * force;
+237: 
+238:         if(GHOST_NEWTON || j < nlocal) {
+239:           f[jp + 0] -= delx * force;
+240:           f[jp + 1] -= dely * force;
+241:           f[jp + 2] -= delz * force;
+242:         }
+243: 
+244:         if(EVFLAG) {
+245:           const MMD_float scale = (GHOST_NEWTON || j < nlocal) ? 1.0 : 0.5;
+246:           t_energy += scale * sr6 * (e12 * sr6 - e6);
+247:           t_virial += scale * (delx * delx + dely * dely + delz * delz) * force;
+[...]
+253:     f[i * PAD + 0] += fix;
+254:     f[i * PAD + 1] += fiy;
+255:     f[i * PAD + 2] += fiz;
+256: 
+257:   }
+258: 
+259:   eng_vdwl += t_energy;
+260:   virial += t_virial;
+[...]
+368:   MMD_float t_eng_vdwl = 0;
+369:   MMD_float t_virial = 0;
+[...]
+375:   const int* const type = atom.type;
+376: 
+377:   #pragma omp barrier
+378:   // clear force on own and ghost atoms
+379: 
+380:   OMPFORSCHEDULE
+381:   for(int i = 0; i < nlocal; i++) {
+382:     f[i * PAD + 0] = 0.0;
+383:     f[i * PAD + 1] = 0.0;
+384:     f[i * PAD + 2] = 0.0;
+[...]
+392:     const int* const neighs = &neighbor.neighbors[i * neighbor.maxneighs];
+393:     const int numneighs = neighbor.numneigh[i];
+394:     const MMD_float xtmp = x[i * PAD + 0];
+395:     const MMD_float ytmp = x[i * PAD + 1];
+396:     const MMD_float ztmp = x[i * PAD + 2];
+397:     const int type_i = type[i];
+398:     MMD_float fix = 0;
+399:     MMD_float fiy = 0;
+400:     MMD_float fiz = 0;
+[...]
+409:     for(int k = 0; k < numneighs; k++) {
+410:       const int j = neighs[k];
+411:       const MMD_float delx = xtmp - x[j * PAD + 0];
+412:       const MMD_float dely = ytmp - x[j * PAD + 1];
+413:       const MMD_float delz = ztmp - x[j * PAD + 2];
+414:       const int type_j = type[j];
+415:       const MMD_float rsq = delx * delx + dely * dely + delz * delz;
+416: 
+417:       int type_ij = type_i*ntypes+type_j;
+418:       if(rsq < cutforcesq[type_ij]) {
+419:         const MMD_float sr2 = 1.0 / rsq;
+420:         const MMD_float sr6 = sr2 * sr2 * sr2 * sigma6[type_ij];
+421:         const MMD_float force = 48.0 * sr6 * (sr6 - 0.5) * sr2 * epsilon[type_ij];
+422:         fix += delx * force;
+423:         fiy += dely * force;
+424:         fiz += delz * force;
+425: 
+426:         if(EVFLAG) {
+427:           t_eng_vdwl += sr6 * (sr6 - 1.0) * epsilon[type_ij];
+428:           t_virial += (delx * delx + dely * dely + delz * delz) * force;
+[...]
+434:     f[i * PAD + 0] += fix;
+435:     f[i * PAD + 1] += fiy;
+436:     f[i * PAD + 2] += fiz;
+437: 
+438:   }
+439: 
+440:   t_eng_vdwl *= 4.0;
+441:   t_virial *= 0.5;
+442: 
+443:   #pragma omp atomic
+444:   eng_vdwl += t_eng_vdwl;
+445:   #pragma omp atomic
+446:   virial += t_virial;
+447:   #pragma omp barrier

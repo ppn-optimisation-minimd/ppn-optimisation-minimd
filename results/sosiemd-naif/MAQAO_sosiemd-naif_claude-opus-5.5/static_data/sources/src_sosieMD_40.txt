@@ -1,0 +1,75 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 2208
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1882: 	  if (_M_storage)
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 646
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+[...]
+601: 	    ++__new_finish;
+[...]
+639: 	__guard._M_len = this->_M_impl._M_end_of_storage - __old_start;
+640:       }
+641:       // deallocate should be called before assignments to _M_impl,
+642:       // to avoid call-clobbering
+643: 
+644:       this->_M_impl._M_start = __new_start;
+645:       this->_M_impl._M_finish = __new_finish;
+646:       this->_M_impl._M_end_of_storage = __new_start + __len;
+/usr/include/c++/15/bits/stl_algobase.h: 239 - 263
+--------------------------------------------------------------------------------
+
+239:       if (__b < __a)
+[...]
+263:       if (__a < __b)
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp: 49 - 106
+--------------------------------------------------------------------------------
+
+49:     int imageOf(int cell) const { return (cell + maxImage * cells) / cells - maxImage; }
+[...]
+73:     int cellIndex(int cx, int cy, int cz) const { return (cz * ay.cells + cy) * ax.cells + cx; }
+74:     int cellOf(const Vec3& x) const { return cellIndex(ax.cellOf(x.x), ay.cellOf(x.y), az.cellOf(x.z)); }
+75: 
+76:     int imageIndex(int ix, int iy, int iz) const {
+77:         return ((iz + az.maxImage) * ay.imageCount() + iy + ay.maxImage) * ax.imageCount() + ix + ax.maxImage;
+[...]
+95:         for (int dz = 0; dz <= az.reach; ++dz)
+96:             for (int dy = (dz == 0 ? 0 : -ay.reach); dy <= ay.reach; ++dy) {
+97:                 const int iz = az.imageOf(cz + dz);
+98:                 const int iy = ay.imageOf(cy + dy);
+99:                 const int row = cellIndex(0, cy + dy - iy * ay.cells, cz + dz - iz * az.cells);
+100:                 // La rangée de cellules est coupée aux frontières périodiques en x.
+101:                 const int begin = (dz == 0 && dy == 0) ? cx : cx - ax.reach;
+102:                 const int end = cx + ax.reach + 1;
+103:                 for (int ix = ax.imageOf(begin); ix * ax.cells < end; ++ix) {
+104:                     const int from = std::max(begin - ix * ax.cells, 0);
+105:                     const int to = std::min(end - ix * ax.cells, ax.cells);
+106:                     ranges.push_back({cellStart[row + from], cellStart[row + to], imageIndex(ix, iy, iz)});
+/usr/include/c++/15/bits/stl_uninitialized.h: 1331 - 1343
+--------------------------------------------------------------------------------
+
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));

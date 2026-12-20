@@ -1,0 +1,25 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 21 - 154
+--------------------------------------------------------------------------------
+
+21:     s = (16807LL * s) % 2147483647LL;
+22:     return static_cast<double>(s) / 2147483647.0;
+[...]
+136:             for (int i = 0; i < nx2; ++i) {
+137:                 if ((i + j + k) & 1)
+138:                     continue;
+139:                 // État initial du générateur de cet atome.
+140:                 long long s =
+141:                     static_cast<long long>(k) * ny2 * nx2 + static_cast<long long>(j) * nx2 + i + 1;
+142:                 Atom& at = atoms[idx];
+[...]
+148:                         at.vx = v;
+149:                     else if (c == 1)
+150:                         at.vy = v;
+151:                     else
+152:                         at.vz = v;
+153:                 }
+154:                 ++idx;

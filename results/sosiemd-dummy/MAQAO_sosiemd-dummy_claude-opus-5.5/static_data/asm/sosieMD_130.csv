@@ -1,0 +1,157 @@
+address;source_location;insn;indent
+0x188b0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:20;MOV	0x10(%R12),%R9;
+0x188b5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:20;VMOVDQU	(%R12),%XMM6;
+0x188bb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;MOV	(%RAX),%R15;
+0x188be;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:20;MOV	%R9,0x10(%RSP);
+0x188c3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;MOV	0x8(%RAX),%R9;
+0x188c7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:20;VMOVDQA	%XMM6,(%RSP);
+0x188cc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;CMP	%R9,%R15;
+0x188cf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;JAE	18e78 <_Z14compute_forcesR5AtomsRK12NeighborListRK12LennardJonesb+0x8b8>;
+0x188d5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;MOV	0x18(%RDI),%R11;
+0x188d9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;VMOVSD	0x10(%RSP),%XMM7;
+0x188df;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VXORPD	%XMM6,%XMM6,%XMM6;
+0x188e3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVAPD	(%RSP),%XMM9;
+0x188e8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;LEA	(%R11,%R9,4),%R9;
+0x188ec;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;LEA	(%R11,%R15,4),%R14;
+0x188f0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVHPD	0x8(%RSP),%XMM7,%XMM8;
+0x188f6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:21;VXORPD	%XMM7,%XMM7,%XMM7;
+0x188fa;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:21;MOV	%R9,%R15;
+0x188fd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:21;SUB	%R14,%R15;
+0x18900;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:21;AND	$0x4,%R15D;
+0x18904;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:21;JE	189d0 <_Z14compute_forcesR5AtomsRK12NeighborListRK12LennardJonesb+0x410>;
+0x1890a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;MOVSXD	(%R14),%R11;
+0x1890d;/usr/include/c++/15/bits/stl_vector.h:1283;LEA	(%R11,%R11,2),%R11;
+0x18911;/usr/include/c++/15/bits/stl_vector.h:1283;SAL	$0x3,%R11;
+0x18915;/usr/include/c++/15/bits/stl_vector.h:1283;LEA	(%RCX,%R11,1),%R15;
+0x18919;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVSD	0x10(%R15),%XMM0;
+0x1891f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VSUBPD	(%R15),%XMM9,%XMM16;
+0x18925;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVHPD	0x8(%R15),%XMM0,%XMM5;
+0x1892b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VSUBPD	%XMM5,%XMM8,%XMM0;
+0x1892f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVAPD	%XMM16,%XMM1;
+0x18935;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VMULPD	%XMM0,%XMM0,%XMM15;
+0x18939;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VUNPCKHPD	%XMM15,%XMM15,%XMM5;
+0x1893e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VADDPD	%XMM15,%XMM5,%XMM15;
+0x18943;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VFMADD132SD	%XMM16,%XMM15,%XMM1;
+0x18949;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:26;VCOMISD	%XMM1,%XMM2;
+0x1894d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:26;JBE	189c3 <_Z14compute_forcesR5AtomsRK12NeighborListRK12LennardJonesb+0x403>;
+0x1894f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:27;VDIVSD	%XMM1,%XMM11,%XMM5;
+0x18953;/usr/include/c++/15/bits/stl_vector.h:1264;ADD	%RDX,%R11;
+0x18956;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:40;INC	%R8;
+0x18959;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:40;VMULSD	%XMM4,%XMM5,%XMM17;
+0x1895f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:28;VMULSD	%XMM3,%XMM5,%XMM5;
+0x18963;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:29;VMULSD	%XMM5,%XMM5,%XMM15;
+0x18967;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:29;VMULSD	%XMM5,%XMM15,%XMM15;
+0x1896b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VMOVAPD	%XMM15,%XMM5;
+0x1896f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VFMADD132SD	%XMM14,%XMM13,%XMM5;
+0x18974;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VMULSD	%XMM15,%XMM5,%XMM5;
+0x18979;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VMULSD	%XMM17,%XMM5,%XMM5;
+0x1897f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:39;VMULSD	%XMM5,%XMM1,%XMM1;
+0x18983;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:33;VFMADD231SD	%XMM5,%XMM0,%XMM7;
+0x18988;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:33;VMOVDDUP	%XMM5,%XMM18;
+0x1898e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:36;VFNMADD213SD	0x10(%R11),%XMM5,%XMM0;
+0x18994;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:31;VFMADD231PD	%XMM18,%XMM16,%XMM6;
+0x1899a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:34;VFNMADD213PD	(%R11),%XMM18,%XMM16;
+0x189a0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:36;VMOVSD	%XMM0,0x10(%R11);
+0x189a6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VSUBSD	%XMM11,%XMM15,%XMM0;
+0x189ab;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VMULSD	%XMM15,%XMM12,%XMM15;
+0x189b0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:34;VMOVUPD	%XMM16,(%R11);
+0x189b6;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VMULSD	%XMM15,%XMM0,%XMM0;
+0x189bb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VUNPCKLPD	%XMM1,%XMM0,%XMM5;
+0x189bf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VADDPD	%XMM5,%XMM10,%XMM10;
+0x189c3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;ADD	$0x4,%R14;
+0x189c7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;CMP	%R14,%R9;
+0x189ca;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;JE	18b54 <_Z14compute_forcesR5AtomsRK12NeighborListRK12LennardJonesb+0x594>;
+0x189d0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;MOVSXD	(%R14),%R11;  (131) 
+0x189d3;/usr/include/c++/15/bits/stl_vector.h:1283;LEA	(%R11,%R11,2),%R11;  (131) 
+0x189d7;/usr/include/c++/15/bits/stl_vector.h:1283;SAL	$0x3,%R11;  (131) 
+0x189db;/usr/include/c++/15/bits/stl_vector.h:1283;LEA	(%RCX,%R11,1),%R15;  (131) 
+0x189df;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVSD	0x10(%R15),%XMM15;  (131) 
+0x189e5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VSUBPD	(%R15),%XMM9,%XMM19;  (131) 
+0x189eb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVHPD	0x8(%R15),%XMM15,%XMM0;  (131) 
+0x189f1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VSUBPD	%XMM0,%XMM8,%XMM0;  (131) 
+0x189f5;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVAPD	%XMM19,%XMM1;  (131) 
+0x189fb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VMULPD	%XMM0,%XMM0,%XMM15;  (131) 
+0x189ff;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VUNPCKHPD	%XMM15,%XMM15,%XMM5;  (131) 
+0x18a04;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VADDPD	%XMM15,%XMM5,%XMM15;  (131) 
+0x18a09;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VFMADD132SD	%XMM19,%XMM15,%XMM1;  (131) 
+0x18a0f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:26;VCOMISD	%XMM1,%XMM2;  (131) 
+0x18a13;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:26;JBE	18a89 <_Z14compute_forcesR5AtomsRK12NeighborListRK12LennardJonesb+0x4c9>;  (131) 
+0x18a15;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:27;VDIVSD	%XMM1,%XMM11,%XMM5;  (131) 
+0x18a19;/usr/include/c++/15/bits/stl_vector.h:1264;ADD	%RDX,%R11;  (131) 
+0x18a1c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:40;INC	%R8;  (131) 
+0x18a1f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:40;VMULSD	%XMM4,%XMM5,%XMM20;  (131) 
+0x18a25;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:28;VMULSD	%XMM3,%XMM5,%XMM5;  (131) 
+0x18a29;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:29;VMULSD	%XMM5,%XMM5,%XMM15;  (131) 
+0x18a2d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:29;VMULSD	%XMM5,%XMM15,%XMM15;  (131) 
+0x18a31;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VMOVAPD	%XMM15,%XMM5;  (131) 
+0x18a35;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VFMADD132SD	%XMM14,%XMM13,%XMM5;  (131) 
+0x18a3a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VMULSD	%XMM15,%XMM5,%XMM5;  (131) 
+0x18a3f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VMULSD	%XMM20,%XMM5,%XMM5;  (131) 
+0x18a45;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:39;VMULSD	%XMM5,%XMM1,%XMM1;  (131) 
+0x18a49;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:33;VFMADD231SD	%XMM5,%XMM0,%XMM7;  (131) 
+0x18a4e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:33;VMOVDDUP	%XMM5,%XMM21;  (131) 
+0x18a54;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:36;VFNMADD213SD	0x10(%R11),%XMM5,%XMM0;  (131) 
+0x18a5a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:31;VFMADD231PD	%XMM21,%XMM19,%XMM6;  (131) 
+0x18a60;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:34;VFNMADD213PD	(%R11),%XMM21,%XMM19;  (131) 
+0x18a66;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:36;VMOVSD	%XMM0,0x10(%R11);  (131) 
+0x18a6c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VSUBSD	%XMM11,%XMM15,%XMM0;  (131) 
+0x18a71;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VMULSD	%XMM15,%XMM12,%XMM15;  (131) 
+0x18a76;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:34;VMOVUPD	%XMM19,(%R11);  (131) 
+0x18a7c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VMULSD	%XMM15,%XMM0,%XMM0;  (131) 
+0x18a81;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VUNPCKLPD	%XMM1,%XMM0,%XMM5;  (131) 
+0x18a85;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VADDPD	%XMM5,%XMM10,%XMM10;  (131) 
+0x18a89;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;LEA	0x4(%R14),%R11;  (131) 
+0x18a8d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;MOVSXD	0x4(%R14),%R14;  (131) 
+0x18a91;/usr/include/c++/15/bits/stl_vector.h:1283;LEA	(%R14,%R14,2),%R14;  (131) 
+0x18a95;/usr/include/c++/15/bits/stl_vector.h:1283;SAL	$0x3,%R14;  (131) 
+0x18a99;/usr/include/c++/15/bits/stl_vector.h:1283;LEA	(%RCX,%R14,1),%R15;  (131) 
+0x18a9d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVSD	0x10(%R15),%XMM15;  (131) 
+0x18aa3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VSUBPD	(%R15),%XMM9,%XMM22;  (131) 
+0x18aa9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVHPD	0x8(%R15),%XMM15,%XMM0;  (131) 
+0x18aaf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VSUBPD	%XMM0,%XMM8,%XMM0;  (131) 
+0x18ab3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:24;VMOVAPD	%XMM22,%XMM1;  (131) 
+0x18ab9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VMULPD	%XMM0,%XMM0,%XMM15;  (131) 
+0x18abd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VUNPCKHPD	%XMM15,%XMM15,%XMM5;  (131) 
+0x18ac2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VADDPD	%XMM15,%XMM5,%XMM15;  (131) 
+0x18ac7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:25;VFMADD132SD	%XMM22,%XMM15,%XMM1;  (131) 
+0x18acd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:26;VCOMISD	%XMM1,%XMM2;  (131) 
+0x18ad1;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:26;JBE	18b47 <_Z14compute_forcesR5AtomsRK12NeighborListRK12LennardJonesb+0x587>;  (131) 
+0x18ad3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:27;VDIVSD	%XMM1,%XMM11,%XMM5;  (131) 
+0x18ad7;/usr/include/c++/15/bits/stl_vector.h:1264;ADD	%RDX,%R14;  (131) 
+0x18ada;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:40;INC	%R8;  (131) 
+0x18add;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:40;VMULSD	%XMM4,%XMM5,%XMM23;  (131) 
+0x18ae3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:28;VMULSD	%XMM3,%XMM5,%XMM5;  (131) 
+0x18ae7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:29;VMULSD	%XMM5,%XMM5,%XMM15;  (131) 
+0x18aeb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:29;VMULSD	%XMM5,%XMM15,%XMM15;  (131) 
+0x18aef;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VMOVAPD	%XMM15,%XMM5;  (131) 
+0x18af3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VFMADD132SD	%XMM14,%XMM13,%XMM5;  (131) 
+0x18af8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VMULSD	%XMM15,%XMM5,%XMM5;  (131) 
+0x18afd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:30;VMULSD	%XMM23,%XMM5,%XMM5;  (131) 
+0x18b03;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:39;VMULSD	%XMM5,%XMM1,%XMM1;  (131) 
+0x18b07;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:33;VFMADD231SD	%XMM5,%XMM0,%XMM7;  (131) 
+0x18b0c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:33;VMOVDDUP	%XMM5,%XMM24;  (131) 
+0x18b12;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:36;VFNMADD213SD	0x10(%R14),%XMM5,%XMM0;  (131) 
+0x18b18;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:31;VFMADD231PD	%XMM24,%XMM22,%XMM6;  (131) 
+0x18b1e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:34;VFNMADD213PD	(%R14),%XMM24,%XMM22;  (131) 
+0x18b24;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:36;VMOVSD	%XMM0,0x10(%R14);  (131) 
+0x18b2a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VSUBSD	%XMM11,%XMM15,%XMM0;  (131) 
+0x18b2f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VMULSD	%XMM15,%XMM12,%XMM15;  (131) 
+0x18b34;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:34;VMOVUPD	%XMM22,(%R14);  (131) 
+0x18b3a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VMULSD	%XMM15,%XMM0,%XMM0;  (131) 
+0x18b3f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VUNPCKLPD	%XMM1,%XMM0,%XMM5;  (131) 
+0x18b43;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:38;VADDPD	%XMM5,%XMM10,%XMM10;  (131) 
+0x18b47;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;LEA	0x4(%R11),%R14;  (131) 
+0x18b4b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;CMP	%R14,%R9;  (131) 
+0x18b4e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;JNE	189d0 <_Z14compute_forcesR5AtomsRK12NeighborListRK12LennardJonesb+0x410>;  (131) 
+0x18b54;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:44;VADDPD	(%R10),%XMM6,%XMM9;
+0x18b59;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:46;VADDSD	0x10(%R10),%XMM7,%XMM8;
+0x18b5f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:19;ADD	$0x8,%RAX;
+0x18b63;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:19;ADD	$0x18,%R12;
+0x18b67;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:19;ADD	$0x18,%R10;
+0x18b6b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:44;VMOVUPD	%XMM9,-0x18(%R10);
+0x18b71;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:46;VMOVSD	%XMM8,-0x8(%R10);
+0x18b77;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:19;CMP	%R13,%RAX;
+0x18b7a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:19;JNE	188b0 <_Z14compute_forcesR5AtomsRK12NeighborListRK12LennardJonesb+0x2f0>;
+0x18e78;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:22;VXORPD	%XMM6,%XMM6,%XMM6;
+0x18e7c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:21;VXORPD	%XMM7,%XMM7,%XMM7;
+0x18e80;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp:21;JMP	18b54 <_Z14compute_forcesR5AtomsRK12NeighborListRK12LennardJonesb+0x594>;

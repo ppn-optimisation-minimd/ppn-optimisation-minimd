@@ -1,0 +1,221 @@
+/usr/include/c++/15/bits/stl_vector.h: 387 - 2245
+--------------------------------------------------------------------------------
+
+387: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+[...]
+395: 	if (__p)
+[...]
+876:       { _M_fill_assign(__n, __val); }
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1263: 	__glibcxx_requires_subscript(__n);
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+2215: 	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 126 - 172
+--------------------------------------------------------------------------------
+
+126:       allocate(size_type __n, const void* = static_cast<const void*>(0))
+[...]
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+/usr/include/c++/15/bits/stl_algobase.h: 924 - 925
+--------------------------------------------------------------------------------
+
+924:       for (; __first != __last; ++__first)
+925: 	*__first = __val;
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/deepseek-v4.1-flash/simulation.cpp: 29 - 380
+--------------------------------------------------------------------------------
+
+29:     if (d > halfL) {
+30:         d -= L;
+31:     } else if (d < -halfL) {
+32:         d += L;
+[...]
+43:     s.neighborStart.assign(s.N + 1, 0);
+44: 
+45:     for (std::size_t i = 0; i < s.N; ++i) {
+46:         const double xi = s.x[i];
+47:         const double yi = s.y[i];
+48:         const double zi = s.z[i];
+49:         std::size_t count = 0;
+50:         for (std::size_t j = i + 1; j < s.N; ++j) {
+51:             double dx = minimumImage(s.x[j] - xi, s.Lx, halfLx);
+52:             double dy = minimumImage(s.y[j] - yi, s.Ly, halfLy);
+53:             double dz = minimumImage(s.z[j] - zi, s.Lz, halfLz);
+54:             const double r2 = dx * dx + dy * dy + dz * dz;
+55:             if (r2 < rlist2) {
+56:                 ++count;
+57:             }
+58:         }
+59:         s.neighborStart[i + 1] = count;
+60:     }
+61: 
+62:     for (std::size_t i = 0; i < s.N; ++i) {
+63:         s.neighborStart[i + 1] += s.neighborStart[i];
+64:     }
+65:     s.neighbors.resize(s.neighborStart[s.N]);
+66: 
+67:     std::vector<std::size_t> cursor(s.neighborStart.begin(),
+68:                                     s.neighborStart.end() - 1);
+69:     for (std::size_t i = 0; i < s.N; ++i) {
+70:         const double xi = s.x[i];
+71:         const double yi = s.y[i];
+72:         const double zi = s.z[i];
+73:         for (std::size_t j = i + 1; j < s.N; ++j) {
+74:             double dx = minimumImage(s.x[j] - xi, s.Lx, halfLx);
+75:             double dy = minimumImage(s.y[j] - yi, s.Ly, halfLy);
+76:             double dz = minimumImage(s.z[j] - zi, s.Lz, halfLz);
+77:             const double r2 = dx * dx + dy * dy + dz * dz;
+78:             if (r2 < rlist2) {
+79:                 s.neighbors[cursor[i]++] = static_cast<int>(j);
+[...]
+86:     const double halfLx = 0.5 * s.Lx;
+87:     const double halfLy = 0.5 * s.Ly;
+88:     const double halfLz = 0.5 * s.Lz;
+89:     const double invCx = static_cast<double>(s.ncx) / s.Lx;
+90:     const double invCy = static_cast<double>(s.ncy) / s.Ly;
+91:     const double invCz = static_cast<double>(s.ncz) / s.Lz;
+92: 
+93:     std::fill(s.cellHead.begin(), s.cellHead.end(), -1);
+94:     for (std::size_t i = 0; i < s.N; ++i) {
+95:         int cx = static_cast<int>(s.x[i] * invCx);
+96:         int cy = static_cast<int>(s.y[i] * invCy);
+97:         int cz = static_cast<int>(s.z[i] * invCz);
+98:         if (cx < 0) cx = 0;
+99:         if (cy < 0) cy = 0;
+100:         if (cz < 0) cz = 0;
+101:         if (cx >= s.ncx) cx = s.ncx - 1;
+102:         if (cy >= s.ncy) cy = s.ncy - 1;
+103:         if (cz >= s.ncz) cz = s.ncz - 1;
+104:         const int cell = (cz * s.ncy + cy) * s.ncx + cx;
+105:         s.cellNext[i] = s.cellHead[cell];
+106:         s.cellHead[cell] = static_cast<int>(i);
+107:     }
+108: 
+109:     s.neighborStart.assign(s.N + 1, 0);
+110: 
+111:     // Premier passage : compter les voisins j > i dans les 27 cellules.
+112:     for (std::size_t i = 0; i < s.N; ++i) {
+113:         const double xi = s.x[i];
+114:         const double yi = s.y[i];
+115:         const double zi = s.z[i];
+116: 
+117:         int cx = static_cast<int>(xi * invCx);
+118:         int cy = static_cast<int>(yi * invCy);
+119:         int cz = static_cast<int>(zi * invCz);
+120:         if (cx < 0) cx = 0;
+121:         if (cy < 0) cy = 0;
+122:         if (cz < 0) cz = 0;
+123:         if (cx >= s.ncx) cx = s.ncx - 1;
+124:         if (cy >= s.ncy) cy = s.ncy - 1;
+125:         if (cz >= s.ncz) cz = s.ncz - 1;
+126: 
+127:         std::size_t count = 0;
+128:         for (int oz = -1; oz <= 1; ++oz) {
+129:             int ccz = cz + oz;
+130:             if (ccz < 0) ccz += s.ncz;
+131:             else if (ccz >= s.ncz) ccz -= s.ncz;
+132:             for (int oy = -1; oy <= 1; ++oy) {
+133:                 int ccy = cy + oy;
+134:                 if (ccy < 0) ccy += s.ncy;
+135:                 else if (ccy >= s.ncy) ccy -= s.ncy;
+136:                 for (int ox = -1; ox <= 1; ++ox) {
+137:                     int ccx = cx + ox;
+138:                     if (ccx < 0) ccx += s.ncx;
+139:                     else if (ccx >= s.ncx) ccx -= s.ncx;
+140: 
+141:                     const int cell = (ccz * s.ncy + ccy) * s.ncx + ccx;
+142:                     for (int j = s.cellHead[cell]; j != -1; j = s.cellNext[j]) {
+143:                         if (static_cast<std::size_t>(j) <= i) {
+144:                             continue;
+145:                         }
+146:                         double dx = minimumImage(s.x[j] - xi, s.Lx, halfLx);
+147:                         double dy = minimumImage(s.y[j] - yi, s.Ly, halfLy);
+148:                         double dz = minimumImage(s.z[j] - zi, s.Lz, halfLz);
+149:                         const double r2 = dx * dx + dy * dy + dz * dz;
+150:                         if (r2 < rlist2) {
+151:                             ++count;
+[...]
+157:         s.neighborStart[i + 1] = count;
+158:     }
+159: 
+160:     for (std::size_t i = 0; i < s.N; ++i) {
+161:         s.neighborStart[i + 1] += s.neighborStart[i];
+162:     }
+163:     s.neighbors.resize(s.neighborStart[s.N]);
+[...]
+169:     for (std::size_t i = 0; i < s.N; ++i) {
+170:         const double xi = s.x[i];
+171:         const double yi = s.y[i];
+172:         const double zi = s.z[i];
+173: 
+174:         int cx = static_cast<int>(xi * invCx);
+175:         int cy = static_cast<int>(yi * invCy);
+176:         int cz = static_cast<int>(zi * invCz);
+177:         if (cx < 0) cx = 0;
+178:         if (cy < 0) cy = 0;
+179:         if (cz < 0) cz = 0;
+180:         if (cx >= s.ncx) cx = s.ncx - 1;
+181:         if (cy >= s.ncy) cy = s.ncy - 1;
+182:         if (cz >= s.ncz) cz = s.ncz - 1;
+183: 
+184:         for (int oz = -1; oz <= 1; ++oz) {
+185:             int ccz = cz + oz;
+186:             if (ccz < 0) ccz += s.ncz;
+187:             else if (ccz >= s.ncz) ccz -= s.ncz;
+188:             for (int oy = -1; oy <= 1; ++oy) {
+189:                 int ccy = cy + oy;
+190:                 if (ccy < 0) ccy += s.ncy;
+191:                 else if (ccy >= s.ncy) ccy -= s.ncy;
+192:                 for (int ox = -1; ox <= 1; ++ox) {
+193:                     int ccx = cx + ox;
+194:                     if (ccx < 0) ccx += s.ncx;
+195:                     else if (ccx >= s.ncx) ccx -= s.ncx;
+196: 
+197:                     const int cell = (ccz * s.ncy + ccy) * s.ncx + ccx;
+198:                     for (int j = s.cellHead[cell]; j != -1; j = s.cellNext[j]) {
+199:                         if (static_cast<std::size_t>(j) <= i) {
+200:                             continue;
+201:                         }
+202:                         double dx = minimumImage(s.x[j] - xi, s.Lx, halfLx);
+203:                         double dy = minimumImage(s.y[j] - yi, s.Ly, halfLy);
+204:                         double dz = minimumImage(s.z[j] - zi, s.Lz, halfLz);
+205:                         const double r2 = dx * dx + dy * dy + dz * dz;
+206:                         if (r2 < rlist2) {
+207:                             s.neighbors[cursor[i]++] = j;
+[...]
+372: void buildNeighborList(System& s) {
+373:     const double rlist = s.p.cutoff + s.p.skin;
+374:     const double rlist2 = rlist * rlist;
+375:     if (s.useCells) {
+376:         buildNeighborListCells(s, rlist2);
+377:     } else {
+378:         buildNeighborListBruteForce(s, rlist2);
+379:     }
+380: }
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1340
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+[...]
+1160:       { return __normal_iterator(_M_current - __n); }
+[...]
+1340:     { return __lhs.base() - __rhs.base(); }
+/usr/include/c++/15/bits/stl_uninitialized.h: 273 - 273
+--------------------------------------------------------------------------------
+
+273: 	      __builtin_memcpy(std::__niter_base(__result),

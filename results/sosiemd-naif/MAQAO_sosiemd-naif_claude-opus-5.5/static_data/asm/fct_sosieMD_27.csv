@@ -1,0 +1,22 @@
+address;source_location;insn;indent
+0x7b50;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:19;VMOVAPD	%XMM0,%XMM2;
+0x7b54;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:21;MOV	$0x7ff0000000000000,%RAX;
+0x7b5e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:20;VDIVSD	%XMM1,%XMM0,%XMM0;
+0x7b62;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:21;VMOVQ	%XMM2,%RCX;
+0x7b67;:0;ANDN	%RAX,%RCX,%RAX;
+0x7b6c;:0;JE	385c <_ZN12_GLOBAL__N_1L14wrapCoordinateEdd.cold>;
+0x7b72;:0;VRNDSCALESD	$0x9,%XMM0,%XMM0,%XMM0;
+0x7b79;/usr/include/c++/15/bits/std_abs.h:78;VANDPD	0x8dcf(%RIP),%XMM0,%XMM3;
+0x7b81;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:21;VCOMISD	0x84b7(%RIP),%XMM3;
+0x7b89;:0;JA	385c <_ZN12_GLOBAL__N_1L14wrapCoordinateEdd.cold>;
+0x7b8f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:23;VFNMADD132SD	%XMM1,%XMM2,%XMM0;
+0x7b94;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:24;VXORPD	%XMM4,%XMM4,%XMM4;
+0x7b98;:0;VCOMISD	%XMM4,%XMM0;
+0x7b9c;:0;JB	7ba8 <_ZN12_GLOBAL__N_1L14wrapCoordinateEdd+0x58>;
+0x7b9e;:0;VCOMISD	%XMM0,%XMM1;
+0x7ba2;:0;JBE	7ba8 <_ZN12_GLOBAL__N_1L14wrapCoordinateEdd+0x58>;
+0x7ba4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:25;RET;
+0x7ba5;:0;NOPL	(%RAX);
+0x7ba8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:24;VXORPD	%XMM0,%XMM0,%XMM0;
+0x7bac;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:24;RET;
+0x7bad;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/claude-opus-5.5/src/neighbor.cpp:24;NOPL	(%RAX);

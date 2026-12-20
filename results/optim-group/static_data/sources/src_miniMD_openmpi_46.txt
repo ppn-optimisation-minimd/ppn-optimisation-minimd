@@ -1,0 +1,27 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/force_lj.cpp: 218 - 241
+--------------------------------------------------------------------------------
+
+218:     for(int k = 0; k < numneighs; k++) {
+219:       const int j = neighs[k];
+220:       const int jp = j * PAD;
+221:       const MMD_float delx = xtmp - x[jp + 0];
+222:       const MMD_float dely = ytmp - x[jp + 1];
+223:       const MMD_float delz = ztmp - x[jp + 2];
+224:       const MMD_float rsq = delx * delx + dely * dely + delz * delz;
+225: 
+226:       //Nouveau Changement
+227:       if(rsq < cutforcesq0) {
+228:         const MMD_float sr2 = 1.0 / rsq;
+229:         const MMD_float sr4 = sr2 * sr2;
+230:         const MMD_float sr6 = sr4 * sr2;
+231:         const MMD_float sr8 = sr4 * sr4;
+232:         const MMD_float force = sr8 * (c12 * sr6 - c6);
+233: 
+234:         fix += delx * force;
+235:         fiy += dely * force;
+236:         fiz += delz * force;
+237: 
+238:         if(GHOST_NEWTON || j < nlocal) {
+239:           f[jp + 0] -= delx * force;
+240:           f[jp + 1] -= dely * force;
+241:           f[jp + 2] -= delz * force;

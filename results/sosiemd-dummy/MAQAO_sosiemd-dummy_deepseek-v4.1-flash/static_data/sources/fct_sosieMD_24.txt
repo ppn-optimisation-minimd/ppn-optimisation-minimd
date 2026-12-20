@@ -1,0 +1,90 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/usr/include/c++/15/bits/stl_algobase.h: 924 - 925
+--------------------------------------------------------------------------------
+
+924:       for (; __first != __last; ++__first)
+925: 	*__first = __val;
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/deepseek-v4.1-flash/simulation.cpp: 29 - 450
+--------------------------------------------------------------------------------
+
+29:     if (d > halfL) {
+30:         d -= L;
+31:     } else if (d < -halfL) {
+32:         d += L;
+[...]
+382: void computeForces(System& s, double& potentialEnergy, double& virial) {
+383:     std::fill(s.fx.begin(), s.fx.end(), 0.0);
+384:     std::fill(s.fy.begin(), s.fy.end(), 0.0);
+385:     std::fill(s.fz.begin(), s.fz.end(), 0.0);
+386: 
+387:     const double halfLx = 0.5 * s.Lx;
+388:     const double halfLy = 0.5 * s.Ly;
+389:     const double halfLz = 0.5 * s.Lz;
+390:     const double rc2 = s.p.cutoff * s.p.cutoff;
+391:     const double epsilon = s.p.epsilon;
+392:     const double sigma2 = s.p.sigma * s.p.sigma;
+393: 
+394:     double energy = 0.0;
+395:     double vir = 0.0;
+396: 
+397:     for (std::size_t i = 0; i < s.N; ++i) {
+398:         const double xi = s.x[i];
+399:         const double yi = s.y[i];
+400:         const double zi = s.z[i];
+401: 
+402:         double fxi = s.fx[i];
+403:         double fyi = s.fy[i];
+404:         double fzi = s.fz[i];
+405: 
+406:         const std::size_t begin = s.neighborStart[i];
+407:         const std::size_t end = s.neighborStart[i + 1];
+408:         for (std::size_t k = begin; k < end; ++k) {
+409:             const int j = s.neighbors[k];
+410:             double dx = minimumImage(s.x[j] - xi, s.Lx, halfLx);
+411:             double dy = minimumImage(s.y[j] - yi, s.Ly, halfLy);
+412:             double dz = minimumImage(s.z[j] - zi, s.Lz, halfLz);
+413:             const double r2 = dx * dx + dy * dy + dz * dz;
+414: 
+415:             if (r2 < rc2 && r2 > 0.0) {
+416:                 const double ir2 = 1.0 / r2;
+417:                 const double s2 = sigma2 * ir2;
+418:                 const double s6 = s2 * s2 * s2;
+419:                 const double s12 = s6 * s6;
+420:                 const double common = 2.0 * s12 - s6;
+421: 
+422:                 // Potentiel de Lennard-Jones non décalé.
+423:                 energy += 4.0 * epsilon * (s12 - s6);
+424: 
+425:                 // Force sur j : 24 eps (2 (sigma/r)^12 - (sigma/r)^6) r_ij/r^2.
+426:                 const double fscalar = 24.0 * epsilon * common * ir2;
+427:                 const double fxij = fscalar * dx;
+428:                 const double fyij = fscalar * dy;
+429:                 const double fzij = fscalar * dz;
+430: 
+431:                 fxi -= fxij;
+432:                 fyi -= fyij;
+433:                 fzi -= fzij;
+434:                 s.fx[j] += fxij;
+435:                 s.fy[j] += fyij;
+436:                 s.fz[j] += fzij;
+437: 
+438:                 // Viriel de la paire : f_ij . (r_i - r_j).
+439:                 vir += 24.0 * epsilon * common;
+440:             }
+441:         }
+442: 
+443:         s.fx[i] = fxi;
+444:         s.fy[i] = fyi;
+445:         s.fz[i] = fzi;
+446:     }
+447: 
+448:     potentialEnergy = energy;
+449:     virial = vir;
+450: }
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1059
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }

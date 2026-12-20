@@ -1,0 +1,118 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1283
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1282: 	__glibcxx_requires_subscript(__n);
+1283: 	return *(this->_M_impl._M_start + __n);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h: 118 - 118
+--------------------------------------------------------------------------------
+
+118:   return __printf_chk (__USE_FORTIFY_LEVEL - 1, __fmt, __va_arg_pack ());
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/deepseek-v4.1-flash/simulation.cpp: 15 - 526
+--------------------------------------------------------------------------------
+
+15:     return std::chrono::duration<double>(Clock::now() - start).count();
+16: }
+17: 
+18: double kineticEnergySum(const System& s) {
+19:     double sum = 0.0;
+20:     for (std::size_t i = 0; i < s.N; ++i) {
+21:         sum += s.vx[i] * s.vx[i] + s.vy[i] * s.vy[i] + s.vz[i] * s.vz[i];
+[...]
+217:     const double halfDt = 0.5 * s.p.dt;
+218:     const double dt = s.p.dt;
+219:     const double invLx = 1.0 / s.Lx;
+220:     const double invLy = 1.0 / s.Ly;
+221:     const double invLz = 1.0 / s.Lz;
+222: 
+223:     for (std::size_t i = 0; i < s.N; ++i) {
+224:         double vxi = s.vx[i] + halfDt * s.fx[i];
+225:         double vyi = s.vy[i] + halfDt * s.fy[i];
+226:         double vzi = s.vz[i] + halfDt * s.fz[i];
+227:         s.vx[i] = vxi;
+228:         s.vy[i] = vyi;
+229:         s.vz[i] = vzi;
+230: 
+231:         double xi = s.x[i] + dt * vxi;
+232:         double yi = s.y[i] + dt * vyi;
+233:         double zi = s.z[i] + dt * vzi;
+234:         xi -= s.Lx * std::floor(xi * invLx);
+235:         yi -= s.Ly * std::floor(yi * invLy);
+236:         zi -= s.Lz * std::floor(zi * invLz);
+237:         s.x[i] = xi;
+238:         s.y[i] = yi;
+239:         s.z[i] = zi;
+240:     }
+241: }
+242: 
+243: void secondHalfKick(System& s) {
+244:     const double halfDt = 0.5 * s.p.dt;
+245:     for (std::size_t i = 0; i < s.N; ++i) {
+246:         s.vx[i] += halfDt * s.fx[i];
+247:         s.vy[i] += halfDt * s.fy[i];
+248:         s.vz[i] += halfDt * s.fz[i];
+[...]
+452: void runSimulation(System& s) {
+453:     const Clock::time_point start = Clock::now();
+454: 
+455:     // Pas 0 : construction des listes puis calcul des forces.
+456:     Clock::time_point t0 = Clock::now();
+457:     buildNeighborList(s);
+458:     s.tNeighbor += std::chrono::duration<double>(Clock::now() - t0).count();
+459: 
+460:     double potentialEnergy = 0.0;
+461:     double virial = 0.0;
+462:     t0 = Clock::now();
+463:     computeForces(s, potentialEnergy, virial);
+464:     s.tForce += std::chrono::duration<double>(Clock::now() - t0).count();
+465: 
+466:     std::printf("# Timestep T U P Time\n");
+467: 
+468:     const int nsteps = s.p.nsteps;
+469:     const int thermoEvery = s.p.thermoEvery;
+470:     const int neighborEvery = s.p.neighborEvery;
+471: 
+472:     for (int step = 0; step <= nsteps; ++step) {
+473:         const bool printNow =
+474:             (step == 0) || (step == nsteps) ||
+475:             (thermoEvery > 0 && step % thermoEvery == 0);
+476: 
+477:         if (printNow) {
+478:             const double kinetic = kineticEnergySum(s);
+479:             const double temperature =
+480:                 kinetic / (3.0 * static_cast<double>(s.N - 1));
+481:             const double potentialPerAtom =
+482:                 potentialEnergy / static_cast<double>(s.N);
+483:             const double pressure =
+484:                 (kinetic + virial) / (3.0 * s.volume);
+485:             const double elapsed = (step == 0) ? 0.0 : secondsSince(start);
+486:             std::printf("%i %e %e %e %6.3lf\n", step, temperature,
+487:                         potentialPerAtom, pressure, elapsed);
+488:         }
+489: 
+490:         if (step == nsteps) {
+[...]
+498:         if ((step + 1) % neighborEvery == 0) {
+499:             t0 = Clock::now();
+500:             buildNeighborList(s);
+501:             s.tNeighbor +=
+502:                 std::chrono::duration<double>(Clock::now() - t0).count();
+503:         }
+504: 
+505:         t0 = Clock::now();
+506:         computeForces(s, potentialEnergy, virial);
+507:         s.tForce += std::chrono::duration<double>(Clock::now() - t0).count();
+[...]
+513:     const double tOther = tTotal - s.tForce - s.tNeighbor;
+514:     const double performance =
+515:         (tTotal > 0.0)
+516:             ? static_cast<double>(s.N) * static_cast<double>(nsteps) / tTotal
+[...]
+526: }
+/usr/include/c++/15/bits/chrono.h: 218 - 720
+--------------------------------------------------------------------------------
+
+218: 	      static_cast<_CR>(__d.count()) / static_cast<_CR>(_CF::den)));
+[...]
+720: 	return __cd(__cd(__lhs).count() - __cd(__rhs).count());

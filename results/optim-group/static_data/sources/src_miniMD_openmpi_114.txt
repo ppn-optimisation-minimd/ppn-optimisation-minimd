@@ -1,0 +1,12 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-group/ref/Obj_openmpi/neighbor.cpp: 171 - 179
+--------------------------------------------------------------------------------
+
+171:           for(int m = 0; m < count; m++) {
+172:             const int j = loc_bin[m];
+173:             const MMD_float delx = xtmp - x[j * PAD + 0];
+174:             const MMD_float dely = ytmp - x[j * PAD + 1];
+175:             const MMD_float delz = ztmp - x[j * PAD + 2];
+176:             const MMD_float rsq = delx * delx + dely * dely + delz * delz;
+177: 
+178:             neighptr[n] = j;
+179:             n += (rsq <= cutneighsq[type_i*ntypes+type[j]]) & !(skip_lower & (j < i));

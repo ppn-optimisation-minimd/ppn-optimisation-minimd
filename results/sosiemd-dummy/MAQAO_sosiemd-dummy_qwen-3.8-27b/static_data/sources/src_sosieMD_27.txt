@@ -1,0 +1,55 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/qwen-3.8-27b/Simulation.cpp: 18 - 171
+--------------------------------------------------------------------------------
+
+18:     return d - L * std::round(d / L);
+[...]
+109:         int cx = (int)(pt.x / cellSizeX);
+110:         int cy = (int)(pt.y / cellSizeY);
+111:         int cz = (int)(pt.z / cellSizeZ);
+112:         if (cx >= ncx) cx = ncx - 1;
+113:         if (cy >= ncy) cy = ncy - 1;
+114:         if (cz >= ncz) cz = ncz - 1;
+115:         return cz * xy + cy * ncx + cx;
+[...]
+134:         if (n <= 1) {
+135:             out[0] = c % n;
+136:             return 1;
+137:         }
+138:         if (n == 2) {
+139:             out[0] = c % n;
+140:             out[1] = (c + 1) % n;
+141:             return 2;
+142:         }
+143:         out[0] = (c - 1 + n) % n;
+144:         out[1] = c % n;
+145:         out[2] = (c + 1) % n;
+146:         return 3;
+147:     };
+148: 
+149:     neighOffset.assign(N + 1, 0);
+150:     for (int i = 0; i < N; ++i) {
+151:         const int ci = cellOf(pos[i]);
+152:         const int cx = ci % ncx, cy = (ci / ncx) % ncy, cz = ci / xy;
+153:         int cxx[3], cyy[3], czz[3];
+154:         const int nxx = neighborCells(cx, ncx, cxx);
+155:         const int nyy = neighborCells(cy, ncy, cyy);
+156:         const int nzz = neighborCells(cz, ncz, czz);
+157:         int count = 0;
+158:         for (int az = 0; az < nzz; ++az)
+159:             for (int ay = 0; ay < nyy; ++ay)
+160:                 for (int ax = 0; ax < nxx; ++ax) {
+161:                     const int c2 = czz[az] * xy + cyy[ay] * ncx + cxx[ax];
+162:                     for (int k = cellOffset[c2]; k < cellOffset[c2 + 1]; ++k) {
+163:                         const int j = cellAtom[k];
+164:                         if (j == i) continue;
+165:                         const double ddx = minImage(pos[i].x - pos[j].x, Lx);
+166:                         const double ddy = minImage(pos[i].y - pos[j].y, Ly);
+167:                         const double ddz = minImage(pos[i].z - pos[j].z, Lz);
+168:                         if (ddx * ddx + ddy * ddy + ddz * ddz < rcSkin2) ++count;
+169:                     }
+170:                 }
+171:         neighOffset[i + 1] = count;

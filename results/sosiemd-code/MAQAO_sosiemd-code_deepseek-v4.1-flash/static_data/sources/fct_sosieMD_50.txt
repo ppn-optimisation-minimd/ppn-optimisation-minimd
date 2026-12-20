@@ -1,0 +1,40 @@
+/usr/include/c++/15/bits/stl_vector.h: 876 - 1264
+--------------------------------------------------------------------------------
+
+876:       { _M_fill_assign(__n, __val); }
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+/usr/include/c++/15/bits/stl_algobase.h: 924 - 925
+--------------------------------------------------------------------------------
+
+924:       for (; __first != __last; ++__first)
+925: 	*__first = __val;
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1059
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 349 - 370
+--------------------------------------------------------------------------------
+
+349: void Simulation::bin_atoms(int count) {
+350:   int n = count < 0 ? nlocal_ + nghost_ : count;
+351:   bool resize = true;
+352:   while (resize) {
+353:     resize = false;
+354:     std::fill(bincount_.begin(), bincount_.end(), 0);
+355:     for (int i = 0; i < n; ++i) {
+356:       int ibin = coord2bin(x_[i], y_[i], z_[i]);
+357:       if (bincount_[ibin] < atoms_per_bin_) {
+358:         bins_[static_cast<size_t>(ibin) * atoms_per_bin_ +
+359:               bincount_[ibin]] = i;
+360:         ++bincount_[ibin];
+361:       } else {
+362:         resize = true;
+363:       }
+364:     }
+365:     if (resize) {
+366:       atoms_per_bin_ *= 2;
+367:       bins_.assign(static_cast<size_t>(mbins_) * atoms_per_bin_, 0);
+368:     }
+369:   }
+370: }

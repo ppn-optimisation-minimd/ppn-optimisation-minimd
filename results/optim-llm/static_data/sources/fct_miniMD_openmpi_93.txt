@@ -1,0 +1,71 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/neighbor.cpp: 428 - 511
+--------------------------------------------------------------------------------
+
+428: {
+429:   const int nlocal = atom.nlocal;
+430:   const int nall = count<0?atom.nlocal + atom.nghost:count;
+431:   const MMD_float* const x = atom.x;
+432: 
+433:   xprd = atom.box.xprd;
+434:   yprd = atom.box.yprd;
+435:   zprd = atom.box.zprd;
+436: 
+437:   resize = 1;
+438: 
+439:   #pragma omp barrier
+440: 
+441:   while(resize > 0) {
+442:     #pragma omp barrier
+443:     resize = 0;
+444:     #pragma omp barrier
+445:     #pragma omp for schedule(static)
+446:     for(int i = 0; i < mbins; i++) bincount[i] = 0;
+447: 
+448: 
+449:     OMPFORSCHEDULE
+450:     for(int i = 0; i < nall; i++) {
+451:       const int ibin = coord2bin(x[i * PAD + 0], x[i * PAD + 1], x[i * PAD + 2]);
+452: 
+453:       if(bincount[ibin] < atoms_per_bin) {
+[...]
+459:         ac = __sync_fetch_and_add(bincount + ibin, 1);
+460: #endif
+461:         bins[ibin * atoms_per_bin + ac] = i;
+462:       } else resize = 1;
+463:     }
+464: 
+465:     // #pragma omp barrier
+466: 
+467:     #pragma omp master
+468: 
+469:     if(resize) {
+470:       free(bins);
+471:       atoms_per_bin *= 2;
+472:       bins = (int*) malloc(mbins * atoms_per_bin * sizeof(int));
+[...]
+478:   #pragma omp barrier
+479: 
+480: }
+[...]
+490:   if(x >= xprd)
+491:     ix = (int)((x - xprd) * bininvx) + nbinx - mbinxlo;
+492:   else if(x >= 0.0)
+493:     ix = (int)(x * bininvx) - mbinxlo;
+494:   else
+495:     ix = (int)(x * bininvx) - mbinxlo - 1;
+496: 
+497:   if(y >= yprd)
+498:     iy = (int)((y - yprd) * bininvy) + nbiny - mbinylo;
+499:   else if(y >= 0.0)
+500:     iy = (int)(y * bininvy) - mbinylo;
+501:   else
+502:     iy = (int)(y * bininvy) - mbinylo - 1;
+503: 
+504:   if(z >= zprd)
+505:     iz = (int)((z - zprd) * bininvz) + nbinz - mbinzlo;
+506:   else if(z >= 0.0)
+507:     iz = (int)(z * bininvz) - mbinzlo;
+508:   else
+509:     iz = (int)(z * bininvz) - mbinzlo - 1;
+510: 
+511:   return (iz * mbiny * mbinx + iy * mbinx + ix + 1);

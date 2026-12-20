@@ -1,0 +1,30 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1427
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1418: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+1419: 	  {
+1420: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+1421: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+1422: 				     __x);
+1423: 	    ++this->_M_impl._M_finish;
+1424: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+1425: 	  }
+1426: 	else
+1427: 	  _M_realloc_append(__x);
+/usr/include/c++/15/bits/new_allocator.h: 191 - 191
+--------------------------------------------------------------------------------
+
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/claude-opus-5.5/src/system.cpp: 103 - 110
+--------------------------------------------------------------------------------
+
+103:     for (int i = first; i < last; ++i)
+104:       if (x[i][d] >= lo && x[i][d] <= hi) {
+105:         Vec3 r = x[i], s{};
+106:         r[d] += shift;
+107:         s[d] = shift;
+108:         x.push_back(r);
+109:         image_src.push_back(i);
+110:         image_shift.push_back(s);

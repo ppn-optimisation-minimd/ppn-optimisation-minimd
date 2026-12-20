@@ -1,0 +1,94 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 1401
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+1120: 	if (__dif < 0)
+1121: 	   __builtin_unreachable ();
+1122: 	return size_type(__dif);
+[...]
+1396:       { return _M_data_ptr(this->_M_impl._M_start); }
+1397: 
+1398:       _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
+1399:       const _Tp*
+1400:       data() const _GLIBCXX_NOEXCEPT
+1401:       { return _M_data_ptr(this->_M_impl._M_start); }
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h: 1054 - 1054
+--------------------------------------------------------------------------------
+
+1054:   return (__m256d) __builtin_ia32_permdf256 ((__v4df)__X, __M);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp: 63 - 322
+--------------------------------------------------------------------------------
+
+63:           tiny(_mm256_set1_pd(lj.sigma2 * 0x1p-64)),
+64:           c1(_mm256_set1_pd(48.0 * lj.epsilon / lj.sigma2)),
+65:           c2(_mm256_set1_pd(24.0 * lj.epsilon / lj.sigma2)),
+[...]
+169:     const __m256d halfStep = _mm256_set1_pd(0.5 * dt), step = _mm256_set1_pd(dt);
+170:     __m256d energy = _mm256_setzero_pd(), virial = _mm256_setzero_pd();
+171: 
+172:     // Un atome à la fois : la force sur i reste dans des registres pendant toute sa liste.
+173:     const std::size_t atoms = system.x.size();
+174:     for (std::size_t i = 0; i < atoms; ++i) {
+175:         const __m256d xi = _mm256_load_pd(&x[i].x);
+176:         __m256d fix = _mm256_setzero_pd(), fiy = fix, fiz = fix;
+177:         for (std::size_t n = first[i]; n < first[i + 1]; n += 4) {
+178:             const std::size_t j0 = neighbors[n], j1 = neighbors[n + 1], j2 = neighbors[n + 2], j3 = neighbors[n + 3];
+179: 
+180:             const __m256d d0 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j0].x));
+181:             const __m256d d1 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j1].x));
+182:             const __m256d d2 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j2].x));
+183:             const __m256d d3 = _mm256_sub_pd(xi, _mm256_load_pd(&x[j3].x));
+[...]
+245:         return _mm256_sub_pd(_mm256_sub_pd(_mm256_load_pd(&x[p.i].x), _mm256_load_pd(&x[p.j].x)),
+246:                              _mm256_load_pd(&shifts[p.image].x));
+247:     };
+248:     for (std::size_t n = 0; n < total; n += 4) {
+249:         const ImagePair* const p = pairs + n;
+250:         const __m256d d0 = difference(p[0]), d1 = difference(p[1]), d2 = difference(p[2]), d3 = difference(p[3]);
+251:         const __m256d factor = pairFactors<withSums>(c, transpose(d0, d1, d2, d3), energy, virial);
+252:         applyPair(&f[p[0].i].x, &f[p[0].j].x, _mm256_permute4x64_pd(factor, 0x00), d0);
+253:         applyPair(&f[p[1].i].x, &f[p[1].j].x, _mm256_permute4x64_pd(factor, 0x55), d1);
+254:         applyPair(&f[p[2].i].x, &f[p[2].j].x, _mm256_permute4x64_pd(factor, 0xAA), d2);
+255:         applyPair(&f[p[3].i].x, &f[p[3].j].x, _mm256_permute4x64_pd(factor, 0xFF), d3);
+[...]
+303:     const LennardJones lj = potential;
+[...]
+320: void computeForcesAndAdvance(System& system, const NeighborList& list, const LennardJones& potential, double dt) {
+321:     compute<false, true>(system, list, potential, dt);
+322: }
+/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h: 49 - 145
+--------------------------------------------------------------------------------
+
+49:   return (__m256d)__builtin_ia32_vfmaddpd256 ((__v4df)__A, (__v4df)__B,
+[...]
+97:   return (__m256d)__builtin_ia32_vfmsubpd256 ((__v4df)__A, (__v4df)__B,
+[...]
+145:   return (__m256d)__builtin_ia32_vfnmaddpd256 ((__v4df)__A, (__v4df)__B,
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h: 127 - 1266
+--------------------------------------------------------------------------------
+
+127:   return (__m256d) ((__v4df)__A + (__v4df)__B);
+[...]
+152:   return (__m256d) __builtin_ia32_andpd256 ((__v4df)__A, (__v4df)__B);
+[...]
+221:   return (__m256d) ((__v4df)__A / (__v4df)__B);
+[...]
+250:   return (__m256d) __builtin_ia32_haddpd256 ((__v4df)__X, (__v4df)__Y);
+[...]
+298:   return (__m256d) ((__v4df)__A * (__v4df)__B);
+[...]
+346:   return (__m256d) ((__v4df)__A - (__v4df)__B);
+[...]
+371:   return (__m256d) __builtin_ia32_cmppd256 ((__v4df)__X, (__v4df)__Y,
+[...]
+634:   return (__m256d) __builtin_ia32_vperm2f128_pd256 ((__v4df)__X,
+[...]
+813:   return *(__m256d *)__P;
+[...]
+819:   *(__m256d *)__P = __A;
+[...]
+1028:   return (__m256d) __builtin_ia32_unpckhpd256 ((__v4df)__A, (__v4df)__B);
+[...]
+1034:   return (__m256d) __builtin_ia32_unpcklpd256 ((__v4df)__A, (__v4df)__B);
+[...]
+1266:   return __extension__ (__m256d){ __A, __A, __A, __A };

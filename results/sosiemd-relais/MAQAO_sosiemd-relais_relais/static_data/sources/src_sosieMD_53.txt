@@ -1,0 +1,45 @@
+/usr/include/c++/15/bits/new_allocator.h: 191 - 191
+--------------------------------------------------------------------------------
+
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 123
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+120: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+121: 	  }
+122: 	else
+123: 	  _M_realloc_append(std::forward<_Args>(__args)...);
+/usr/include/c++/15/bits/stl_algobase.h: 239 - 263
+--------------------------------------------------------------------------------
+
+239:       if (__b < __a)
+[...]
+263:       if (__a < __b)
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp: 53 - 135
+--------------------------------------------------------------------------------
+
+53:     int imageOf(int cell) const { return (cell + maxImage * cells) / cells - maxImage; }
+[...]
+82:     int cellIndex(int cx, int cy, int cz) const { return (cz * ay.cells + cy) * ax.cells + cx; }
+83:     int cellOf(const Vec3& x) const { return cellIndex(ax.cellOf(x.x), ay.cellOf(x.y), az.cellOf(x.z)); }
+84: 
+85:     int imageIndex(int ix, int iy, int iz) const {
+86:         return ((iz + az.maxImage) * ay.imageCount() + iy + ay.maxImage) * ax.imageCount() + ix + ax.maxImage;
+[...]
+125:             for (int dy = (dz == 0 ? 0 : -ay.reach); dy <= ay.reach; ++dy) {
+126:                 const int iz = az.imageOf(cz + dz);
+127:                 const int iy = ay.imageOf(cy + dy);
+128:                 const int row = cellIndex(0, cy + dy - iy * ay.cells, cz + dz - iz * az.cells);
+129:                 // La rangée de cellules est coupée aux frontières périodiques en x.
+130:                 const int begin = (dz == 0 && dy == 0) ? cx : cx - ax.reach;
+131:                 const int end = cx + ax.reach + 1;
+132:                 for (int ix = ax.imageOf(begin); ix * ax.cells < end; ++ix) {
+133:                     const int from = std::max(begin - ix * ax.cells, 0);
+134:                     const int to = std::min(end - ix * ax.cells, ax.cells);
+135:                     ranges.push_back({cellStart[row + from], cellStart[row + to], imageIndex(ix, iy, iz)});

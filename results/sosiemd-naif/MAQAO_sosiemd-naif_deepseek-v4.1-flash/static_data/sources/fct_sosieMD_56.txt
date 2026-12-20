@@ -1,0 +1,142 @@
+/usr/include/c++/15/bits/stl_vector.h: 395 - 2245
+--------------------------------------------------------------------------------
+
+395: 	if (__p)
+[...]
+876:       { _M_fill_assign(__n, __val); }
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+1147: 	else if (__new_size < size())
+1148: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1210: 	ptrdiff_t __dif = this->_M_impl._M_end_of_storage
+1211: 			  - this->_M_impl._M_start;
+[...]
+1263: 	__glibcxx_requires_subscript(__n);
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 172
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+/usr/include/c++/15/bits/vector.tcc: 70 - 98
+--------------------------------------------------------------------------------
+
+70:       if (__n > this->max_size())
+71: 	__throw_length_error(__N("vector::reserve"));
+72:       if (this->capacity() < __n)
+[...]
+96: 	  this->_M_impl._M_start = __tmp;
+97: 	  this->_M_impl._M_finish = __tmp + __old_size;
+98: 	  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 263
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+/usr/include/c++/15/bits/stl_uninitialized.h: 1331 - 1343
+--------------------------------------------------------------------------------
+
+1331:       if (__count > 0)
+[...]
+1343: 	  __builtin_memcpy(__result, __first, __count * sizeof(_Tp));
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/deepseek-v4.1-flash/src/simulation.cpp: 25 - 200
+--------------------------------------------------------------------------------
+
+25:     state = (16807LL * state) % 2147483647LL;
+[...]
+115: void Simulation::initialize() {
+116:     x_.resize(atom_count_);
+117:     y_.resize(atom_count_);
+118:     z_.resize(atom_count_);
+119:     vx_.resize(atom_count_);
+120:     vy_.resize(atom_count_);
+121:     vz_.resize(atom_count_);
+122:     fx_.assign(atom_count_, 0.0);
+123:     fy_.assign(atom_count_, 0.0);
+124:     fz_.assign(atom_count_, 0.0);
+125:     neighbor_offset_.resize(atom_count_ + 1);
+126: 
+127:     const double lattice = std::cbrt(4.0 / config_.density);
+128:     const int twice_nx = 2 * config_.nx;
+129:     const int twice_ny = 2 * config_.ny;
+130:     const int twice_nz = 2 * config_.nz;
+131:     std::size_t index = 0;
+132: 
+133:     for (int k = 0; k < twice_nz; ++k) {
+134:         for (int j = 0; j < twice_ny; ++j) {
+135:             for (int i = 0; i < twice_nx; ++i) {
+136:                 if (((i + j + k) & 1) != 0) {
+137:                     continue;
+138:                 }
+139:                 x_[index] = 0.5 * i * lattice;
+140:                 y_[index] = 0.5 * j * lattice;
+141:                 z_[index] = 0.5 * k * lattice;
+142: 
+143:                 long long state = static_cast<long long>(k) * twice_ny * twice_nx +
+144:                                   static_cast<long long>(j) * twice_nx + i + 1;
+145:                 for (int ignored = 0; ignored < 5; ++ignored) {
+146:                     nextRandom(state);
+147:                 }
+148:                 vx_[index] = static_cast<double>(nextRandom(state)) / RNG_MODULUS;
+149:                 for (int ignored = 0; ignored < 5; ++ignored) {
+150:                     nextRandom(state);
+151:                 }
+152:                 vy_[index] = static_cast<double>(nextRandom(state)) / RNG_MODULUS;
+153:                 for (int ignored = 0; ignored < 5; ++ignored) {
+154:                     nextRandom(state);
+155:                 }
+156:                 vz_[index] = static_cast<double>(nextRandom(state)) / RNG_MODULUS;
+157:                 ++index;
+158:             }
+159:         }
+160:     }
+161: 
+162:     double mean_x = 0.0;
+163:     double mean_y = 0.0;
+164:     double mean_z = 0.0;
+165:     for (std::size_t i = 0; i < atom_count_; ++i) {
+166:         mean_x += vx_[i];
+167:         mean_y += vy_[i];
+168:         mean_z += vz_[i];
+169:     }
+170:     mean_x /= static_cast<double>(atom_count_);
+171:     mean_y /= static_cast<double>(atom_count_);
+172:     mean_z /= static_cast<double>(atom_count_);
+173: 
+174:     double sum_v2 = 0.0;
+175:     for (std::size_t i = 0; i < atom_count_; ++i) {
+176:         vx_[i] -= mean_x;
+177:         vy_[i] -= mean_y;
+178:         vz_[i] -= mean_z;
+179:         sum_v2 += vx_[i] * vx_[i] + vy_[i] * vy_[i] + vz_[i] * vz_[i];
+180:     }
+181: 
+182:     const double temperature = sum_v2 / static_cast<double>(3 * atom_count_ - 3);
+183:     const double scale = std::sqrt(config_.initial_temperature / temperature);
+184:     for (std::size_t i = 0; i < atom_count_; ++i) {
+185:         vx_[i] *= scale;
+186:         vy_[i] *= scale;
+187:         vz_[i] *= scale;
+188:     }
+189: 
+190:     const double rlist = config_.cutoff + config_.skin;
+191:     const double sphere = (4.0 / 3.0) * PI * rlist * rlist * rlist;
+192:     const double estimate = 0.5 * config_.density * sphere;
+193:     const double entries = static_cast<double>(atom_count_) * std::max(1.0, estimate);
+194:     if (entries < static_cast<double>(std::numeric_limits<std::size_t>::max())) {
+195:         neighbors_.reserve(static_cast<std::size_t>(entries * 1.05) + 1024);
+196:     }
+197: 
+198:     wrapPositions();
+199:     buildNeighborList();
+200: }

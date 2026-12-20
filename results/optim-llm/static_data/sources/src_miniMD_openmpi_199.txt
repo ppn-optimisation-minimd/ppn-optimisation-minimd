@@ -1,0 +1,118 @@
+/usr/lib/gcc/x86_64-linux-gnu/15/include/xmmintrin.h: 864 - 864
+--------------------------------------------------------------------------------
+
+864:   return __builtin_ia32_movmskps ((__v4sf)__A);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/tmmintrin.h: 138 - 138
+--------------------------------------------------------------------------------
+
+138:   return (__m128i) __builtin_ia32_pshufb128 ((__v16qi)__X, (__v16qi)__Y);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h: 608 - 1617
+--------------------------------------------------------------------------------
+
+608:   return __extension__ (__m128i)(__v4si){ __q0, __q1, __q2, __q3 };
+[...]
+701:   return *__P;
+[...]
+707:   return *__P;
+[...]
+743:   *__P = __B;
+[...]
+1617:   return (__m128) __A;
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h: 298 - 1266
+--------------------------------------------------------------------------------
+
+298:   return (__m256d) ((__v4df)__A * (__v4df)__B);
+[...]
+346:   return (__m256d) ((__v4df)__A - (__v4df)__B);
+[...]
+371:   return (__m256d) __builtin_ia32_cmppd256 ((__v4df)__X, (__v4df)__Y,
+[...]
+837:   return *(__m256d_u *)__P;
+[...]
+1142:   return __builtin_ia32_movmskpd256 ((__v4df)__A);
+[...]
+1266:   return __extension__ (__m256d){ __A, __A, __A, __A };
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/neighbor.cpp: 164 - 511
+--------------------------------------------------------------------------------
+
+164:   for(int s = first; s < last; s += 4) {
+[...]
+175:     keep &= valid[remaining < 4 ? remaining : 4];
+176: 
+177:     if(RULE == RULE_GREATER) keep &= _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(vj, vi)));
+178: 
+179:     if(RULE == RULE_NOT_SELF) keep &= ~_mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(vj, vi)));
+180: 
+181:     _mm_storeu_si128((__m128i*)(neighptr + n), _mm_shuffle_epi8(vj, _mm_load_si128((const __m128i*) compress[keep])));
+182:     n += __builtin_popcount(keep);
+[...]
+335:     for(int i = 0; i < nlocal; i++) {
+336:       int* neighptr = &neighbors[offset];
+337:       neighstart[i] = offset;
+338: 
+339:       int n = 0;
+340: 
+341:       const MMD_float xtmp = x[i * PAD + 0];
+342:       const MMD_float ytmp = x[i * PAD + 1];
+343:       const MMD_float ztmp = x[i * PAD + 2];
+[...]
+351:       if(self_bin_rule) {
+352:         for(int s = bin_start[ibin]; s < bin_start[ibin + 1]; s++) {
+353:           const int j = bin_atom[s];
+354:           const MMD_float xj = bin_x[s], yj = bin_y[s], zj = bin_z[s];
+355:           const int skip = (j <= i) | ((j >= nlocal) &
+356:                            ((zj < ztmp) | ((zj == ztmp) & (yj < ytmp)) | ((zj == ztmp) & (yj == ytmp) & (xj < xtmp))));
+357:           const MMD_float delx = xtmp - xj;
+358:           const MMD_float dely = ytmp - yj;
+359:           const MMD_float delz = ztmp - zj;
+360:           const MMD_float rsq = delx * delx + dely * dely + delz * delz;
+361:           neighptr[n] = j;
+362:           n += (rsq <= cutneighsq[0]) & !skip;
+[...]
+368:       for(int r = 0; r < nrows; r++) {
+369:         const int first = bin_start[ibin + row_first[r]];
+370:         const int last = bin_start[ibin + row_last[r] + 1];
+371: 
+372:         if(self_bin_rule)                 n = append_range<RULE_ALL>(i, n, neighptr, first, last, xtmp, ytmp, ztmp);
+373:         else if(halfneigh)                n = append_range<RULE_GREATER>(i, n, neighptr, first, last, xtmp, ytmp, ztmp);
+374:         else                              n = append_range<RULE_NOT_SELF>(i, n, neighptr, first, last, xtmp, ytmp, ztmp);
+375:       }
+376: 
+377:       numneigh[i] = n;
+[...]
+383:       const int npad = (n + 3) & ~3;
+384: 
+385:       for(int p = n; p < npad; p++) neighptr[p] = nall;
+386: 
+387:       offset += npad;
+[...]
+393:       if(n >= maxneighs) {
+394:         resize = 1;
+395: 
+396:         if(n >= new_maxneighs) new_maxneighs = n;
+397:       }
+398: 
+399:       if(resize) offset = 0;
+[...]
+490:   if(x >= xprd)
+491:     ix = (int)((x - xprd) * bininvx) + nbinx - mbinxlo;
+492:   else if(x >= 0.0)
+493:     ix = (int)(x * bininvx) - mbinxlo;
+494:   else
+495:     ix = (int)(x * bininvx) - mbinxlo - 1;
+496: 
+497:   if(y >= yprd)
+498:     iy = (int)((y - yprd) * bininvy) + nbiny - mbinylo;
+499:   else if(y >= 0.0)
+500:     iy = (int)(y * bininvy) - mbinylo;
+501:   else
+502:     iy = (int)(y * bininvy) - mbinylo - 1;
+503: 
+504:   if(z >= zprd)
+505:     iz = (int)((z - zprd) * bininvz) + nbinz - mbinzlo;
+506:   else if(z >= 0.0)
+507:     iz = (int)(z * bininvz) - mbinzlo;
+508:   else
+509:     iz = (int)(z * bininvz) - mbinzlo - 1;
+510: 
+511:   return (iz * mbiny * mbinx + iy * mbinx + ix + 1);

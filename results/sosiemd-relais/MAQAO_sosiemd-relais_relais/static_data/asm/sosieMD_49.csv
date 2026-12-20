@@ -1,0 +1,140 @@
+address;source_location;insn;indent
+0xa420;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VMOVDQA	-0x1f0(%RBP),%XMM5;
+0xa428;/usr/include/c++/15/bits/stl_vector.h:1418;VPEXTRQ	$0x1,%XMM3,%RDI;
+0xa42e;:0;VMOVQ	%XMM5,%R12;
+0xa433;/usr/include/c++/15/bits/stl_vector.h:1418;CMP	%RDI,%R12;
+0xa436;:0;JE	ad39 <_ZN12NeighborList5buildER6System+0x3469>;
+0xa43c;/usr/include/c++/15/bits/new_allocator.h:191;MOV	(%R15),%RDI;
+0xa43f;/usr/include/c++/15/bits/stl_vector.h:1423;LEA	0xc(%R12),%RSI;
+0xa444;:0;VPEXTRQ	$0x1,%XMM5,%RAX;
+0xa44a;:0;VMOVQ	%RSI,%XMM12;
+0xa44f;:0;MOV	%RSI,-0x210(%RBP);
+0xa456;/usr/include/c++/15/bits/new_allocator.h:191;MOV	%RDI,(%R12);
+0xa45a;:0;VPINSRQ	$0x1,%RAX,%XMM12,%XMM13;
+0xa460;:0;VMOVDQA	%XMM13,-0x1f0(%RBP);
+0xa468;:0;MOV	0x8(%R15),%ECX;
+0xa46c;:0;MOV	%ECX,0x8(%R12);
+0xa471;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:284;ADD	$0xc,%R15;
+0xa475;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:284;CMP	%R15,%RBX;
+0xa478;:0;JE	a5d2 <_ZN12NeighborList5buildER6System+0x2d02>;
+0xa47e;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:285;MOV	-0x220(%RBP),%ECX;
+0xa484;:0;CMP	0x8(%R15),%ECX;
+0xa488;:0;JNE	a420 <_ZN12NeighborList5buildER6System+0x2b50>;
+0xa48a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:289;MOV	(%R15),%EDI;
+0xa48d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;MOV	0x4(%R15),%ESI;
+0xa491;:0;SUB	%EDI,%ESI;
+0xa493;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;TEST	%ESI,%ESI;
+0xa495;:0;JLE	a5bd <_ZN12NeighborList5buildER6System+0x2ced>;
+0xa49b;:0;LEA	-0x1(%RSI),%R12D;
+0xa49f;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:1281;VPBROADCASTD	%EDI,%YMM11;
+0xa4a5;:0;MOV	%R13,%RAX;
+0xa4a8;:0;SHR	$0x3,%R12D;
+0xa4ac;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	0x850c(%RIP),%YMM11,%YMM12;
+0xa4b4;:0;SAL	$0x5,%R12;
+0xa4b8;:0;LEA	0x20(%R13,%R12,1),%RDI;
+0xa4bd;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VMOVDQA	%YMM12,%YMM13;
+0xa4c2;:0;MOV	%RDI,%RCX;
+0xa4c5;:0;SUB	%R13,%RCX;
+0xa4c8;:0;SUB	$0x20,%RCX;
+0xa4cc;:0;SHR	$0x5,%RCX;
+0xa4d0;:0;INC	%RCX;
+0xa4d3;:0;AND	$0x7,%ECX;
+0xa4d6;:0;JE	a562 <_ZN12NeighborList5buildER6System+0x2c92>;
+0xa4dc;:0;CMP	$0x1,%RCX;
+0xa4e0;:0;JE	a550 <_ZN12NeighborList5buildER6System+0x2c80>;
+0xa4e2;:0;CMP	$0x2,%RCX;
+0xa4e6;:0;JE	a543 <_ZN12NeighborList5buildER6System+0x2c73>;
+0xa4e8;:0;CMP	$0x3,%RCX;
+0xa4ec;:0;JE	a536 <_ZN12NeighborList5buildER6System+0x2c66>;
+0xa4ee;:0;CMP	$0x4,%RCX;
+0xa4f2;:0;JE	a529 <_ZN12NeighborList5buildER6System+0x2c59>;
+0xa4f4;:0;CMP	$0x5,%RCX;
+0xa4f8;:0;JE	a51c <_ZN12NeighborList5buildER6System+0x2c4c>;
+0xa4fa;:0;CMP	$0x6,%RCX;
+0xa4fe;:0;JE	a50f <_ZN12NeighborList5buildER6System+0x2c3f>;
+0xa500;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM12,(%R13);
+0xa506;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM12,%YMM4,%YMM13;
+0xa50b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;LEA	0x20(%R13),%RAX;
+0xa50f;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM13,(%RAX);
+0xa513;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM13,%YMM4,%YMM13;
+0xa518;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;ADD	$0x20,%RAX;
+0xa51c;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM13,(%RAX);
+0xa520;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM13,%YMM4,%YMM13;
+0xa525;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;ADD	$0x20,%RAX;
+0xa529;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM13,(%RAX);
+0xa52d;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM13,%YMM4,%YMM13;
+0xa532;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;ADD	$0x20,%RAX;
+0xa536;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM13,(%RAX);
+0xa53a;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM13,%YMM4,%YMM13;
+0xa53f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;ADD	$0x20,%RAX;
+0xa543;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM13,(%RAX);
+0xa547;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM13,%YMM4,%YMM13;
+0xa54c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;ADD	$0x20,%RAX;
+0xa550;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM13,(%RAX);
+0xa554;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;ADD	$0x20,%RAX;
+0xa558;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM13,%YMM4,%YMM13;
+0xa55d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;CMP	%RDI,%RAX;
+0xa560;:0;JE	a5bd <_ZN12NeighborList5buildER6System+0x2ced>;
+0xa562;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM4,%YMM13,%YMM14;  (50) 
+0xa566;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM13,(%RAX);  (50) 
+0xa56a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;ADD	$0x100,%RAX;  (50) 
+0xa570;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM4,%YMM14,%YMM7;  (50) 
+0xa574;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM14,-0xe0(%RAX);  (50) 
+0xa57c;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM4,%YMM7,%YMM0;  (50) 
+0xa580;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM7,-0xc0(%RAX);  (50) 
+0xa588;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM4,%YMM0,%YMM9;  (50) 
+0xa58c;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM0,-0xa0(%RAX);  (50) 
+0xa594;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM4,%YMM9,%YMM10;  (50) 
+0xa598;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM9,-0x80(%RAX);  (50) 
+0xa59d;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM4,%YMM10,%YMM15;  (50) 
+0xa5a1;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM10,-0x60(%RAX);  (50) 
+0xa5a6;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM4,%YMM15,%YMM2;  (50) 
+0xa5aa;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM15,-0x40(%RAX);  (50) 
+0xa5af;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:879;VMOVDQU	%YMM2,-0x20(%RAX);  (50) 
+0xa5b4;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:121;VPADDD	%YMM4,%YMM2,%YMM13;  (50) 
+0xa5b8;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:317;CMP	%RDI,%RAX;  (50) 
+0xa5bb;:0;JNE	a562 <_ZN12NeighborList5buildER6System+0x2c92>;  (50) 
+0xa5bd;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:325;MOVSXD	%ESI,%RSI;
+0xa5c0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:284;ADD	$0xc,%R15;
+0xa5c4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:325;LEA	(%R13,%RSI,4),%R13;
+0xa5c9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp:284;CMP	%R15,%RBX;
+0xa5cc;:0;JNE	a47e <_ZN12NeighborList5buildER6System+0x2bae>;
+0xad39;/usr/include/c++/15/bits/vector.tcc:123;MOV	%R10D,-0x148(%RBP);
+0xad40;/usr/include/c++/15/bits/stl_vector.h:1427;MOV	-0x234(%RBP),%R10D;
+0xad47;:0;MOV	%R15,%RSI;
+0xad4a;:0;LEA	-0x68(%RBP),%RDI;
+0xad4e;:0;VMOVDQA	-0x2b0(%RBP),%YMM3;
+0xad56;:0;VMOVDQA	-0x1f0(%RBP),%XMM1;
+0xad5e;:0;MOV	%R11,-0x150(%RBP);
+0xad65;:0;MOV	%R9D,-0x90(%RBP);
+0xad6c;:0;MOV	%R10D,-0x8c(%RBP);
+0xad73;:0;MOV	%RDX,-0x88(%RBP);
+0xad7a;:0;VMOVDQU	%YMM3,-0x80(%RBP);
+0xad7f;:0;VMOVDQA	%XMM1,-0x60(%RBP);
+0xad84;:0;VZEROUPPER;
+0xad87;:0;CALL	77d0 <_ZNSt6vectorIN12_GLOBAL__N_19AtomRangeESaIS1_EE17_M_realloc_appendIJRKS1_EEEvDpOT_>;
+0xad8c;/usr/include/c++/15/bits/stl_vector.h:1427;MOV	-0x8c(%RBP),%EDX;
+0xad92;:0;MOV	-0x80(%RBP),%R8;
+0xad96;:0;VMOVDQA	-0x60(%RBP),%XMM8;
+0xad9b;:0;VMOVDQU	-0x80(%RBP),%YMM6;
+0xada0;:0;MOV	-0x78(%RBP),%RCX;
+0xada4;:0;MOV	-0x70(%RBP),%RAX;
+0xada8;:0;MOV	%EDX,-0x234(%RBP);
+0xadae;:0;VMOVDQA	-0x70(%RBP),%XMM11;
+0xadb3;:0;MOV	-0x60(%RBP),%RSI;
+0xadb7;:0;MOV	%R8,-0x240(%RBP);
+0xadbe;:0;MOV	-0x58(%RBP),%R12;
+0xadc2;:0;VMOVDQA	0x7c16(%RIP),%YMM4;
+0xadca;:0;MOV	%RCX,-0x2b8(%RBP);
+0xadd1;:0;MOV	-0x148(%RBP),%R10D;
+0xadd8;:0;MOV	-0x150(%RBP),%R11;
+0xaddf;:0;MOV	%RAX,-0x258(%RBP);
+0xade6;:0;VPUNPCKHQDQ	%XMM8,%XMM11,%XMM3;
+0xadeb;:0;MOV	-0x90(%RBP),%R9D;
+0xadf2;/usr/include/c++/15/bits/stl_vector.h:1427;MOV	-0x88(%RBP),%RDX;
+0xadf9;/usr/include/c++/15/bits/stl_vector.h:1427;MOV	%RSI,-0x210(%RBP);
+0xae00;:0;MOV	%R12,-0x260(%RBP);
+0xae07;:0;MOV	-0x68(%RBP),%R8;
+0xae0b;/usr/include/c++/15/bits/stl_vector.h:1427;VMOVDQA	%YMM6,-0x2b0(%RBP);
+0xae13;:0;VMOVDQA	%XMM8,-0x1f0(%RBP);
+0xae1b;:0;JMP	a471 <_ZN12NeighborList5buildER6System+0x2ba1>;

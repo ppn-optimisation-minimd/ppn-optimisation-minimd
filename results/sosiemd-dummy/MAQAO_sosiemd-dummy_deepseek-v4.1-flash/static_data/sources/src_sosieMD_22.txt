@@ -1,0 +1,54 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/deepseek-v4.1-flash/simulation.cpp: 29 - 157
+--------------------------------------------------------------------------------
+
+29:     if (d > halfL) {
+30:         d -= L;
+31:     } else if (d < -halfL) {
+32:         d += L;
+[...]
+112:     for (std::size_t i = 0; i < s.N; ++i) {
+113:         const double xi = s.x[i];
+114:         const double yi = s.y[i];
+115:         const double zi = s.z[i];
+116: 
+117:         int cx = static_cast<int>(xi * invCx);
+118:         int cy = static_cast<int>(yi * invCy);
+119:         int cz = static_cast<int>(zi * invCz);
+120:         if (cx < 0) cx = 0;
+121:         if (cy < 0) cy = 0;
+122:         if (cz < 0) cz = 0;
+123:         if (cx >= s.ncx) cx = s.ncx - 1;
+124:         if (cy >= s.ncy) cy = s.ncy - 1;
+125:         if (cz >= s.ncz) cz = s.ncz - 1;
+126: 
+127:         std::size_t count = 0;
+128:         for (int oz = -1; oz <= 1; ++oz) {
+129:             int ccz = cz + oz;
+130:             if (ccz < 0) ccz += s.ncz;
+131:             else if (ccz >= s.ncz) ccz -= s.ncz;
+132:             for (int oy = -1; oy <= 1; ++oy) {
+133:                 int ccy = cy + oy;
+134:                 if (ccy < 0) ccy += s.ncy;
+135:                 else if (ccy >= s.ncy) ccy -= s.ncy;
+136:                 for (int ox = -1; ox <= 1; ++ox) {
+137:                     int ccx = cx + ox;
+138:                     if (ccx < 0) ccx += s.ncx;
+139:                     else if (ccx >= s.ncx) ccx -= s.ncx;
+140: 
+141:                     const int cell = (ccz * s.ncy + ccy) * s.ncx + ccx;
+142:                     for (int j = s.cellHead[cell]; j != -1; j = s.cellNext[j]) {
+143:                         if (static_cast<std::size_t>(j) <= i) {
+144:                             continue;
+145:                         }
+146:                         double dx = minimumImage(s.x[j] - xi, s.Lx, halfLx);
+147:                         double dy = minimumImage(s.y[j] - yi, s.Ly, halfLy);
+148:                         double dz = minimumImage(s.z[j] - zi, s.Lz, halfLz);
+149:                         const double r2 = dx * dx + dy * dy + dz * dz;
+150:                         if (r2 < rlist2) {
+151:                             ++count;
+[...]
+157:         s.neighborStart[i + 1] = count;

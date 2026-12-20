@@ -1,0 +1,37 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1283
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1283: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/force.cpp: 19 - 46
+--------------------------------------------------------------------------------
+
+19:   for (int i = 0; i < atoms.nlocal; ++i) {
+20:     const Vec3 xi = x[i];
+21:     Vec3 fi{0.0, 0.0, 0.0};
+22:     for (std::size_t k = list.offsets[i]; k < list.offsets[i + 1]; ++k) {
+23:       const int j = list.neighbors[k];
+24:       const double dx = xi[0] - x[j][0], dy = xi[1] - x[j][1], dz = xi[2] - x[j][2];
+25:       const double r2 = dx * dx + dy * dy + dz * dz;
+26:       if (r2 < cut2) {
+27:         const double inv_r2 = 1.0 / r2;
+28:         const double sr2 = sigma2 * inv_r2;
+29:         const double sr6 = sr2 * sr2 * sr2;
+30:         const double fpair = c24 * sr6 * (2.0 * sr6 - 1.0) * inv_r2;
+31:         fi[0] += fpair * dx;
+32:         fi[1] += fpair * dy;
+33:         fi[2] += fpair * dz;
+34:         f[j][0] -= fpair * dx;
+35:         f[j][1] -= fpair * dy;
+36:         f[j][2] -= fpair * dz;
+37:         if constexpr (WithSums) {
+38:           sums.energy += c4 * sr6 * (sr6 - 1.0);
+39:           sums.virial += fpair * r2;
+40:           ++sums.npairs;
+41:         }
+42:       }
+43:     }
+44:     f[i][0] += fi[0];
+45:     f[i][1] += fi[1];
+46:     f[i][2] += fi[2];

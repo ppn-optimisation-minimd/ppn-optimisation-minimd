@@ -1,0 +1,227 @@
+/usr/include/c++/15/bits/stl_vector.h: 376 - 2245
+--------------------------------------------------------------------------------
+
+376: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+[...]
+395: 	if (__p)
+[...]
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1145: 	if (__new_size > size())
+1146: 	  _M_default_append(__new_size - size());
+[...]
+1166: 	if (__new_size > size())
+1167: 	  _M_fill_append(__new_size - size(), __x);
+1168: 	else if (__new_size < size())
+1169: 	  _M_erase_at_end(this->_M_impl._M_start + __new_size);
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1282: 	__glibcxx_requires_subscript(__n);
+1283: 	return *(this->_M_impl._M_start + __n);
+[...]
+2204: 	if (max_size() - size() < __n)
+2205: 	  __throw_length_error(__N(__s));
+2206: 
+2207: 	const size_type __len = size() + (std::max)(size(), __n);
+2208: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+[...]
+2241: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+2242: 	  {
+2243: 	    std::_Destroy(__pos, this->_M_impl._M_finish,
+2244: 			  _M_get_Tp_allocator());
+2245: 	    this->_M_impl._M_finish = __pos;
+/usr/include/c++/15/bits/new_allocator.h: 151 - 191
+--------------------------------------------------------------------------------
+
+151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+[...]
+172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+[...]
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 1031
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+120: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+121: 	  }
+122: 	else
+123: 	  _M_realloc_append(std::forward<_Args>(__args)...);
+[...]
+761:        if (size_type(this->_M_impl._M_end_of_storage
+762: 		     - this->_M_impl._M_finish) >= __n)
+763: 	 {
+764: 	   _GLIBCXX_ASAN_ANNOTATE_GROW(__n);
+765: 	   this->_M_impl._M_finish =
+[...]
+781: 	   pointer __new_finish(__new_start + __old_size);
+[...]
+802: 			 this->_M_impl._M_end_of_storage - __old_start);
+803: 	   this->_M_impl._M_start = __new_start;
+804: 	   this->_M_impl._M_finish = __new_finish;
+805: 	   this->_M_impl._M_end_of_storage = __new_start + __len;
+[...]
+941:       vector<_Tp, _Alloc>::
+942:       _M_range_insert(iterator __position, _ForwardIterator __first,
+943: 		      _ForwardIterator __last, std::forward_iterator_tag)
+944:       {
+945: 	if (__first != __last)
+946: 	  {
+947: 	    const size_type __n = std::distance(__first, __last);
+948: 	    if (size_type(this->_M_impl._M_end_of_storage
+949: 			  - this->_M_impl._M_finish) >= __n)
+[...]
+974: 		    this->_M_impl._M_finish += __n - __elems_after;
+[...]
+980: 		    this->_M_impl._M_finish += __elems_after;
+[...]
+990: 		pointer __old_start = this->_M_impl._M_start;
+[...]
+1028: 			      this->_M_impl._M_end_of_storage - __old_start);
+1029: 		this->_M_impl._M_start = __new_start;
+1030: 		this->_M_impl._M_finish = __new_finish;
+1031: 		this->_M_impl._M_end_of_storage = __new_start + __len;
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp: 19 - 21
+--------------------------------------------------------------------------------
+
+19: inline Vec3 operator-(const Vec3& a, const Vec3& b) { return {a.x - b.x, a.y - b.y, a.z - b.z, a.unused - b.unused}; }
+20: inline Vec3 operator*(double s, const Vec3& a) { return {s * a.x, s * a.y, s * a.z, s * a.unused}; }
+21: inline double dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+/usr/include/c++/15/bits/stl_algobase.h: 263 - 925
+--------------------------------------------------------------------------------
+
+263:       if (__a < __b)
+[...]
+924:       for (; __first != __last; ++__first)
+925: 	*__first = __val;
+/usr/include/c++/15/bits/stl_iterator.h: 1058 - 1560
+--------------------------------------------------------------------------------
+
+1058:       __normal_iterator(const _Iterator& __i) _GLIBCXX_NOEXCEPT
+1059:       : _M_current(__i) { }
+[...]
+1148:       { return __normal_iterator(_M_current + __n); }
+[...]
+1340:     { return __lhs.base() - __rhs.base(); }
+[...]
+1560: 	++_M_current;
+/usr/include/c++/15/bits/stl_construct.h: 123 - 133
+--------------------------------------------------------------------------------
+
+123:     _Construct(_Tp* __p, _Args&&... __args)
+[...]
+133:       ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp: 164 - 388
+--------------------------------------------------------------------------------
+
+164:     int count = 0;
+165:     for (int j = begin; j < end; ++j) {
+166:         const Vec3 d = position - x[j];
+167:         found[count] = j;
+168:         count += dot(d, d) <= cutoffSquared;
+[...]
+209:     int count = 0;
+210:     for (int k = 0; k < size; k += 4) {
+211:         const int* const j = candidates + k;
+212:         const __m256d a0 = _mm256_load_pd(&x[j[0]].x), a1 = _mm256_load_pd(&x[j[1]].x);
+213:         const __m256d a2 = _mm256_load_pd(&x[j[2]].x), a3 = _mm256_load_pd(&x[j[3]].x);
+[...]
+224:         const int mask = _mm256_movemask_pd(_mm256_cmp_pd(r2, limit, _CMP_LE_OQ)) & (15 >> std::max(0, 4 - (size - k)));
+225:         const __m128i indices = _mm_loadu_si128(reinterpret_cast<const __m128i*>(j));
+226:         const __m128i order = _mm_load_si128(reinterpret_cast<const __m128i*>(compressTable.bytes[mask]));
+227:         _mm_storeu_si128(reinterpret_cast<__m128i*>(found + count), _mm_shuffle_epi8(indices, order));
+228:         count += compressTable.ones[mask];
+[...]
+276:         candidates = 0;
+277:         for (const AtomRange& range : ranges) candidates += range.end - range.begin;
+278:         // Les indices sont écrits par blocs de 8 (boucle de longueur fixe), ce qui
+279:         // déborde d'au plus 7 places après le dernier intervalle.
+280:         if (interior.size() < candidates + 8) interior.resize(candidates + 8);
+[...]
+292:         out[0] = out[1] = out[2] = 0;  // remplace le débordement : indices lus, valides
+[...]
+339:     const double cutoffSquared = list.cutoff * list.cutoff;
+340:     list.first[i] = list.neighbors.size();
+341: 
+342:     const int skip = i + 1 - hood.cellBegin;
+343:     const int count = findAmong(system.x, system.x[i], hood.interior.data() + skip, hood.size - skip, cutoffSquared,
+344:                                 found.data());
+345:     for (const AtomRange& range : hood.images) {
+346:         const Vec3 position = system.x[i] - list.imageShifts[range.image];
+347:         int* const end = found.data() + count;
+348:         const int added = findWithin(system.x, position, range.begin, range.end, cutoffSquared, end);
+349:         for (int k = 0; k < added; ++k) list.imagePairs.push_back({i, end[k], range.image});
+350:     }
+351:     list.neighbors.insert(list.neighbors.end(), found.begin(), found.begin() + count);
+352:     list.neighbors.resize(list.first[i] + std::max(4, (count + 3) / 4 * 4), i);
+[...]
+372:     for (int cz = 0; cz < grid.az.cells; ++cz)
+373:         for (int cy = 0; cy < grid.ay.cells; ++cy)
+374:             for (int cx = 0; cx < grid.ax.cells; ++cx) {
+[...]
+382:                 found.resize(std::max(found.size(), hood.candidates + 3));
+383: 
+384:                 for (int i = grid.cellStart[cell]; i < grid.cellStart[cell + 1]; ++i)
+385:                     addPairsOfAtom(*this, system, i, hood, found);
+386:             }
+387:     first[system.size()] = neighbors.size();
+388:     while (imagePairs.size() % 4 != 0) imagePairs.push_back({0, 0, grid.noImage()});  // voir neighbor.hpp
+/usr/include/c++/15/bits/alloc_traits.h: 649 - 649
+--------------------------------------------------------------------------------
+
+649:       { __a.deallocate(__p, __n); }
+/usr/lib/gcc/x86_64-linux-gnu/15/include/tmmintrin.h: 138 - 138
+--------------------------------------------------------------------------------
+
+138:   return (__m128i) __builtin_ia32_pshufb128 ((__v16qi)__X, (__v16qi)__Y);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h: 701 - 743
+--------------------------------------------------------------------------------
+
+701:   return *__P;
+[...]
+707:   return *__P;
+[...]
+743:   *__P = __B;
+/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h: 49 - 49
+--------------------------------------------------------------------------------
+
+49:   return (__m256d)__builtin_ia32_vfmaddpd256 ((__v4df)__A, (__v4df)__B,
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h: 298 - 1266
+--------------------------------------------------------------------------------
+
+298:   return (__m256d) ((__v4df)__A * (__v4df)__B);
+[...]
+346:   return (__m256d) ((__v4df)__A - (__v4df)__B);
+[...]
+371:   return (__m256d) __builtin_ia32_cmppd256 ((__v4df)__X, (__v4df)__Y,
+[...]
+634:   return (__m256d) __builtin_ia32_vperm2f128_pd256 ((__v4df)__X,
+[...]
+813:   return *(__m256d *)__P;
+[...]
+1028:   return (__m256d) __builtin_ia32_unpckhpd256 ((__v4df)__A, (__v4df)__B);
+[...]
+1034:   return (__m256d) __builtin_ia32_unpcklpd256 ((__v4df)__A, (__v4df)__B);
+[...]
+1142:   return __builtin_ia32_movmskpd256 ((__v4df)__A);
+[...]
+1266:   return __extension__ (__m256d){ __A, __A, __A, __A };
+/usr/include/c++/15/bits/stl_uninitialized.h: 144 - 469
+--------------------------------------------------------------------------------
+
+144:       for (; __first != __last; ++__first, (void)++__result)
+[...]
+270: 	  if (__n > 0) [[__likely__]]
+271: 	    {
+272: 	      using _ValT = typename remove_pointer<_Src>::type;
+273: 	      __builtin_memcpy(std::__niter_base(__result),
+274: 			       std::__niter_base(__first),
+275: 			       __n * sizeof(_ValT));
+276: 	      __result += __n;
+[...]
+469:       for (; __n--; ++__first)

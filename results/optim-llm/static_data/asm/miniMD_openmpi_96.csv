@@ -1,0 +1,104 @@
+address;source_location;insn;indent
+0x168fb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:367;MOV	0x28(%R13),%RSI;
+0x168ff;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:367;MOV	(%RSI,%R9,1),%R8D;
+0x16903;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:374;TEST	%R8D,%R8D;
+0x16906;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:374;JLE	17281 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x28e1>;
+0x1690c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;MOV	0x30(%R13),%RDI;
+0x16910;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;MOV	0x38(%R13),%RDX;
+0x16914;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;LEA	-0x1(%R8),%R15D;
+0x16918;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:372;VXORPD	%XMM10,%XMM10,%XMM10;
+0x1691d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:372;SHR	$0x2,%R15D;
+0x16921;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:813;VMOVAPD	(%R12,%R9,8),%YMM9;
+0x16927;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:371;VMOVAPD	%YMM10,%YMM11;
+0x1692c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:370;VMOVAPD	%YMM10,%YMM12;
+0x16931;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;MOVSXD	(%RDI,%R9,1),%R14;
+0x16935;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;SAL	$0x4,%R15;
+0x16939;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;LEA	(%RDX,%R14,4),%RDX;
+0x1693d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;LEA	0x10(%RDX),%R10;
+0x16941;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;ADD	%R10,%R15;
+0x16944;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;JMP	16954 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1fb4>;
+0x16950;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:366;ADD	$0x10,%R10;  (97) 
+0x16954;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:389;MOVSXD	(%RDX),%R8;  (97) 
+0x16957;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:390;MOVSXD	0x4(%RDX),%RDI;  (97) 
+0x1695b;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:371;VMOVAPD	%YMM21,%YMM5;  (97) 
+0x16961;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:391;MOVSXD	0x8(%RDX),%R14;  (97) 
+0x16965;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:392;MOVSXD	0xc(%RDX),%RAX;  (97) 
+0x16969;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:389;SAL	$0x5,%R8;  (97) 
+0x1696d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:390;SAL	$0x5,%RDI;  (97) 
+0x16971;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:383;MOVSXD	0x400(%RDX),%R11;  (97) 
+0x16978;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:385;MOVSXD	0x408(%RDX),%RSI;  (97) 
+0x1697f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:391;SAL	$0x5,%R14;  (97) 
+0x16983;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:392;SAL	$0x5,%RAX;  (97) 
+0x16987;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:346;VSUBPD	(%R12,%R8,1),%YMM9,%YMM3;  (97) 
+0x1698d;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:346;VSUBPD	(%R12,%RDI,1),%YMM9,%YMM8;  (97) 
+0x16993;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:346;VSUBPD	(%R12,%R14,1),%YMM9,%YMM23;  (97) 
+0x1699a;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:346;VSUBPD	(%R12,%RAX,1),%YMM9,%YMM7;  (97) 
+0x169a0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:383;SAL	$0x5,%R11;  (97) 
+0x169a4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:385;SAL	$0x5,%RSI;  (97) 
+0x169a8;/usr/lib/gcc/x86_64-linux-gnu/15/include/xmmintrin.h:56;PREFETCHT0	(%R12,%R11,1);  (97) 
+0x169ad;/usr/lib/gcc/x86_64-linux-gnu/15/include/xmmintrin.h:56;PREFETCHT0	(%RCX,%R11,1);  (97) 
+0x169b2;/usr/lib/gcc/x86_64-linux-gnu/15/include/xmmintrin.h:56;PREFETCHT0	(%R12,%RSI,1);  (97) 
+0x169b7;/usr/lib/gcc/x86_64-linux-gnu/15/include/xmmintrin.h:56;PREFETCHT0	(%RCX,%RSI,1);  (97) 
+0x169bb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:374;MOV	%R10,%RDX;  (97) 
+0x169be;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:1034;VUNPCKLPD	%YMM8,%YMM3,%YMM2;  (97) 
+0x169c3;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:1028;VUNPCKHPD	%YMM8,%YMM3,%YMM4;  (97) 
+0x169c8;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:1034;VUNPCKLPD	%YMM7,%YMM23,%YMM0;  (97) 
+0x169ce;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:1028;VUNPCKHPD	%YMM7,%YMM23,%YMM6;  (97) 
+0x169d4;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:634;VSHUFF64X2	$0,%YMM0,%YMM2,%YMM24;  (97) 
+0x169db;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:634;VSHUFF64X2	$0x3,%YMM0,%YMM2,%YMM2;  (97) 
+0x169e2;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:634;VSHUFF64X2	$0,%YMM6,%YMM4,%YMM4;  (97) 
+0x169e9;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM2,%YMM2,%YMM0;  (97) 
+0x169ed;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM4,%YMM4,%YMM0;  (97) 
+0x169f2;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM24,%YMM24,%YMM0;  (97) 
+0x169f8;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:371;VCMPPD	$0x11,%YMM5,%YMM0,%YMM1;  (97) 
+0x169fd;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:221;VDIVPD	%YMM0,%YMM15,%YMM0;  (97) 
+0x16a01;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM0,%YMM22,%YMM5;  (97) 
+0x16a07;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM0,%YMM0,%YMM6;  (97) 
+0x16a0b;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM0,%YMM13,%YMM0;  (97) 
+0x16a0f;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM5,%YMM6,%YMM6;  (97) 
+0x16a13;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:346;VADDPD	%YMM14,%YMM6,%YMM5;  (97) 
+0x16a18;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM6,%YMM5,%YMM6;  (97) 
+0x16a1c;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM0,%YMM6,%YMM5;  (97) 
+0x16a20;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:152;VANDPD	%YMM5,%YMM1,%YMM6;  (97) 
+0x16a24;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM6,%YMM4,%YMM11;  (97) 
+0x16a29;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:1054;VBROADCASTSD	%XMM6,%YMM4;  (97) 
+0x16a2e;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:1054;VPERMPD	$-0x1,%YMM6,%YMM1;  (97) 
+0x16a34;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:145;VFNMADD213PD	(%RCX,%R8,1),%YMM4,%YMM3;  (97) 
+0x16a3a;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM6,%YMM2,%YMM10;  (97) 
+0x16a3f;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:1054;VPERMPD	$-0x56,%YMM6,%YMM2;  (97) 
+0x16a45;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM6,%YMM24,%YMM12;  (97) 
+0x16a4b;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM3,(%RCX,%R8,1);  (97) 
+0x16a51;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:1054;VPERMPD	$0x55,%YMM6,%YMM3;  (97) 
+0x16a57;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:145;VFNMADD213PD	(%RCX,%RDI,1),%YMM3,%YMM8;  (97) 
+0x16a5d;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM8,(%RCX,%RDI,1);  (97) 
+0x16a62;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:145;VFNMADD213PD	(%RCX,%R14,1),%YMM23,%YMM2;  (97) 
+0x16a69;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM2,(%RCX,%R14,1);  (97) 
+0x16a6f;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:145;VFNMADD213PD	(%RCX,%RAX,1),%YMM7,%YMM1;  (97) 
+0x16a75;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM1,(%RCX,%RAX,1);  (97) 
+0x16a7a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:374;CMP	%R10,%R15;  (97) 
+0x16a7d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:374;JNE	16950 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1fb0>;  (97) 
+0x16a83;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:464;VEXTRACTF64X2	$0x1,%YMM12,%XMM9;
+0x16a8a;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:464;VEXTRACTF64X2	$0x1,%YMM11,%XMM5;
+0x16a91;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:464;VEXTRACTF64X2	$0x1,%YMM10,%XMM1;
+0x16a98;/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h:252;VADDPD	%XMM12,%XMM9,%XMM12;
+0x16a9d;/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h:252;VADDPD	%XMM11,%XMM5,%XMM11;
+0x16aa2;/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h:252;VADDPD	%XMM10,%XMM1,%XMM10;
+0x16aa7;/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h:965;VUNPCKHPD	%XMM12,%XMM12,%XMM7;
+0x16aac;/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h:965;VUNPCKHPD	%XMM11,%XMM11,%XMM6;
+0x16ab1;/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h:258;VADDSD	%XMM7,%XMM12,%XMM0;
+0x16ab5;/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h:258;VADDSD	%XMM6,%XMM11,%XMM4;
+0x16ab9;/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h:965;VUNPCKHPD	%XMM10,%XMM10,%XMM9;
+0x16abe;/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h:258;VADDSD	%XMM9,%XMM10,%XMM12;
+0x16ac3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:457;VADDSD	(%RCX,%R9,8),%XMM0,%XMM3;
+0x16ac9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:458;VADDSD	0x8(%RCX,%R9,8),%XMM4,%XMM8;
+0x16ad0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:459;VADDSD	0x10(%RCX,%R9,8),%XMM12,%XMM7;
+0x16ad7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:457;VUNPCKLPD	%XMM8,%XMM3,%XMM2;
+0x16adc;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:457;VMOVUPD	%XMM2,(%RCX,%R9,8);
+0x16ae2;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:459;VMOVSD	%XMM7,0x10(%RCX,%R9,8);
+0x16ae9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:365;ADD	$0x4,%R9;
+0x16aed;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:365;CMP	%R9,%RBX;
+0x16af0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:365;JNE	168fb <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x1f5b>;
+0x17281;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:372;VXORPD	%XMM10,%XMM10,%XMM10;
+0x17286;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:371;VMOVAPD	%YMM10,%YMM11;
+0x1728b;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:370;VMOVAPD	%YMM10,%YMM12;
+0x17290;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/force_lj.cpp:370;JMP	16a83 <_ZN7ForceLJ7computeER4AtomR8NeighborR4Commi+0x20e3>;

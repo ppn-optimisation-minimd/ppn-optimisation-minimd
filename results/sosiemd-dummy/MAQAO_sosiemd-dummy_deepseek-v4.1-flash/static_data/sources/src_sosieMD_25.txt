@@ -1,0 +1,16 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/deepseek-v4.1-flash/simulation.cpp: 94 - 106
+--------------------------------------------------------------------------------
+
+94:     for (std::size_t i = 0; i < s.N; ++i) {
+95:         int cx = static_cast<int>(s.x[i] * invCx);
+96:         int cy = static_cast<int>(s.y[i] * invCy);
+97:         int cz = static_cast<int>(s.z[i] * invCz);
+98:         if (cx < 0) cx = 0;
+99:         if (cy < 0) cy = 0;
+100:         if (cz < 0) cz = 0;
+101:         if (cx >= s.ncx) cx = s.ncx - 1;
+102:         if (cy >= s.ncy) cy = s.ncy - 1;
+103:         if (cz >= s.ncz) cz = s.ncz - 1;
+104:         const int cell = (cz * s.ncy + cy) * s.ncx + cx;
+105:         s.cellNext[i] = s.cellHead[cell];
+106:         s.cellHead[cell] = static_cast<int>(i);

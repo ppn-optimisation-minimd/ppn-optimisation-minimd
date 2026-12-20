@@ -1,0 +1,77 @@
+address;source_location;insn;indent
+0x7278;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:177;MOV	-0x8(%R10),%RSI;
+0x727c;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:176;VXORPD	%XMM9,%XMM9,%XMM9;
+0x7281;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:813;VMOVAPD	(%RDI,%R11,1),%YMM5;
+0x7287;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:177;INC	%RBX;
+0x728a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:176;VMOVAPD	%YMM9,%YMM10;
+0x728f;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:176;VMOVAPD	%YMM9,%YMM8;
+0x7294;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:177;CMP	(%R10),%RSI;
+0x7297;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:177;JAE	73a3 <_Z23computeForcesAndAdvanceR6SystemRK12NeighborListRK12LennardJonesd+0x3e3>;
+0x729d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:177;NOPL	(%RAX);
+0x72a0;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:178;MOVSXD	(%R9,%RSI,4),%R14;  (28) 
+0x72a4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:178;MOVSXD	0x4(%R9,%RSI,4),%RCX;  (28) 
+0x72a9;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:178;MOVSXD	0x8(%R9,%RSI,4),%RDX;  (28) 
+0x72ae;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:178;MOVSXD	0xc(%R9,%RSI,4),%RAX;  (28) 
+0x72b3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:177;ADD	$0x4,%RSI;  (28) 
+0x72b7;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:180;SAL	$0x5,%R14;  (28) 
+0x72bb;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:181;SAL	$0x5,%RCX;  (28) 
+0x72bf;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:182;SAL	$0x5,%RDX;  (28) 
+0x72c3;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:183;SAL	$0x5,%RAX;  (28) 
+0x72c7;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:346;VSUBPD	(%RDI,%R14,1),%YMM5,%YMM20;  (28) 
+0x72ce;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:346;VSUBPD	(%RDI,%RCX,1),%YMM5,%YMM19;  (28) 
+0x72d5;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:346;VSUBPD	(%RDI,%RDX,1),%YMM5,%YMM7;  (28) 
+0x72da;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:346;VSUBPD	(%RDI,%RAX,1),%YMM5,%YMM6;  (28) 
+0x72df;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:1034;VUNPCKLPD	%YMM19,%YMM20,%YMM3;  (28) 
+0x72e5;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:1028;VUNPCKHPD	%YMM19,%YMM20,%YMM4;  (28) 
+0x72eb;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:1034;VUNPCKLPD	%YMM6,%YMM7,%YMM0;  (28) 
+0x72ef;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:1028;VUNPCKHPD	%YMM6,%YMM7,%YMM1;  (28) 
+0x72f3;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:634;VSHUFF64X2	$0,%YMM0,%YMM3,%YMM21;  (28) 
+0x72fa;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:634;VSHUFF64X2	$0,%YMM1,%YMM4,%YMM4;  (28) 
+0x7301;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:634;VSHUFF64X2	$0x3,%YMM0,%YMM3,%YMM3;  (28) 
+0x7308;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VMOVAPD	%YMM21,%YMM2;  (28) 
+0x730e;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD132PD	%YMM21,%YMM13,%YMM2;  (28) 
+0x7314;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM4,%YMM4,%YMM2;  (28) 
+0x7319;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM3,%YMM3,%YMM2;  (28) 
+0x731e;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:221;VDIVPD	%YMM2,%YMM15,%YMM0;  (28) 
+0x7322;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:371;VCMPPD	$0x11,%YMM14,%YMM2,%YMM1;  (28) 
+0x7328;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM0,%YMM0,%YMM2;  (28) 
+0x732c;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM2,%YMM0,%YMM0;  (28) 
+0x7330;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM2,%YMM2,%YMM2;  (28) 
+0x7334;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:97;VFMSUB132PD	%YMM12,%YMM11,%YMM0;  (28) 
+0x7339;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:298;VMULPD	%YMM0,%YMM2,%YMM0;  (28) 
+0x733d;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:152;VANDPD	%YMM0,%YMM1,%YMM0;  (28) 
+0x7341;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM4,%YMM0,%YMM10;  (28) 
+0x7346;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:1054;VBROADCASTSD	%XMM0,%YMM4;  (28) 
+0x734b;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:1054;VPERMPD	$-0x56,%YMM0,%YMM1;  (28) 
+0x7351;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:145;VFNMADD213PD	(%R8,%R14,1),%YMM20,%YMM4;  (28) 
+0x7358;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM3,%YMM0,%YMM9;  (28) 
+0x735d;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:1054;VPERMPD	$0x55,%YMM0,%YMM3;  (28) 
+0x7363;/usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h:1054;VPERMPD	$-0x1,%YMM0,%YMM2;  (28) 
+0x7369;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD231PD	%YMM21,%YMM0,%YMM8;  (28) 
+0x736f;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM4,(%R8,%R14,1);  (28) 
+0x7375;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:145;VFNMADD213PD	(%R8,%RCX,1),%YMM19,%YMM3;  (28) 
+0x737c;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM3,(%R8,%RCX,1);  (28) 
+0x7382;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:145;VFNMADD213PD	(%R8,%RDX,1),%YMM7,%YMM1;  (28) 
+0x7388;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM1,(%R8,%RDX,1);  (28) 
+0x738e;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:145;VFNMADD213PD	(%R8,%RAX,1),%YMM6,%YMM2;  (28) 
+0x7394;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM2,(%R8,%RAX,1);  (28) 
+0x739a;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:177;CMP	(%R10),%RSI;  (28) 
+0x739d;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:177;JB	72a0 <_Z23computeForcesAndAdvanceR6SystemRK12NeighborListRK12LennardJonesd+0x2e0>;  (28) 
+0x73a3;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:250;VHADDPD	%YMM10,%YMM8,%YMM10;
+0x73a8;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:250;VMOVAPD	%YMM16,%YMM8;
+0x73ae;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VMOVAPD	%YMM22,%YMM3;
+0x73b4;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:174;ADD	$0x8,%R10;
+0x73b8;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:250;VHADDPD	%YMM8,%YMM9,%YMM9;
+0x73bd;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:634;VSHUFF64X2	$0x3,%YMM9,%YMM10,%YMM7;
+0x73c4;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:634;VSHUFF64X2	$0,%YMM9,%YMM10,%YMM6;
+0x73cb;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:127;VADDPD	%YMM6,%YMM7,%YMM0;
+0x73cf;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:127;VADDPD	(%R8,%R11,1),%YMM0,%YMM4;
+0x73d5;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD213PD	(%R12,%R11,1),%YMM4,%YMM3;
+0x73db;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD132PD	%YMM22,%YMM3,%YMM4;
+0x73e1;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM4,(%R12,%R11,1);
+0x73e7;/usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h:49;VFMADD132PD	%YMM23,%YMM5,%YMM4;
+0x73ed;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM4,(%RDI,%R11,1);
+0x73f3;/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:819;VMOVAPD	%YMM16,(%R8,%R11,1);
+0x73fa;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:174;ADD	$0x20,%R11;
+0x73fe;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:174;CMP	%R13,%RBX;
+0x7401;/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/force.cpp:174;JB	7278 <_Z23computeForcesAndAdvanceR6SystemRK12NeighborListRK12LennardJonesd+0x2b8>;

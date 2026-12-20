@@ -1,0 +1,36 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 585 - 620
+--------------------------------------------------------------------------------
+
+585:   for (int i = 0; i < nlocal_; ++i) {
+586:     size_t row = static_cast<size_t>(i) * maxneighs_;
+587:     int nn = numneigh_[i];
+588:     double xt = x_[i], yt = y_[i], zt = z_[i];
+589:     double fix = 0.0, fiy = 0.0, fiz = 0.0;
+590: 
+591:     for (int k = 0; k < nn; ++k) {
+592:       int j = neighbors_[row + k];
+593:       double dx = xt - x_[j];
+594:       double dy = yt - y_[j];
+595:       double dz = zt - z_[j];
+596:       double rsq = dx * dx + dy * dy + dz * dz;
+597: 
+598:       if (rsq < cutforcesq_) {
+599:         double sr2 = 1.0 / rsq;
+600:         double sr6 = sr2 * sr2 * sr2 * sigma6_;
+601:         double force = 48.0 * sr6 * (sr6 - 0.5) * sr2 * epsilon;
+602: 
+603:         fix += dx * force;
+604:         fiy += dy * force;
+605:         fiz += dz * force;
+606: 
+607:         fx_[j] -= dx * force;
+608:         fy_[j] -= dy * force;
+609:         fz_[j] -= dz * force;
+[...]
+618:     fx_[i] += fix;
+619:     fy_[i] += fiy;
+620:     fz_[i] += fiz;

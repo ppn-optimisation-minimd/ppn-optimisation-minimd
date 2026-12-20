@@ -1,0 +1,71 @@
+/usr/include/c++/15/bits/stl_vector.h: 876 - 1264
+--------------------------------------------------------------------------------
+
+876:       { _M_fill_assign(__n, __val); }
+[...]
+1263: 	__glibcxx_requires_subscript(__n);
+1264: 	return *(this->_M_impl._M_start + __n);
+/usr/include/x86_64-linux-gnu/bits/stdio2.h: 111 - 111
+--------------------------------------------------------------------------------
+
+111:   return __fprintf_chk (__stream, __USE_FORTIFY_LEVEL - 1, __fmt,
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/qwen-3.8-27b/sosieMD.cpp: 160 - 350
+--------------------------------------------------------------------------------
+
+160:   int k = (*idum) / IQ;
+161:   *idum = IA * (*idum - k * IQ) - IR * k;
+162:   if (*idum < 0) *idum += IM;
+163:   return AM * (*idum);
+[...]
+294:   void create_atoms(double t_request)
+295:   {
+296:     x.assign(natoms * 3, 0.0);
+297:     v.assign(natoms * 3, 0.0);
+298:     int a = 0;
+299:     for (int k = 0; k < 2 * nz; k++)
+300:       for (int j = 0; j < 2 * ny; j++)
+301:         for (int i = 0; i < 2 * nx; i++) {
+302:           if ((i + j + k) % 2 != 0) continue;
+303:           double xx = 0.5 * alat * i;
+304:           double yy = 0.5 * alat * j;
+305:           double zz = 0.5 * alat * k;
+306:           // graine unique par atome, comme miniMD
+307:           int n = k * (2 * ny) * (2 * nx) + j * (2 * nx) + i + 1;
+[...]
+314:           x[a * 3 + 0] = xx; x[a * 3 + 1] = yy; x[a * 3 + 2] = zz;
+315:           v[a * 3 + 0] = vx; v[a * 3 + 1] = vy; v[a * 3 + 2] = vz;
+316:           a++;
+317:         }
+318:     if (a != natoms) {
+319:       fprintf(stderr, "Erreur interne : %d atomes créés au lieu de %d\n", a, natoms);
+320:       exit(1);
+321:     }
+322: 
+323:     // mise à zéro du mouvement du centre de masse
+324:     double vxtot = 0, vytot = 0, vztot = 0;
+325:     for (int i = 0; i < natoms; i++) {
+326:       vxtot += v[i * 3 + 0];
+327:       vytot += v[i * 3 + 1];
+328:       vztot += v[i * 3 + 2];
+329:     }
+330:     vxtot /= natoms; vytot /= natoms; vztot /= natoms;
+331:     for (int i = 0; i < natoms; i++) {
+332:       v[i * 3 + 0] -= vxtot;
+333:       v[i * 3 + 1] -= vytot;
+334:       v[i * 3 + 2] -= vztot;
+335:     }
+336: 
+337:     // recalage à la température demandée
+338:     double tsum = 0;
+339:     for (int i = 0; i < natoms; i++) {
+340:       double vx = v[i * 3 + 0], vy = v[i * 3 + 1], vz = v[i * 3 + 2];
+341:       tsum += vx * vx + vy * vy + vz * vz;
+342:     }
+343:     double t = tsum * t_scale;
+344:     double factor = std::sqrt(t_request / t);
+345:     for (int i = 0; i < natoms; i++) {
+346:       v[i * 3 + 0] *= factor;
+347:       v[i * 3 + 1] *= factor;
+348:       v[i * 3 + 2] *= factor;
+349:     }
+350:   }

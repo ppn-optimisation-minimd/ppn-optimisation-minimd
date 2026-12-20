@@ -1,0 +1,19 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 1264
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp: 15 - 15
+--------------------------------------------------------------------------------
+
+15:     Vec3& operator+=(const Vec3& b) { x += b.x; y += b.y; z += b.z; unused += b.unused; return *this; }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/main.cpp: 28 - 33
+--------------------------------------------------------------------------------
+
+28:     for (int i = 0; i < system.size(); ++i) {
+29:         system.v[i] += (0.5 * dt) * system.f[i];
+30:         system.x[i] += dt * system.v[i];
+31:         system.f[i] = Vec3{};
+32:     }
+33: }

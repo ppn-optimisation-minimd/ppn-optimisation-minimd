@@ -1,0 +1,44 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/deepseek-v4.1-flash/simulation.cpp: 29 - 439
+--------------------------------------------------------------------------------
+
+29:     if (d > halfL) {
+30:         d -= L;
+31:     } else if (d < -halfL) {
+32:         d += L;
+[...]
+408:         for (std::size_t k = begin; k < end; ++k) {
+409:             const int j = s.neighbors[k];
+410:             double dx = minimumImage(s.x[j] - xi, s.Lx, halfLx);
+411:             double dy = minimumImage(s.y[j] - yi, s.Ly, halfLy);
+412:             double dz = minimumImage(s.z[j] - zi, s.Lz, halfLz);
+413:             const double r2 = dx * dx + dy * dy + dz * dz;
+414: 
+415:             if (r2 < rc2 && r2 > 0.0) {
+416:                 const double ir2 = 1.0 / r2;
+417:                 const double s2 = sigma2 * ir2;
+418:                 const double s6 = s2 * s2 * s2;
+419:                 const double s12 = s6 * s6;
+420:                 const double common = 2.0 * s12 - s6;
+421: 
+422:                 // Potentiel de Lennard-Jones non décalé.
+423:                 energy += 4.0 * epsilon * (s12 - s6);
+424: 
+425:                 // Force sur j : 24 eps (2 (sigma/r)^12 - (sigma/r)^6) r_ij/r^2.
+426:                 const double fscalar = 24.0 * epsilon * common * ir2;
+427:                 const double fxij = fscalar * dx;
+428:                 const double fyij = fscalar * dy;
+429:                 const double fzij = fscalar * dz;
+430: 
+431:                 fxi -= fxij;
+432:                 fyi -= fyij;
+433:                 fzi -= fzij;
+434:                 s.fx[j] += fxij;
+435:                 s.fy[j] += fyij;
+436:                 s.fz[j] += fzij;
+437: 
+438:                 // Viriel de la paire : f_ij . (r_i - r_j).
+439:                 vir += 24.0 * epsilon * common;

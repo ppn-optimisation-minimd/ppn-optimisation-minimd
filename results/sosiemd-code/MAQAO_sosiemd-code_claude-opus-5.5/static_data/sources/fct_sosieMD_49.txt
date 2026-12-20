@@ -1,0 +1,15 @@
+/usr/include/c++/15/bits/stl_vector.h: 1283 - 1283
+--------------------------------------------------------------------------------
+
+1283: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/claude-opus-5.5/src/system.cpp: 55 - 62
+--------------------------------------------------------------------------------
+
+55: double temperature(const System& s) {
+56:   double sum = 0;
+57:   for (int i = 0; i < s.nlocal; ++i) {
+58:     const Vec3& vel = s.v[i];
+59:     sum += vel[0] * vel[0] + vel[1] * vel[1] + vel[2] * vel[2];
+60:   }
+61:   return sum * (1.0 / (3.0 * s.nlocal - 3.0));
+62: }

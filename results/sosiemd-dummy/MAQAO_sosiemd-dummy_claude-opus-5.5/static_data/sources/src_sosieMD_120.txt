@@ -1,0 +1,13 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/neighbor.cpp: 101 - 110
+--------------------------------------------------------------------------------
+
+101:   for (int i = 0; i < n; ++i) {
+102:     Vec3& x = atoms.x[i];
+103:     for (int d = 0; d < 3; ++d) {
+104:       const double length = box_.length[d];
+105:       x[d] -= length * std::floor(x[d] / length);
+106:       if (!is_finite(x[d]) || x[d] < 0.0 || x[d] > length)
+107:         throw std::runtime_error("position non finie ou hors boîte : simulation instable (pas de temps trop grand ?)");
+108:     }
+109:     atom_bin[i] = bin_of(x);
+110:     ++bin_end_[atom_bin[i]];

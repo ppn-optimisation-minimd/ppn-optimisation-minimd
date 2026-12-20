@@ -1,0 +1,15 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1264
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-code/deepseek-v4.1-flash/md.cpp: 355 - 362
+--------------------------------------------------------------------------------
+
+355:     for (int i = 0; i < n; ++i) {
+356:       int ibin = coord2bin(x_[i], y_[i], z_[i]);
+357:       if (bincount_[ibin] < atoms_per_bin_) {
+358:         bins_[static_cast<size_t>(ibin) * atoms_per_bin_ +
+359:               bincount_[ibin]] = i;
+360:         ++bincount_[ibin];
+361:       } else {
+362:         resize = true;

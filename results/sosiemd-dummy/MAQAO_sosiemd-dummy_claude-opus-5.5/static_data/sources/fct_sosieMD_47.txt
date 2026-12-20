@@ -1,0 +1,71 @@
+/usr/include/c++/15/bits/stl_vector.h: 1264 - 1283
+--------------------------------------------------------------------------------
+
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1283: 	return *(this->_M_impl._M_start + __n);
+/usr/include/c++/15/bits/random.tcc: 330 - 342
+--------------------------------------------------------------------------------
+
+330:       _M_x[0] = __detail::__mod<_UIntType,
+331: 	__detail::_Shift<_UIntType, __w>::__value>(__sd);
+332: 
+333:       for (size_t __i = 1; __i < state_size; ++__i)
+334: 	{
+335: 	  _UIntType __x = _M_x[__i - 1];
+336: 	  __x ^= __x >> (__w - 2);
+337: 	  __x *= __f;
+338: 	  __x += __detail::__mod<_UIntType, __n>(__i);
+339: 	  _M_x[__i] = __detail::__mod<_UIntType,
+340: 	    __detail::_Shift<_UIntType, __w>::__value>(__x);
+341: 	}
+342:       _M_p = state_size;
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/atoms.hpp: 46 - 46
+--------------------------------------------------------------------------------
+
+46: inline double degrees_of_freedom(int natoms) { return 3.0 * natoms - 3.0; }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-dummy/claude-opus-5.5/src/atoms.cpp: 13 - 86
+--------------------------------------------------------------------------------
+
+13:   explicit GaussianRng(std::uint64_t seed) : engine_(seed) {}
+14: 
+15:   double operator()() {
+16:     if (has_spare_) {
+17:       has_spare_ = false;
+18:       return spare_;
+19:     }
+20:     const double radius = std::sqrt(-2.0 * std::log(uniform()));
+21:     const double angle = 2.0 * kPi * uniform();
+22:     spare_ = radius * std::sin(angle);
+23:     has_spare_ = true;
+24:     return radius * std::cos(angle);
+25:   }
+26: 
+27:  private:
+28:   // Uniforme dans ]0, 1] avec 53 bits aléatoires (jamais 0 : log est défini).
+29:   double uniform() { return static_cast<double>((engine_() >> 11) + 1) * 0x1.0p-53; }
+[...]
+63: void init_velocities(double temperature, std::uint64_t seed, Atoms& atoms) {
+64:   const int n = atoms.nlocal;
+65:   GaussianRng gaussian(seed);
+66:   Vec3 momentum{};
+67:   for (int i = 0; i < n; ++i)
+68:     for (int d = 0; d < 3; ++d) {
+69:       atoms.v[i][d] = gaussian();
+70:       momentum[d] += atoms.v[i][d];
+71:     }
+72: 
+73:   for (int i = 0; i < n; ++i)
+74:     for (int d = 0; d < 3; ++d) atoms.v[i][d] -= momentum[d] / n;
+75: 
+76:   const double current = sum_mv2(atoms) / degrees_of_freedom(n);
+77:   const double scale = current > 0.0 ? std::sqrt(temperature / current) : 0.0;
+78:   for (int i = 0; i < n; ++i)
+79:     for (int d = 0; d < 3; ++d) atoms.v[i][d] *= scale;
+80: }
+81: 
+82: double sum_mv2(const Atoms& atoms) {
+83:   double sum = 0.0;
+84:   for (int i = 0; i < atoms.nlocal; ++i) {
+85:     const Vec3& v = atoms.v[i];
+86:     sum += v[0] * v[0] + v[1] * v[1] + v[2] * v[2];

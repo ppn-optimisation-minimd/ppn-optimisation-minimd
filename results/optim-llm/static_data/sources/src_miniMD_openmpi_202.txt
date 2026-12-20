@@ -1,0 +1,33 @@
+/usr/lib/gcc/x86_64-linux-gnu/15/include/tmmintrin.h: 138 - 138
+--------------------------------------------------------------------------------
+
+138:   return (__m128i) __builtin_ia32_pshufb128 ((__v16qi)__X, (__v16qi)__Y);
+/usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h: 701 - 743
+--------------------------------------------------------------------------------
+
+701:   return *__P;
+[...]
+707:   return *__P;
+[...]
+743:   *__P = __B;
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h: 298 - 1142
+--------------------------------------------------------------------------------
+
+298:   return (__m256d) ((__v4df)__A * (__v4df)__B);
+[...]
+346:   return (__m256d) ((__v4df)__A - (__v4df)__B);
+[...]
+371:   return (__m256d) __builtin_ia32_cmppd256 ((__v4df)__X, (__v4df)__Y,
+[...]
+837:   return *(__m256d_u *)__P;
+[...]
+1142:   return __builtin_ia32_movmskpd256 ((__v4df)__A);
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/optim-llm/ref/Obj_openmpi/neighbor.cpp: 164 - 182
+--------------------------------------------------------------------------------
+
+164:   for(int s = first; s < last; s += 4) {
+[...]
+175:     keep &= valid[remaining < 4 ? remaining : 4];
+[...]
+181:     _mm_storeu_si128((__m128i*)(neighptr + n), _mm_shuffle_epi8(vj, _mm_load_si128((const __m128i*) compress[keep])));
+182:     n += __builtin_popcount(keep);

@@ -1,0 +1,90 @@
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-naif/qwen-3.8-27b/md.cpp: 26 - 384
+--------------------------------------------------------------------------------
+
+26:     double s = 0.0;
+27:     for (const auto& at : atoms)
+28:         s += at.vx * at.vx + at.vy * at.vy + at.vz * at.vz;
+[...]
+312: void Simulation::run() {
+313:     init_positions();
+314:     init_velocities();
+315: 
+316:     // État initial : liste de voisins puis forces (avant le pas 1).
+317:     double U = 0.0, W = 0.0;
+318:     build_neighbor_list();
+319:     compute_forces(U, W);
+320: 
+321:     std::printf("# Timestep T U P Time\n");
+322:     {
+323:         const double v2 = sum_v2(atoms);
+324:         const double T = v2 / (3.0 * N - 3.0);
+325:         const double Uper = U / N;
+326:         const double P = (v2 + W) / (3.0 * volume);
+327:         std::printf("%d %e %e %e %6.3f\n", 0, T, Uper, P, 0.0);
+328:     }
+329: 
+330:     // Boucle de simulation (seule partie chronométrée pour t_total).
+331:     const Clock::time_point t_loop = Clock::now();
+332:     double t_force = 0.0, t_neigh = 0.0;
+333:     const double h = 0.5 * p.dt;
+334:     for (int n = 1; n <= p.nsteps; ++n) {
+335:         // 1. v += (dt/2) f ; x += dt v
+336:         for (Atom& at : atoms) {
+337:             at.vx += h * at.fx;
+338:             at.vy += h * at.fy;
+339:             at.vz += h * at.fz;
+340:             at.x += p.dt * at.vx;
+341:             at.y += p.dt * at.vy;
+342:             at.z += p.dt * at.vz;
+343:         }
+344:         // 2. Si n multiple de K : boîte + reconstruction de la liste.
+345:         if (n % p.K == 0) {
+346:             const Clock::time_point t0 = Clock::now();
+347:             wrap_positions();
+348:             build_neighbor_list();
+349:             t_neigh += elapsed(t0, Clock::now());
+350:         }
+351:         // 3. Forces.
+352:         {
+353:             const Clock::time_point t0 = Clock::now();
+354:             compute_forces(U, W);
+355:             t_force += elapsed(t0, Clock::now());
+356:         }
+357:         // 4. v += (dt/2) f
+358:         for (Atom& at : atoms) {
+359:             at.vx += h * at.fx;
+360:             at.vy += h * at.fy;
+361:             at.vz += h * at.fz;
+362:         }
+363:         // Affichage.
+364:         const bool print = (p.A > 0 && n % p.A == 0) || n == p.nsteps;
+365:         if (print) {
+366:             const double v2 = sum_v2(atoms);
+367:             const double T = v2 / (3.0 * N - 3.0);
+368:             const double Uper = U / N;
+369:             const double P = (v2 + W) / (3.0 * volume);
+370:             std::printf("%d %e %e %e %6.3f\n", n, T, Uper, P, elapsed(t_loop, Clock::now()));
+371:         }
+372:     }
+373:     const double t_total = elapsed(t_loop, Clock::now());
+374:     const double t_comm = 0.0;  // les images périodiques sont gérées dans forces/liste
+375:     const double t_other = t_total - t_force - t_neigh - t_comm;
+376:     const double perf = (t_total > 0.0) ? static_cast<double>(N) * p.nsteps / t_total : 0.0;
+[...]
+384: }
+/usr/include/x86_64-linux-gnu/bits/stdio2.h: 118 - 118
+--------------------------------------------------------------------------------
+
+118:   return __printf_chk (__USE_FORTIFY_LEVEL - 1, __fmt, __va_arg_pack ());
+/usr/include/c++/15/bits/stl_iterator.h: 1059 - 1103
+--------------------------------------------------------------------------------
+
+1059:       : _M_current(__i) { }
+[...]
+1103: 	++_M_current;
+/usr/include/c++/15/bits/chrono.h: 218 - 720
+--------------------------------------------------------------------------------
+
+218: 	      static_cast<_CR>(__d.count()) / static_cast<_CR>(_CF::den)));
+[...]
+720: 	return __cd(__cd(__lhs).count() - __cd(__rhs).count());

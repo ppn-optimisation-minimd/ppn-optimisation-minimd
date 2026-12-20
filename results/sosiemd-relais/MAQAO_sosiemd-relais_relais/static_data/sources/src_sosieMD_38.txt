@@ -1,0 +1,47 @@
+/usr/include/c++/15/bits/stl_vector.h: 1119 - 1283
+--------------------------------------------------------------------------------
+
+1119: 	ptrdiff_t __dif = this->_M_impl._M_finish - this->_M_impl._M_start;
+[...]
+1264: 	return *(this->_M_impl._M_start + __n);
+[...]
+1283: 	return *(this->_M_impl._M_start + __n);
+/usr/include/c++/15/bits/new_allocator.h: 191 - 191
+--------------------------------------------------------------------------------
+
+191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+/usr/include/c++/15/bits/vector.tcc: 114 - 765
+--------------------------------------------------------------------------------
+
+114: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+115: 	  {
+116: 	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
+117: 	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+118: 				     std::forward<_Args>(__args)...);
+119: 	    ++this->_M_impl._M_finish;
+120: 	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
+121: 	  }
+122: 	else
+123: 	  _M_realloc_append(std::forward<_Args>(__args)...);
+[...]
+765: 	   this->_M_impl._M_finish =
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/vec3.hpp: 19 - 21
+--------------------------------------------------------------------------------
+
+19: inline Vec3 operator-(const Vec3& a, const Vec3& b) { return {a.x - b.x, a.y - b.y, a.z - b.z, a.unused - b.unused}; }
+20: inline Vec3 operator*(double s, const Vec3& a) { return {s * a.x, s * a.y, s * a.z, s * a.unused}; }
+21: inline double dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+/home/sacha/Documents/M1-CHPS/PPN/ppn-optimisation-minimd/generation_miniApp/sosiemd-relais/code/src/neighbor.cpp: 164 - 349
+--------------------------------------------------------------------------------
+
+164:     int count = 0;
+165:     for (int j = begin; j < end; ++j) {
+166:         const Vec3 d = position - x[j];
+167:         found[count] = j;
+168:         count += dot(d, d) <= cutoffSquared;
+[...]
+345:     for (const AtomRange& range : hood.images) {
+346:         const Vec3 position = system.x[i] - list.imageShifts[range.image];
+347:         int* const end = found.data() + count;
+348:         const int added = findWithin(system.x, position, range.begin, range.end, cutoffSquared, end);
+349:         for (int k = 0; k < added; ++k) list.imagePairs.push_back({i, end[k], range.image});
